@@ -153,7 +153,7 @@ def cam_at(t):
         return vlerp([3.35, -18.6, 2.05], [3.2, -17.4, 2.2], u), [lerp(1.0, .7, u), lerp(y - 1.0, y - 1.6, ease(u)), 1.55]
     if t < T_DESC0:                      # erhoeht aus der Menge: Mulde voll, Laster faehrt die Gasse hinunter
         u = sm(ST[6][0] - .05, T_DESC0); y = max(truck_y(t), -15.)
-        return vlerp([-2.1, -4.7, 3.5], [-2.0, -5.1, 3.3], u), [.4, lerp(-10.5, y - 1.0, ease(u)), .9]
+        return vlerp([-2.3, -3.4, 4.6], [-2.2, -3.9, 4.3], u), [.4, lerp(-10.5, y - 1.0, ease(u)), .9]
     if t < T_DESC0:
         return [math.sin(a) * 19., -math.cos(a) * 19., lerp(7.5, 9.0, u)], [0, 0, 0]
     if t < T_DESC1:

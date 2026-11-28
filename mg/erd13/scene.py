@@ -480,7 +480,7 @@ def jtext(loc, rot, size):
     o.data.size = size; o.data.extrude = .008; o.data.materials.append(TWHITE); return T(o)
 for sgn in (1, -1):
     rot = (math.pi / 2, 0, math.pi) if sgn > 0 else (math.pi / 2, 0, 0)
-    jtext((2.12, sgn * 1.17, 1.5), rot, .42); jtext((-1.0, sgn * 1.24, 1.68), rot, .85)
+    jtext((2.12, sgn * 1.175, 1.5), rot, .42); jtext((-1.0, sgn * 1.272, 1.68), rot, .85)
 WHEELS = []
 for xx in (2.1, -1.25, -2.45):
     for yy in (1.02, -1.02):
@@ -493,9 +493,9 @@ for xx in (2.1, -1.25, -2.45):
     T(bevel(prim("cube", (xx, 0, 1.12), (.62, 1.25, .04), m=TDARK), .02))                              # Kotfluegel
 # Ladung (Erde) in der Mulde
 LOAD = prim("uv_sphere", (0, 0, 0), (1, 1, 1), m=DIRT, segments=40, ring_count=20); smooth(LOAD); T(LOAD)
-_ld = LOAD.modifiers.new("d", "DISPLACE"); _lt = bpy.data.textures.new("loadclods", "CLOUDS"); _lt.noise_scale = .25; _lt.noise_depth = 4; _ld.texture = _lt; _ld.strength = .22
+_ld = LOAD.modifiers.new("d", "DISPLACE"); _lt = bpy.data.textures.new("loadclods", "CLOUDS"); _lt.noise_scale = .25; _lt.noise_depth = 4; _ld.texture = _lt; _ld.strength = .3
 CLODS = []
-for k in range(14):
+for k in range(0):
     c = prim("ico_sphere", (0, 0, 0), (1, 1, 1), m=DIRT, subdivisions=2); T(c); CLODS.append((c, rnd.uniform(-2.7, .6), rnd.uniform(-.95, .95), rnd.uniform(.08, .16), rnd.uniform(0, .35)))
 # Joel am Steuer (Fahrerseite links = lokal +Y)
 JO = build_worker("joel", shirt=pbr("joel_shirt", "#e7e2d6", .8))
@@ -505,7 +505,7 @@ _jlegs = [o for o in JO["parts"] if o.parent is JO["root"]]
 for o in _jlegs: o.hide_render = True                                        # Beine stecken im Fahrerhaus
 _sw = prim("torus", (2.5, .5, 2.05), (1, 1, 1), m=TDARK, rot=(0, math.radians(-55), 0), major_radius=.2, minor_radius=.025, major_segments=24, minor_segments=8); T(_sw)
 _jl = bpy.data.lights.new("cab_light", "POINT"); _jl.energy = 18; _jl.color = (1., .92, .8); _jl.shadow_soft_size = .2
-_jlo = bpy.data.objects.new("cab_light", _jl); link(_jlo); _jlo.parent = TRUCK; _jlo.location = (2.5, .2, 2.7)
+_jlo = bpy.data.objects.new("cab_light", _jl); link(_jlo); _jlo.parent = TRUCK; _jlo.location = (2.5, .2, 2.7); _jlo.visible_camera = False; _jlo.visible_glossy = False; _jlo.visible_transmission = False
 truck_objs = [o for o in bpy.data.objects if o.type in ('MESH', 'FONT') and (o.parent is TRUCK or (o.parent is not None and o.parent.parent is TRUCK) or (o.parent is not None and o.parent.parent is not None and o.parent.parent is JO["root"]) or o.parent is JO["root"] or o.parent is JO["spine"]) and o not in _jlegs]
 _bs = TAMB.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 _dist = 0.; _y0 = SH.truck_y(0)
