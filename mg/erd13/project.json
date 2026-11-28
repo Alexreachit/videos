@@ -1,0 +1,92 @@
+{
+ "title": "TikTok-Serie Bis zum Erdkern – Tag 11 (Deutsch)",
+ "_sources": "Zahlen von Alex; Erdradius ~6.370 km (Britannica).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "elevenlabs:Alexander - Deep TV Narrator (erd13/voice; Zeile 9 aus erd07)",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.12,
+ "tail": 1.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.12,
+  "ambience": 0.0,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.55,
+ "lines": [
+  {
+   "text": "Tag 11: Wir graben ein Loch bis zum Erdkern!",
+   "spec": {
+    "type": "intro"
+   },
+   "say": "Tag elf: Wir graben ein Loch bis zum Erdkern!"
+  },
+  {
+   "text": "Folgen: Arbeiter. Like: Schaufel. Share: fünf Schaufeln!",
+   "spec": {
+    "type": "rules"
+   }
+  },
+  {
+   "text": "Wir sind jetzt 893 Arbeiter!",
+   "spec": {
+    "type": "count"
+   },
+   "say": "Wir sind jetzt achthundertdreiundneunzig Arbeiter!"
+  },
+  {
+   "text": "Neu dabei: Simi! Willkommen am Loch!",
+   "spec": {
+    "type": "newest"
+   }
+  },
+  {
+   "text": "49 Likes, 0 Shares: 49 Schaufeln!",
+   "spec": {
+    "type": "calc"
+   },
+   "say": "Neunundvierzig Likes, null Shares: neunundvierzig Schaufeln!"
+  },
+  {
+   "text": "Joel fragt: Kann ich LKW-Fahrer sein? Klar! Hier ist dein Laster!",
+   "spec": {
+    "type": "drill"
+   }
+  },
+  {
+   "text": "Er fährt den Dreck weg: Alle graben heute doppelt so tief!",
+   "spec": {
+    "type": "turbo"
+   }
+  },
+  {
+   "text": "Heute 18,9 Kilometer. Jetzt sind wir über 170 Kilometer tief!",
+   "spec": {
+    "type": "desc"
+   },
+   "say": "Heute achtzehn Komma neun Kilometer. Jetzt sind wir über hundertsiebzig Kilometer tief!"
+  },
+  {
+   "text": "Noch über 6.190 Kilometer!",
+   "spec": {
+    "type": "earth"
+   },
+   "say": "Noch über sechstausendeinhundertneunzig Kilometer!"
+  },
+  {
+   "text": "Was brauchen wir als Nächstes? Schreib es in die Kommentare!",
+   "spec": {
+    "type": "comment"
+   }
+  }
+ ]
+}
