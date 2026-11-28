@@ -1,0 +1,46 @@
+name: Blender-Teile aus zwei Laeufen frei zusammensetzen
+
+# mg/blender_join3_queue.txt: "<name> <crf> <run_A> <run_B> <seg> [seg ...]"
+# seg = a<von>-<bis> oder b<von>-<bis> (Teilnummern, in Reihenfolge)
+on:
+  push:
+    branches: [main]
+    paths: ["mg/blender_join3_queue.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  join:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: |
+          L=$(grep -v '^#' mg/blender_join3_queue.txt | awk 'NF{print; exit}')
+          echo "l=$L" >> "$GITHUB_OUTPUT"
+          echo "a=$(echo $L | awk '{print $3}')" >> "$GITHUB_OUTPUT"; echo "b=$(echo $L | awk '{print $4}')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: pa, merge-multiple: true, run-id: "${{ steps.q.outputs.a }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "part-*", path: pb, merge-multiple: true, run-id: "${{ steps.q.outputs.b }}", github-token: "${{ github.token }}" }
+      - name: Zusammenfuegen + ablegen
+        run: |
+          for i in 1 2 3; do command -v ffmpeg >/dev/null && break; sudo apt-get update -q >/dev/null || true; sudo apt-get install -y --no-install-recommends ffmpeg >/dev/null || true; done
+          set -- ${{ steps.q.outputs.l }}; NAME=$1; CRF=$2; shift 4
+          ls pa pb
+          for s in "$@"; do d=p${s:0:1}; r=${s:1}; for k in $(seq ${r%-*} ${r#*-}); do f=$d/part_$(printf %02d $k).mp4; [ -f $f ] || { echo "fehlt $f"; exit 1; }; echo "file '$f'" >> list.txt; done; done
+          cat list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c:v libx264 -crf $CRF -preset medium -pix_fmt yuv420p ${NAME}_silent.mp4
+          ls -la ${NAME}_silent.mp4; ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 ${NAME}_silent.mp4
+          git config --global user.name "mg-bot"; git config --global user.email "mg-bot@users.noreply.github.com"
+          for k in 1 2 3 4 5 6 7 8; do
+            rm -rf rb
+            git clone --depth 1 --branch renders "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" rb
+            mkdir -p rb/renders/$NAME && cp ${NAME}_silent.mp4 rb/renders/$NAME/
+            cd rb && git add -A && git commit -qm "blender-join3 $NAME" && git push -q origin renders && cd .. && exit 0
+            cd ..; sleep $((k*7))
+          done
+          exit 1
