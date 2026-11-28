@@ -1,1 +1,2 @@
 erd13/scene.py erd13v 1160 0 samples=20 hrot=90
+erd13/scene.py erd13p 986 754 samples=20 hrot=90
