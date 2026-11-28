@@ -620,3 +620,10 @@
 - Takt: nichts fällig (Short 29.11. geplant, Langvideos 28.11./01.12. geplant). Keine Korrekturen, nichts hochgeladen.
 - NÄCHSTE TERMINE: Short fällig 01.12. -> im Lauf 29.11./30.11. bauen. Langvideo fällig 04.12. (Start 02./03.12.).
 - Auswertung nächster Lauf: yt_treasure19 (28.11.) CTR/Aufrufe, Fyre-Short (29.11.), Brink's-Mat-Verlauf.
+
+## Lauf 2026-11-28 ~16:50 MEZ (Routine, Automatik)
+- Chrome erreichbar. Shorts: Brink's-Mat Q7XNnqpo0uc 1.211 (morgens 1.207 -> Welle vorbei, Endstand ~Cooper-Niveau) | Brinks 271 | Cooper 1.179 | Brücke 378 | Louvre 36 | Pizza 30 | Blockbuster 584. Fyre v1QJSStIPnE 29.11. 19:00 "Geplant" (geprüft).
+- Langform: Heists 3 | Said-No 3 | Con Artists 1 | Ponzi 23 | Mistakes 20. yt_treasure19 WgWYMxHVjIc heute 19:00 "Geplant", yt_found20 xsshCNLTbnM 01.12. 19:00 "Geplant" (beide geprüft).
+- Erkenntnis: nichts Neues seit morgens (Wellen der Figurenstil-Shorts dauern ~1 Tag). Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
+- NÄCHSTE TERMINE: Short fällig 01.12. -> im Lauf 29./30.11. bauen (Figurenstil, Gold/greifbares Objekt, möglichst Jahrestag). Langvideo fällig 04.12. (Start 02./03.12.).
+- Auswertung nächster Lauf: yt_treasure19 (28.11.) CTR/Aufrufe, Fyre-Short (29.11.).
