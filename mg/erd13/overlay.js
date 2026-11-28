@@ -81,11 +81,11 @@ function joelCard(t) {
 }
 function dirtCard(t) {
   const l = Lt(6); if (t < l.start - .1 || t > TT.d0) return '';
-  const s = pop(t, l.start - .05, .4) * fade(t, TT.d0 - .2, TT.d0); if (s <= .01) return '';
-  const g = pop(t, TT.doppelt - .2, .45);
+  const s = pop(t, TT.doppelt - .3, .4) * fade(t, TT.d0 - .2, TT.d0); if (s <= .01) return '';
+  const g = pop(t, TT.doppelt - .25, .45);
   return `<div class="glass" style="left:50%;top:190px;width:900px;transform:translateX(-50%) scale(${s});transform-origin:50% 0;padding:18px 30px 24px;text-align:center;border-color:${ORANGE}">
       <div class="sub" style="font-size:34px">🚚 Joel fährt den Dreck weg</div>
-      <div style="font-size:88px;line-height:1.1;color:${ORANGE};letter-spacing:2px;opacity:${Math.min(1, g)};transform:scale(${.6 + .4 * g})">DOPPELT SO TIEF 💪</div>
+      <div style="font-size:80px;line-height:1.1;white-space:nowrap;color:${ORANGE};letter-spacing:2px;opacity:${Math.min(1, g)};transform:scale(${.6 + .4 * g})">DOPPELT SO TIEF 💪</div>
       <div style="font-size:52px;margin-top:6px;opacity:${Math.min(1, g)}"><span style="color:${ORANGE}">20 cm</span> pro Schaufel</div>
       <div class="sub" style="font-size:34px;opacity:${Math.min(1, g)}">statt 10 cm</div></div>`;
 }
