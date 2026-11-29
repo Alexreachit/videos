@@ -372,15 +372,14 @@ LE["root"].location = SH.LENA_ROOT; LE["root"].rotation_euler = (0, 0, SH.LENA_Y
 _gx, _gy, _gyaw, _gs = SH.POS[SH.GAB]
 GB = build_worker("gabriel", shirt=pbr("gab_shirt", "#2c4f86", .8))
 GB["root"].location = (_gx, _gy, 0); GB["root"].rotation_euler = (0, 0, _gyaw); GB["root"].scale = (_gs, _gs, _gs)
-GOLDHAT_G = pbr("gold_helmet_g", "#e8a000", .07, metal=1., coat=1., emis="#ff9a00", es=1.6)
+GOLDHAT_G = pbr("gold_helmet_g", "#d08a00", .12, metal=1., coat=1., emis="#ff8c00", es=.5)
 GB_OLD = [o for o in GB["parts"] if o.type == 'MESH' and HAT in [ms.material for ms in o.material_slots]]
 GB_NEW = []
 for o in GB_OLD:
     c = o.copy(); c.data = o.data.copy(); c.data.materials.clear(); c.data.materials.append(GOLDHAT_G); link(c); GB_NEW.append(c)
-_gst = prim("cone", (.0, 0, .985), (.05, .05, .04), m=GOLDHAT_G, vertices=5); _gst.parent = GB["spine"]; GB_NEW.append(_gst)
 _gg = bpy.data.lights.new("gab_glint", "POINT"); _gg.color = (1., .82, .4); _gg.shadow_soft_size = .03
-_ggo = bpy.data.objects.new("gab_glint", _gg); link(_ggo); _ggo.location = (_gx * .8, _gy * .8, 2.3)
-for f, v in ((0, 0.), (F(SH.T_GOLD) - 1, 0.), (F(SH.T_GOLD) + 4, 60.), (F(SH.T_GOLD) + 14, 18.), (F(SH.T_SPACE) - 1, 18.), (F(SH.T_SPACE), 0.), (F(SH.T_BACK) - 1, 0.), (F(SH.T_BACK), 12.)):
+_ggo = bpy.data.objects.new("gab_glint", _gg); link(_ggo); _ggo.location = (_gx * .75, _gy * .75 + .6, 2.6); _ggo.visible_camera = False
+for f, v in ((0, 0.), (F(SH.T_GOLD) - 1, 0.), (F(SH.T_GOLD) + 4, 14.), (F(SH.T_GOLD) + 14, 6.), (F(SH.T_SPACE) - 1, 6.), (F(SH.T_SPACE), 0.), (F(SH.T_BACK) - 1, 0.), (F(SH.T_BACK), 12.)):
     _gg.energy = v; _gg.keyframe_insert("energy", frame=f)
 # rmin (Tag 9): Bohrmeister mit goldenem Helm am Steuerpult, ohne Schaufel
 GOLDHAT = pbr("gold_helmet", "#e8a000", .07, metal=1., coat=1., emis="#ff9a00", es=1.6)
@@ -433,7 +432,8 @@ for f in range(SH.NF):
         if o.type == 'MESH' and o.parent is not RM["shovel"]: o.hide_render = not gv; o.keyframe_insert("hide_render", frame=f)
     for o in EM["parts"]:
         if o.type == 'MESH' and o is not EM["clod"]: o.hide_render = not gv; o.keyframe_insert("hide_render", frame=f)
-    pose_worker(GB, t, .41, gv, False, f, gv); gold = t >= SH.T_GOLD
+    gfound = SH.T_HIER - .6 <= t < SH.ST[6][0] - .05   # gefunden: richtet sich auf
+    pose_worker(GB, t, .41, gv and not gfound, False, f, gv); gold = t >= SH.T_GOLD
     for o in GB["parts"]:
         if o.type == 'MESH' and o is not GB["clod"]: o.hide_render = (not gv) or (gold and o in GB_OLD); o.keyframe_insert("hide_render", frame=f)
     for o in GB_NEW: o.hide_render = (not gv) or not gold; o.keyframe_insert("hide_render", frame=f)

@@ -1,6 +1,6 @@
 name: Blender-Animation in Teilen (20 Runner)
 
-# mg/blender_chunks_queue.txt: "<ordner>/<skript.py> <name> <anzahl_frames> [startframe] [extra args]"
+# mg/blender_chunks_queue.txt: "<ordner>/<skript.py> <name> <anzahl_frames> [startframe] [extra args] [cuts=f0,f1,...,f20]"
 # Jeder Runner rendert 1/20 der Frames (Cycles CPU), kodiert sie zu einem Teil-MP4; der letzte Job fuegt alles zusammen
 # und legt renders/<name>/<name>_silent.mp4 im Branch "renders" ab.
 on:
@@ -45,7 +45,10 @@ jobs:
           [ -z "$ST" ] && ST=0; [ "$EX" = "$L" ] && EX=""
           ONLY=$(echo " $EX " | grep -o ' only=[0-9,]*' | cut -d= -f2); EX=$(echo "$EX" | sed -E 's/(^| )only=[0-9,]*//')
           if [ -n "$ONLY" ] && ! echo ",$ONLY," | grep -q ",${{ matrix.k }},"; then echo "Teil ${{ matrix.k }} uebersprungen (only=$ONLY)"; exit 0; fi
+          CUTS=$(echo " $EX " | grep -o ' cuts=[0-9,]*' | cut -d= -f2); EX=$(echo "$EX" | sed -E 's/(^| )cuts=[0-9,]*//')
           K=${{ matrix.k }}; A=$(( ST + K * (TOT - ST) / N )); B=$(( ST + (K + 1) * (TOT - ST) / N - 1 ))
+          if [ -n "$CUTS" ]; then A=$(echo $CUTS | cut -d, -f$((K + 1))); B=$(( $(echo $CUTS | cut -d, -f$((K + 2))) - 1 )); fi   # ungleiche Teile (teure Frames kleiner)
+          echo "Teil $K: Frames $A-$B"
           echo "NAME=$NAME" >> $GITHUB_ENV
           mkdir -p fr
           ./bl/blender -b --factory-startup -P "mg/$S" -- "$PWD/fr" frames=$A-$B $EX 2>&1 | grep -E "STILL|FRAMES|CUTS|Error|Traceback|Saved" | tail -40

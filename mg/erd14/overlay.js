@@ -82,11 +82,11 @@ function gabCard(t) {
 // Suche: Lupe wandert ueber die Menge und rastet bei "Hier" auf Gabriel ein
 function searchRing(t) {
   const l = Lt(5); if (t < l.start + .15 || t > Lt(6).start - .05) return '';
-  const p = anc('gab', t); if (!p) return '';
+  const p = anc('gabh', t); if (!p) return '';
   const a = pop(t, l.start + .2, .35) * fade(t, Lt(6).start - .3, Lt(6).start - .05); if (a <= .01) return '';
   const lock = ez(cl((t - TT.hier + .35) / .35, 0, 1)), w = (1 - lock);
-  const X = p[0] + w * 300 * Math.sin((t - l.start) * 4.1), Y = p[1] + 40 + w * 260 * Math.cos((t - l.start) * 3.3);
-  const R = lerp(170, 120, lock) * (1 + (lock > .99 ? .06 * Math.sin(t * 9) : 0)), c = lock > .99 ? GOLD : '#ffffff';
+  const X = p[0] + w * 300 * Math.sin((t - l.start) * 4.1), Y = p[1] + w * 260 * Math.cos((t - l.start) * 3.3);
+  const R = lerp(180, 150, lock) * (1 + (lock > .99 ? .06 * Math.sin(t * 9) : 0)), c = lock > .99 ? GOLD : '#ffffff';
   return `<div style="position:absolute;left:${X}px;top:${Y}px;width:${2 * R}px;height:${2 * R}px;transform:translate(-50%,-50%);border:8px solid ${c};border-radius:50%;box-shadow:0 0 26px ${c};opacity:${Math.min(1, a)}"></div>
     <div style="position:absolute;left:${X + R * .72}px;top:${Y + R * .72}px;width:120px;height:22px;background:${c};border-radius:11px;transform:rotate(45deg);transform-origin:0 50%;opacity:${Math.min(1, a) * (1 - lock)}"></div>`;
 }
@@ -121,7 +121,7 @@ function rulesCard(t) {
 function workerTags(t) {
   let h = '';
   const L6 = Lt(6).start;
-  if (t > TT.hier - .1 && t < L6) h += tagAt(anc('gab', t), `<div class="tag" style="font-size:44px;background:#b8860b;transform:translateY(-${150}px)">📍 GABRIEL</div>`, pop(t, TT.hier, .4) * fade(t, L6 - .2, L6));
+  if (t > TT.hier - .1 && t < L6) h += tagAt(anc('gab', t), `<div class="tag" style="font-size:44px;background:#b8860b;">📍 GABRIEL</div>`, pop(t, TT.hier, .4) * fade(t, L6 - .2, L6));
   if (t > L6 && t < TT.go + 1.6) h += tagAt(anc('joel', t), `<div class="tag" style="font-size:40px;background:#c42a1c">🚚 JOEL</div>`, pop(t, L6 + .15, .4) * fade(t, TT.go + 1.2, TT.go + 1.6));
   if (t > TT.back) { h += tagAt(anc('blake', t), `<div class="tag" style="font-size:36px;background:#1a8fb0">💎 BLAKE</div>`, pop(t, TT.back + .3, .4));
     h += tagAt(anc('lena', t), `<div class="tag" style="font-size:36px;background:${PINK}">🩷 LENA</div>`, pop(t, TT.back + .45, .4));

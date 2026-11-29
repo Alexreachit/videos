@@ -153,7 +153,7 @@ def cam_at(t):
     if t < ST[6][0] - .05:               # Gabriel suchen: von hoch oben ueber die Menge zu ihm hinunter, dann nah
         GQ = GAB_HEAD(); u = ease((t - ST[5][0] + .05) / (T_HIER + .1 - ST[5][0])); u2 = sm(T_HIER + .1, ST[6][0] - .05)
         sway = (1 - u) * .9 * math.sin((t - ST[5][0]) * 3.1)
-        p = vlerp([-4.2, -3.4, 12.5], [1.95, -.45, 1.95], u); tg = vlerp([2.6, .4 + sway, 0.], [GQ[0], GQ[1], GQ[2] - .12], u)
+        p = vlerp([-4.2, -3.4, 12.5], [1.5, -.34, 1.68], u); tg = vlerp([2.6, .4 + sway, 0.], [GQ[0], GQ[1], GQ[2] + .12], u)
         return add(p, mul(sub(tg, p), .12 * u2)), tg
     if t < T_DESC0:                      # erhoeht aus der Menge: Mulde voll, Laster faehrt die Gasse hinunter
         u = sm(ST[6][0] - .05, T_DESC0); y = max(truck_y(t), -16.)
