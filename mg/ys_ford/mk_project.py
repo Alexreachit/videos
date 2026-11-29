@@ -5,7 +5,7 @@
 #   assembly line for the mass production of an entire automobile"; it "reduced the time it took to build a car from more than 12 hours to
 #   one hour and 33 minutes". https://www.history.com/this-day-in-history/december-1/fords-assembly-line-starts-rolling
 # The Henry Ford (museum) "Ford's Five-Dollar Day": line cut Model T build time "from 12½ hours to a mere 93 minutes"; "crippling labor
-#   turnover rate of 370 percent"; announced January 5, 1914; "thousands of applicants"; "riots broke out, and the crowds were turned away
+#   turnover rate of 370 percent"; announced January 5, 1914; "thousands of applicants"; "riots broke out, and crowds were turned away
 #   with fire hoses in the icy January weather" (within days). https://www.thehenryford.org/explore/blog/fords-five-dollar-day/
 # The Henry Ford, artifact 35765 "Crowd of Applicants outside Highland Park Plant after Five Dollar Day Announcement, January 1914":
 #   "in order to expand the labor force by 100 men, the company had to hire 963"; previous rate "$2.34 for a nine-hour day", $5 for an
@@ -18,13 +18,13 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 L = []
 def A(t, s, **k): L.append(dict(text=t, spec=s, **k))
 A("Why Henry Ford suddenly paid his workers double.", dict(shot="hero"))
-A("On December 1, 1913, Ford started the first moving assembly line for an entire car.", dict(shot="line"))
+A("In 1913, Ford started the first moving assembly line for an entire car.", dict(shot="line"))
 A("Building a Model T dropped from twelve and a half hours to ninety-three minutes.", dict(shot="clock"))
-A("But workers hated the endless, boring work and quit in droves.", dict(shot="quit"))
+A("But workers hated the boring work and quit in droves.", dict(shot="quit"))
 A("To add a hundred workers, Ford had to hire nine hundred sixty-three!", dict(shot="hire"))
-A("So in 1914, he more than doubled the pay, from two dollars and thirty-four cents to five dollars a day!", dict(shot="pay", cut=True))
-A("The next morning, ten thousand men lined up in the bitter cold.", dict(shot="queue"))
-A("Within days, riots broke out, and the crowds were turned away with fire hoses.", dict(shot="hose"))
+A("So in 1914, he more than doubled the pay, to five dollars a day!", dict(shot="pay", cut=True))
+A("The next morning, ten thousand men lined up in the cold.", dict(shot="queue"))
+A("Within days, riots broke out, and crowds were turned away with fire hoses.", dict(shot="hose"))
 A("Would you have stood in that line?", dict(shot="end", choice=True))
 P = dict(title="Short: Ford assembly line + Five-Dollar Day (3D+2D style)",
          _sources=open(__file__).read().split("import json")[0].replace("# ", "").strip(),

@@ -1,2 +1,2 @@
 ys_ford
-# v1 2026-11-29 (Ford Fliessband + 5-Dollar-Tag)
+# v2 2026-11-29 (kuerzerer Text, $2.34 ab Zeilenstart)

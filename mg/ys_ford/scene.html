@@ -299,7 +299,7 @@ SHOT.hire = { set: FA, light: 'hall', cam: i => ({ a: DOOR_B, b: { pos: [8, 2.6,
       const p = u < .5 ? [lerp(5.5, 9.4, u * 2), 0, lerp(-3.2, -3.6, u * 2)] : [lerp(9.4, WT[0], (u - .5) * 2), 0, lerp(-3.6, WT[2] + .7, (u - .5) * 2)];
       h += figk(p, 'worker', k, Object.assign({ mouth: u < .5 ? 'smile' : 'sad', blink: bl(t, k), look: [3, 0], prop: u < .5 ? P_PAPER : '', hR: u < .5 ? [170, 150] : null }, walk(t + k * .4, 8))) } return h },
   ui: (t, i) => { const a = wt(i, /nine/) - .1; let h = '';
-    h += counter(540, 260, t, Lt(i).start + .05, nextStart(i), a, a + 1.0, 0, 963, v => '📝 HIRED: ' + MG.fmt(Math.round(v), 0, ''), '#e0303a', '#fff', 64);
+    h += counter(540, 260, t, wt(i, /hire/) - .1, nextStart(i), a, a + 1.0, 0, 963, v => '📝 HIRED: ' + MG.fmt(Math.round(v), 0, ''), '#e0303a', '#fff', 64);
     h += pillAt(540, 410, t, wt(i, /add/) - .1, nextStart(i), '✅ STAYED: 100', '#35a862', '#fff', 64);
     return h },
   sfx: i => [{ k: 'pop', t: Lt(i).start + .05 }, { k: 'ding', t: wt(i, /hundred/) }, { k: 'type', t: wt(i, /nine/) - .1, n: 8 }, { k: 'error', t: wt(i, /three/) + .2 }] };
@@ -309,13 +309,13 @@ SHOT.pay = { set: FA, light: 'indoorWarm',
     h += fig([OF[0] - 1.5, 0, OF[2] + .4], 'ford', { mouth: t > d ? 'grin' : 'smile', talk: tk(t, i), blink: bl(t, 1), look: [5, 0], hR: t > d ? [200, 10] : [170, 160] }, 1.72);
     for (let k = 0; k < 3; k++) { const up = t > f5; h += figk([OF[0] + .3 + k * 1.1, 0, OF[2] + 2.8 + (k % 2) * .5], 'worker', k, { mouth: up ? 'grin' : 'o', blink: bl(t, k + 2), look: [-3, -4], bob: up ? Math.abs(Math.sin(t * 9 + k)) * 14 : 0, hR: up ? [185, -10 + 10 * Math.sin(t * 9 + k)] : null, hL: up ? [15, -10 + 10 * Math.cos(t * 9 + k)] : null }) }
     return h },
-  ui: (t, i) => { const t0 = Lt(i).start, a = wt(i, /two/) - .1, f5 = wt(i, /five/i, false) - .1; let h = '';
+  ui: (t, i) => { const t0 = Lt(i).start, a = t0 + .3, f5 = wt(i, /five/i, false) - .1; let h = '';
     h += pillAt(540, 250, t, t0 + .05, nextStart(i), '📅 JANUARY 5, 1914', '#232838', '#fff', 54);
     const strike = ez(cl(t, f5, f5 + .25));
     if (t > a) h += `<div style="position:absolute;left:0;right:0;top:${lerp(400, 360, strike)}px;text-align:center;z-index:2300;transform:scale(${pop(t, a, .4) * lerp(1, .7, strike)})"><span style="position:relative;display:inline-block;font:900 130px/1 IB,Arial;color:#ff5d5d;text-shadow:${shadowTxt(OL, 6)}">$2.34<span style="position:absolute;left:-10px;top:50%;height:16px;width:${strike * 110}%;background:${OL};border-radius:8px"></span></span></div>`;
     if (t > f5) h += bigText(540, 590, t, f5, nextStart(i), '$5 <span style="font-size:80px">A DAY</span>', 200, '#ffd166', -3);
     return h },
-  sfx: i => [{ k: 'pop', t: Lt(i).start + .05 }, { k: 'pop', t: wt(i, /two/) }, { k: 'cash', t: wt(i, /five/i, false) }, { k: 'impact', t: wt(i, /five/i, false) + .05, g: .7 }] };
+  sfx: i => [{ k: 'pop', t: Lt(i).start + .05 }, { k: 'pop', t: Lt(i).start + .3 }, { k: 'cash', t: wt(i, /five/i, false) }, { k: 'impact', t: wt(i, /five/i, false) + .05, g: .7 }] };
 SHOT.queue = { set: FA, light: 'dawn',
   cam: i => ({ a: { pos: [GT[0] + 7, 8, GT[2] + 17], at: [GT[0], 1.4, GT[2] - 3], fov: 50 }, b: { pos: [GT[0] + 4, 5, GT[2] + 12.5], at: [GT[0], 1.6, GT[2] - 4], fov: 48 } }),
   figs: (t, i) => crowdFigs(t, { shiver: true }) + guards(t),
