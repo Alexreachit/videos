@@ -1,0 +1,82 @@
+{
+ "title": "Short: Ford assembly line + Five-Dollar Day (3D+2D style)",
+ "_sources": "Short \"Ford: Fliessband (1. Dez. 1913) + Five-Dollar Day (5. Jan. 1914)\" -> project.json\nStil: 3D-Toon-Welt (gl3d) + 2D-Rundkopf-Figuren (samrig) wie ys_fyre/ys_brinksmat. Veroeffentlichung 01.12.2026 = 113. Jahrestag des Fliessbands.\nSources (checked 2026-11-29):\nHISTORY.com \"Ford's assembly line starts rolling\" (This Day in History, Dec 1): \"On December 1, 1913, Henry Ford installs the first moving\n  assembly line for the mass production of an entire automobile\"; it \"reduced the time it took to build a car from more than 12 hours to\n  one hour and 33 minutes\". https://www.history.com/this-day-in-history/december-1/fords-assembly-line-starts-rolling\nThe Henry Ford (museum) \"Ford's Five-Dollar Day\": line cut Model T build time \"from 12½ hours to a mere 93 minutes\"; \"crippling labor\n  turnover rate of 370 percent\"; announced January 5, 1914; \"thousands of applicants\"; \"riots broke out, and the crowds were turned away\n  with fire hoses in the icy January weather\" (within days). https://www.thehenryford.org/explore/blog/fords-five-dollar-day/\nThe Henry Ford, artifact 35765 \"Crowd of Applicants outside Highland Park Plant after Five Dollar Day Announcement, January 1914\":\n  \"in order to expand the labor force by 100 men, the company had to hire 963\"; previous rate \"$2.34 for a nine-hour day\", $5 for an\n  eight-hour day. https://www.thehenryford.org/collections/explore/artifact/35765\nUPI Archives, Jan 6, 1914 \"10,000 storm Ford factory seeking work\": \"Ten thousand anxious, determined men\" lined up at Highland Park,\n  \"the bitter cold\"; minimum wage \"had been $2.34\". https://www.upi.com/Archives/1914/01/06/10000-storm-Ford-factory-seeking-work/8620854632111/\nNote: the $5 included a profit-sharing bonus with conditions (Sociological Department) -> mentioned in the description.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "suspense",
+  "bpm": 140,
+  "gain": 0.24,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why Henry Ford suddenly paid his workers double.",
+   "spec": {
+    "shot": "hero"
+   }
+  },
+  {
+   "text": "On December 1, 1913, Ford started the first moving assembly line for an entire car.",
+   "spec": {
+    "shot": "line"
+   }
+  },
+  {
+   "text": "Building a Model T dropped from twelve and a half hours to ninety-three minutes.",
+   "spec": {
+    "shot": "clock"
+   }
+  },
+  {
+   "text": "But workers hated the endless, boring work and quit in droves.",
+   "spec": {
+    "shot": "quit"
+   }
+  },
+  {
+   "text": "To add a hundred workers, Ford had to hire nine hundred sixty-three!",
+   "spec": {
+    "shot": "hire"
+   }
+  },
+  {
+   "text": "So in 1914, he more than doubled the pay, from two dollars and thirty-four cents to five dollars a day!",
+   "spec": {
+    "shot": "pay",
+    "cut": true
+   }
+  },
+  {
+   "text": "The next morning, ten thousand men lined up in the bitter cold.",
+   "spec": {
+    "shot": "queue"
+   }
+  },
+  {
+   "text": "Within days, riots broke out, and the crowds were turned away with fire hoses.",
+   "spec": {
+    "shot": "hose"
+   }
+  },
+  {
+   "text": "Would you have stood in that line?",
+   "spec": {
+    "shot": "end",
+    "choice": true
+   }
+  }
+ ]
+}

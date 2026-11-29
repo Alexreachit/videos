@@ -1,0 +1,385 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IB;src:url(fonts/Inter-Black.otf);font-weight:900}
+@font-face{font-family:P;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1a2340}
+#stage{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;inset:0}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ov,#ui,#fx{position:absolute;inset:0}
+#fx{z-index:3000}#ui{z-index:5000}
+.pill{position:absolute;font-family:IB,P,Arial;font-weight:900;border:6px solid #232838;border-radius:20px;padding:6px 26px;box-shadow:0 8px 0 #2328384d;white-space:nowrap}
+</style></head><body><div id="stage"><div id="bg"></div><canvas id="cv"></canvas><div id="ov"></div><div id="fx"></div><div id="ui"></div></div>
+<script src="../lib/core.js"></script><script src="../lib/gl3d.js"></script><script src="../lib/samrig.js"></script>
+<script>
+// ===================== ys_ford Basis (aus ys_fyre) (gl3d Toon + 2D-Figuren) =====================
+const W = 1080, H = 1920, G = GL3D, {cl, ez, ei, bo, lerp} = MG;
+const $ = id => document.getElementById(id);
+const OL = '#232838', PI = Math.PI;
+const shadowTxt = (c = OL, r = 5) => MG.outline(r).replace(/#000/g, c);
+const w = G.World($('cv'), W, H, 1.5);
+w.toon = true; w.rim = .34; w.outline = .0017;
+const at = (g, p, r = [0, 0, 0], s = [1, 1, 1]) => [g, G.m4.compose(p, r, s)];
+function merge(list) { const g = new G.Geo(); list.forEach(([a, m]) => g.add(a, m)); return g }
+// ---------- Sets: jedes Set an eigenem Ort, nur das aktive ist sichtbar ----------
+const SETS = {};
+function mk(set, geo, o = {}) { const m = w.mesh(geo, o); (SETS[set] || (SETS[set] = [])).push(m); m._v = o.vis ?? true; return m }
+function showSet(name) { for (const k in SETS) SETS[k].forEach(m => { if (k != name) m.vis = false; else if (m._auto !== false) m.vis = m._v }) }
+function tex(wd, ht, fn) { const c = document.createElement('canvas'); c.width = wd; c.height = ht; fn(c.getContext('2d'), wd, ht); return w.texture(c) }
+const TEXQ = [];
+function texPlane(set, wd, ht, fn, o = {}) { const m = mk(set, G.plane(wd, ht, 1, 1, '#ffffff'), Object.assign({ outline: false, cast: false }, o)); TEXQ.push(() => m.tex = fn()); return m }
+// Licht-Stimmungen
+const LIGHT = {
+  night: { sun: [.4, .7, .5], sunCol: '#9fb2ec', sky: '#2c3a6e', gnd: '#202640', fog: '#1d2748', fogN: 40, fogF: 160, shCol: '#3a3f78', bg: 'radial-gradient(ellipse at 70% 20%,#3d4f8f 0%,#1d2748 55%,#141a33 100%)' },
+  indoorWarm: { sun: [.3, .85, .45], sunCol: '#ffe6c0', sky: '#f3dcc0', gnd: '#7a5a44', fog: '#4a3a34', fogN: 60, fogF: 200, shCol: '#8a6a8a', bg: '#3a2c2a' },
+  indoorDark: { sun: [.3, .85, .45], sunCol: '#b6c0e6', sky: '#6a74a0', gnd: '#2a2c40', fog: '#22263a', fogN: 40, fogF: 140, shCol: '#454a80', bg: '#1c2033' },
+  day: { sun: [.55, .75, .35], sunCol: '#fff1d6', sky: '#cfe9ff', gnd: '#b9a27a', fog: '#cfe6f6', fogN: 70, fogF: 260, shCol: '#8c9be0', bg: 'linear-gradient(#7fb6ea 0%,#bfe0f8 55%,#e8f3fb 100%)' },
+  vault: { sun: [.3, .85, .45], sunCol: '#eef2ff', sky: '#c4cce6', gnd: '#5a5e70', fog: '#3a4058', fogN: 50, fogF: 160, shCol: '#7a84b8', bg: '#2a3044' },
+  dusk: { sun: [.62, .45, .4], sunCol: '#ffd9a8', sky: '#f2c9a0', gnd: '#8a7a66', fog: '#e8c4a4', fogN: 60, fogF: 240, shCol: '#7f86c8', bg: 'linear-gradient(#5a7fc6 0%,#b9b6d6 40%,#f6cfa0 70%,#f3b27a 100%)' },
+};
+function setLight(k) { const L = LIGHT[k]; w.sun = G.v.norm(L.sun); w.sunCol = G.hex(L.sunCol); w.sky = G.hex(L.sky); w.gnd = G.hex(L.gnd); w.fog = G.hex(L.fog); w.fogN = L.fogN; w.fogF = L.fogF; w.shCol = G.hex(L.shCol); $('bg').style.background = L.bg }
+// ---------- Figuren (2D-SVG, wie ys_bridge) ----------
+const HAT = {
+  cap: `<path d="M38,50 Q38,8 100,6 Q162,8 162,50 Q100,40 38,50Z" fill="#8a6a4a" stroke="${OL}" stroke-width="6"/><path d="M128,44 Q176,40 188,56 Q150,62 124,54Z" fill="#6e523a" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/>`,
+  cop: `<path d="M36,44 L42,4 Q100,-10 158,4 L164,44 Z" fill="#1b2f6b" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="24" r="10" fill="#ffd166" stroke="${OL}" stroke-width="4"/><path d="M40,42 Q100,60 160,42 L156,52 Q100,70 44,52Z" fill="#11131c" stroke="${OL}" stroke-width="4"/>`,
+  beanie: `<path d="M40,52 Q36,2 100,0 Q164,2 160,52 Q100,42 40,52Z" fill="#2a2a33" stroke="${OL}" stroke-width="6"/><rect x="40" y="40" width="120" height="16" rx="6" fill="#3a3a46" stroke="${OL}" stroke-width="5"/>`,
+  balaclava: `<path d="M38,96 Q30,10 100,14 Q170,10 162,96 Q164,150 100,152 Q36,150 38,96Z" fill="#23232c" stroke="${OL}" stroke-width="6"/><rect x="62" y="70" width="78" height="30" rx="14" fill="#f7e4b5" stroke="${OL}" stroke-width="4"/>`,
+  driver: `<path d="M40,48 Q40,12 100,10 Q160,12 160,48 Z" fill="#2c3550" stroke="${OL}" stroke-width="6"/><path d="M36,44 L164,44 L170,56 L30,56Z" fill="#1b2236" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/>`,
+  guard: `<path d="M38,46 Q40,8 100,6 Q160,8 162,46 Z" fill="#5a6070" stroke="${OL}" stroke-width="6"/><path d="M34,42 Q100,60 166,42 L162,54 Q100,70 38,54Z" fill="#2a2e3a" stroke="${OL}" stroke-width="4"/>`,
+  detective: `<path d="M46,48 Q42,2 100,0 Q158,2 154,48Z" fill="#a07a4a" stroke="${OL}" stroke-width="6"/><path d="M30,48 Q100,34 170,48 Q172,60 100,58 Q28,60 30,48Z" fill="#8a6438" stroke="${OL}" stroke-width="5"/>`,
+  grey: `<path d="M50,40 Q60,14 100,16 Q140,14 150,40 Q130,28 100,30 Q70,28 50,40Z" fill="#e8e8ee" stroke="${OL}" stroke-width="5"/>`,
+};
+const MID = {
+  tie: `<path d="M84,150 L100,176 L116,150Z" fill="#fff" stroke="${OL}" stroke-width="3"/><path d="M100,160 L92,176 L100,214 L108,176Z" fill="#c0303a" stroke="${OL}" stroke-width="3"/>`,
+  buttons: `<circle cx="100" cy="178" r="5" fill="#ffd166" stroke="${OL}" stroke-width="2"/><circle cx="100" cy="200" r="5" fill="#ffd166" stroke="${OL}" stroke-width="2"/><circle cx="100" cy="222" r="5" fill="#ffd166" stroke="${OL}" stroke-width="2"/>`,
+  badge: `<path d="M112,168 l10,0 l4,8 l-4,8 l-10,0 l-4,-8z" fill="#ffd166" stroke="${OL}" stroke-width="3"/>`,
+  stripes: `<rect x="56" y="176" width="88" height="10" fill="#555"/><rect x="54" y="206" width="92" height="10" fill="#555"/>`,
+};
+const SWEAT = `<path d="M160,40 Q172,62 160,70 Q148,62 160,40Z" fill="#8fd3ff" stroke="${OL}" stroke-width="4"/>`;
+const LOOK = {
+  sam: { hat: HAT.cap },
+  thief: { sw: '#2b2b36', swd: '#1e1e28', pa: '#2f2f3a', hat: HAT.beanie },
+  mask: { sw: '#2b2b36', swd: '#1e1e28', pa: '#2f2f3a', hat: HAT.balaclava },
+  cop: { sw: '#22408e', swd: '#183070', pa: '#1a2a55', hat: HAT.cop, mid: MID.buttons },
+  fakecop: { sw: '#22408e', swd: '#183070', pa: '#1a2a55', hat: HAT.cop, mid: MID.buttons },
+  guard: { sw: '#6a7080', swd: '#555a68', pa: '#3a3e4a', hat: HAT.guard, mid: MID.badge },
+  driver: { sw: '#2c3550', swd: '#1f273d', pa: '#2a3045', hat: HAT.driver },
+  smock: { sw: '#f2f2ea', swd: '#d6d6cc', pa: '#5a4a3a' },
+  suit: { sw: '#3a3f55', swd: '#2c3044', pa: '#2c3044', mid: MID.tie },
+  old: { sw: '#6b5a4a', swd: '#57483a', pa: '#3e3a36', hat: HAT.grey },
+  prisoner: { sw: '#d0d0d0', swd: '#9a9a9a', pa: '#9a9a9a', mid: MID.stripes },
+  det: { sw: '#a07a4a', swd: '#8a6438', pa: '#5e4a36', hat: HAT.detective },
+};
+// p: Fusspunkt in 3D, H3: Figurenhoehe in Welt-Einheiten
+function fig(p, who, o = {}, H3 = 1.75, clipY = null) {
+  const q = w.project(p); if (!q.vis) return '';
+  const s = q.s * H3 / 350 * 240;
+  const oo = Object.assign({}, LOOK[who] || {}, o);
+  if (o.sweat) oo.hat = (oo.hat || '') + SWEAT;
+  const top = q.y - s / 240 * 342, hh = s * 365 / 240;
+  const clip = clipY != null ? `clip-path:inset(0 0 ${Math.max(0, top + hh - clipY).toFixed(1)}px 0);` : '';
+  return `<div style="position:absolute;left:${(q.x - s / 240 * 120).toFixed(1)}px;top:${top.toFixed(1)}px;width:${s.toFixed(1)}px;z-index:${Math.round(1000 - q.z * 10)};${clip}">${MG_SAM.svg(Object.assign(oo, { w: s }))}</div>`;
+}
+const walk = (t, sp = 9) => ({ legL: .35 * Math.sin(t * sp), legR: -.35 * Math.sin(t * sp), bob: Math.abs(Math.sin(t * sp)) * 6 });
+const tk = (t, i) => MG_SAM.talk(t, MG.L(i)), bl = (t, k) => MG_SAM.blink(t + k);
+// Requisiten (SVG in der Hand)
+const PROP = {
+  sack: `<g transform="translate(-30,-10)"><path d="M6,0 Q30,-10 54,0 L60,56 Q30,66 0,56Z" fill="#c9b48a" stroke="${OL}" stroke-width="5"/><path d="M14,8 Q30,2 46,8" stroke="${OL}" stroke-width="4" fill="none"/><text x="30" y="42" text-anchor="middle" font-family="IB,Arial" font-weight="900" font-size="20" fill="#7a5a2a">£</text></g>`,
+  cash: `<g transform="translate(-34,-22) rotate(-10)"><rect x="0" y="0" width="68" height="40" rx="5" fill="#5fb06a" stroke="${OL}" stroke-width="5"/><rect x="28" y="0" width="12" height="40" fill="#f4efe2" stroke="${OL}" stroke-width="3"/></g>`,
+  glove: `<g transform="translate(-20,-26)"><path d="M6,40 L4,14 Q4,6 10,6 L12,26 L14,2 Q20,-2 22,4 L22,24 L26,4 Q32,0 34,6 L32,26 L38,10 Q44,8 44,14 L38,44 Q30,54 14,52Z" fill="#6b4a2e" stroke="${OL}" stroke-width="4"/></g>`,
+  cosh: a => `<g transform="rotate(${a})"><rect x="-6" y="-62" width="12" height="70" rx="6" fill="#3a3a44" stroke="${OL}" stroke-width="4"/></g>`,
+  magnifier: `<g transform="translate(-4,-6) rotate(-20)"><rect x="-6" y="0" width="12" height="46" rx="5" fill="#8a5a32" stroke="${OL}" stroke-width="4"/><circle cx="0" cy="-28" r="30" fill="#bfe6ff88" stroke="${OL}" stroke-width="7"/><circle cx="-8" cy="-36" r="8" fill="#fff" opacity=".7"/></g>`,
+  drill: `<g transform="translate(-10,-20)"><rect x="0" y="0" width="70" height="34" rx="8" fill="#e0303a" stroke="${OL}" stroke-width="5"/><rect x="66" y="10" width="44" height="12" fill="#c9ccd4" stroke="${OL}" stroke-width="4"/><rect x="14" y="30" width="18" height="34" rx="5" fill="#2a2a33" stroke="${OL}" stroke-width="4"/></g>`,
+  axe: a => `<g transform="rotate(${a})"><rect x="-5" y="-80" width="10" height="90" rx="4" fill="#a0703a" stroke="${OL}" stroke-width="4"/><path d="M4,-82 L34,-92 Q42,-70 34,-50 L4,-58Z" fill="#c9ccd4" stroke="${OL}" stroke-width="5" stroke-linejoin="round"/></g>`,
+  painting: `<g transform="translate(-50,-80)"><rect x="0" y="0" width="100" height="80" rx="3" fill="#2e4a6a" stroke="#c9a23c" stroke-width="9"/><path d="M14,58 Q40,30 60,50 Q76,30 88,58Z" fill="#e8d8a8"/></g>`,
+  bag: `<g transform="translate(-34,-6)"><path d="M4,10 Q34,-4 64,10 L68,58 Q34,68 0,58Z" fill="#2a2a33" stroke="${OL}" stroke-width="5"/><path d="M20,10 Q34,-14 48,10" stroke="${OL}" stroke-width="5" fill="none"/></g>`,
+  sandwich: `<g transform="translate(-30,-16)"><path d="M0,20 Q30,0 60,20 L60,30 Q30,22 0,30Z" fill="#e8b866" stroke="${OL}" stroke-width="4"/><rect x="2" y="26" width="56" height="6" fill="#d64545"/><path d="M0,34 Q30,28 60,34 L58,42 Q30,48 2,42Z" fill="#e8b866" stroke="${OL}" stroke-width="4"/></g>`,
+  spray: `<g transform="translate(-10,-40)"><rect x="0" y="10" width="22" height="46" rx="5" fill="#d35fa0" stroke="${OL}" stroke-width="4"/><rect x="5" y="0" width="12" height="12" fill="#c9ccd4" stroke="${OL}" stroke-width="3"/></g>`,
+};
+// ---------- UI-Helfer ----------
+const pop = (t, t0, d = .35) => bo(cl(t, t0, t0 + d));
+const fade = (t, t0, t1) => 1 - ez(cl(t, t0, t1));
+function stampAt(x, y, t, t0, txt, col, size = 110, rot = -8, t1 = 1e9) {
+  if (t < t0 || t > t1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${lerp(2.4, 1, ez(cl(t, t0, t0 + .15))) * fade(t, t1 - .2, t1)});border:11px solid ${col};border-radius:22px;padding:2px 30px;color:${col};background:#ffffffe0;font:900 ${size}px/1.0 IB,Arial;white-space:nowrap;z-index:2000">${txt}</div>`;
+}
+const PILL = (txt, bg, col = '#fff', fs = 44) => `<div class="pill" style="position:relative;display:inline-block;font-size:${fs}px;color:${col};background:${bg};${col == '#fff' ? 'text-shadow:' + shadowTxt(OL, 3) : ''}">${txt}</div>`;
+function pillAt(x, y, t, t0, t1, txt, bg, col = '#fff', fs = 44) {
+  if (t < t0 || t > t1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${pop(t, t0) * fade(t, t1 - .2, t1)});z-index:2200">${PILL(txt, bg, col, fs)}</div>`;
+}
+function labelAt(p, html, t, t0, t1) {
+  if (t < t0 || t > t1) return ''; const q = w.project(p); if (!q.vis) return '';
+  const k = pop(t, t0, .4) * fade(t, t1 - .2, t1);
+  return `<div style="position:absolute;left:${q.x}px;top:${q.y}px;transform:translate(-50%,-100%) scale(${k});transform-origin:50% 100%;z-index:2100">${html}</div>`;
+}
+function bigText(x, y, t, t0, t1, html, size = 120, col = '#fff', rot = 0) {
+  if (t < t0 || t > t1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});font:900 ${size}px/1.02 IB,Arial;color:${col};text-align:center;white-space:nowrap;text-shadow:${shadowTxt(OL, 7)},0 10px 22px #0007;z-index:2300">${html}</div>`;
+}
+// Zaehler: v0->v1 zwischen ta..tb
+function counter(x, y, t, t0, t1, ta, tb, v0, v1, fmt, bg = '#35a862', col = '#fff', fs = 70) {
+  if (t < t0 || t > t1) return '';
+  const v = lerp(v0, v1, ez(cl(t, ta, tb)));
+  return pillAt(x, y, t, t0, t1, fmt(v), bg, col, fs);
+}
+// ---------- Timeline ----------
+const Lt = i => MG.L(i);
+const NL = () => MG.TL.lines.length;
+const SPEC = i => MG.TL.lines[i].spec || {};
+function wt(i, re, end) { const l = Lt(i); if (!l.words) return l.start; for (const x of l.words) if (re.test(x[0])) return l.start + (end ? x[2] : x[1]); return l.start + (l.end - l.start) * .4 }
+const nextStart = i => i + 1 < NL() ? Lt(i + 1).start : MG.TL.dur + 1;
+function lineAt(t) { let k = 0; for (let i = 0; i < NL(); i++) if (t >= Lt(i).start - .001) k = i; return k }
+const X = (p, dx, dy, dz) => [p[0] + dx, p[1] + dy, p[2] + dz];
+// SHOT-Registry: SHOT[name] = { set, light, cam(i)->[{t0,a,b}] oder {a,b}, upd(t,i,u), figs(t,i,u)->html, ui(t,i,u)->html, sfx(i)->[] }
+const SHOT = {};
+function camOf(i) {
+  const s = SHOT[SPEC(i).shot]; if (!s) return [{ t0: Lt(i).start, a: { pos: [0, 5, 20], at: [0, 1, 0], fov: 45 }, b: { pos: [0, 5, 20], at: [0, 1, 0], fov: 45 } }];
+  let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({ t0: Lt(i).start }, c)];
+  return c;
+}
+let CAMS = null;
+function camAt(t) {
+  const i = lineAt(t), c = CAMS[i]; let k = 0; c.forEach((x, j) => { if (t >= x.t0 - .001) k = j });
+  const s = c[k], t1 = k + 1 < c.length ? c[k + 1].t0 : nextStart(i), u = ei(cl(t, s.t0, t1));
+  return { pos: G.v.lerp(s.a.pos, s.b.pos, u), at: G.v.lerp(s.a.at, s.b.at, u), fov: lerp(s.a.fov, s.b.fov, u) };
+}
+function cutTimes() { const r = []; for (let i = 1; i < NL(); i++) r.push(Lt(i).start); CAMS.forEach(c => c.slice(1).forEach(x => r.push(x.t0))); return r }
+// ===================== Sets: Ford 1913/14 (FA Fabrikhalle mit Fliessband, OF Lohn-Ankuendigung, GT Werkstor im Winter) =====================
+LIGHT.hall = { sun: [.35, .85, .4], sunCol: '#fff0d8', sky: '#f0e2cc', gnd: '#8a7a64', fog: '#d8c8b0', fogN: 50, fogF: 180, shCol: '#7c80b8', bg: 'linear-gradient(#e8d6bc 0%,#f4e8d6 100%)' };
+LIGHT.winter = { sun: [.45, .62, .5], sunCol: '#fff3e2', sky: '#dce8f4', gnd: '#e6eef6', fog: '#d6e2ee', fogN: 60, fogF: 240, shCol: '#8a9ad8', bg: 'linear-gradient(#7fa0cc 0%,#b8cde6 50%,#e6eef6 100%)' };
+LIGHT.dawn = { sun: [.7, .35, .4], sunCol: '#ffd6b0', sky: '#d8d4e8', gnd: '#dfe4f0', fog: '#d4cce0', fogN: 60, fogF: 240, shCol: '#7f84c8', bg: 'linear-gradient(#4f6ab0 0%,#a7a8d0 45%,#f2c6a6 80%,#ffd9b0 100%)' };
+const FA = 'FA', OF = [0, 0, -150], GT = [150, 0, 0];
+const WT = [12, 0, -7.8];   // Ausgangstuer der Halle
+// ---------- Fabrikhalle ----------
+(function hall() {
+  mk(FA, G.box(90, .6, 40, '#a8957a', { base: true }), { pos: [0, -.6, 4], outline: false });
+  const B = [at(G.box(90, 12, .6, '#b55a3e', { base: true }), [0, 0, -8.3]), at(G.box(90, .8, .7, '#8a3f2c', { base: true }), [0, 9.6, -8.0])];
+  for (let x = -40; x <= 40; x += 8) B.push(at(G.box(.9, 12, .9, '#9c4a33', { base: true }), [x, 0, -7.8]));
+  mk(FA, merge(B).vary(.03, 7));
+  // Fenster (hell)
+  const F = []; for (let x = -36; x <= 36; x += 8) if (Math.abs(x - 12) > 3) for (const y of [2.6, 6.6]) F.push(at(G.box(5.2, 2.8, .1, '#fff1c8', { base: true }), [x, y, -7.95]));
+  mk(FA, merge(F), { emis: .85, outline: false, cast: false });
+  const FS = []; for (let x = -36; x <= 36; x += 8) if (Math.abs(x - 12) > 3) for (const y of [2.6, 6.6]) { FS.push(at(G.box(.14, 2.8, .14, '#5a3a2a', { base: true }), [x, y, -7.88]), at(G.box(5.2, .14, .14, '#5a3a2a', { base: true }), [x, y + 1.33, -7.88])) }
+  mk(FA, merge(FS), { outline: false });
+  // Tuer
+  mk(FA, G.box(2.6, 3.6, .2, '#2a2228', { base: true }), { pos: [WT[0], 0, WT[2] - .05], outline: false });
+  mk(FA, merge([at(G.box(3.2, .3, .3, '#6a3a2a', { base: true }), [WT[0], 3.6, WT[2]]), at(G.box(.3, 3.6, .3, '#6a3a2a', { base: true }), [WT[0] - 1.45, 0, WT[2]]), at(G.box(.3, 3.6, .3, '#6a3a2a', { base: true }), [WT[0] + 1.45, 0, WT[2]])]));
+  texPlane(FA, 3.0, .7, () => tex(300, 70, (c, wd, ht) => { c.fillStyle = '#232838'; c.fillRect(0, 0, wd, ht); c.fillStyle = '#fff'; c.font = '900 44px IB,Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('EXIT', wd / 2, ht / 2 + 3) }), { pos: [WT[0], 4.4, WT[2] + .05] });
+  // Fliessband (entlang x bei z=0)
+  const T = [at(G.box(70, .5, 2.4, '#4a4e5a', { base: true }), [0, 0, 0]), at(G.box(70, .12, 2.0, '#6a6e7a', { base: true }), [0, .5, 0])];
+  for (let x = -34; x <= 34; x += 1.2) T.push(at(G.box(.14, .1, 2.0, '#2c2f38', { base: true }), [x, .56, 0]));
+  mk(FA, merge(T), { outline: false });
+  // Teile-Kisten + Raeder-Stapel am Rand
+  const K = []; [[-7, 2.4], [-1, -2.4], [4, 2.5], [9, -2.5], [-12, -2.4]].forEach(([x, z], k) => K.push(at(G.box(1.2, .8, .9, k % 2 ? '#c49a62' : '#b48a56', { base: true }), [x, 0, z], [0, k * .4, 0])));
+  mk(FA, merge(K).vary(.04, 2));
+  const RW = []; for (let k = 0; k < 4; k++) RW.push(at(G.cyl(.42, .42, .14, 18, '#2c2626'), [-4.6, k * .15, -2.6]), at(G.cyl(.16, .16, .16, 10, '#c9a23c'), [-4.6, k * .15, -2.6]));
+  mk(FA, merge(RW));
+})();
+// Wanduhr (Zeiger als drehbare Meshes)
+const CK = [-2, 6.2, -7.85];
+texPlane(FA, 3.2, 3.2, () => tex(320, 320, (c, wd) => { c.fillStyle = '#00000000'; c.clearRect(0, 0, wd, wd); c.beginPath(); c.arc(160, 160, 150, 0, 7); c.fillStyle = '#232838'; c.fill(); c.beginPath(); c.arc(160, 160, 132, 0, 7); c.fillStyle = '#fbf6ea'; c.fill();
+  c.fillStyle = '#232838'; for (let k = 0; k < 12; k++) { const a = k / 12 * 6.2832; c.save(); c.translate(160, 160); c.rotate(a); c.fillRect(-5, -126, 10, k % 3 ? 16 : 28); c.restore() } }), { pos: [CK[0], CK[1], CK[2] + .06], alpha: .999 });
+const HM = mk(FA, merge([at(G.box(.16, .78, .05, '#232838'), [0, .3, 0])]), { pos: [CK[0], CK[1], CK[2] + .12], outline: false, cast: false });
+const MH = mk(FA, merge([at(G.box(.1, 1.15, .05, '#e0303a'), [0, .48, 0])]), { pos: [CK[0], CK[1], CK[2] + .15], outline: false, cast: false });
+// Model T (generisch, Teile als Kinder)
+function modelT(set, full = true) {
+  const body = full ? [at(G.box(1.2, .62, 1.2, '#2b2f3a', { base: true }), [.9, .78, 0]), at(G.box(1.3, .08, 1.3, '#1d2028', { base: true }), [-.45, 1.92, 0]),
+    at(G.box(.08, 1.1, .08, '#1d2028', { base: true }), [-1.05, .82, .58]), at(G.box(.08, 1.1, .08, '#1d2028', { base: true }), [-1.05, .82, -.58]), at(G.box(.08, 1.1, .08, '#1d2028', { base: true }), [.12, .82, .58]), at(G.box(.08, 1.1, .08, '#1d2028', { base: true }), [.12, .82, -.58]),
+    at(G.box(1.3, .7, 1.24, '#2b2f3a', { base: true }), [-.45, .78, 0]), at(G.box(.12, .7, .9, '#c9a23c', { base: true }), [1.5, .78, 0]), at(G.box(.06, .5, 1.0, '#cfe6ff', { base: true }), [.14, 1.3, 0])] : [];
+  const m = mk(set, merge([at(G.box(3.4, .18, 1.0, '#1d2028', { base: true }), [0, .6, 0]), ...body]).vary(.01, 3), { pos: [0, .62, 0] });
+  const wh = [];
+  for (const [x, z] of [[1.1, .62], [1.1, -.78], [-1.1, .62], [-1.1, -.78]]) wh.push(mk(set, merge([at(G.cyl(.42, .42, .16, 18, '#2c2626'), [0, 0, 0], [PI / 2, 0, 0]), at(G.cyl(.15, .15, .18, 10, '#d6b04a'), [0, 0, .0], [PI / 2, 0, 0])]), { pos: [x, .5, z + .08], parent: m }));
+  return m;
+}
+const CARS = []; for (let k = 0; k < 9; k++) CARS.push(modelT(FA, k % 3 != 0));
+function lineMove(t, sp = .55) { CARS.forEach((m, k) => { m.pos = [-26 + ((t * sp + k * 6) % 54), .62, 0] }) }
+// ---------- Buero / Ankuendigung ----------
+(function office() {
+  mk(FA, G.box(40, .6, 30, '#8a6040', { base: true }), { pos: [OF[0], -.6, OF[2]], outline: false });
+  mk(FA, merge([at(G.box(40, 8, .5, '#3f6a58', { base: true }), [OF[0], 0, OF[2] - 4.5]), at(G.box(40, 1.2, .6, '#6a4630', { base: true }), [OF[0], 0, OF[2] - 4.3])]).vary(.02, 5), { outline: false });
+  mk(FA, merge([at(G.box(7.2, 4.2, .2, '#6a4630', { base: true }), [OF[0] + .6, 1.1, OF[2] - 4.15]), at(G.box(6.6, 3.6, .2, '#24352e', { base: true }), [OF[0] + .6, 1.4, OF[2] - 4.0])]));
+  mk(FA, merge([at(G.box(2.2, 1.1, 1.0, '#7a5034', { base: true }), [OF[0] - 3.4, 0, OF[2] - 1.0]), at(G.box(2.4, .1, 1.2, '#5a3a26', { base: true }), [OF[0] - 3.4, 1.1, OF[2] - 1.0])]));
+  // Lampen
+  texPlane(FA, 6.0, 1.0, () => tex(600, 100, (c, wd, ht) => { c.fillStyle = '#24352e'; c.fillRect(0, 0, wd, ht); c.fillStyle = '#f4f0e0'; c.font = '900 60px IB,Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PAY PER DAY', wd / 2, ht / 2 + 4) }), { pos: [OF[0] + .6, 1.95, OF[2] - 3.88] });
+})();
+// ---------- Werkstor im Winter ----------
+(function gate() {
+  mk(FA, G.box(140, .6, 90, '#eef3f8', { base: true }), { pos: [GT[0], -.6, GT[2]], outline: false });
+  const B = [at(G.box(46, 9, 6, '#b05a40', { base: true }), [GT[0], 0, GT[2] - 15]), at(G.box(47, .6, 6.6, '#7e3e2c', { base: true }), [GT[0], 9, GT[2] - 15])];
+  [-15, -5, 5, 15].forEach(x => B.push(at(G.cyl(.95, .8, 11, 16, '#8a4632'), [GT[0] + x, 9.4, GT[2] - 16])));
+  mk(FA, merge(B).vary(.03, 11));
+  mk(FA, merge([-15, -5, 5, 15].map(x => at(G.cyl(1.0, 1.0, .25, 16, '#fbfdff'), [GT[0] + x, 20.3, GT[2] - 16]))), { outline: false });
+  const F = []; for (let x = -20; x <= 20; x += 4) for (const y of [1.4, 5.2]) F.push(at(G.box(2.4, 2.6, .1, '#ffe2a0', { base: true }), [GT[0] + x, y, GT[2] - 11.95]));
+  mk(FA, merge(F), { emis: .7, outline: false, cast: false });
+  texPlane(FA, 16, 1.5, () => tex(1100, 104, (c, wd, ht) => { c.fillStyle = '#f4ead2'; c.fillRect(0, 0, wd, ht); c.strokeStyle = '#232838'; c.lineWidth = 10; c.strokeRect(5, 5, wd - 10, ht - 10); c.fillStyle = '#232838'; c.font = '900 62px IB,Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('HIGHLAND PARK PLANT', wd / 2, ht / 2 + 4) }), { pos: [GT[0], 8.0, GT[2] - 11.88] });
+  // Zaun mit Tor-Luecke
+  const Z = [];
+  for (let x = -24; x <= 24; x += .9) if (Math.abs(x) > 2.6) Z.push(at(G.box(.12, 2.6, .12, '#2a2e3a', { base: true }), [GT[0] + x, 0, GT[2] - 6]));
+  Z.push(at(G.box(21.6, .14, .14, '#2a2e3a', { base: true }), [GT[0] - 13.4, 2.2, GT[2] - 6]), at(G.box(21.6, .14, .14, '#2a2e3a', { base: true }), [GT[0] + 13.4, 2.2, GT[2] - 6]));
+  Z.push(at(G.box(.9, 3.4, .9, '#a4523a', { base: true }), [GT[0] - 3, 0, GT[2] - 6]), at(G.box(.9, 3.4, .9, '#a4523a', { base: true }), [GT[0] + 3, 0, GT[2] - 6]),
+    at(G.box(1.1, .3, 1.1, '#eef3f8', { base: true }), [GT[0] - 3, 3.4, GT[2] - 6]), at(G.box(1.1, .3, 1.1, '#eef3f8', { base: true }), [GT[0] + 3, 3.4, GT[2] - 6]));
+  mk(FA, merge(Z));
+  // Schneehaufen
+  mk(FA, merge([[-9, -5.2, 1.4], [8, -5.3, 1.6], [-16, -4.8, 1.2], [17, -5, 1.3], [-22, 3, 1.6], [23, 4, 1.4]].map(([x, z, s], k) => at(G.ico(s, 2, '#ffffff', .1, k), [GT[0] + x, 0, GT[2] + z], [0, k, 0], [1.6, .45, 1]))).smooth(), { outline: false });
+})();
+// ---------- Figuren-Looks ----------
+const FLAT = c => `<path d="M40,50 Q40,14 100,12 Q160,14 160,50 Q100,40 40,50Z" fill="${c}" stroke="${OL}" stroke-width="6"/><path d="M36,48 Q100,30 168,50 Q172,60 100,58 Q32,60 36,48Z" fill="${c}" stroke="${OL}" stroke-width="5"/>`;
+const BOWLER = `<path d="M50,44 Q50,0 100,0 Q150,0 150,44Z" fill="#2a2a30" stroke="${OL}" stroke-width="6"/><path d="M30,46 Q100,32 170,46 Q170,56 100,54 Q30,56 30,46Z" fill="#2a2a30" stroke="${OL}" stroke-width="5"/>`;
+const SCARF = c => `<path d="M60,150 Q100,170 140,150 L140,166 Q100,186 60,166Z" fill="${c}" stroke="${OL}" stroke-width="4"/><path d="M120,160 L132,206 L114,208Z" fill="${c}" stroke="${OL}" stroke-width="4"/>`;
+const BIB = `<path d="M74,160 L126,160 L128,230 L72,230Z" fill="#2f5a96" stroke="${OL}" stroke-width="4"/><circle cx="80" cy="168" r="4" fill="#ffd166"/><circle cx="120" cy="168" r="4" fill="#ffd166"/>`;
+const COATS = ['#5a4636', '#3f4656', '#6a5a46', '#4a3a30', '#565a62', '#3a4a3e'];
+Object.assign(LOOK, {
+  worker: k => ({ sw: '#3f6fae', swd: '#2f5a96', pa: '#2f4f86', hat: FLAT(['#6a6e78', '#8a6a4a', '#4a4e5a'][k % 3]), mid: BIB }),
+  jobman: k => ({ sw: COATS[k % 6], swd: '#00000030', pa: ['#2c2c34', '#3a342c', '#2a3040'][k % 3], hat: [FLAT('#5a5e6a'), BOWLER, HAT.beanie, FLAT('#7a5a3a')][k % 4], mid: SCARF(['#c0303a', '#e0a030', '#3f7fb5', '#8a6a4a'][k % 4]) + MID.buttons }),
+  ford: { sw: '#4a4e5e', swd: '#3a3e4e', pa: '#3a3e4e', hat: HAT.grey, mid: MID.tie },
+  guardg: { sw: '#2a3a6a', swd: '#1e2c54', pa: '#1e2c54', hat: HAT.cop, mid: MID.buttons },
+});
+const P_WRENCH = a => `<g transform="rotate(${a})"><rect x="-5" y="-58" width="10" height="60" rx="4" fill="#9aa2b0" stroke="${OL}" stroke-width="4"/><path d="M-14,-62 Q-14,-80 0,-80 Q14,-80 14,-62 L6,-62 L6,-72 L-6,-72 L-6,-62Z" fill="#9aa2b0" stroke="${OL}" stroke-width="4"/></g>`;
+const P_HOSE = `<g transform="translate(-6,-8)"><rect x="0" y="0" width="60" height="20" rx="8" fill="#c9a23c" stroke="${OL}" stroke-width="4"/><rect x="56" y="3" width="20" height="14" fill="#9aa2b0" stroke="${OL}" stroke-width="3"/></g>`;
+const P_PAPER = `<g transform="translate(-26,-40) rotate(-8)"><rect x="0" y="0" width="52" height="66" rx="3" fill="#fbf6ea" stroke="${OL}" stroke-width="4"/><path d="M10,16 L42,16 M10,28 L42,28 M10,40 L34,40" stroke="#8a8a90" stroke-width="4"/></g>`;
+// Menge vor dem Tor
+const CROWD = []; for (let k = 0; k < 34; k++) { const r = Math.floor(k / 9), c = k % 9; CROWD.push([GT[0] - 7.5 + c * 1.85 + (r % 2) * .9 + (G.hash(k, 3) - .5) * .6, GT[2] - 4.6 + r * 1.9 + (G.hash(k, 7) - .5) * .6]) }
+function crowdFigs(t, o = {}) {
+  let h = ''; const push = o.push || 0;
+  CROWD.forEach(([x, z], k) => { if (o.narrow && Math.abs(x - GT[0]) > o.narrow) return; const d = Math.max(0, 1 - Math.abs(x - GT[0]) / 9);
+    const zz = z + push * d * (1.6 + G.hash(k, 9));
+    h += figk([x, 0, zz], 'jobman', k, { mouth: o.mouth ? o.mouth(k) : (k % 3 ? 'hmm' : 'sad'), blink: bl(t, k), look: [k % 2 ? -3 : 3, -3], sweat: o.sweat && k % 2 == 0,
+      bob: o.shiver ? Math.abs(Math.sin(t * 30 + k)) * 2.5 : 0, hR: o.hands ? [170, 40 + 10 * Math.sin(t * 9 + k)] : null, hL: o.hands ? [30, 40 + 10 * Math.cos(t * 9 + k)] : null }) });
+  return h;
+}
+function guards(t, hose = false) {
+  let h = '';
+  [-1.2, 1.2].forEach((x, k) => { h += figk([GT[0] + x, 0, GT[2] - 7.4], 'guardg', 0, { mouth: hose ? 'hmm' : 'hmm', blink: bl(t, k + 4), look: [0, 2], prop: hose ? P_HOSE : '', hR: hose ? [175, 150] : null }) });
+  return h;
+}
+const L_ = (who, k) => { const v = LOOK[who]; return typeof v == 'function' ? v(k) : v };
+function figk(p, who, k, o = {}, H3 = 1.75, clipY = null) { const look = L_(who, k); const sv = LOOK.__tmp; LOOK.__tmp = look; const h = fig(p, '__tmp', o, H3, clipY); LOOK.__tmp = sv; return h }
+// Wasserstrahl (SVG-Tropfen entlang einer Parabel)
+function waterJet(t, a, b, n = 26, hgt = 1.4) {
+  let h = '';
+  for (let k = 0; k < n; k++) { const s = ((k / n) + t * 1.6) % 1; const p = [lerp(a[0], b[0], s), lerp(a[1], b[1], s) + hgt * 4 * s * (1 - s), lerp(a[2], b[2], s)];
+    const q = w.project(p); if (!q.vis) continue; const r = q.s * (.07 + .09 * s);
+    h += `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${r.toFixed(1)}" fill="#bfe6ff" stroke="#3f7fb5" stroke-width="${(r * .25).toFixed(1)}" opacity=".9"/>` }
+  const qb = w.project(b);
+  for (let k = 0; k < 7; k++) { const u = ((k / 7) + t * 2.2) % 1, an = k * 2.4 + 1; const r = qb.s * (.05 + .05 * (1 - u));
+    h += `<circle cx="${(qb.x + Math.cos(an) * u * qb.s * .7).toFixed(1)}" cy="${(qb.y - Math.abs(Math.sin(an)) * u * qb.s * .6).toFixed(1)}" r="${r.toFixed(1)}" fill="#e6f6ff" stroke="#3f7fb5" stroke-width="2" opacity="${(1 - u).toFixed(2)}"/>` }
+  return h;
+}
+const SVGW = inner => `<svg width="1080" height="1920" style="position:absolute;left:0;top:0;z-index:1600;overflow:visible">${inner}</svg>`;
+// ---------- Shots ----------
+const HERO_A = { pos: [GT[0] - 1.2, 1.9, GT[2] + 9.0], at: [GT[0], 2.4, GT[2] - 6], fov: 46 }, HERO_B = { pos: [GT[0] - .4, 1.8, GT[2] + 7.8], at: [GT[0], 2.3, GT[2] - 6], fov: 44 };
+const HOOK_HTML = `<div style="display:inline-block;background:#232838d9;border:6px solid #fff;border-radius:36px;padding:18px 40px 22px;font:900 92px/1.04 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 7)},0 12px 24px #0007">HE DOUBLED<br>THEIR PAY…<br><span style="font-size:150px;color:#ffd166">$2.34 → $5</span></div>`;
+SHOT.hero = { set: FA, light: 'winter', cam: i => ({ a: HERO_A, b: HERO_B }), figs: (t, i) => crowdFigs(t, { shiver: true }) + guards(t), sfx: i => [{ k: 'pop', t: .2 }] };
+SHOT.line = { set: FA, light: 'hall',
+  cam: i => ({ a: { pos: [-6, 3.4, 9.5], at: [1, 1.2, -.5], fov: 50 }, b: { pos: [-2.5, 2.7, 7.6], at: [2.5, 1.2, -.5], fov: 48 } }),
+  upd: (t, i) => lineMove(t),
+  figs: (t, i) => { let h = ''; [[-4.2, 1.7], [-.6, 1.7], [3.0, 1.7], [-2.4, -1.8], [1.2, -1.8], [5, -1.8]].forEach(([x, z], k) => { const s = Math.sin(t * 7 + k * 1.3);
+      h += figk([x, 0, z], 'worker', k, { mouth: 'hmm', blink: bl(t, k), look: [z > 0 ? 3 : -3, z > 0 ? -4 : 4], prop: P_WRENCH(60 + 30 * s), hR: [185, 200 + 15 * s] }) }); return h },
+  ui: (t, i) => pillAt(540, 250, t, Lt(i).start + .1, nextStart(i), '📍 HIGHLAND PARK · DEC 1, 1913', '#232838', '#fff', 46) + pillAt(540, 380, t, wt(i, /moving/) - .1, nextStart(i), '⚙ MOVING ASSEMBLY LINE', '#ffd166', OL, 50),
+  sfx: i => [{ k: 'pop', t: Lt(i).start + .1 }, { k: 'pop', t: wt(i, /moving/) }, { k: 'tick', t: wt(i, /car/), f: 600 }] };
+SHOT.clock = { set: FA, light: 'hall',
+  cam: i => ({ a: { pos: [CK[0] + .6, 3.6, CK[2] + 9.5], at: [CK[0], 4.6, CK[2]], fov: 46 }, b: { pos: [CK[0] + .3, 4.0, CK[2] + 7.8], at: [CK[0], 4.9, CK[2]], fov: 44 } }),
+  upd: (t, i) => { lineMove(t); const a = wt(i, /twelve/) - .1, b = wt(i, /ninety/) - .1; const sp = t < b ? 14 : 1.2; const ang = t < b ? (t - a) * sp : (b - a) * 14 + (t - b) * 1.2; MH.rot = [0, 0, -Math.max(0, ang)]; HM.rot = [0, 0, -Math.max(0, ang) / 12 - 1] },
+  ui: (t, i) => { const a = wt(i, /twelve/) - .1, b = wt(i, /ninety/) - .15; let h = '';
+    h += pillAt(540, 250, t, Lt(i).start + .05, nextStart(i), '🚗 ONE MODEL T', '#232838', '#fff', 54);
+    if (t > a) { const s = b < t ? 1 : 0; const strike = ez(cl(t, b, b + .25));
+      h += `<div style="position:absolute;left:0;right:0;top:${lerp(420, 380, s)}px;text-align:center;z-index:2300;transform:scale(${pop(t, a, .4) * lerp(1, .75, s)})"><span style="position:relative;display:inline-block;font:900 120px/1 IB,Arial;color:#ff5d5d;text-shadow:${shadowTxt(OL, 6)}">12½ HOURS<span style="position:absolute;left:-10px;top:50%;height:16px;width:${strike * 104}%;background:${OL};border-radius:8px"></span></span></div>`;
+      if (t > b) h += bigText(540, 560, t, b, nextStart(i), '93 MIN', 170, '#35e08a', -3) }
+    return h },
+  sfx: i => [{ k: 'pop', t: Lt(i).start + .05 }, { k: 'tick', t: wt(i, /twelve/), f: 900 }, { k: 'tick', t: wt(i, /twelve/) + .3, f: 900 }, { k: 'impact', t: wt(i, /ninety/), g: .6 }, { k: 'ding', t: wt(i, /minutes/) }] };
+const DOOR_A = { pos: [5.5, 3.0, 5.5], at: [11, 1.6, -6], fov: 50 }, DOOR_B = { pos: [7, 2.7, 4.6], at: [11.5, 1.6, -6], fov: 48 };
+SHOT.quit = { set: FA, light: 'hall', cam: i => ({ a: DOOR_A, b: DOOR_B }), upd: (t, i) => lineMove(t),
+  figs: (t, i) => { const t0 = Lt(i).start, q = wt(i, /quit/) - .3; let h = '';
+    [[8.2, 1.7], [10.4, 1.7], [9.2, -1.8], [11.6, -1.8]].forEach(([x, z], k) => { const u = ez(cl((t - q - k * .25) / 2.2, 0, 1)), p = [lerp(x, WT[0] + (k - 1.5) * .5, u), 0, lerp(z, WT[2] + .8, u)];
+      h += figk(p, 'worker', k + 2, Object.assign({ mouth: t > q ? 'sad' : 'hmm', blink: bl(t, k), look: [0, t > q ? -2 : 4], sweat: k % 2 == 0, prop: t > q ? '' : P_WRENCH(60 + 30 * Math.sin(t * 7 + k)), hR: t > q ? null : [185, 200] }, u > 0 && u < 1 ? walk(t + k, 8) : {})) }); return h },
+  ui: (t, i) => pillAt(540, 250, t, wt(i, /hated/) - .1, nextStart(i), '😩 SAME MOVE · ALL DAY', '#232838', '#fff', 50) + stampAt(540, 430, t, wt(i, /quit/) - .05, 'I QUIT!', '#e0303a', 110, -6),
+  sfx: i => [{ k: 'error', t: wt(i, /hated/) }, { k: 'impact', t: wt(i, /quit/), g: .5 }, { k: 'thud', t: wt(i, /droves/), g: .5 }] };
+SHOT.hire = { set: FA, light: 'hall', cam: i => ({ a: DOOR_B, b: { pos: [8, 2.6, 3.8], at: [11.5, 1.6, -6], fov: 46 } }), upd: (t, i) => lineMove(t),
+  figs: (t, i) => { let h = ''; for (let k = 0; k < 7; k++) { const u = ((t - Lt(i).start) * .45 + k / 7) % 1;
+      const p = u < .5 ? [lerp(5.5, 9.4, u * 2), 0, lerp(-3.2, -3.6, u * 2)] : [lerp(9.4, WT[0], (u - .5) * 2), 0, lerp(-3.6, WT[2] + .7, (u - .5) * 2)];
+      h += figk(p, 'worker', k, Object.assign({ mouth: u < .5 ? 'smile' : 'sad', blink: bl(t, k), look: [3, 0], prop: u < .5 ? P_PAPER : '', hR: u < .5 ? [170, 150] : null }, walk(t + k * .4, 8))) } return h },
+  ui: (t, i) => { const a = wt(i, /nine/) - .1; let h = '';
+    h += counter(540, 260, t, Lt(i).start + .05, nextStart(i), a, a + 1.0, 0, 963, v => '📝 HIRED: ' + MG.fmt(Math.round(v), 0, ''), '#e0303a', '#fff', 64);
+    h += pillAt(540, 410, t, wt(i, /add/) - .1, nextStart(i), '✅ STAYED: 100', '#35a862', '#fff', 64);
+    return h },
+  sfx: i => [{ k: 'pop', t: Lt(i).start + .05 }, { k: 'ding', t: wt(i, /hundred/) }, { k: 'type', t: wt(i, /nine/) - .1, n: 8 }, { k: 'error', t: wt(i, /three/) + .2 }] };
+SHOT.pay = { set: FA, light: 'indoorWarm',
+  cam: i => { const c = wt(i, /five/i, false); return [{ t0: Lt(i).start, a: { pos: [OF[0] - .5, 2.6, OF[2] + 9.5], at: [OF[0] - .5, 2.4, OF[2] - 3], fov: 50 }, b: { pos: [OF[0] - .3, 2.4, OF[2] + 8.2], at: [OF[0] - .3, 2.4, OF[2] - 3], fov: 48 } }] },
+  figs: (t, i) => { const d = wt(i, /doubled/) - .1, f5 = wt(i, /five/i, false) + .4; let h = '';
+    h += fig([OF[0] - 1.5, 0, OF[2] + .4], 'ford', { mouth: t > d ? 'grin' : 'smile', talk: tk(t, i), blink: bl(t, 1), look: [5, 0], hR: t > d ? [200, 10] : [170, 160] }, 1.72);
+    for (let k = 0; k < 3; k++) { const up = t > f5; h += figk([OF[0] + .3 + k * 1.1, 0, OF[2] + 2.8 + (k % 2) * .5], 'worker', k, { mouth: up ? 'grin' : 'o', blink: bl(t, k + 2), look: [-3, -4], bob: up ? Math.abs(Math.sin(t * 9 + k)) * 14 : 0, hR: up ? [185, -10 + 10 * Math.sin(t * 9 + k)] : null, hL: up ? [15, -10 + 10 * Math.cos(t * 9 + k)] : null }) }
+    return h },
+  ui: (t, i) => { const t0 = Lt(i).start, a = wt(i, /two/) - .1, f5 = wt(i, /five/i, false) - .1; let h = '';
+    h += pillAt(540, 250, t, t0 + .05, nextStart(i), '📅 JANUARY 5, 1914', '#232838', '#fff', 54);
+    const strike = ez(cl(t, f5, f5 + .25));
+    if (t > a) h += `<div style="position:absolute;left:0;right:0;top:${lerp(400, 360, strike)}px;text-align:center;z-index:2300;transform:scale(${pop(t, a, .4) * lerp(1, .7, strike)})"><span style="position:relative;display:inline-block;font:900 130px/1 IB,Arial;color:#ff5d5d;text-shadow:${shadowTxt(OL, 6)}">$2.34<span style="position:absolute;left:-10px;top:50%;height:16px;width:${strike * 110}%;background:${OL};border-radius:8px"></span></span></div>`;
+    if (t > f5) h += bigText(540, 590, t, f5, nextStart(i), '$5 <span style="font-size:80px">A DAY</span>', 200, '#ffd166', -3);
+    return h },
+  sfx: i => [{ k: 'pop', t: Lt(i).start + .05 }, { k: 'pop', t: wt(i, /two/) }, { k: 'cash', t: wt(i, /five/i, false) }, { k: 'impact', t: wt(i, /five/i, false) + .05, g: .7 }] };
+SHOT.queue = { set: FA, light: 'dawn',
+  cam: i => ({ a: { pos: [GT[0] + 7, 8, GT[2] + 17], at: [GT[0], 1.4, GT[2] - 3], fov: 50 }, b: { pos: [GT[0] + 4, 5, GT[2] + 12.5], at: [GT[0], 1.6, GT[2] - 4], fov: 48 } }),
+  figs: (t, i) => crowdFigs(t, { shiver: true }) + guards(t),
+  ui: (t, i) => { const a = wt(i, /ten/) - .2; let h = '';
+    h += counter(540, 600, t, a, nextStart(i), a, a + 1.0, 0, 10000, v => '👥 ' + MG.fmt(Math.round(v / 10) * 10, 0, '') + ' MEN', '#232838', '#fff', 70);
+    h += pillAt(540, 750, t, wt(i, /cold/) - .1, nextStart(i), '🥶 BITTER COLD', '#60a5fa', '#fff', 60);
+    return h },
+  sfx: i => [{ k: 'pop', t: Lt(i).start + .05 }, { k: 'tick', t: wt(i, /ten/), f: 700 }, { k: 'ding', t: wt(i, /men/) }, { k: 'whoosh', t: wt(i, /cold/) - .1, d: .6 }] };
+SHOT.hose = { set: FA, light: 'winter',
+  cam: i => ({ a: { pos: [GT[0] + 1.5, 4.6, GT[2] + 11], at: [GT[0], 1.3, GT[2] - 3], fov: 50 }, b: { pos: [GT[0] + .5, 4.0, GT[2] + 9.6], at: [GT[0], 1.3, GT[2] - 3], fov: 48 } }),
+  figs: (t, i) => { const c = wt(i, /turned/) - .2, r = wt(i, /riots/) - .1; const push = ez(cl((t - c) / 1.6, 0, 1));
+    let h = crowdFigs(t, { mouth: k => t > c ? 'o' : (k % 2 ? 'o' : 'hmm'), hands: t > r, sweat: t > c, push, narrow: 2.2 });
+    [-1, 1].forEach((sd, k) => { h += figk([GT[0] + sd * 3.0, 0, GT[2] - 2.6], 'guardg', 0, { mouth: 'hmm', blink: bl(t, k + 4), look: [-sd * 5, 2], prop: t > c ? P_HOSE : '', hR: t > c ? [sd < 0 ? 200 : 150, 150] : null }) });
+    if (t > c + .1) { let s2 = ''; [-1, 1].forEach((sd, k) => { s2 += waterJet(t + k * .3, [GT[0] + sd * 2.6, 1.15, GT[2] - 2.4], [GT[0] + sd * .9, 1.4, GT[2] - 2.6 + push * 1.6], 24, 1.0) }); h += SVGW(s2) }
+    return h },
+  ui: (t, i) => { const c = wt(i, /turned/) - .1; let h = '';
+    h += stampAt(540, 300, t, wt(i, /riots/) - .05, 'RIOTS!', '#e0303a', 110, -6, c);
+    h += stampAt(540, 300, t, c, '🚒 FIRE HOSES', '#3f7fb5', 100, 4);
+    h += pillAt(540, 470, t, wt(i, /hoses/) + .3, nextStart(i), '❄ ICY JANUARY', '#60a5fa', '#fff', 56);
+    return h },
+  sfx: i => [{ k: 'impact', t: wt(i, /riots/), g: .6 }, { k: 'whoosh', t: wt(i, /turned/) - .1, d: 1.2 }, { k: 'swish', t: wt(i, /hoses/), d: .8 }, { k: 'pop', t: wt(i, /hoses/) + .3 }] };
+SHOT.end = { set: FA, light: 'winter', cam: i => ({ a: HERO_B, b: HERO_A }), figs: (t, i) => crowdFigs(t, { shiver: true }) + guards(t),
+  ui: (t, i) => { const t0 = Lt(i).start, k = pop(t, t0 + .1, .4);
+    const btn = (txt, bg, d) => `<div style="flex:1;text-align:center;font:900 64px/1 IB,Arial;color:#fff;background:${bg};border:7px solid ${OL};border-radius:26px;padding:22px 0;text-shadow:${shadowTxt(OL, 3)};transform:scale(${pop(t, t0 + d, .3)})">${txt}</div>`;
+    const o = fade(t, MG.TL.dur - .35, MG.TL.dur - .05);
+    return `<div style="position:absolute;left:90px;right:90px;top:250px;opacity:${o};transform:scale(${k});background:#fff;border:8px solid ${OL};border-radius:34px;box-shadow:0 14px 0 #2328384d;padding:30px 34px;text-align:center;z-index:2200">
+    <div style="font:900 60px/1.1 IB,Arial;color:${OL}">Would you have stood in that line? 🥶</div>
+    <div style="display:flex;gap:30px;margin-top:26px">${btn('YES', '#35a862', .35)}${btn('NO', '#e0303a', .5)}</div></div>` },
+  sfx: i => [{ k: 'pop', t: Lt(i).start + .1 }, { k: 'pop', t: Lt(i).start + .45 }, { k: 'pop', t: Lt(i).start + .6 }] };
+// ===================== Draw =====================
+let LASTSET = null;
+window.setTimeline = tl => {
+  MG.TL = tl; CAMS = [];
+  for (let i = 0; i < NL(); i++) CAMS.push(camOf(i));
+};
+window.ready = false;
+Promise.all(['900 40px IB', '700 40px P'].map(f => document.fonts.load(f))).then(() => { TEXQ.forEach(f => f()); window.ready = true }).catch(() => { TEXQ.forEach(f => f()); window.ready = true });
+window.draw = function (t) {
+  const i = lineAt(t), sh = SHOT[SPEC(i).shot] || { set: 'GT', light: 'winter' };
+  showSet(sh.set); setLight((typeof sh.light == 'function' ? sh.light(t, i) : sh.light) || 'grey');
+  const c = camAt(t); w.cam.pos = c.pos; w.cam.at = c.at; w.cam.fov = c.fov;
+  w.shadowCenter = [c.at[0], 0, c.at[2]]; w.shadowSize = Math.min(60, 10 + Math.hypot(...G.v.sub(c.pos, c.at)) * .7);
+  if (sh.upd) sh.upd(t, i);
+  w.render(t);
+  $('ov').innerHTML = sh.figs ? sh.figs(t, i) : '';
+  let fx = '';
+  const cuts = cutTimes(); let fl = 0; cuts.forEach(x => { const f = cl(t, x - .06, x + .16); if (f > 0 && f < 1) fl = Math.max(fl, Math.sin(f * PI) * .5) });
+  if (fl > 0) fx += `<div style="position:absolute;inset:0;background:#fff;opacity:${fl}"></div>`;
+  $('fx').innerHTML = fx;
+  let ui = (sh.ui ? sh.ui(t, i) : '') + hookTitle(t);
+  ui += MG.captions(t, { y: 1420, size: 104, maxWords: 2, hl: '#ffd166', stageW: 1080 }).replace(/'Arial Black',Arial/, 'IB,Arial');
+  $('ui').innerHTML = ui;
+};
+// Hook-Text ab Frame 0 (stumm verstaendlich)
+function hookTitle(t) {
+  const t1 = Lt(1).start + .1; if (t > t1) return '';
+  const o = fade(t, t1 - .25, t1);
+  return `<div style="position:absolute;left:0;right:0;top:250px;text-align:center;opacity:${o};z-index:2350">
+   ${HOOK_HTML}</div>`;
+}
+window.sfxEvents = function () {
+  const E = [{ k: 'whoosh', t: .05, d: .8 }];
+  cutTimes().forEach(x => E.push({ k: 'whoosh', t: x - .12, d: .45 }));
+  for (let i = 0; i < NL(); i++) { const s = SHOT[SPEC(i).shot]; if (s && s.sfx) s.sfx(i).forEach(e => { if (isFinite(e.t)) E.push(e) }) }
+  return E;
+};
+</script></body></html>

@@ -1,2 +1,2 @@
-ys_fyre
-# v2 2026-11-27 (Handy ab Zeilenstart)
+ys_ford
+# v1 2026-11-29 (Ford Fliessband + 5-Dollar-Tag)
