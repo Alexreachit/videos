@@ -372,7 +372,7 @@ LE["root"].location = SH.LENA_ROOT; LE["root"].rotation_euler = (0, 0, SH.LENA_Y
 _gx, _gy, _gyaw, _gs = SH.POS[SH.GAB]
 GB = build_worker("gabriel", shirt=pbr("gab_shirt", "#2c4f86", .8))
 GB["root"].location = (_gx, _gy, 0); GB["root"].rotation_euler = (0, 0, _gyaw); GB["root"].scale = (_gs, _gs, _gs)
-GOLDHAT_G = pbr("gold_helmet_g", "#f2ad12", .22, metal=1., coat=.2, emis="#ffb000", es=1.2)
+GOLDHAT_G = pbr("gold_helmet_g", "#d98a00", .16, metal=1., coat=0., emis="#ff9500", es=3.)
 GB_OLD = [o for o in GB["parts"] if o.type == 'MESH' and HAT in [ms.material for ms in o.material_slots]]
 GB_NEW = []
 for o in GB_OLD:
@@ -730,8 +730,6 @@ for f, v in ((0, 0.), ):
 S.render.resolution_x = SH.W; S.render.resolution_y = SH.H; S.render.resolution_percentage = int(OPT.get("pct", 100))
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'
 print("TIMES desc", SH.T_DESC0, SH.T_DESC1, "up", SH.T_UP, "space", SH.T_SPACE, "back", SH.T_BACK, "NF", SH.NF)
-print("GABDBG old", [(o.name, [m.material.name for m in o.material_slots]) for o in GB_OLD], "new", [(o.name, [m.material.name for m in o.material_slots], o.parent.name if o.parent else None) for o in GB_NEW])
-S.frame_set(625); print("GABDBG f625 old", [o.hide_render for o in GB_OLD], "new", [o.hide_render for o in GB_NEW], "TG", SH.T_GOLD)
 if "stills" in OPT:
     for f in [int(x) for x in OPT["stills"].split(",")]:
         S.frame_set(f); S.render.filepath = os.path.join(OUT, "still_%04d.png" % f); bpy.ops.render.render(write_still=True); print("STILL", f)
