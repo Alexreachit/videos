@@ -730,6 +730,8 @@ for f, v in ((0, 0.), ):
 S.render.resolution_x = SH.W; S.render.resolution_y = SH.H; S.render.resolution_percentage = int(OPT.get("pct", 100))
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'
 print("TIMES desc", SH.T_DESC0, SH.T_DESC1, "up", SH.T_UP, "space", SH.T_SPACE, "back", SH.T_BACK, "NF", SH.NF)
+print("GABDBG old", [(o.name, [m.material.name for m in o.material_slots]) for o in GB_OLD], "new", [(o.name, [m.material.name for m in o.material_slots], o.parent.name if o.parent else None) for o in GB_NEW])
+S.frame_set(625); print("GABDBG f625 old", [o.hide_render for o in GB_OLD], "new", [o.hide_render for o in GB_NEW], "TG", SH.T_GOLD)
 if "stills" in OPT:
     for f in [int(x) for x in OPT["stills"].split(",")]:
         S.frame_set(f); S.render.filepath = os.path.join(OUT, "still_%04d.png" % f); bpy.ops.render.render(write_still=True); print("STILL", f)
