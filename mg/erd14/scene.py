@@ -376,7 +376,9 @@ GOLDHAT_G = pbr("gold_helmet_g", "#f2ad12", .22, metal=1., coat=.2, emis="#ffb00
 GB_OLD = [o for o in GB["parts"] if o.type == 'MESH' and HAT in [ms.material for ms in o.material_slots]]
 GB_NEW = []
 for o in GB_OLD:
-    c = o.copy(); c.data = o.data.copy(); c.data.materials.clear(); c.data.materials.append(GOLDHAT_G); link(c); GB_NEW.append(c)
+    c = o.copy(); c.data = o.data.copy(); link(c)
+    for ms in c.material_slots: ms.material = GOLDHAT_G                     # auch objekt-gebundene Slots umstellen
+    c.scale = tuple(v * 1.02 for v in c.scale); GB_NEW.append(c)
 _gg = bpy.data.lights.new("gab_glint", "POINT"); _gg.color = (1., .82, .4); _gg.shadow_soft_size = .03
 _ggo = bpy.data.objects.new("gab_glint", _gg); link(_ggo); _ggo.location = (_gx * .75, _gy * .75 + .6, 2.6); _ggo.visible_camera = False
 for f, v in ((0, 0.), (F(SH.T_GOLD) - 1, 0.), (F(SH.T_GOLD) + 4, 14.), (F(SH.T_GOLD) + 14, 6.), (F(SH.T_SPACE) - 1, 6.), (F(SH.T_SPACE), 0.), (F(SH.T_BACK) - 1, 0.), (F(SH.T_BACK), 12.)):
