@@ -1,0 +1,92 @@
+{
+ "title": "TikTok-Serie Bis zum Erdkern – Tag 12 (Deutsch)",
+ "_sources": "Zahlen von Alex; Erdradius ~6.370 km (Britannica).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "elevenlabs:Alexander - Deep TV Narrator (erd14/voice; Zeile 9 aus erd07)",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.12,
+ "tail": 1.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.12,
+  "ambience": 0.0,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.55,
+ "lines": [
+  {
+   "text": "Tag 12: Wir graben ein Loch bis zum Erdkern!",
+   "spec": {
+    "type": "intro"
+   },
+   "say": "Tag zwölf: Wir graben ein Loch bis zum Erdkern!"
+  },
+  {
+   "text": "Folgen: Arbeiter. Like: Schaufel. Share: fünf Schaufeln!",
+   "spec": {
+    "type": "rules"
+   }
+  },
+  {
+   "text": "Wir sind jetzt 894 Arbeiter!",
+   "spec": {
+    "type": "count"
+   },
+   "say": "Wir sind jetzt achthundertvierundneunzig Arbeiter!"
+  },
+  {
+   "text": "Neu dabei: Leon! Willkommen am Loch!",
+   "spec": {
+    "type": "newest"
+   }
+  },
+  {
+   "text": "15 Likes, 0 Shares: 15 Schaufeln!",
+   "spec": {
+    "type": "calc"
+   },
+   "say": "Fünfzehn Likes, null Shares: fünfzehn Schaufeln!"
+  },
+  {
+   "text": "Gabriel fragt: Wo bin ich? Hier bist du! Dein Preis: ein goldener Helm!",
+   "spec": {
+    "type": "drill"
+   }
+  },
+  {
+   "text": "Und Joel fährt weiter Laster: Alle graben wieder doppelt so tief!",
+   "spec": {
+    "type": "turbo"
+   }
+  },
+  {
+   "text": "Heute 12,7 Kilometer. Jetzt sind wir über 183 Kilometer tief!",
+   "spec": {
+    "type": "desc"
+   },
+   "say": "Heute zwölf Komma sieben Kilometer. Jetzt sind wir über hundertdreiundachtzig Kilometer tief!"
+  },
+  {
+   "text": "Noch über 6.186 Kilometer!",
+   "spec": {
+    "type": "earth"
+   },
+   "say": "Noch über sechstausendeinhundertsechsundachtzig Kilometer!"
+  },
+  {
+   "text": "Was brauchen wir als Nächstes? Schreib es in die Kommentare!",
+   "spec": {
+    "type": "comment"
+   }
+  }
+ ]
+}
