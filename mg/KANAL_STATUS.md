@@ -644,3 +644,12 @@
   v2 Run 46243061913 -> Kontaktblätter komplett angesehen: ok. Upload 2-Pass 2050k = 9,5 MB.
 - NÄCHSTE TERMINE: Short fällig 03.12. (Ideen: Lufthansa-Raub 1978 -> auf 11.12. legen | Ronaldo/Coca-Cola (Vorsicht: Kursrückgang umstritten) | Jahrestage Anfang Dez. prüfen). Langvideo fällig 04.12. (Start 02./03.12.).
 - Auswertung nächster Lauf: Fyre (29.11.), yt_treasure19 Verlauf, yt_found20 (01.12.).
+
+## Lauf 2026-11-29 ~16:50 MEZ (Routine, Automatik)
+- Chrome erreichbar. Shorts: Brink's-Mat Q7XNnqpo0uc 1.223 | Brinks 272 | Cooper 1.178 | Brücke 378 | Louvre 36 | Pizza 30. Fyre v1QJSStIPnE heute 19:00 "Geplant", Ford ffacpDlXO0g 01.12. 19:00 "Geplant" (geprüft).
+- Langform: yt_treasure19 WgWYMxHVjIc nach ~22 h: 22 Aufrufe, 125 Impressionen, CTR 4,8 % (Diagramm) / 2,8 % (Impressionen->Wiedergabe), Ø 2:15 -> wächst weiter, bestes Langvideo seit Wochen.
+  Heists 3 | Said-No 3 | Con Artists 1 | Ponzi 23 | Mistakes 20. yt_found20 xsshCNLTbnM 01.12. 19:00 "Geplant".
+- Erkenntnis: Schatz/Gold-Thema + Gemini-Thumbnail bestätigt sich (CTR steigt Richtung Fortune-Niveau). Nächstes Langvideo (04.12.) wieder Wert-Objekt + große Summe.
+- Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
+- NÄCHSTE TERMINE: Short fällig 03.12. (Lauf 01./02.12. bauen; Lufthansa-Raub -> 11.12.). Langvideo fällig 04.12. (Start 02./03.12.).
+- Auswertung nächster Lauf: Fyre (29.11. 19:00), yt_treasure19 Verlauf, yt_found20 + Ford (01.12.).
