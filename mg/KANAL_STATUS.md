@@ -352,7 +352,7 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 27.11. abends): … Brinks 25.11. | Brink's-Mat 27.11. (geplant) | ys_fyre v1QJSStIPnE 29.11. (geplant) -> dann 01.12. …
+- Short-Termine (Stand 29.11.): … Brink's-Mat 27.11. | ys_fyre v1QJSStIPnE 29.11. (geplant) | ys_ford ffacpDlXO0g 01.12. (geplant) -> dann 03.12. …
 - Langvideo-Termine (Stand 27.11.): yt_heists18 25.11. | yt_treasure19 28.11. (geplant) | yt_found20 01.12. (geplant) -> nächstes fällig 04.12. Langvideo in Arbeit: –
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
@@ -627,3 +627,20 @@
 - Erkenntnis: nichts Neues seit morgens (Wellen der Figurenstil-Shorts dauern ~1 Tag). Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
 - NÄCHSTE TERMINE: Short fällig 01.12. -> im Lauf 29./30.11. bauen (Figurenstil, Gold/greifbares Objekt, möglichst Jahrestag). Langvideo fällig 04.12. (Start 02./03.12.).
 - Auswertung nächster Lauf: yt_treasure19 (28.11.) CTR/Aufrufe, Fyre-Short (29.11.).
+
+## Lauf 2026-11-29 ~08:50–10:15 MEZ (Routine, Automatik)
+- Chrome erreichbar. 14 Abos (+4 in 28 T). 28 T (31.10.–27.11.): 5.869 Aufrufe, 19,8 h. 48 h: 1.284.
+- Shorts: Brink's-Mat Q7XNnqpo0uc 1.220 | Brinks 272 | Cooper 1.178 | Brücke 378 | Louvre 36. Fyre v1QJSStIPnE heute 29.11. 19:00 "Geplant".
+- Langform: yt_treasure19 WgWYMxHVjIc nach ~14 h: 12 Aufrufe, 99 Impressionen, CTR 3,0 %, Ø Wiedergabe 2:15 (von 6:22, ~35 %) -> bester Start aller Langvideos seit yt_mistakes12 (Gemini-Thumbnail + Schatz-Thema).
+  Heists 3 | Said-No 3 | Con Artists 1 | Ponzi 23 | Mistakes 20. yt_found20 xsshCNLTbnM 01.12. 19:00 geplant.
+- Erkenntnis: Gold/Schatz + Gemini-Thumbnail tragen auch bei Langvideos (CTR 3 % statt ~1 %). Nächstes Langvideo (04.12.) wieder greifbares Wert-Objekt + Summe.
+- SHORT GEBAUT + GEPLANT: ys_ford "He Doubled His Workers' Pay – and 10,000 Men Showed Up 🚗" ID ffacpDlXO0g, öffentlich 01.12.2026 19:00 (= 113. Jahrestag Fließband), nicht für Kinder,
+  Titel/Beschreibung (4 Quellen: HISTORY.com, The Henry Ford x2, UPI 1914; #henryford #history #money #truestory #shorts) per JS geprüft. 34,9 s, Ø -19,7 dB / max -3,7 dB.
+  Hook "Why Henry Ford suddenly paid his workers double." + Hook-Text "HE DOUBLED THEIR PAY… $2.34 → $5" (dunkles Panel, da Fassadenschild dahinter). Figurenstil (gl3d+samrig), Sets: Werkstor im Schnee
+  (Backsteinfabrik, 4 Schlote, Zaun, 34 Arbeitsuchende), Fabrikhalle mit fahrendem Fließband (9 Model-T, Arbeiter mit Schraubenschlüssel), Wanduhr 12½ h -> 93 MIN (Zeiger drehen), EXIT-Tür ("I QUIT!", HIRED 963 / STAYED 100),
+  Büro mit Tafel "PAY PER DAY" ($2.34 durchgestrichen -> $5 A DAY, cut), Menge 10,000 MEN, RIOTS! + Feuerwehrschläuche (SVG-Wasserstrahlen), Endkarte YES/NO (Loop).
+  Sichtprüfung: Fake-TTS-Standbilder 4 Runden (Hook-Text über Fassadenschild -> Panel; Ford außerhalb des Bildes; Tafel abgeschnitten; weiße Lampenkugeln entfernt; Schläuche von hinten unverständlich -> Wachen seitlich vorne;
+  Neuanstellungen liefen durchs Vorderbild). Render v1 Run 46240447859 (38,9 s) -> Kontaktblätter 2 Bilder/s angesehen: zu lang, $2.34 erschien erst spät -> Text gekürzt;
+  v2 Run 46243061913 -> Kontaktblätter komplett angesehen: ok. Upload 2-Pass 2050k = 9,5 MB.
+- NÄCHSTE TERMINE: Short fällig 03.12. (Ideen: Lufthansa-Raub 1978 -> auf 11.12. legen | Ronaldo/Coca-Cola (Vorsicht: Kursrückgang umstritten) | Jahrestage Anfang Dez. prüfen). Langvideo fällig 04.12. (Start 02./03.12.).
+- Auswertung nächster Lauf: Fyre (29.11.), yt_treasure19 Verlauf, yt_found20 (01.12.).
