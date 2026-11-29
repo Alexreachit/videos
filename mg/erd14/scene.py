@@ -372,7 +372,7 @@ LE["root"].location = SH.LENA_ROOT; LE["root"].rotation_euler = (0, 0, SH.LENA_Y
 _gx, _gy, _gyaw, _gs = SH.POS[SH.GAB]
 GB = build_worker("gabriel", shirt=pbr("gab_shirt", "#2c4f86", .8))
 GB["root"].location = (_gx, _gy, 0); GB["root"].rotation_euler = (0, 0, _gyaw); GB["root"].scale = (_gs, _gs, _gs)
-GOLDHAT_G = pbr("gold_helmet_g", "#d98a00", .16, metal=1., coat=0., emis="#ff9500", es=3.)
+GOLDHAT_G = pbr("gold_helmet_g", "#b87400", .2, metal=1., coat=.5)
 GB_OLD = [o for o in GB["parts"] if o.type == 'MESH' and HAT in [ms.material for ms in o.material_slots]]
 GB_NEW = []
 for o in GB_OLD:
