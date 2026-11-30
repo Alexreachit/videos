@@ -595,8 +595,24 @@ SPARK = prim("ico_sphere", (0, 0, .56), (.045, .045, .045), m=DSPARK, subdivisio
 ROPE = prim("cylinder", (0, 0, 0), (.012, .012, 1.), m=pbr("rope", "#8a7a5a", .9), vertices=6); DYNP.append(ROPE)
 _spl = bpy.data.lights.new("spark_l", "POINT"); _spl.color = (1., .75, .3); _spl.shadow_soft_size = .05
 _splo = bpy.data.objects.new("spark_l", _spl); link(_splo); _splo.parent = DYN; _splo.location = (0, 0, .6); _splo.visible_camera = False
-FIRE1 = pbr("fire1", "#2a0a00", .6, emis="#ff6000", es=1.); FIRE2 = pbr("fire2", "#3a1400", .6, emis="#ffa800", es=1.6)
-SMOKE = pbr("smoke", "#6a625c", .95)
+def fire_mat(name, stops, nscale):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; N.clear()
+    out = N.new("ShaderNodeOutputMaterial"); tc = N.new("ShaderNodeTexCoord")
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = nscale; nz.inputs["Detail"].default_value = 8.; nz.inputs["Distortion"].default_value = 1.2
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = .45
+    mx = N.new("ShaderNodeMath"); mx.operation = 'MULTIPLY_ADD'; mx.inputs[1].default_value = 1.15  # noise*1.15 - facing*.55
+    inv = N.new("ShaderNodeMath"); inv.operation = 'MULTIPLY'; inv.inputs[1].default_value = -.55
+    nt.links.new(lw.outputs["Facing"], inv.inputs[0]); nt.links.new(nz.outputs["Fac"], mx.inputs[0]); nt.links.new(inv.outputs[0], mx.inputs[2])
+    cr = N.new("ShaderNodeValToRGB"); E = cr.color_ramp; E.elements[0].position = stops[0][0]; E.elements[0].color = hexc(stops[0][1]); E.elements[1].position = stops[-1][0]; E.elements[1].color = hexc(stops[-1][1])
+    for pos, c in stops[1:-1]: el = E.elements.new(pos); el.color = hexc(c)
+    nt.links.new(mx.outputs[0], cr.inputs["Fac"])
+    em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.
+    nt.links.new(cr.outputs["Color"], em.inputs["Color"]); nt.links.new(em.outputs[0], out.inputs["Surface"])
+    return m, em.inputs["Strength"]
+FIRE1, _e1 = fire_mat("fire1", [(.18, "#1a0200"), (.38, "#8a0c00"), (.55, "#e02a00"), (.72, "#ff6a00"), (.9, "#ffb020")], 2.2)
+FIRE2, _e2 = fire_mat("fire2", [(.15, "#5a0800"), (.35, "#d22000"), (.55, "#ff6000"), (.75, "#ffa010"), (.92, "#ffe080")], 1.8)
+SMOKE = pbr("smoke", "#2e2a27", .95)
 _ft = bpy.data.textures.new("firecl", "CLOUDS"); _ft.noise_scale = .32; _ft.noise_depth = 4
 def blob(m, sub=4, st=.55):
     o = prim("ico_sphere", (0, 0, 0), (1, 1, 1), m=m, subdivisions=sub); smooth(o); md = o.modifiers.new("d", "DISPLACE"); md.texture = _ft; md.strength = st; return o
@@ -615,7 +631,6 @@ for k in range(40):
     DEB.append((o, math.cos(a_) * sp * .6, math.sin(a_) * sp * .6, rnd.uniform(9., 17.), sc, rnd.uniform(-.3, .3), rnd.uniform(-.3, .3)))
 _fl = bpy.data.lights.new("boom_l", "POINT"); _fl.color = (1., .62, .28); _fl.shadow_soft_size = 1.5
 _flo = bpy.data.objects.new("boom_l", _fl); link(_flo); _flo.location = (0, 0, 2.5)
-_e1 = FIRE1.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]; _e2 = FIRE2.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
 for f in range(SH.NF):
     t = f / FPS; b = t - SH.T_BOOM; vis_dyn = SH.T_DYN0 <= t < SH.T_BOOM; vis_x = 0 <= b and t < SH.T_DESC0
     u = cl_((t - SH.T_DYN0) / max(.1, SH.T_DROP - SH.T_DYN0)); u = u * u * (3 - 2 * u)
@@ -637,8 +652,8 @@ for f in range(SH.NF):
         o.location = (ox + vx * bb, oy + vy * bb, zz); o.scale = (sc, sc * .8, sc * .7); o.rotation_euler = (bb * 7, bb * 5, 0)
         o.hide_render = not v; o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f); o.keyframe_insert("hide_render", frame=f)
     if f % 1 == 0:
-        _fl.energy = (1.2e4 * math.exp(-max(b, 0) * 3.) + 1500.) if vis_x else 0.; _fl.keyframe_insert("energy", frame=f)
-        es = 1. if not vis_x else (1. + 1.2 * math.exp(-b * 1.2)); _e1.default_value = 1. * es; _e2.default_value = 1.6 * es
+        _fl.energy = (5e3 * math.exp(-max(b, 0) * 3.) + 900.) if vis_x else 0.; _fl.keyframe_insert("energy", frame=f)
+        es = 1. if not vis_x else (1. + 1.5 * math.exp(-b * 1.5)); _e1.default_value = 1.4 * es; _e2.default_value = 1.9 * es
         _e1.keyframe_insert("default_value", frame=f); _e2.keyframe_insert("default_value", frame=f)
 
 # ======================================================= SCHACHT (804 m) mit Lampenringen

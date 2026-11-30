@@ -161,9 +161,12 @@ function commentCard(t) {
     <div><div class="sub">Was brauchen wir als Nächstes?</div><div style="font:800 44px P,Arial">${txt.slice(0, n)}<span style="opacity:${Math.sin(t * 10) > 0 ? 1 : 0}">|</span></div></div></div>`;
 }
 function flash(t) {
-  let a = Math.max(1 - Math.abs(t - TT.back) / .18, 1 - Math.abs(t - TT.up) / .18, 1 - Math.abs(t - TT.d0) / .18, (t >= TT.boom - .03 ? 1 - Math.abs(t - TT.boom - .03) / .3 : 0));
+  let a = Math.max(1 - Math.abs(t - TT.back) / .18, 1 - Math.abs(t - TT.up) / .18, 1 - Math.abs(t - TT.d0) / .18);
   if (t > TT.space - .45 && t < TT.space) a = Math.max(a, ez((t - TT.space + .45) / .45)); if (t >= TT.space) a = Math.max(a, 1 - (t - TT.space) / .22);
-  return a > 0 ? `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.min(1, Math.max(0, a)) * .92}"></div>` : '';
+  const ab = t >= TT.boom - .03 ? Math.max(0, 1 - Math.abs(t - TT.boom - .03) / .2) : 0;
+  let h = a > 0 ? `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.min(1, Math.max(0, a)) * .92}"></div>` : '';
+  if (ab > 0) h += `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff3c0 0%,#ff9a20 45%,rgba(255,80,0,0) 85%);opacity:${ab * .6}"></div>`;
+  return h;
 }
 window.setTimeline = tl => { MG.TL = tl };
 window.draw = async function (t) {
