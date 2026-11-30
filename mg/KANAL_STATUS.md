@@ -653,3 +653,15 @@
 - Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
 - NÄCHSTE TERMINE: Short fällig 03.12. (Lauf 01./02.12. bauen; Lufthansa-Raub -> 11.12.). Langvideo fällig 04.12. (Start 02./03.12.).
 - Auswertung nächster Lauf: Fyre (29.11. 19:00), yt_treasure19 Verlauf, yt_found20 + Ford (01.12.).
+
+## Lauf 2026-11-30 ~09:00 MEZ (Routine, Automatik)
+- Chrome erreichbar. 28 T (01.11.–28.11.): 4.554 Aufrufe, 18,0 h, +4 Abos.
+- Shorts: FYRE v1QJSStIPnE nach ~14 h: 766 Aufrufe (typische Leistung ~666), aber nur 10,1 % angesehen / 89,9 % weggewischt (schwächster Wert der Figurenstil-Shorts), 2 Likes, +1 Abo, 0,6 h
+  | Brink's-Mat 1.230 | Brinks 272 | Cooper 1.178 | Brücke 378 | Louvre 36 | Pizza 30. Ford ffacpDlXO0g 01.12. 19:00 "Geplant" (geprüft).
+- Langform: yt_treasure19 WgWYMxHVjIc nach ~38 h: 33 Aufrufe, 185 Impressionen, CTR 6,0 % (Diagramm) / 2,8 % (Impr.->Wiedergabe), Ø 2:15, ABER nur 3 einzelne Zuschauer -> viele Wiederholungsaufrufe, mit Vorsicht werten.
+  Heists 3 | Said-No 4 | Con Artists 2 | Never-age 3 | Ponzi 23 | Supermarkt 2 | Mistakes 20. yt_found20 xsshCNLTbnM 01.12. 19:00 "Geplant" (geprüft).
+- Erkenntnis: Fyre (Hook "never buy a festival ticket from an Instagram ad", Zeltlager/Sandwich, 33,8 s) wird ausgespielt, aber fast alle wischen sofort weg -> Hook-Bild/erster Satz zu schwach bzw. zu lang (>33 s).
+  Gewinner Brink's-Mat (50 % angesehen) und Cooper (44 %): echter Raub/Mystery + Gold/Summe im Hook-Bild + Jahrestag, ~29–32 s. Nächste Shorts: Hook-Bild mit Wert-Objekt + Zahl ab Frame 0, <=30 s.
+- Takt: nichts fällig (Short + Langvideo je 01.12. geplant). Keine Korrekturen, nichts hochgeladen.
+- NÄCHSTE TERMINE: Short fällig 03.12. -> im Lauf 01./02.12. bauen (Ideen: Lufthansa-Raub 1978 -> lieber auf 11.12. legen; für 03.12. Jahrestag Anfang Dez. mit Gold/Wert-Objekt prüfen). Langvideo fällig 04.12. (Start 02./03.12., Wert-Objekt + große Summe, Gemini-Thumbnail).
+- Auswertung nächster Lauf: Fyre-Verlauf, yt_treasure19 (einzelne Zuschauer!), Ford + yt_found20 (01.12.).
