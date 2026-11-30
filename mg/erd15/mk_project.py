@@ -30,6 +30,12 @@ if len(sys.argv) > 1 and sys.argv[1] == "assemble":   # nach build_voice: voice/
     for i, n in enumerate(NEW):
         if n is None: k = 8; shutil.copy(f"../erd07/voice/{k:02d}.mp3", f"voice/{i:02d}.mp3"); D.append(d5[k]); W.append(w5[k])
         else: j = NI.index(i); shutil.copy(f"tmpv/voice/{j:02d}.mp3", f"voice/{i:02d}.mp3"); D.append(dn[j]); W.append(wn[j])
+    # Wortzeiten Zeile 3/5/6 an gemessene Pausen angepasst (silencedetect)
+    def _fix(i, st):
+        ws = [x[0] for x in W[i]]; en = st[1:] + [D[i] - .05]; W[i] = [[w, a, max(a + .1, b - .03)] for w, a, b in zip(ws, st, en)]
+    _fix(3, [0, .25, .82, 1.1, 1.57, 2.18, 2.56, 2.85, 3.18, 4.13, 4.4, 4.6])
+    _fix(5, [0, .28, .62, .95, 1.45, 1.85, 2.15, 2.6, 3.11, 3.4, 3.98, 4.4, 4.55])
+    _fix(6, [0, .25, 1.1, 2.1, 2.63, 3.08])
     json.dump(D, open("voice/durs.json", "w")); json.dump(W, open("voice/words.json", "w"), ensure_ascii=False)
     for l, d in zip(L, D): print(round(d, 2), l["text"])
 else:
