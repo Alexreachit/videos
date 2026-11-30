@@ -1,0 +1,93 @@
+{
+ "title": "TikTok-Serie Bis zum Erdkern – Tag 13 (Deutsch)",
+ "_sources": "Zahlen von Alex; Erdradius ~6.370 km (Britannica).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "elevenlabs:Alexander - Deep TV Narrator (erd15/voice; Zeile 9 aus erd07)",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.12,
+ "tail": 1.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.12,
+  "ambience": 0.0,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.55,
+ "lines": [
+  {
+   "text": "Tag 13: Wir graben ein Loch bis zum Erdkern!",
+   "spec": {
+    "type": "intro"
+   },
+   "say": "Tag dreizehn: Wir graben ein Loch bis zum Erdkern!"
+  },
+  {
+   "text": "Folgen: Arbeiter. Like: Schaufel. Share: fünf Schaufeln!",
+   "spec": {
+    "type": "rules"
+   }
+  },
+  {
+   "text": "Wir sind jetzt 908 Arbeiter!",
+   "spec": {
+    "type": "count"
+   },
+   "say": "Wir sind jetzt neunhundertacht Arbeiter!"
+  },
+  {
+   "text": "Neu dabei: rival noob! Und barsan, Alan und Trey: Hier seid ihr!",
+   "spec": {
+    "type": "newest"
+   },
+   "say": "Neu dabei: Reiwel Nuub! Und Barsan, Alan und Trey: Hier seid ihr!"
+  },
+  {
+   "text": "34 Likes, 2 Shares: 44 Schaufeln!",
+   "spec": {
+    "type": "calc"
+   },
+   "say": "Vierunddreißig Likes, zwei Shares: vierundvierzig Schaufeln!"
+  },
+  {
+   "text": "Joel kriegt einen Anhänger, Konsti einen zweiten Laster: Alle graben doppelt so tief!",
+   "spec": {
+    "type": "drill"
+   }
+  },
+  {
+   "text": "Und jetzt: Dynamit! Drei, zwei, eins!",
+   "spec": {
+    "type": "turbo"
+   }
+  },
+  {
+   "text": "Heute 68,1 Kilometer. Jetzt sind wir über 251 Kilometer tief!",
+   "spec": {
+    "type": "desc"
+   },
+   "say": "Heute achtundsechzig Komma eins Kilometer. Jetzt sind wir über zweihunderteinundfünfzig Kilometer tief!"
+  },
+  {
+   "text": "Noch über 6.118 Kilometer!",
+   "spec": {
+    "type": "earth"
+   },
+   "say": "Noch über sechstausendeinhundertachtzehn Kilometer!"
+  },
+  {
+   "text": "Was brauchen wir als Nächstes? Schreib es in die Kommentare!",
+   "spec": {
+    "type": "comment"
+   }
+  }
+ ]
+}
