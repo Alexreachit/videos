@@ -665,3 +665,6 @@
 - Takt: nichts fällig (Short + Langvideo je 01.12. geplant). Keine Korrekturen, nichts hochgeladen.
 - NÄCHSTE TERMINE: Short fällig 03.12. -> im Lauf 01./02.12. bauen (Ideen: Lufthansa-Raub 1978 -> lieber auf 11.12. legen; für 03.12. Jahrestag Anfang Dez. mit Gold/Wert-Objekt prüfen). Langvideo fällig 04.12. (Start 02./03.12., Wert-Objekt + große Summe, Gemini-Thumbnail).
 - Auswertung nächster Lauf: Fyre-Verlauf, yt_treasure19 (einzelne Zuschauer!), Ford + yt_found20 (01.12.).
+- 30.11. ~11:00 Alex (live): Animation/Design/Hintergründe des Skills "cartoon-audio-short" gefallen ihm besser, Andrew-Stimme bleibt.
+  -> Neue Engine mg/lib/c3 (Port von mromidev/claude-animated-shorts, MIT) gebaut + getestet (mg/c3_test, Testbilder an Alex). NEUER STANDARD für alle kommenden Shorts/Langvideos (ANLEITUNG).
+  -> Nächster Short (fällig 03.12.) = erster im c3-Look.

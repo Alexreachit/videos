@@ -235,16 +235,21 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
 - Erste Beispiele: mg/yt_treasure19/thumb_v2.jpg ($17 BILLION, Wrack + Schatz + Taucher), mg/yt_heists18/thumb_v2.jpg ($500M OF ART, Museum + falscher Polizist).
 - Shorts: kein eigenes Thumbnail nötig, aber das erste Bild (Hook-Frame) muss genauso klar sein: ein Motiv, große Zahl, wenig Text.
 
-## Übernommen aus Skill "cartoon-audio-short" (Alex 30.11.2026: "benutze ihn, wenn es hilft")
-- Skill selbst NICHT als Pipeline nutzen: braucht eine selbst eingesprochene Stimme (wir: Andrew/edge-tts), Kit fehlt in der Session, CPU-Render 3–10 s/Frame (mg-chunks ist schneller), ohne Untertitel.
-- Übernommene Regeln für gl3d-Figurenstil (Shorts + Langvideos):
+## NEUER STANDARD-LOOK ab 30.11.2026: c3-Engine (Alex: Animation, Design und Hintergründe des Skills "cartoon-audio-short" gefallen ihm besser)
+- Gilt für ALLE neuen Shorts UND Langvideos. Stimme bleibt Andrew (edge-tts, produce.py), Untertitel bleiben (1–2 Wörter, weiß mit schwarzer Kontur, Mitte unten).
+- Engine: mg/lib/c3/ (README dort). Ersetzt gl3d/samrig für neue Videos. Look: flache Rundkopf-Figuren als Karten (toon.js, dicke Pflaumen-Kontur, Mimik)
+  in einer gemalten 3D-Welt (paint.js: Kopfstein, Gras, Stein, Holz, Dächer, Fassaden mit Fenstern/Läden, Wolken), schwarze Tusche-Umrisse, Tiefenunschärfe,
+  Zwei-Ton-Licht (day / golden / night), Farbkorrektur. Figuren OHNE Augenbrauen, Ohren, Nase (STYLE in toon.js).
+- Vorlage: mg/c3_test/scene.html (Szene bauen, pro Bild E.render(t,{light,cam,dof,people,fx})). Untertitel/Labels als HTML-Overlay mit mg/lib/core.js darüber.
+- Rendern: ~3 s/Bild -> immer mg-chunks.
+- Regeln aus dem Skill:
   - Reaktionen/Aktionen 0–3 Frames VOR dem zugehörigen Wort (Wortzeiten aus der Timeline).
   - Kamera nie 4+ Frames starr: jede Halte-Einstellung kriecht leicht; Gleitfahrten 18–45 Frames (smootherstep), Reveals easeOut, 3–5° Roll bei Drama, 7-Frame-Shake bei Aufprall.
-  - Kontinuität: lieber durchgehende Fahrten (Rückzoom aus Close-up in die Totale, Push ins Objekt); harter Schnitt nur bei Orts-/Zeitsprung, dann 6-Frame-Weißblitz.
-  - Einstellungsgrößen abwechseln: Hook-Nah -> Totale -> Zweier -> Insert aufs Schlüsselobjekt -> Reaktions-Close-up -> Umgebungsfahrt zur Pointe. Licht als Takt (Tag normal, Gold = Drama, Nachtblau = Erklärung).
-  - Figuren nie eingefroren: Idle-Atmen, Blinzeln, Kopfnicken auf betonten Wörtern; Aktionen mit Ausholen -> Überschwingen -> Ausfedern.
-  - Tiefenschärfe nur bei Nah/Halbnah, Fokus auf die Augen; Totalen scharf.
-  - 9:16-Bildbreite beachten: halbe Breite = d·tan(hfov/2), hfov = 2·atan(tan(vfov/2)·0.5625) -> bei 4 m und fov 40 nur ±0,8 m; Figuren in die Tiefe staffeln.
-  - Pointe/Wendung: Musik stoppt, tiefer Hit, Push-in mit Roll; letzte physische Aktion landet auf dem letzten Wort.
-  - Zusätzliche QA nach dem Render: `ffmpeg -vf freezedetect=n=0.001:d=0.4,blackdetect=d=0.1 -f null -` -> eingefrorene Stellen >=0,4 s oder Schwarzbilder beheben (ersetzt nicht die Sichtprüfung).
-- Musik-Lautstärke NICHT übernommen (Skill: Musik nur 6 dB unter der Stimme; Alex' Vorgabe bleibt leise, ~17–20 dB darunter).
+  - Kontinuität: lieber durchgehende Fahrten (Rückzoom aus Close-up in die Totale, Push ins Objekt); harter Schnitt nur bei Orts-/Zeitsprung, dann 6-Frame-Weißblitz (shot.flash).
+  - Einstellungsgrößen abwechseln: Hook-Nah -> Totale -> Zweier -> Insert aufs Schlüsselobjekt -> Reaktions-Close-up -> Umgebungsfahrt zur Pointe. Licht als Takt (Tag normal, golden = Drama, night = Erklärung/Krimi).
+  - Figuren nie eingefroren: Blinzeln (fo.blink), Kopf-Tilt/Bob auf betonten Wörtern, Wechsel der Mimik (fo.expr); Aktionen mit Ausholen -> Überschwingen -> Ausfedern.
+  - Tiefenschärfe (dof.cInf 8–14) nur bei Nah/Halbnah, Fokus auf die Augen; Totalen scharf (cInf 0).
+  - 9:16-Bildbreite: halbe Breite = d·tan(hfov/2), hfov = 2·atan(tan(vfov/2)·0.5625) -> bei 4 m und fov 40 nur ±0,8 m; Figuren in die Tiefe staffeln.
+  - Pointe/Wendung: Musik-cut, tiefer Hit, Push-in mit Roll; letzte physische Aktion landet auf dem letzten Wort.
+  - Zusätzliche QA nach dem Render: `ffmpeg -vf freezedetect=n=0.001:d=0.4,blackdetect=d=0.1 -f null -` (ersetzt nicht die Sichtprüfung).
+- Musik-Lautstärke wie bisher (leise, ~17–20 dB unter der Stimme), NICHT die 6 dB aus dem Skill.
