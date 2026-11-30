@@ -595,7 +595,7 @@ SPARK = prim("ico_sphere", (0, 0, .56), (.045, .045, .045), m=DSPARK, subdivisio
 ROPE = prim("cylinder", (0, 0, 0), (.012, .012, 1.), m=pbr("rope", "#8a7a5a", .9), vertices=6); DYNP.append(ROPE)
 _spl = bpy.data.lights.new("spark_l", "POINT"); _spl.color = (1., .75, .3); _spl.shadow_soft_size = .05
 _splo = bpy.data.objects.new("spark_l", _spl); link(_splo); _splo.parent = DYN; _splo.location = (0, 0, .6); _splo.visible_camera = False
-FIRE1 = pbr("fire1", "#2a0a00", .6, emis="#ff3a00", es=3.); FIRE2 = pbr("fire2", "#3a1400", .6, emis="#ff8000", es=4.5)
+FIRE1 = pbr("fire1", "#2a0a00", .6, emis="#ff2a00", es=1.); FIRE2 = pbr("fire2", "#3a1400", .6, emis="#ff7000", es=1.6)
 SMOKE = pbr("smoke", "#6a625c", .95)
 _ft = bpy.data.textures.new("firecl", "CLOUDS"); _ft.noise_scale = .32; _ft.noise_depth = 4
 def blob(m, sub=4, st=.55):
@@ -638,7 +638,7 @@ for f in range(SH.NF):
         o.hide_render = not v; o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f); o.keyframe_insert("hide_render", frame=f)
     if f % 1 == 0:
         _fl.energy = (1.2e4 * math.exp(-max(b, 0) * 3.) + 1500.) if vis_x else 0.; _fl.keyframe_insert("energy", frame=f)
-        es = 1. if not vis_x else (1. + 1.2 * math.exp(-b * 1.2)); _e1.default_value = 3. * es; _e2.default_value = 4.5 * es
+        es = 1. if not vis_x else (1. + 1.2 * math.exp(-b * 1.2)); _e1.default_value = 1. * es; _e2.default_value = 1.6 * es
         _e1.keyframe_insert("default_value", frame=f); _e2.keyframe_insert("default_value", frame=f)
 
 # ======================================================= SCHACHT (804 m) mit Lampenringen
