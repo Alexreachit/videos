@@ -610,9 +610,9 @@ def fire_mat(name, stops, nscale):
     em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 1.
     nt.links.new(cr.outputs["Color"], em.inputs["Color"]); nt.links.new(em.outputs[0], out.inputs["Surface"])
     return m, em.inputs["Strength"]
-FIRE1, _e1 = fire_mat("fire1", [(.18, "#1a0200"), (.38, "#8a0c00"), (.55, "#e02a00"), (.72, "#ff6a00"), (.9, "#ffb020")], 2.2)
-FIRE2, _e2 = fire_mat("fire2", [(.15, "#5a0800"), (.35, "#d22000"), (.55, "#ff6000"), (.75, "#ffa010"), (.92, "#ffe080")], 1.8)
-SMOKE = pbr("smoke", "#2e2a27", .95)
+FIRE1, _e1 = fire_mat("fire1", [(.18, "#1a0400"), (.38, "#7a1800"), (.55, "#d85400"), (.72, "#ff9000"), (.9, "#ffd040")], 2.2)
+FIRE2, _e2 = fire_mat("fire2", [(.15, "#4a0c00"), (.35, "#c04000"), (.55, "#f87800"), (.75, "#ffb020"), (.92, "#fff0a0")], 1.8)
+SMOKE = pbr("smoke", "#4a4440", .95)
 _ft = bpy.data.textures.new("firecl", "CLOUDS"); _ft.noise_scale = .32; _ft.noise_depth = 4
 def blob(m, sub=4, st=.55):
     o = prim("ico_sphere", (0, 0, 0), (1, 1, 1), m=m, subdivisions=sub); smooth(o); md = o.modifiers.new("d", "DISPLACE"); md.texture = _ft; md.strength = st; return o
@@ -653,7 +653,7 @@ for f in range(SH.NF):
         o.hide_render = not v; o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f); o.keyframe_insert("hide_render", frame=f)
     if f % 1 == 0:
         _fl.energy = (5e3 * math.exp(-max(b, 0) * 3.) + 900.) if vis_x else 0.; _fl.keyframe_insert("energy", frame=f)
-        es = 1. if not vis_x else (1. + 1.5 * math.exp(-b * 1.5)); _e1.default_value = 1.4 * es; _e2.default_value = 1.9 * es
+        es = 1. if not vis_x else (1. + 1.5 * math.exp(-b * 1.5)); _e1.default_value = .8 * es; _e2.default_value = 1.1 * es
         _e1.keyframe_insert("default_value", frame=f); _e2.keyframe_insert("default_value", frame=f)
 
 # ======================================================= SCHACHT (804 m) mit Lampenringen
