@@ -157,8 +157,8 @@ def cam_at(t):
         return [math.sin(a) * lerp(23, 15, u), -math.cos(a) * lerp(23, 15, u), h], [0, 0, 0]
     if t < ST[4][0]:                     # rival noob vorne am Gassenrand, dann Schwenk zu barsan/Alan/Trey
         Hn = head_of(NEWEST); u = sm(T_UND - .25, T_UND + .55)
-        p = vlerp(vlerp([2.0, -2.55, 1.95], [2.25, -2.75, 1.9], sm(ST[3][0], T_UND)), [-1.9, -6.9, 2.4], u)
-        tg = vlerp([Hn[0], Hn[1], Hn[2] - .15], [4.2, -7.0, 1.25], u)
+        p = vlerp(vlerp([-1.7, -4.5, 2.2], [-1.5, -4.7, 2.15], sm(ST[3][0], T_UND)), [-1.9, -6.9, 2.4], u)
+        tg = vlerp([Hn[0], Hn[1], Hn[2] - .35], [4.2, -7.0, 1.25], u)
         return p, tg
     if t < ST[5][0] - .05:               # langsam um die Menge
         u = sm(ST[4][0], ST[5][0] - .05); a = lerp(-.4, .45, u)

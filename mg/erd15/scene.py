@@ -595,10 +595,10 @@ SPARK = prim("ico_sphere", (0, 0, .56), (.045, .045, .045), m=DSPARK, subdivisio
 ROPE = prim("cylinder", (0, 0, 0), (.012, .012, 1.), m=pbr("rope", "#8a7a5a", .9), vertices=6); DYNP.append(ROPE)
 _spl = bpy.data.lights.new("spark_l", "POINT"); _spl.color = (1., .75, .3); _spl.shadow_soft_size = .05
 _splo = bpy.data.objects.new("spark_l", _spl); link(_splo); _splo.parent = DYN; _splo.location = (0, 0, .6); _splo.visible_camera = False
-FIRE1 = pbr("fire1", "#ff5a08", .5, emis="#ff4a00", es=7.); FIRE2 = pbr("fire2", "#ffc040", .5, emis="#ffb22a", es=11.)
-SMOKE = pbr("smoke", "#3b3532", .95)
-_ft = bpy.data.textures.new("firecl", "CLOUDS"); _ft.noise_scale = .5; _ft.noise_depth = 3
-def blob(m, sub=3, st=.35):
+FIRE1 = pbr("fire1", "#2a0a00", .6, emis="#ff3a00", es=3.); FIRE2 = pbr("fire2", "#3a1400", .6, emis="#ff8000", es=4.5)
+SMOKE = pbr("smoke", "#6a625c", .95)
+_ft = bpy.data.textures.new("firecl", "CLOUDS"); _ft.noise_scale = .32; _ft.noise_depth = 4
+def blob(m, sub=4, st=.55):
     o = prim("ico_sphere", (0, 0, 0), (1, 1, 1), m=m, subdivisions=sub); smooth(o); md = o.modifiers.new("d", "DISPLACE"); md.texture = _ft; md.strength = st; return o
 FB = []
 for k in range(10):
@@ -607,7 +607,7 @@ for k in range(10):
 SM = []
 for k in range(8):
     rx, ry = rnd.uniform(-2., 2.), rnd.uniform(-2., 2.)
-    SM.append((blob(SMOKE, 3, .5), rx, ry, rnd.uniform(1.5, 4.), rnd.uniform(2., 4.5), rnd.uniform(2.2, 3.6), rnd.uniform(.12, .35)))
+    SM.append((blob(SMOKE, 3, .6), rx * .6, ry * .6, rnd.uniform(1.5, 3.5), rnd.uniform(1.5, 3.), rnd.uniform(1.1, 1.9), rnd.uniform(.12, .35)))
 DEB = []
 for k in range(40):
     a_ = rnd.uniform(0, 2 * math.pi); sp = rnd.uniform(3., 9.)
@@ -630,7 +630,7 @@ for f in range(SH.NF):
         o.hide_render = not vis_x; o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f); o.keyframe_insert("hide_render", frame=f)
     for o, rx, ry, z0, vz, smax, dl in SM:
         bb = b - dl; g = 1 - math.exp(-max(bb, 0) * 3.); v = vis_x and bb >= 0; sc = max(.001, smax * g * (1 + .3 * max(bb, 0))) if v else .001
-        o.location = (rx * (1 + g), ry * (1 + g), z0 + vz * max(bb, 0) * .9 + 2.); o.scale = (sc,) * 3
+        o.location = (rx * (1 + .5 * g), ry * (1 + .5 * g), z0 + vz * max(bb, 0) * .9 + 2.); o.scale = (sc,) * 3
         o.hide_render = not v; o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f); o.keyframe_insert("hide_render", frame=f)
     for o, vx, vy, vz, sc, ox, oy in DEB:
         bb = max(b, 0); zz = .5 + vz * bb - 4.9 * bb * bb; v = vis_x and zz > -1.
@@ -638,7 +638,7 @@ for f in range(SH.NF):
         o.hide_render = not v; o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f); o.keyframe_insert("hide_render", frame=f)
     if f % 1 == 0:
         _fl.energy = (1.2e4 * math.exp(-max(b, 0) * 3.) + 1500.) if vis_x else 0.; _fl.keyframe_insert("energy", frame=f)
-        es = 1. if not vis_x else (1. + 1.2 * math.exp(-b * 1.2)); _e1.default_value = 7. * es; _e2.default_value = 11. * es
+        es = 1. if not vis_x else (1. + 1.2 * math.exp(-b * 1.2)); _e1.default_value = 3. * es; _e2.default_value = 4.5 * es
         _e1.keyframe_insert("default_value", frame=f); _e2.keyframe_insert("default_value", frame=f)
 
 # ======================================================= SCHACHT (804 m) mit Lampenringen
