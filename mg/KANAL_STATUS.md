@@ -668,3 +668,11 @@
 - 30.11. ~11:00 Alex (live): Animation/Design/Hintergründe des Skills "cartoon-audio-short" gefallen ihm besser, Andrew-Stimme bleibt.
   -> Neue Engine mg/lib/c3 (Port von mromidev/claude-animated-shorts, MIT) gebaut + getestet (mg/c3_test, Testbilder an Alex). NEUER STANDARD für alle kommenden Shorts/Langvideos (ANLEITUNG).
   -> Nächster Short (fällig 03.12.) = erster im c3-Look.
+
+## Lauf 2026-11-30 ~17:00 MEZ (Routine, Automatik)
+- Chrome erreichbar. Shorts: Fyre v1QJSStIPnE 766 (seit morgens unverändert -> Welle beendet, schwach wie erwartet) | Brink's-Mat 1.231 | Brinks 272 | Cooper 1.178 | Brücke 378 | Louvre 36 | Pizza 30. Ford ffacpDlXO0g 01.12. 19:00 "Geplant" (geprüft).
+- Langform: yt_treasure19 WgWYMxHVjIc 34 (+1) | Heists 3 | Said-No 4 | Con Artists 2 | Never-age 3 | Ponzi 23 | Supermarkt 2 | Mistakes 20 | Bank 1.217. yt_found20 xsshCNLTbnM 01.12. 19:00 "Geplant" (geprüft).
+- Erkenntnis: nichts Neues; Morgen-Fazit gilt (Hook-Bild mit Wert-Objekt + Zahl ab Frame 0, <=30 s; Fyre-Hook zu schwach).
+- Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
+- NÄCHSTE TERMINE: Short fällig 03.12. (erster im c3-Look, Lauf 01./02.12. bauen). Langvideo fällig 04.12. (Start 02./03.12., Wert-Objekt + große Summe, Gemini-Thumbnail).
+- Auswertung nächster Lauf: Ford + yt_found20 (01.12. 19:00), yt_treasure19-Verlauf.
