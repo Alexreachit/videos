@@ -768,6 +768,14 @@ def synth(events, dur, music=True):
             nz = rng.normal(0, 1, int(rl*SR)); nz = nz - lp(nz, 30); add(nz * (tq/rl)**3 * .35, t)
         elif k == "impact":
             add(tone(55, 1.2, 1.0, .002, .5), t); add(lp(rng.normal(0, 1, int(.5*SR)), 8) * env(.5, .001, .2) * .8, t)
+        elif k == "kaboom":   # grosse Explosion: tiefes Grollen + Subbass-Abfall + Knistern
+            d = e.get("d", 3.4); m = int(d * SR); tq = np.arange(m) / SR; nz = rng.normal(0, 1, m)
+            rb = lp(lp(nz, 90), 90); rb = rb / (np.abs(rb).max() + 1e-9)
+            ev = np.minimum(tq / .006, 1) * np.exp(-tq * 1.15)
+            fq = 46 * np.exp(-tq * .6) + 24; sub_ = np.sin(2 * np.pi * np.cumsum(fq) / SR) * np.exp(-tq * 1.5)
+            cr = (nz - lp(nz, 5)) * np.exp(-tq * 7) * .45
+            sig = (rb * .95 + sub_ * .85) * ev + cr
+            add(sig * e.get("g", 1.0), t, -.12); add(np.roll(sig, int(.009 * SR)) * .5 * e.get("g", 1.0), t, .35)
         elif k == "shimmer":
             add(tone(3136, .6, .2, .002, .4, (1, 2)), t)
         elif k == "pop":
