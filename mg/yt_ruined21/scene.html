@@ -93,7 +93,7 @@ function burst(x, y, t, t0, txt, c = '#ffd166', size = 90, t1 = 1e9) { if (t < t
 const SHOT = {};
 let CAMS = [];
 function camOf(i) { const s = SHOT[SPEC(i).shot]; if (!s) return [{t0: Lt(i).start, a: {pos: [0, 2, 8], look: [0, 1, 0]}, b: {pos: [0, 2, 8], look: [0, 1, 0]}}];
-  let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; return c }
+  let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; if (i == 0) c[0].t0 = 0; return c }
 function camAt(t) {
   const i = lineAt(t), c = CAMS[i]; let k = 0; c.forEach((x, j) => { if (t >= x.t0 - .001) k = j });
   const s = c[k], t1 = k + 1 < c.length ? c[k + 1].t0 : nextStart(i), u = (s.ease || ss)(cl(t, s.t0, t1));
@@ -134,6 +134,11 @@ function chapterUI(t) {
   return h;
 }
 const UI0 = i => Lt(i).start + (CHAP.some(c => c.i == i) ? 2.7 : .15);   // Labels erst nach der Kapitelkarte
+// Ueberwachungskamera-Rahmen (REC)
+function cctv(t, t0, t1, label = 'CAM 02') { if (t < t0 || t > t1) return ''; const on = Math.floor(t * 2) % 2 == 0;
+  return `<div style="position:absolute;inset:0;z-index:1900;pointer-events:none;box-shadow:inset 0 0 0 14px #ffffff55;background:repeating-linear-gradient(0deg,#ffffff08 0 2px,#0000 2px 6px)">
+   <div style="position:absolute;left:60px;top:150px;font:900 44px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${on ? '<span style="color:#ff3a3a">●</span>' : '&nbsp;&nbsp;'} REC</div>
+   <div style="position:absolute;right:60px;bottom:200px;font:900 36px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${label}</div></div>` }
 // ===================== Set OFF: Buero in Las Vegas (Hook + #1) =====================
 const OFF = grp('OFF', 0);
 let PAINT, HOLE, PATCH;
@@ -318,10 +323,12 @@ SHOT.j_smash = {set: 'JAR', light: 'day', dof: 0,
   ui: (t, i) => burst(1000, 560, t, JHIT(i), 'SMASH!', '#ff5d5d', 110, nextStart(i)),
   sfx: i => [{k: 'swish', t: JFALL(i), d: .4}, {k: 'impact', t: JHIT(i)}, {k: 'thud', t: JHIT(i) + .05}]};
 SHOT.j_invite = {set: 'JAR', light: 'day', dof: 8,
-  cam: i => mv(cm([JX + 1.6, 1.3, 2.0], [JX + 1.0, 1.0, -1.6], 40), cm([JX + 1.2, 1.2, 1.2], [JX + 1.0, .95, -1.6], 38)),
+  cam: i => [{t0: Lt(i).start, a: cm([JX + 1.6, 1.3, 2.0], [JX + 1.0, 1.0, -1.6], 40), b: cm([JX + 1.4, 1.25, 1.6], [JX + 1.0, 1.0, -1.6], 39)},
+    {t0: wt(i, /cameras/i) - .2, a: cm([JX + 4.5, 4.2, 2.5], [JX + .8, .3, -2.2], 52), b: cm([JX + 4.3, 4.1, 2.3], [JX + .8, .3, -2.2], 52), cut: true},
+    {t0: wt(i, /invited/i) - .15, a: cm([JX + 1.4, 1.25, 1.6], [JX + 1.0, 1.0, -1.6], 39), b: cm([JX + 1.2, 1.2, 1.2], [JX + 1.0, .95, -1.6], 38), cut: true}],
   upd: (t, i) => jarState(t, 'broken', -1),
-  people: (t, i) => { const ok = t > wt(i, /instead/i); return [KID(JX + .9, -1.6, {expr: ok ? 'smile' : 'pained', blink: blink(t, 6), look: .6}), P('curator', JX + 1.9, -2.0, {expr: ok ? 'smile' : 'stern', blink: blink(t, 5), look: -.5, wave: ok ? .5 + .5 * Math.sin(t * 6) : undefined}, {seed: 34, mirror: true})] },
-  ui: (t, i) => bigText(960, 220, t, wt(i, /furious/i) - .1, wt(i, /instead/i) - .1, 'FURIOUS? 😠', 110, '#ff5d5d') + bigText(960, 220, t, wt(i, /invited/i) - .1, nextStart(i), 'INVITED BACK! 🎉', 110, '#35e08a'),
+  people: (t, i) => { const ok = t > wt(i, /invited/i); return [KID(JX + .9, -1.6, {expr: ok ? 'smile' : 'pained', blink: blink(t, 6), look: .6}), P('curator', JX + 1.9, -2.0, {expr: ok ? 'smile' : 'stern', blink: blink(t, 5), look: -.5, wave: ok ? .5 + .5 * Math.sin(t * 6) : undefined}, {seed: 34, mirror: true})] },
+  ui: (t, i) => bigText(960, 220, t, wt(i, /furious/i) - .1, wt(i, /cameras/i) - .4, 'FURIOUS? 😠', 110, '#ff5d5d') + cctv(t, wt(i, /cameras/i) - .2, wt(i, /invited/i) - .15, 'HECHT MUSEUM · CAM 1') + stampAt(960, 300, t, wt(i, /vandalism/i) - .1, 'NOT VANDALISM', '#35a862', 84, -5, wt(i, /invited/i) - .15) + bigText(960, 220, t, wt(i, /invited/i) - .1, nextStart(i), 'INVITED BACK! 🎉', 110, '#35e08a'),
   sfx: i => [{k: 'pop', t: wt(i, /furious/i)}, {k: 'ding', t: wt(i, /invited/i)}]};
 SHOT.j_back = {set: 'JAR', light: 'day', dof: 8, focus: () => [JX, 1.1, -3],
   cam: i => mv(cm([JX + .6, 1.25, -1.4], [JX, 1.1, -3], 34), cm([JX + 2.2, 1.6, 1.8], [JX + .3, 1.0, -3], 42)),
@@ -396,8 +403,8 @@ SHOT.v_title = {set: 'FZ', light: 'day', dof: 0,
 SHOT.v_vases = {set: 'FZ', light: 'day', dof: 9, focus: () => [SILL[0], 1.3, -1.0],
   cam: i => mv(cm([FX + .6, 1.5, 1.6], [SILL[0], 1.2, -1.0], 38), cm([FX + 1.3, 1.4, .6], [SILL[0], 1.25, -1.0], 34)),
   upd: (t, i) => vaseState(t, 'ok', i),
-  ui: (t, i) => pillAt(960, 200, t, UI0(i), wt(i, /three/i) - .15, '🏛️ FITZWILLIAM MUSEUM', '#5a4a7a') + pillAt(960, 200, t, wt(i, /three/i) - .1, wt(i, /more/i) - .1, '3 CHINESE VASES · QING DYNASTY', '#2a4aa0', '#fff', 50) +
-    bigText(960, 210, t, wt(i, /three/i, true) + .9, nextStart(i), '300+ YEARS OLD', 104, '#ffd166'),
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), wt(i, /three/i) - .15, '🏛️ FITZWILLIAM MUSEUM', '#5a4a7a') + pillAt(960, 200, t, wt(i, /three/i) - .1, wt(i, /hundred/i) - .35, '3 CHINESE VASES · QING DYNASTY', '#2a4aa0', '#fff', 50) +
+    bigText(960, 210, t, wt(i, /hundred/i) - .3, nextStart(i), '300+ YEARS OLD', 104, '#ffd166'),
   sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /three/i)}, {k: 'ding', t: wt(i, /more/i)}]};
 SHOT.v_fall = {set: 'FZ', light: 'day', dof: 0,
   cam: i => mv(cm([FX - .6, 3.2, -.2], [FX + 1.6, 2.2, -6], 44), cm([FX - .2, 3.0, -1.0], [FX + 1.7, 1.9, -5.6], 42)),
@@ -532,7 +539,7 @@ SHOT.p_ok = {set: 'GAL', light: 'day', dof: 0,
   cam: i => mv(cm([GX + 3.2, 1.9, 1.0], [GX + .6, 1.4, -4.8], 42), cm([GX + 2.4, 1.8, .2], [GX + .6, 1.4, -4.8], 40)),
   upd: (t, i) => holeF(t),
   people: (t, i) => { const ok = t > wt(i, /blamed/i); return [BOY(GX + .2, -4.4, {expr: ok ? 'relief' : 'nervous', blink: blink(t, 7), look: .5}), P('official', GX + 1.4, -4.0, {expr: 'smile', blink: blink(t, 3), look: -.5, wave: ok ? .5 + .5 * Math.sin(t * 6) : undefined}, {seed: 54, mirror: true})] },
-  ui: (t, i) => stampAt(960, 220, t, wt(i, /insured/i) - .05, 'INSURED ✓', '#35a862', 96, -5, wt(i, /family/i) - .2) + bigText(960, 220, t, wt(i, /cent/i) - .1, nextStart(i), '$0 FOR THE FAMILY', 104, '#35e08a'),
+  ui: (t, i) => stampAt(960, 220, t, wt(i, /insured/i) - .05, 'INSURED ✓', '#35a862', 96, -5, wt(i, /cent/i) - .2) + bigText(960, 220, t, wt(i, /cent/i) - .1, nextStart(i), '$0 FOR THE FAMILY', 104, '#35e08a'),
   sfx: i => [{k: 'impact', t: wt(i, /insured/i)}, {k: 'ding', t: wt(i, /cent/i)}]};
 // ===================== Set LAB: Reinraum Sunnyvale (#3) + Startrampe =====================
 const SX = 1200, LAB = grp('LAB', SX);
@@ -751,7 +758,7 @@ SHOT.b_realize = {set: 'HOME', light: 'day', dof: 9,
   sfx: i => [{k: 'pop', t: wt(i, /price/i)}, {k: 'whoosh', t: wt(i, /explodes/i), d: .6}, {k: 'impact', t: wt(i, /realizes/i)}]};
 SHOT.b_council = {set: 'DUMP', light: 'day', dof: 0,
   cam: i => mv(cm([DX - 1.0, 1.8, 4.2], [DX + 1.0, 1.4, -2], 42), cm([DX - .2, 1.7, 3.2], [DX + 1.0, 1.4, -2], 40)),
-  people: (t, i) => [J(DX - .4, -.6, {expr: 'pained', blink: blink(t, 1), look: .6, wave: .5 + .5 * Math.sin(t * 5)}), P('official', DX + 2.0, -1.2, {expr: 'stern', blink: blink(t, 4), look: -.6}, {seed: 72, mirror: true})],
+  people: (t, i) => [J(DX - .4, -.6, {expr: 'pained', blink: blink(t, 1), look: .6, wave: .5 + .5 * Math.sin(t * 5)}), P('official', DX + .9, -1.0, {expr: 'stern', blink: blink(t, 4), look: -.6}, {seed: 72, mirror: true})],
   ui: (t, i) => { const a = wt(i, /no/i, true) - .1; let h = pillAt(960, 190, t, wt(i, /council/i) - .1, nextStart(i), '🏛️ CITY COUNCIL', '#5a6478', '#fff', 50);
     if (t > a) for (let k = 0; k < 3; k++) h += stampAt(600 + k * 360, 360 + (k % 2) * 40, t, a + k * .22, 'NO', '#c0303a', 96, -8 + k * 6); return h },
   sfx: i => [{k: 'pop', t: wt(i, /council/i)}, ...[0, 1, 2].map(k => ({k: 'impact', t: wt(i, /no/i, true) - .1 + k * .22}))]};
@@ -839,6 +846,52 @@ SHOT.outro = {set: 'OFF', light: 'day', dof: 0,
     if (t > b) h += `<div style="position:absolute;left:960px;top:640px;transform:translate(-50%,-50%) scale(${pop(t, b)});background:#e0303a;border:7px solid ${OL};border-radius:24px;padding:12px 40px;font:900 60px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)};z-index:2300">🔔 SUBSCRIBE</div>`;
     return h },
   sfx: i => [{k: 'pop', t: Lt(i).start + .2}, {k: 'pop', t: wt(i, /subscribe/i)}]};
+// ===================== Zusatz-Einstellungen v2 =====================
+SHOT.j_rare = {set: 'JAR', light: 'day', dof: 8, focus: () => [JX, 1.0, -3],
+  cam: i => mv(cm([JX - .9, 1.2, -1.3], [JX, 1.0, -3], 36), cm([JX + .9, 1.25, -1.3], [JX, 1.0, -3], 36)),
+  upd: (t, i) => jarState(t, 'stand', i),
+  ui: (t, i) => pillAt(960, 200, t, wt(i, /wine/i) - .15, wt(i, /only/i) - .15, '🍷 WINE OR OIL', '#8a2a3a', '#fff', 54) + bigText(960, 210, t, wt(i, /only/i) - .1, nextStart(i), 'ONE OF THE ONLY<br>COMPLETE ONES', 88, '#ffd166') +
+    sparkles([JX, 1.0, -3], t, 10, 170, ez(cl(t, wt(i, /piece/i) - .3, wt(i, /piece/i))), 4),
+  sfx: i => [{k: 'pop', t: wt(i, /wine/i)}, {k: 'ding', t: wt(i, /only/i)}, {k: 'shimmer', t: wt(i, /piece/i) - .2}]};
+SHOT.v_decades = {set: 'FZ', light: 'day', dof: 0,
+  cam: i => mv(cm([FX - 1.5, 1.9, 3.4], [SILL[0], 1.2, -1.0], 44), cm([FX - .6, 1.7, 2.6], [SILL[0], 1.2, -1.0], 42)),
+  upd: (t, i) => vaseState(t, 'ok', i),
+  people: (t, i) => [P('guestA', FX + 1.0 + .6 * cl((t - Lt(i).start) / 4, 0, 1), -1.8, {expr: 'smile', mode: 'stroll', phase: t * .9, blink: blink(t, 2), look: .6}, {seed: 45})],
+  ui: (t, i) => { const a = wt(i, /1948/i) - .1; return pillAt(960, 200, t, wt(i, /decades/i) - .1, a, '⏳ FOR DECADES', '#5a4a7a', '#fff', 54) + bigText(960, 210, t, a, nextStart(i), 'SINCE 1948', 120, '#ffd166') },
+  sfx: i => [{k: 'pop', t: wt(i, /decades/i)}, {k: 'ding', t: wt(i, /1948/i)}]};
+SHOT.s_series = {set: 'LAB', light: 'day', dof: 0,
+  cam: i => mv(cm([SX + 1.8, 2.4, 2.4], [SX, 3.0, -2.5], 46), cm([SX + 3.2, 2.8, 3.6], [SX, 2.6, -2.5], 46)),
+  upd: (t, i) => satState(t, 'up', i), people: (t, i) => TECHS(t, 'smile'),
+  ui: (t, i) => stampAt(960, 220, t, wt(i, /last/i) - .05, 'THE LAST ONE', '#3f6fb5', 96, -5) + pillAt(960, 360, t, wt(i, /polar/i) - .1, nextStart(i), '🌍 POLAR WEATHER SATELLITES', '#241726', '#fff', 48),
+  sfx: i => [{k: 'impact', t: wt(i, /last/i)}, {k: 'pop', t: wt(i, /polar/i)}]};
+SHOT.s_report = {set: 'LAB', light: 'day', dof: 9,
+  cam: i => mv(cm([SX - 1.0, 1.7, 1.2], [SX - 2.6, 1.5, -1.8], 40), cm([SX - 1.4, 1.65, .4], [SX - 2.6, 1.5, -1.8], 36)),
+  upd: (t, i) => satState(t, 'up', i),
+  people: (t, i) => [P('tech', SX - 2.4, -1.6, {expr: 'nervous', blink: blink(t, 1), look: .5}, {seed: 61}), P('tech2', SX - 3.2, -2.6, {expr: 'pained', blink: blink(t, 2), look: .5}, {seed: 62})],
+  ui: (t, i) => pillAt(960, 190, t, Lt(i).start + .15, nextStart(i), '📋 NASA INVESTIGATION', '#241726', '#fff', 50) + stampAt(960, 340, t, wt(i, /complacency/i) - .05, 'COMPLACENCY', '#c0303a', 100, -6) +
+    bigText(960, 480, t, wt(i, /routine/i) - .1, nextStart(i), '“JUST ROUTINE…”', 80, '#fff'),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .15}, {k: 'impact', t: wt(i, /complacency/i)}, {k: 'pop', t: wt(i, /routine/i)}]};
+SHOT.b_offer = {set: 'DUMP', light: 'day', dof: 0,
+  cam: i => mv(cm([DX + .6, 1.7, 3.0], [DX + .2, 1.5, -2], 40), cm([DX + 1.2, 1.8, 3.8], [DX + .2, 1.5, -2], 42)),
+  people: (t, i) => { const n = wt(i, /still/i); return [J(DX - .6, -.6, {expr: t > n ? 'pained' : 'grin', blink: blink(t, 1), look: .6, wave: t < n ? .5 + .5 * Math.sin(t * 6) : undefined}), P('official', DX + .9, -1.0, {expr: 'stern', blink: blink(t, 4), look: -.6}, {seed: 72, mirror: true})] },
+  ui: (t, i) => { const a = wt(i, /quarter/i) - .1, n = wt(i, /still/i) - .05;
+    return (t > a ? `<div style="position:absolute;left:960px;top:200px;transform:translate(-50%,-50%) scale(${pop(t, a) * fade(t, n - .2, n)});display:flex;gap:20px;align-items:center;z-index:2300">${btcIcon(1.1)}<div style="font:900 104px/1 IB,Arial;color:#ffd166;text-shadow:${shadowTxt(OL, 7)}">25% FOR YOU?</div></div>` : '') + stampAt(960, 230, t, n, 'STILL NO.', '#c0303a', 120, -7) },
+  sfx: i => [{k: 'cash', t: wt(i, /quarter/i)}, {k: 'impact', t: wt(i, /still/i)}]};
+SHOT.r_portrait = {set: 'OFF', light: 'day', dof: 0,
+  cam: i => mv(cm([-.6, 2.0, -3.2], [0, 2.05, -6], 40), cm([-.3, 2.1, -3.9], [0, 2.1, -6], 38)),
+  upd: (t, i) => { HOLE.visible = false },
+  ui: (t, i) => pillAt(960, 160, t, wt(i, /portrait/i) - .1, nextStart(i), '🖼️ PORTRAIT OF MARIE-THÉRÈSE WALTER', '#7a4ab0', '#fff', 50),
+  sfx: i => [{k: 'pop', t: wt(i, /portrait/i)}]};
+SHOT.r_guests = {set: 'OFF', light: 'day', dof: 0,
+  cam: i => mv(cm([0, 1.9, 3.4], [.3, 1.4, -3], 42), cm([.4, 1.85, 2.5], [.3, 1.4, -3], 40)),
+  upd: (t, i) => { HOLE.visible = false },
+  people: (t, i) => guests(t, 'grin'),
+  ui: (t, i) => pillAt(960, 170, t, wt(i, /screenwriter/i) - .1, nextStart(i), '✍️ NORA EPHRON · SCREENWRITER', '#c25a7a', '#fff', 46) + pillAt(960, 270, t, wt(i, /journalist/i) - .3, nextStart(i), '📺 BARBARA WALTERS · TV JOURNALIST', '#3f6fb5', '#fff', 46),
+  sfx: i => [{k: 'pop', t: wt(i, /screenwriter/i)}, {k: 'pop', t: wt(i, /journalist/i)}]};
+// p_face: erst Ueberwachungsbild, dann Gesicht
+SHOT.p_face.cam = i => [{t0: Lt(i).start, a: cm([GX + 3.6, 4.0, -1.6], [GX + .5, .9, -5.0], 52), b: cm([GX + 3.4, 3.9, -1.8], [GX + .5, .9, -5.0], 52)},
+  {t0: wt(i, /face/i) - .25, a: cm([GX + 1.6, 1.45, -2.6], [GX + .6, 1.35, -4.9], 40, .04), b: cm([GX + 1.2, 1.4, -3.4], [GX + .6, 1.35, -4.9], 32, .07), cut: true}];
+SHOT.p_face.ui = (t, i) => cctv(t, Lt(i).start, wt(i, /face/i) - .25, 'EXHIBITION · CAM 3') + burst(1350, 300, t, wt(i, /all/i), '😬', '#fff', 90, nextStart(i));
 // ===================== Vertrag / Draw =====================
 window.setTimeline = tl => {
   MG.TL = tl; CAMS = []; for (let i = 0; i < NL(); i++) CAMS.push(camOf(i));

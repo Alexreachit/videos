@@ -74,5 +74,5 @@ SHOT.p_ok = {set: 'GAL', light: 'day', dof: 0,
   cam: i => mv(cm([GX + 3.2, 1.9, 1.0], [GX + .6, 1.4, -4.8], 42), cm([GX + 2.4, 1.8, .2], [GX + .6, 1.4, -4.8], 40)),
   upd: (t, i) => holeF(t),
   people: (t, i) => { const ok = t > wt(i, /blamed/i); return [BOY(GX + .2, -4.4, {expr: ok ? 'relief' : 'nervous', blink: blink(t, 7), look: .5}), P('official', GX + 1.4, -4.0, {expr: 'smile', blink: blink(t, 3), look: -.5, wave: ok ? .5 + .5 * Math.sin(t * 6) : undefined}, {seed: 54, mirror: true})] },
-  ui: (t, i) => stampAt(960, 220, t, wt(i, /insured/i) - .05, 'INSURED ✓', '#35a862', 96, -5, wt(i, /family/i) - .2) + bigText(960, 220, t, wt(i, /cent/i) - .1, nextStart(i), '$0 FOR THE FAMILY', 104, '#35e08a'),
+  ui: (t, i) => stampAt(960, 220, t, wt(i, /insured/i) - .05, 'INSURED ✓', '#35a862', 96, -5, wt(i, /cent/i) - .2) + bigText(960, 220, t, wt(i, /cent/i) - .1, nextStart(i), '$0 FOR THE FAMILY', 104, '#35e08a'),
   sfx: i => [{k: 'impact', t: wt(i, /insured/i)}, {k: 'ding', t: wt(i, /cent/i)}]};

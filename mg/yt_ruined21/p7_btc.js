@@ -101,7 +101,7 @@ SHOT.b_realize = {set: 'HOME', light: 'day', dof: 9,
   sfx: i => [{k: 'pop', t: wt(i, /price/i)}, {k: 'whoosh', t: wt(i, /explodes/i), d: .6}, {k: 'impact', t: wt(i, /realizes/i)}]};
 SHOT.b_council = {set: 'DUMP', light: 'day', dof: 0,
   cam: i => mv(cm([DX - 1.0, 1.8, 4.2], [DX + 1.0, 1.4, -2], 42), cm([DX - .2, 1.7, 3.2], [DX + 1.0, 1.4, -2], 40)),
-  people: (t, i) => [J(DX - .4, -.6, {expr: 'pained', blink: blink(t, 1), look: .6, wave: .5 + .5 * Math.sin(t * 5)}), P('official', DX + 2.0, -1.2, {expr: 'stern', blink: blink(t, 4), look: -.6}, {seed: 72, mirror: true})],
+  people: (t, i) => [J(DX - .4, -.6, {expr: 'pained', blink: blink(t, 1), look: .6, wave: .5 + .5 * Math.sin(t * 5)}), P('official', DX + .9, -1.0, {expr: 'stern', blink: blink(t, 4), look: -.6}, {seed: 72, mirror: true})],
   ui: (t, i) => { const a = wt(i, /no/i, true) - .1; let h = pillAt(960, 190, t, wt(i, /council/i) - .1, nextStart(i), '🏛️ CITY COUNCIL', '#5a6478', '#fff', 50);
     if (t > a) for (let k = 0; k < 3; k++) h += stampAt(600 + k * 360, 360 + (k % 2) * 40, t, a + k * .22, 'NO', '#c0303a', 96, -8 + k * 6); return h },
   sfx: i => [{k: 'pop', t: wt(i, /council/i)}, ...[0, 1, 2].map(k => ({k: 'impact', t: wt(i, /no/i, true) - .1 + k * .22}))]};

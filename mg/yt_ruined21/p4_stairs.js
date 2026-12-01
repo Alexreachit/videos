@@ -64,8 +64,8 @@ SHOT.v_title = {set: 'FZ', light: 'day', dof: 0,
 SHOT.v_vases = {set: 'FZ', light: 'day', dof: 9, focus: () => [SILL[0], 1.3, -1.0],
   cam: i => mv(cm([FX + .6, 1.5, 1.6], [SILL[0], 1.2, -1.0], 38), cm([FX + 1.3, 1.4, .6], [SILL[0], 1.25, -1.0], 34)),
   upd: (t, i) => vaseState(t, 'ok', i),
-  ui: (t, i) => pillAt(960, 200, t, UI0(i), wt(i, /three/i) - .15, '🏛️ FITZWILLIAM MUSEUM', '#5a4a7a') + pillAt(960, 200, t, wt(i, /three/i) - .1, wt(i, /more/i) - .1, '3 CHINESE VASES · QING DYNASTY', '#2a4aa0', '#fff', 50) +
-    bigText(960, 210, t, wt(i, /three/i, true) + .9, nextStart(i), '300+ YEARS OLD', 104, '#ffd166'),
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), wt(i, /three/i) - .15, '🏛️ FITZWILLIAM MUSEUM', '#5a4a7a') + pillAt(960, 200, t, wt(i, /three/i) - .1, wt(i, /hundred/i) - .35, '3 CHINESE VASES · QING DYNASTY', '#2a4aa0', '#fff', 50) +
+    bigText(960, 210, t, wt(i, /hundred/i) - .3, nextStart(i), '300+ YEARS OLD', 104, '#ffd166'),
   sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /three/i)}, {k: 'ding', t: wt(i, /more/i)}]};
 SHOT.v_fall = {set: 'FZ', light: 'day', dof: 0,
   cam: i => mv(cm([FX - .6, 3.2, -.2], [FX + 1.6, 2.2, -6], 44), cm([FX - .2, 3.0, -1.0], [FX + 1.7, 1.9, -5.6], 42)),

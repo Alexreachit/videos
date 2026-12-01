@@ -82,7 +82,7 @@ function burst(x, y, t, t0, txt, c = '#ffd166', size = 90, t1 = 1e9) { if (t < t
 const SHOT = {};
 let CAMS = [];
 function camOf(i) { const s = SHOT[SPEC(i).shot]; if (!s) return [{t0: Lt(i).start, a: {pos: [0, 2, 8], look: [0, 1, 0]}, b: {pos: [0, 2, 8], look: [0, 1, 0]}}];
-  let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; return c }
+  let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; if (i == 0) c[0].t0 = 0; return c }
 function camAt(t) {
   const i = lineAt(t), c = CAMS[i]; let k = 0; c.forEach((x, j) => { if (t >= x.t0 - .001) k = j });
   const s = c[k], t1 = k + 1 < c.length ? c[k + 1].t0 : nextStart(i), u = (s.ease || ss)(cl(t, s.t0, t1));
@@ -123,3 +123,8 @@ function chapterUI(t) {
   return h;
 }
 const UI0 = i => Lt(i).start + (CHAP.some(c => c.i == i) ? 2.7 : .15);   // Labels erst nach der Kapitelkarte
+// Ueberwachungskamera-Rahmen (REC)
+function cctv(t, t0, t1, label = 'CAM 02') { if (t < t0 || t > t1) return ''; const on = Math.floor(t * 2) % 2 == 0;
+  return `<div style="position:absolute;inset:0;z-index:1900;pointer-events:none;box-shadow:inset 0 0 0 14px #ffffff55;background:repeating-linear-gradient(0deg,#ffffff08 0 2px,#0000 2px 6px)">
+   <div style="position:absolute;left:60px;top:150px;font:900 44px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${on ? '<span style="color:#ff3a3a">●</span>' : '&nbsp;&nbsp;'} REC</div>
+   <div style="position:absolute;right:60px;bottom:200px;font:900 36px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${label}</div></div>` }

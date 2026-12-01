@@ -1,6 +1,6 @@
 {
  "title": "YouTube 21: 6 Priceless Things Ruined in Seconds",
- "_sources": "Sources (checked 2026-12-01):\n- Picasso \"Le Reve\" / Steve Wynn: AP via Insurance Journal 13 Nov 2006 (Wynn's Las Vegas office, guests incl. Nora Ephron, agreed to sell to Steven Cohen for $139M\n  36 hours before, elbow, \"the world's clumsiest and goofiest thing to do\", repair $85,000, painted 1932, Wynn paid $48.4M in 1997); NPR 18 Oct 2006 (hole, $139M);\n  NPR 26 Mar 2013 (Cohen bought it for $155M).\n- NOAA-N Prime: NASA Mishap Board report via Spaceflight Now (Sat 6 Sep 2003, Lockheed Martin Sunnyvale, TOC adapter plate not secured with the required 24 bolts,\n  fell during rotation at 13 deg tilt); Space.com (fell nearly a meter onto concrete, 24 missing bolts, repair $135M per NASA, Lockheed gave up its profit,\n  satellite valued $233M); NOAA news 6 Feb 2009 (launched as NOAA-19).\n- James Howells: Wikipedia \"Bitcoin buried in Newport landfill\" (mined from Feb 2009, 8,000 BTC private key on a hard drive, disposed June-Aug 2013,\n  Docksway landfill Newport, council refused access, High Court 9 Jan 2025 claim had \"no realistic prospect\", appeal dismissed March 2025, ~$750M in early 2025);\n  Tom's Hardware 11 Jan 2025.\n- Fitzwilliam Museum vases: Fitzwilliam Museum \"Kangxi vases conservation\" (Wed 25 Jan 2006, visitor fell down the staircase onto the windowsill, three Kangxi-period\n  (1662-1722) Qing vases, 24 trays of fragments + thousands of smaller ones, ~7 months of restoration, back on display 9 Nov 2007 in a specially designed case);\n  History News Network 2007.\n- Taipei painting: NPR 25 Aug 2015 (12-year-old boy tripped and punched a fist-sized hole in Paolo Porpora's \"Flowers\", ~350 years old, valued $1.5M, 55 paintings,\n  painting insured, family will not be asked to pay, boy \"should not be blamed\").\n- Hecht Museum jar: Times of Israel (Fri 23 Aug 2024, Bronze Age jar 2200-1500 BCE, ~3,500 years old, shown without glass on purpose, 4-year-old boy pulled it,\n  museum invited the family back, back on display 11 Sep 2024, still no barrier); NPR 3 Sep 2024.",
+ "_sources": "Sources (checked 2026-12-01):\n- Picasso \"Le Reve\" / Steve Wynn: AP via Insurance Journal 13 Nov 2006 (Wynn's Las Vegas office, guests incl. Nora Ephron, agreed to sell to Steven Cohen for $139M\n  36 hours before, elbow, \"the world's clumsiest and goofiest thing to do\", repair $85,000, painted 1932, Wynn paid $48.4M in 1997); NPR 18 Oct 2006 (hole, $139M);\n  NPR 26 Mar 2013 (Cohen bought it for $155M).\n- NOAA-N Prime: NASA Mishap Board report via Spaceflight Now (Sat 6 Sep 2003, Lockheed Martin Sunnyvale, TOC adapter plate not secured with the required 24 bolts,\n  fell during rotation at 13 deg tilt); Space.com (fell nearly a meter onto concrete, 24 missing bolts, repair $135M per NASA, Lockheed gave up its profit,\n  satellite valued $233M, \"the last satellite in NOAA's Polar-orbiting Operational Environmental Satellite program\",\n  report blamed \"complacent attitudes toward routine spacecraft handling\"); NOAA news 6 Feb 2009 (launched as NOAA-19).\n- James Howells: Wikipedia \"Bitcoin buried in Newport landfill\" (mined from Feb 2009, 8,000 BTC private key on a hard drive, disposed June-Aug 2013,\n  Docksway landfill Newport, council refused access, High Court 9 Jan 2025 claim had \"no realistic prospect\", appeal dismissed March 2025, ~$750M in early 2025);\n  Tom's Hardware 11 Jan 2025.\n- Fitzwilliam Museum vases: Fitzwilliam Museum \"Kangxi vases conservation\" (Wed 25 Jan 2006, visitor fell down the staircase onto the windowsill, three Kangxi-period\n  (1662-1722) Qing vases, 24 trays of fragments + thousands of smaller ones, ~7 months of restoration, back on display 9 Nov 2007 in a specially designed case);\n  History News Network 2007.\n- Taipei painting: NPR 25 Aug 2015 (12-year-old boy tripped and punched a fist-sized hole in Paolo Porpora's \"Flowers\", ~350 years old, valued $1.5M, 55 paintings,\n  painting insured, family will not be asked to pay, boy \"should not be blamed\").\n- Hecht Museum jar: Times of Israel (Fri 23 Aug 2024, Bronze Age jar 2200-1500 BCE, ~3,500 years old, shown without glass on purpose, 4-year-old boy pulled it,\n  father: staff checked the cameras, saw it was not vandalism, invited the family back; back on display 11 Sep 2024, still no barrier; likely held wine or oil,\n  one of the only containers of its size and period still complete); NPR 3 Sep 2024. Fitzwilliam vases given 1948, installed on the windowsill soon after.\n  Howells offered the council 25% (Jan 2021). Le Reve = portrait of Marie-Therese Walter (NPR 2013); guests screenwriter Nora Ephron, broadcaster Barbara Walters (AP).",
  "size": [
   1920,
   1080
@@ -60,6 +60,13 @@
    }
   },
   {
+   "text": "It was probably used for wine or oil. And it was one of the only jars of its size from that time still in one piece.",
+   "spec": {
+    "shot": "j_rare",
+    "ui": "rare"
+   }
+  },
+  {
    "text": "And there's no glass around it. The museum wants visitors to see history up close.",
    "spec": {
     "shot": "j_noglass",
@@ -81,7 +88,7 @@
    }
   },
   {
-   "text": "The museum could have been furious. Instead, it invited the family to come back.",
+   "text": "The museum could have been furious. But according to the boy's father, staff checked the cameras, saw it wasn't vandalism, and invited the family to come back.",
    "spec": {
     "shot": "j_invite",
     "ui": "invite"
@@ -109,6 +116,13 @@
    "spec": {
     "shot": "v_vases",
     "ui": "y300"
+   }
+  },
+  {
+   "text": "They had stood there for decades, ever since the museum received them in 1948.",
+   "spec": {
+    "shot": "v_decades",
+    "ui": "y1948"
    }
   },
   {
@@ -192,7 +206,7 @@
    }
   },
   {
-   "text": "His face in that moment says it all.",
+   "text": "The whole moment was caught on video. And his face says it all.",
    "spec": {
     "shot": "p_face",
     "ui": "face"
@@ -223,6 +237,13 @@
    }
   },
   {
+   "text": "It was the last satellite in a whole series of American polar weather satellites.",
+   "spec": {
+    "shot": "s_series",
+    "ui": "series"
+   }
+  },
+  {
    "text": "It stands upright on a special cart, and today, the crew wants to tilt it on its side.",
    "spec": {
     "shot": "s_cart",
@@ -234,6 +255,13 @@
    "spec": {
     "shot": "s_bolts",
     "ui": "bolts24"
+   }
+  },
+  {
+   "text": "Investigators later blamed complacency. Moving satellites around had simply become routine.",
+   "spec": {
+    "shot": "s_report",
+    "ui": "report"
    }
   },
   {
@@ -289,7 +317,7 @@
    }
   },
   {
-   "text": "The drive goes into a trash bag. And the bag ends up at the local landfill.",
+   "text": "The drive goes into a trash bag. And according to reports, his partner at the time took the bag to the local landfill.",
    "spec": {
     "shot": "b_bag",
     "ui": "bag"
@@ -310,6 +338,13 @@
    }
   },
   {
+   "text": "He even offered the council a quarter of the money, if they let him search. Still no.",
+   "spec": {
+    "shot": "b_offer",
+    "ui": "offer"
+   }
+  },
+  {
    "text": "He even took them to court. In January 2025, a judge threw out his case.",
    "spec": {
     "shot": "b_court",
@@ -317,7 +352,7 @@
    }
   },
   {
-   "text": "By then, those coins were worth around seven hundred and fifty million dollars. And the hard drive is still out there, somewhere under the trash.",
+   "text": "In early 2025, those coins were worth around seven hundred and fifty million dollars. And the hard drive is still out there, somewhere under the trash.",
    "spec": {
     "shot": "b_value",
     "ui": "usd750m"
@@ -340,6 +375,13 @@
    }
   },
   {
+   "text": "It's a portrait of Marie-Therese Walter, Picasso's mistress at the time.",
+   "spec": {
+    "shot": "r_portrait",
+    "ui": "portrait"
+   }
+  },
+  {
    "text": "He had bought it in 1997, for forty-eight million dollars.",
    "spec": {
     "shot": "r_bought",
@@ -358,6 +400,13 @@
    "spec": {
     "shot": "r_friends",
     "ui": "friends"
+   }
+  },
+  {
+   "text": "Among the guests: screenwriter Nora Ephron, and TV journalist Barbara Walters.",
+   "spec": {
+    "shot": "r_guests",
+    "ui": "guests"
    }
   },
   {
