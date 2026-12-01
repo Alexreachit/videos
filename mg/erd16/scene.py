@@ -661,7 +661,7 @@ def fire_mat(name, stops, nscale):
     return m, em.inputs["Strength"]
 FIRE1, _e1 = fire_mat("fire1", [(.18, "#1a0400"), (.38, "#7a1800"), (.55, "#d85400"), (.72, "#ff9000"), (.9, "#ffd040")], 2.2)
 FIRE2, _e2 = fire_mat("fire2", [(.15, "#4a0c00"), (.35, "#c04000"), (.55, "#f87800"), (.75, "#ffb020"), (.92, "#fff0a0")], 1.8)
-SMOKE = pbr("smoke", "#4a4440", .95)
+SMOKE = pbr("smoke", "#6e6862", .95)
 _ft = bpy.data.textures.new("firecl", "CLOUDS"); _ft.noise_scale = .32; _ft.noise_depth = 4
 def blob(m, sub=4, st=.55):
     o = prim("ico_sphere", (0, 0, 0), (1, 1, 1), m=m, subdivisions=sub); smooth(o); md = o.modifiers.new("d", "DISPLACE"); md.texture = _ft; md.strength = st; return o

@@ -174,7 +174,7 @@ def cam_at(t):
         return [math.sin(a) * 19., -math.cos(a) * 19., lerp(7.5, 9.0, u)], [0, 0, 0]
     if t < ST[6][0] - .05:               # Elias am Zuendkasten (von der Lochseite, leicht von oben)
         u = sm(ST[5][0] - .05, ST[6][0] - .05); E = ELIAS_ROOT
-        return vlerp([E[0] - 1.55, E[1] + 1.25, 1.75], [E[0] - 1.25, E[1] + .95, 1.6], u), [E[0] + .05, E[1] - .05, lerp(1.05, .95, u)]
+        return vlerp([E[0] - 2.0, E[1] + 1.7, 2.05], [E[0] - 1.7, E[1] + 1.35, 1.9], u), [E[0] + .1, E[1] - .1, lerp(.95, .85, u)]
     if t < T_DESC0:                      # Dynamit: erhoeht aufs Loch, nach der Explosion Wackeln + zurueck
         u = sm(T_DYN0, T_BOOM); b = max(0., t - T_BOOM); k = math.exp(-b * 1.8) * (1. if b > 0 else 0.)
         p = vlerp([5.9, -8.4, 5.4], [5.2, -7.6, 4.6], u); p = add(p, mul(norm(sub(p, [0, 0, 1])), min(b, .9) * 5.5))
