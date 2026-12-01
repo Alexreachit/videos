@@ -253,3 +253,6 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
   - Pointe/Wendung: Musik-cut, tiefer Hit, Push-in mit Roll; letzte physische Aktion landet auf dem letzten Wort.
   - Zusätzliche QA nach dem Render: `ffmpeg -vf freezedetect=n=0.001:d=0.4,blackdetect=d=0.1 -f null -` (ersetzt nicht die Sichtprüfung).
 - Musik-Lautstärke wie bisher (leise, ~17–20 dB unter der Stimme), NICHT die 6 dB aus dem Skill.
+- c3-Praxis (ys_coin, 01.12.2026): gültige Mimik (fo.expr) nur neutral, stern, grin, laugh, whistle, nervous, shock, relief, dazed, pained, smile, lick (andere -> Absturz 'eye').
+  9:16 ist schmal: Figuren nah an die Bildachse stellen (bei 5 m und fov 40 nur ±0,9 m), bewegte Objekte mit eigener Kamera-Funktion verfolgen (camFn). Leuchtende Objekte (Gold) als MeshBasicMaterial + HTML-Glow (mix-blend screen).
+  Seitenfigur schiebt: bodySide mode 'push' pose 1; Hammer/Axt in der Hand: fo.prop = ['axe', 0..1] (0 = ausgeholt, 1 = Schlag). Vorlage: mg/ys_coin/scene.html.

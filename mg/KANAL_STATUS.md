@@ -676,3 +676,19 @@
 - Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
 - NÄCHSTE TERMINE: Short fällig 03.12. (erster im c3-Look, Lauf 01./02.12. bauen). Langvideo fällig 04.12. (Start 02./03.12., Wert-Objekt + große Summe, Gemini-Thumbnail).
 - Auswertung nächster Lauf: Ford + yt_found20 (01.12. 19:00), yt_treasure19-Verlauf.
+
+## Lauf 2026-12-01 ~08:50–09:45 MEZ (Routine, Automatik)
+- Chrome erreichbar (Inhaltslisten Videos/Shorts: "Ein Fehler ist aufgetreten" -> Dashboard + Videodetails per JS). 15 Abos (+1, +5 in 28 T). 28 T: 5.276 Aufrufe, 18,4 h.
+- Shorts: Fyre v1QJSStIPnE 803 (+37 seit 30.11.) | Brink's-Mat 1.237 | Brinks 272. Ford ffacpDlXO0g heute 01.12. 19:00 "Geplant" (geprüft).
+- Langform: yt_treasure19 WgWYMxHVjIc 35 (+1) | Heists 3. yt_found20 xsshCNLTbnM heute 01.12. 19:00 "Geplant" (geprüft).
+- Erkenntnis: nichts Neues; Auswertung Ford + found20 morgen (beide heute 19:00).
+- SHORT GEBAUT + GEPLANT (erster im c3-Look): ys_coin "Thieves Stole a 100-Kilo Gold Coin – It Was Never Found 💰" ID iYUY6PbcFPI, öffentlich 03.12.2026 19:00 (GMT+1), nicht für Kinder,
+  Beschreibung mit 4 Quellen (Smithsonian, NPR, LBMA, Fortune) + #truecrime #heist #gold #berlin #shorts. 27,7 s, Ø -19,5 dB / max -3,2 dB.
+  Hook "Why you should never steal a coin this big." + Hook-Text "100 KG OF GOLD / $4,000,000 / STOLEN IN ONE NIGHT" (Münze in Vitrine, 2 Diebe flankieren). c3-Sets: Museumssaal (Parkett, Pilaster, Gemälde, Vitrine mit
+  Münze als MeshBasic + Glow-Overlay, Glas zersplittert), Bode-Museum außen bei Nacht mit Kuppel + Hochbahn-Viadukt + Leiter zum Fenster, Schubkarre auf den Gleisen (Kamera folgt), Polizei-Labor mit Jacke + Goldflecken-Funkeln,
+  leere Vitrine "3 CONVICTED"/"NEVER FOUND", Ende = Hook-Bild + YES/NO "Would you have melted it?" (Loop).
+  Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Diebe im Hook außerhalb des 9:16-Bildes, Hochbahn-Szene zu weit/unlesbar, Brüstung verdeckte Schubkarre, Axt-Dieb abgeschnitten, ungültige Mimik-Namen) korrigiert;
+  Render mg-chunks Run 46603302191 (~20 Min) -> Kontaktblätter 2 Bilder/s komplett angesehen: ok. freeze/blackdetect ohne Befund. Titel-Emoji 🪙 nach Upload gegen 💰 getauscht (🪙 wurde nicht dargestellt).
+- NÄCHSTE TERMINE: Short fällig 05.12. (Lufthansa-Raub 1978 lieber auf 11.12. legen; für 05.12. anderes Gold/Raub-Thema). LANGVIDEO fällig 04.12. – noch NICHT begonnen -> im Lauf 01.12. nachmittags/02.12. starten
+  (erstes Langvideo im c3-Look, Wert-Objekt + große Summe, Gemini-Thumbnail).
+- Auswertung nächster Lauf: Ford + yt_found20 (01.12. 19:00), yt_treasure19.
