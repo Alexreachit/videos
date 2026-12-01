@@ -353,7 +353,7 @@
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
 - Short-Termine (Stand 29.11.): … Brink's-Mat 27.11. | ys_fyre v1QJSStIPnE 29.11. (geplant) | ys_ford ffacpDlXO0g 01.12. (geplant) -> dann 03.12. …
-- Langvideo-Termine (Stand 27.11.): yt_heists18 25.11. | yt_treasure19 28.11. (geplant) | yt_found20 01.12. (geplant) -> nächstes fällig 04.12. Langvideo in Arbeit: –
+- Langvideo-Termine (Stand 01.12.): yt_treasure19 28.11. | yt_found20 01.12. | yt_ruined21 a3s--nhsBUg 04.12. (geplant) -> nächstes fällig 07.12. Langvideo in Arbeit: –
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
 - 2026-11-16 13:45: ys_pizza FERTIG (mg-batch Run 43867215996, 25,9 s, Ø -20,6 dB / max -3,5 dB, Loop geprüft, Kontaktblätter angesehen: Endkarte überlappte mit Hook-Titel -> korrigiert, neu gerendert).
@@ -700,4 +700,10 @@
   Quellen in mk_project.py/description.txt. Module p1_base (c3-Basis 16:9, Kapitelkarten, cctv/burst/counter), p2_office, p3_jar, p4_stairs, p5_gallery, p6_sat, p7_btc, p8_reve, p8b_extra.
   Thumbnail: Gemini (neuer Chat „YouTube Thumbnail Background Generation“) -> thumb_v2.jpg „$139M ELBOW / RUINED IN 1 SECOND“ (angesehen, ok).
   v1 Render Run 46689275592 (5:10) -> Kontaktblätter 1 B/s komplett angesehen: 300+-Text zu früh, Ratsbeamter verdeckte Schild, Standbild 0–0,4 s, zu kurz (<6 Min).
-  v2 (+7 belegte Zeilen, CCTV-Einstellungen, Korrekturen) Render Run 46703921198 gestartet.
+  v2 (+8 belegte Zeilen, CCTV-Einstellungen, Korrekturen) Render Run 46703921198 (6:00) -> Kontaktblätter 1 B/s komplett (18 Blätter) angesehen: ok; freeze/blackdetect ohne Befund, Ø -20,6 dB / max -3,2 dB.
+  HOCHGELADEN + GEPLANT: ID a3s--nhsBUg "6 Priceless Things Ruined in Seconds (One Cost $139 Million)", öffentlich 04.12.2026 19:00 (GMT+1), nicht für Kinder, Gemini-Thumbnail,
+  Beschreibung mit 8 Kapiteln + Quellen + #history #money #art #truestory #bitcoin (im Edit-Formular per JS geprüft). Neu kodiert 2,5 Mbit/s (118 MB), Upload 13 Teile + DataTransfer.
+  Hinweis: erster Upload-Versuch hing im Hintergrund-Tab (0x0, "Videolink wird erstellt") -> Tab geschlossen, im neuen Tab erneut hochgeladen; kein Duplikat in der Liste.
+- 19:10: Ford ffacpDlXO0g + yt_found20 xsshCNLTbnM sind öffentlich (found20 nach 10 Min. 0 Aufrufe – Auswertung morgen).
+- NÄCHSTE TERMINE: Short fällig 05.12. (Gold/Raub-Thema im c3-Look; Lufthansa-Raub -> 11.12.). Langvideo fällig 07.12. (Start 05./06.12.; c3-Langvideo-Vorlage jetzt mg/yt_ruined21).
+- Auswertung nächster Lauf: Ford + found20 (01.12.), ys_coin (03.12.), yt_treasure19-Verlauf.
