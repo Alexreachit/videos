@@ -398,6 +398,20 @@ _hg = bpy.data.lights.new("rmin_glint", "POINT"); _hg.color = (1., .82, .4); _hg
 _hgo = bpy.data.objects.new("rmin_glint", _hg); link(_hgo); _hgo.location = (SH.RMIN_ROOT[0] + .05, SH.RMIN_ROOT[1] - .35, SH.RMIN_ROOT[2] + 2.1)
 for f, v in ((0, 25.), (F(SH.T_SPACE) - 1, 25.), (F(SH.T_SPACE), 0.), (F(SH.T_BACK) - 1, 0.), (F(SH.T_BACK), 6.)):
     _hg.energy = v; _hg.keyframe_insert("energy", frame=f)
+# Elias (Top-Kommentar) am Zuendkasten in der Gasse: gelber Kasten mit grossem rotem Knopf, Kabel zum Loch
+ELM = build_worker("elias", shirt=pbr("elias_shirt", "#7b2fa8", .8))
+ELM["root"].location = SH.ELIAS_ROOT; ELM["root"].rotation_euler = (0, 0, SH.ELIAS_YAW)
+for o in ELM["shovel"].children: o.hide_render = True
+_byaw = SH.ELIAS_YAW
+BOXM = pbr("det_yellow", "#e8a800", .45, coat=.4); BLK = pbr("det_black", "#16181b", .6)
+DETB = bevel(prim("cube", (SH.BOX_XY[0], SH.BOX_XY[1], .27), (.2, .26, .27), rot=(0, 0, _byaw), m=BOXM), .03)
+for zz in (.1, .44): prim("cube", (SH.BOX_XY[0], SH.BOX_XY[1], zz), (.205, .265, .025), rot=(0, 0, _byaw), m=BLK)
+prim("cylinder", (SH.BOX_XY[0], SH.BOX_XY[1], .56), (.13, .13, .03), m=BLK, vertices=32)
+BTNM = pbr("det_button", "#e00e0e", .25, coat=.8, emis="#ff1a10", es=.4)
+BTN = prim("uv_sphere", (SH.BOX_XY[0], SH.BOX_XY[1], .6), (.11, .11, .07), m=BTNM, segments=32, ring_count=16); smooth(BTN)
+_btn_es = BTNM.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+_ca = Vector((SH.BOX_XY[0], SH.BOX_XY[1], .04)); _cb = Vector((SH.BOX_XY[0], SH.BOX_XY[1], 0.)).normalized() * 2.75; _cb.z = .04
+_cd = _cb - _ca; CAB = prim("cylinder", ((_ca + _cb) / 2), (.022, .022, _cd.length / 2), m=BLK, vertices=8); CAB.rotation_mode = 'QUATERNION'; CAB.rotation_quaternion = _cd.to_track_quat('Z', 'Y')
 # fliegende Erdklumpen (je Arbeiter einer)
 FLY = {k: prim("uv_sphere", m=DIRT, segments=16, ring_count=8, radius=.06) for k in ("chef", "ghost")}
 
@@ -630,20 +644,6 @@ SPARK = BP(prim("ico_sphere", (-.95, 0, .68), (.05, .05, .05), m=DSPARK, subdivi
 ROPE = prim("cylinder", (0, 0, 0), (.02, .02, 1.), m=pbr("rope", "#8a7a5a", .9), vertices=8); DYNP.append(ROPE)
 _spl = bpy.data.lights.new("spark_l", "POINT"); _spl.color = (1., .75, .3); _spl.shadow_soft_size = .05
 _splo = bpy.data.objects.new("spark_l", _spl); link(_splo); _splo.parent = DYN; _splo.location = (-.95, 0, .78); _splo.visible_camera = False
-# Elias (Top-Kommentar) am Zuendkasten in der Gasse: gelber Kasten mit grossem rotem Knopf, Kabel zum Loch
-ELM = build_worker("elias", shirt=pbr("elias_shirt", "#7b2fa8", .8))
-ELM["root"].location = SH.ELIAS_ROOT; ELM["root"].rotation_euler = (0, 0, SH.ELIAS_YAW)
-for o in ELM["shovel"].children: o.hide_render = True
-_byaw = SH.ELIAS_YAW
-BOXM = pbr("det_yellow", "#e8a800", .45, coat=.4); BLK = pbr("det_black", "#16181b", .6)
-DETB = bevel(prim("cube", (SH.BOX_XY[0], SH.BOX_XY[1], .27), (.2, .26, .27), rot=(0, 0, _byaw), m=BOXM), .03)
-for zz in (.1, .44): prim("cube", (SH.BOX_XY[0], SH.BOX_XY[1], zz), (.205, .265, .025), rot=(0, 0, _byaw), m=BLK)
-prim("cylinder", (SH.BOX_XY[0], SH.BOX_XY[1], .56), (.13, .13, .03), m=BLK, vertices=32)
-BTNM = pbr("det_button", "#e00e0e", .25, coat=.8, emis="#ff1a10", es=.4)
-BTN = prim("uv_sphere", (SH.BOX_XY[0], SH.BOX_XY[1], .6), (.11, .11, .07), m=BTNM, segments=32, ring_count=16); smooth(BTN)
-_btn_es = BTNM.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-_ca = Vector((SH.BOX_XY[0], SH.BOX_XY[1], .04)); _cb = Vector((SH.BOX_XY[0], SH.BOX_XY[1], 0.)).normalized() * 2.75; _cb.z = .04
-_cd = _cb - _ca; CAB = prim("cylinder", ((_ca + _cb) / 2), (.022, .022, _cd.length / 2), m=BLK, vertices=8); CAB.rotation_mode = 'QUATERNION'; CAB.rotation_quaternion = _cd.to_track_quat('Z', 'Y')
 def fire_mat(name, stops, nscale):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; N.clear()
     out = N.new("ShaderNodeOutputMaterial"); tc = N.new("ShaderNodeTexCoord")
