@@ -89,7 +89,7 @@ function camAt(t) {
   return {pos: L3(s.a.pos, s.b.pos, u), look: L3(s.a.look, s.b.look, u), fov: lerp(s.a.fov || 40, s.b.fov || 40, u), roll: lerp(s.a.roll || 0, s.b.roll || 0, u)};
 }
 // harte Schnitte: Setwechsel zwischen Zeilen + markierte Keyframes (cut:true)
-function cutTimes() { const r = []; for (let i = 1; i < NL(); i++) { const a = SHOT[SPEC(i - 1).shot], b = SHOT[SPEC(i).shot]; if (!a || !b || a.set != b.set || b.hard) r.push(Lt(i).start) }
+function cutTimes() { const r = []; for (let i = 1; i < NL(); i++) { const a = SHOT[SPEC(i - 1).shot], b = SHOT[SPEC(i).shot]; if (!a || !b || a.set != b.set || typeof b.set == 'function' || b.hard) r.push(Lt(i).start) }
   CAMS.forEach(c => c.slice(1).forEach(x => { if (x.cut) r.push(x.t0) })); return r }
 const cm = (pos, look, fov = 40, roll = 0) => ({pos, look, fov, roll});
 const mv = (a, b) => ({a, b});

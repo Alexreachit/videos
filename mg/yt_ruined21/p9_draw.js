@@ -7,7 +7,7 @@ window.ready = false;
 document.fonts.load('900 40px IB').then(() => window.ready = true).catch(() => window.ready = true);
 window.draw = function (t) {
   const i = lineAt(t), sh = SHOT[SPEC(i).shot] || {set: 'OFF', light: 'day'}, s = Lt(i).start, u = cl((t - s) / (nextStart(i) - s), 0, 1);
-  showSet(sh.set);
+  showSet(typeof sh.set == 'function' ? sh.set(t, i) : sh.set);
   if (sh.upd) sh.upd(t, i);
   const c = sh.camFn ? sh.camFn(t, i) : camAt(t);
   if (sh.shake) { const m = sh.shake(i), f = (t - m) * 30; if (f >= 0 && f < 7) { const a = (1 - f / 7) * .05; c.pos = [c.pos[0] + a * Math.sin(f * 2.7), c.pos[1] + a * Math.cos(f * 3.3), c.pos[2]] } }
