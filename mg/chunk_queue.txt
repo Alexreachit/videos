@@ -1,2 +1,2 @@
-ys_ford
-# v2 2026-11-29 (kuerzerer Text, $2.34 ab Zeilenstart)
+ys_coin
+# v1 2026-12-01 (erster Short im c3-Look)

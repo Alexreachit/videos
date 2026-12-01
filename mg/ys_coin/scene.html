@@ -1,0 +1,306 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IB;src:url(fonts/Inter-Black.otf);font-weight:900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden}
+#ov,#ui,#fx{position:absolute;inset:0}
+#ov{z-index:10}#fx{z-index:3000}#ui{z-index:5000}
+.pill{position:absolute;font-family:IB,Arial;font-weight:900;border:6px solid #241726;border-radius:20px;padding:6px 26px;box-shadow:0 8px 0 #2417264d;white-space:nowrap}
+</style></head><body><div id="stage"><div id="ov"></div><div id="fx"></div><div id="ui"></div></div>
+<script src="../lib/core.js"></script>
+<script src="../lib/c3/c3.js"></script>
+<script>
+// ===================== ys_coin: Big Maple Leaf (c3-Look) =====================
+const {Engine, V, facadeHD, roofHD, cobbleHD, grassHD, stoneHD, planksHD, rep} = C3;
+const {cl, ez, ei, bo, lerp} = MG, PI = Math.PI, OL = '#241726';
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const E = new Engine(stage, {w: 1080, h: 1920});
+E.renderer.domElement.style.zIndex = 1;
+const shadowTxt = (c = OL, r = 5) => MG.outline(r).replace(/#000/g, c);
+const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10);
+const L3 = (a, b, u) => a.map((v, k) => lerp(v, b[k], u));
+const G = (g, m, x, y, z, p) => E.add(g, m, x, y, z, p);
+const col = (k, c) => E.lam(k, {color: c});
+const basic = c => new THREE.MeshBasicMaterial({color: c, fog: false});
+function ctex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+const SETS = {};
+function grp(name) { const g = new THREE.Group(); E.root.add(g); SETS[name] = g; return g }
+function showSet(n) { for (const k in SETS) SETS[k].visible = (k == n) }
+// ---------- Muenze (Textur: Ahornblatt + Schrift) ----------
+const leafPath = (c, s) => { c.beginPath(); const P = [[0,-1],[.13,-.62],[.32,-.72],[.28,-.38],[.62,-.52],[.55,-.28],[.82,-.2],[.5,.05],[.58,.2],[.18,.12],[.1,.35],[.04,.35],[.04,.62],[-.04,.62],[-.04,.35],[-.1,.35],[-.18,.12],[-.58,.2],[-.5,.05],[-.82,-.2],[-.55,-.28],[-.62,-.52],[-.28,-.38],[-.32,-.72],[-.13,-.62]];
+  P.forEach(([x, y], k) => k ? c.lineTo(x * s, y * s) : c.moveTo(x * s, y * s)); c.closePath() };
+const COINTEX = ctex(1024, 1024, (c, w) => {
+  const g = c.createRadialGradient(400, 380, 40, 512, 512, 520); g.addColorStop(0, '#fff3b0'); g.addColorStop(.45, '#f5c842'); g.addColorStop(1, '#c98f1c');
+  c.fillStyle = g; c.fillRect(0, 0, w, w);
+  c.strokeStyle = '#a8741a'; c.lineWidth = 26; c.beginPath(); c.arc(512, 512, 470, 0, 7); c.stroke();
+  c.lineWidth = 6; c.beginPath(); c.arc(512, 512, 420, 0, 7); c.stroke();
+  c.save(); c.translate(512, 470); c.fillStyle = '#e0a82a'; leafPath(c, 300); c.fill(); c.strokeStyle = '#9a6a14'; c.lineWidth = 12; c.stroke(); c.restore();
+  c.fillStyle = '#9a6a14'; c.font = '900 64px IB,Arial'; c.textAlign = 'center'; c.fillText('CANADA', 512, 200); c.fillText('1 000 000 $', 512, 880);
+  c.fillStyle = '#ffffff88'; c.beginPath(); c.ellipse(360, 300, 120, 50, -.6, 0, 7); c.fill();
+});
+const COINMAT = [new THREE.MeshBasicMaterial({color: '#d9a631', fog: false}), new THREE.MeshBasicMaterial({map: COINTEX, fog: false}), new THREE.MeshBasicMaterial({map: COINTEX, fog: false})];
+const COINGEO = new THREE.CylinderGeometry(.265, .265, .03, 64);
+function coin(parent) { const m = new THREE.Mesh(COINGEO, COINMAT); m.castShadow = true; parent.add(m); return m }
+
+// ===================== Set EX: Museum aussen + Hochbahn (Nacht) =====================
+const EX = grp('EX');
+(function () {
+  E.box(-120, -.3, -120, 120, -.05, 120, E.lam('grass', {map: rep(grassHD(), 40, 40)}), 0, EX);
+  E.box(-60, -.2, -3, 60, 0, 14, E.lam('cob', {map: rep(cobbleHD(), 30, 8)}), 0, EX);
+  // Museum (Stein, Fenster)
+  const fac = facadeHD('bode', 34, 15, {wall: '#d8c8a8', shutter: '#4a5a7a', door: false});
+  const plain = col('bodewall', '#cdbd9c');
+  const mb = new THREE.Mesh(new THREE.BoxGeometry(34, 15, 26), [plain, plain, plain, plain, E.lam('bodefac', {map: fac}), plain]);
+  mb.position.set(-2, 7.5, -23); mb.castShadow = mb.receiveShadow = true; EX.add(mb);
+  E.box(-19.5, 15, -36.5, 15.5, 15.8, -9.6, col('cornice', '#b8a888'), 0, EX);
+  // Kuppel
+  G(new THREE.CylinderGeometry(4.6, 4.6, 3, 32), col('drum', '#cdbd9c'), -12, 17.3, -16, EX);
+  G(new THREE.SphereGeometry(4.6, 40, 20, 0, PI * 2, 0, PI / 2), col('dome', '#6fae9c'), -12, 18.8, -16, EX);
+  G(new THREE.CylinderGeometry(.5, .7, 1.6, 16), col('lantern', '#6fae9c'), -12, 24, -16, EX);
+  // Einstiegsfenster (warm, offen) bei x=0
+  G(new THREE.PlaneGeometry(1.6, 2.2), basic('#ffd88a'), 0, 9.1, -9.97, EX);
+  E.box(-1, 7.9, -10.1, 1, 8.05, -9.75, col('sill', '#9a8a70'), 0, EX);
+  E.box(-1, 10.2, -10.1, 1, 10.4, -9.8, col('sill', '#9a8a70'), 0, EX);
+  // Hochbahn-Viadukt (Deck y=6, z -9..-4.5)
+  const st = E.lam('vstone', {map: rep(stoneHD(), 1, 1)});
+  E.box(-60, 5.2, -9, 60, 6, -4.5, st, 2, EX);
+  for (let x = -54; x <= 54; x += 7) E.box(x - .7, 0, -9, x + .7, 5.2, -4.5, st, 2, EX);
+  const rail = col('rail', '#7a8088'), slp = col('sleeper', '#6a4a34');
+  for (const z of [-7.4, -6.1]) E.box(-60, 6.1, z - .05, 60, 6.22, z + .05, rail, 0, EX);
+  for (let x = -58; x <= 58; x += .9) E.box(x - .12, 6, -7.9, x + .12, 6.1, -5.6, slp, 0, EX);
+  E.box(-60, 6, -4.7, 60, 6.3, -4.55, col('parapet', '#8a8a92'), 0, EX);
+  // Leiter vom Deck zum Fenster
+  const lad = new THREE.Group(); lad.position.set(0, 6.05, -8.6); lad.rotation.x = -Math.atan2(1.4, 2.1); EX.add(lad);
+  const wood = col('ladder', '#b07a44');
+  for (const x of [-.32, .32]) G(new THREE.BoxGeometry(.08, 2.6, .08), wood, x, 1.3, 0, lad);
+  for (let y = .25; y < 2.6; y += .32) G(new THREE.BoxGeometry(.64, .05, .06), wood, 0, y, 0, lad);
+  // Laternen
+  for (const x of [-14, 8, 26]) { G(new THREE.CylinderGeometry(.08, .1, 4.5, 10), col('post', '#2a2e3a'), x, 2.25, 4, EX); G(new THREE.SphereGeometry(.32, 16, 10), basic('#ffe2a0'), x, 4.7, 4, EX) }
+  // Park + Fluchtauto
+  for (const [x, z] of [[24, -18], [31, -14], [38, -20], [28, -26], [44, -12], [20, 18], [-30, 20]]) {
+    G(new THREE.CylinderGeometry(.3, .4, 3.2, 12), col('bark', '#6a4a34'), x, 1.6, z, EX);
+    for (const [dx, dy, r] of [[0, 4, 2], [1, 3.4, 1.4], [-1, 3.3, 1.4]]) G(new THREE.SphereGeometry(r, 24, 14), col('leaf', '#4f8f4a'), x + dx, dy, z, EX);
+  }
+})();
+// Schubkarre (Gruppe, Muenze liegt drin)
+const BAR = new THREE.Group(); EX.add(BAR);
+(function () {
+  const m = col('barrow', '#3f7fc0'), dk = col('barrowdk', '#2a2e3a');
+  G(new THREE.BoxGeometry(.95, .32, .62), m, 0, .55, 0, BAR);
+  G(new THREE.CylinderGeometry(.2, .2, .1, 20), dk, .55, .22, 0, BAR).rotation.x = PI / 2;
+  for (const z of [-.25, .25]) { const h = G(new THREE.BoxGeometry(1.5, .05, .05), col('handle', '#a0703a'), -.35, .5, z, BAR); h.rotation.z = .22 }
+  for (const z of [-.22, .22]) G(new THREE.BoxGeometry(.05, .4, .05), dk, -.25, .2, z, BAR);
+  const c = coin(BAR); c.position.set(0, .74, 0); c.rotation.z = .12;
+})();
+
+// ===================== Set IN: Museumssaal =====================
+const IN = grp('IN'), IX = 300;
+let CASE, GLASS, SHARDS = [], HCOIN;
+(function () {
+  E.box(IX - 14, -.2, -14, IX + 14, 0, 14, E.lam('parq', {map: rep(planksHD(), 4, 4)}), 0, IN);
+  const wall = col('hallwall', '#b9a88e'), pil = E.lam('pil', {map: rep(stoneHD(), 1, 2)});
+  E.box(IX - 14, 0, -8.6, IX + 14, 9, -8, wall, 0, IN);
+  E.box(IX - 7, 0, -14, IX - 6.4, 9, 14, wall, 0, IN);
+  E.box(IX + 6.4, 0, -14, IX + 7, 9, 14, wall, 0, IN);
+  for (const x of [-4.5, -1.5, 1.5, 4.5]) E.box(IX + x - .35, 0, -8.1, IX + x + .35, 9, -7.7, pil, 1, IN);
+  E.box(IX - 14, 8.4, -8.2, IX + 14, 9, -7.4, col('cornin', '#a8987e'), 0, IN);
+  // Gemaelde an den Waenden
+  const pt = (seed, a, b) => ctex(320, 240, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = '#3a5a3a'; c.beginPath(); c.moveTo(0, h * .7); c.quadraticCurveTo(w * .3, h * (.45 + seed * .05), w * .6, h * .65); c.quadraticCurveTo(w * .8, h * .55, w, h * .7); c.lineTo(w, h); c.lineTo(0, h); c.fill(); c.strokeStyle = '#c9a23c'; c.lineWidth = 22; c.strokeRect(0, 0, w, h) });
+  [[-3, '#7fa6d6', '#f0d8a8'], [3, '#d6906a', '#f6e0b0']].forEach(([x, a, b], k) => G(new THREE.PlaneGeometry(1.8, 1.35), E.lam('ptg' + k, {map: pt(k, a, b)}), IX + x, 3.6, -7.66, IN));
+  // Vitrine
+  CASE = new THREE.Group(); CASE.position.set(IX, 0, -2); IN.add(CASE);
+  G(new THREE.BoxGeometry(1.0, 1.1, 1.0), col('plinth', '#3a3f55'), 0, .55, 0, CASE);
+  G(new THREE.BoxGeometry(1.06, .08, 1.06), col('plinthtop', '#c9a23c'), 0, 1.12, 0, CASE);
+  G(new THREE.BoxGeometry(.3, .12, .14), col('stand', '#2a2e3a'), 0, 1.2, 0, CASE);
+  HCOIN = coin(CASE); HCOIN.position.set(0, 1.53, 0); HCOIN.rotation.x = PI / 2;
+  GLASS = new THREE.Mesh(new THREE.BoxGeometry(.96, .9, .96), new THREE.MeshBasicMaterial({color: '#cfeaff', transparent: true, opacity: .16, depthWrite: false, fog: false}));
+  GLASS.position.set(0, 1.62, 0); GLASS.layers.set(C3.NOINK); CASE.add(GLASS);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.96, .9, .96)), new THREE.LineBasicMaterial({color: '#e8f6ff'})); edge.position.copy(GLASS.position); CASE.add(edge); GLASS.edge = edge;
+  for (let k = 0; k < 14; k++) { const r = MG.rnd(k * 7.3 + 1); const s = new THREE.Mesh(new THREE.PlaneGeometry(.12 + .1 * r, .08 + .08 * MG.rnd(k + 3)), new THREE.MeshBasicMaterial({color: '#dff2ff', transparent: true, opacity: .7, side: THREE.DoubleSide, fog: false}));
+    s.layers.set(C3.NOINK); s.userData = {a: k / 14 * PI * 2, r: .3 + .25 * r, h: 1.3 + .5 * MG.rnd(k * 2.1)}; CASE.add(s); SHARDS.push(s) }
+  // Absperrung
+  for (const [x, z] of [[-1.2, 1.1], [1.2, 1.1]]) { G(new THREE.CylinderGeometry(.05, .05, 1, 10), col('brass', '#c9a23c'), IX + x, .5, -2 + z, IN); G(new THREE.CylinderGeometry(.16, .18, .06, 16), col('brass', '#c9a23c'), IX + x, .03, -2 + z, IN) }
+  E.box(IX - 1.2, .86, -.95, IX + 1.2, .92, -.85, col('rope', '#a02a3a'), 0, IN);
+})();
+
+// ===================== Set PO: Polizei / Labor =====================
+const PO = grp('PO'), PX = -300;
+(function () {
+  E.box(PX - 12, -.2, -12, PX + 12, 0, 12, col('pofloor', '#8a8e9a'), 0, PO);
+  E.box(PX - 12, 0, -6.6, PX + 12, 6, -6, col('powall', '#9fb6c8'), 0, PO);
+  E.box(PX - 5.6, 0, -12, PX - 5, 6, 12, col('powall', '#9fb6c8'), 0, PO);
+  // Tisch mit Jacke + Lampe
+  E.box(PX - 1.2, 0, -2.6, PX + 1.2, .9, -1.4, col('desk', '#6a5a4a'), 0, PO);
+  E.box(PX - 1.3, .9, -2.7, PX + 1.3, .98, -1.3, col('desktop', '#4a3a2e'), 0, PO);
+  const jt = ctex(512, 512, (c, w) => { c.fillStyle = '#2b2b36'; c.beginPath(); c.moveTo(90, 60); c.lineTo(200, 30); c.lineTo(312, 30); c.lineTo(422, 60); c.lineTo(500, 260); c.lineTo(430, 290); c.lineTo(400, 200); c.lineTo(400, 480); c.lineTo(112, 480); c.lineTo(112, 200); c.lineTo(82, 290); c.lineTo(12, 260); c.closePath(); c.fill(); c.strokeStyle = '#11111a'; c.lineWidth = 10; c.stroke(); c.strokeStyle = '#555'; c.lineWidth = 6; c.beginPath(); c.moveTo(256, 40); c.lineTo(256, 480); c.stroke() });
+  const jk = G(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshLambertMaterial({map: jt, transparent: true, alphaTest: .5}), PX, .995, -2.0, PO); jk.rotation.x = -PI / 2;
+  E.box(PX - 4.6, 0, -5.8, PX - 3.0, 2.2, -4.8, col('cab', '#6a7488'), 0, PO);
+  // Tafel "EVIDENCE"
+  G(new THREE.PlaneGeometry(3.2, 1.6), E.lam('board', {map: ctex(640, 320, (c, w, h) => { c.fillStyle = '#f4efe2'; c.fillRect(0, 0, w, h); c.strokeStyle = OL; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14); c.fillStyle = OL; c.font = '900 70px IB,Arial'; c.textAlign = 'center'; c.fillText('EVIDENCE', w / 2, 100); c.fillStyle = '#c0303a'; [[140, 210], [320, 230], [500, 200]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 18, 0, 7); c.fill() }); c.strokeStyle = '#c0303a'; c.lineWidth = 5; c.beginPath(); c.moveTo(140, 210); c.lineTo(320, 230); c.lineTo(500, 200); c.stroke() })}), PX + 1.5, 3.2, -5.95, PO);
+})();
+
+// ---------- Figuren ----------
+const THIEF = {jacket: '#2b2b36', pants: '#24242e', boots: '#18181e', hat: 'cap', cap: '#1c1c24', skin: '#ffe2c2'};
+const THIEF2 = Object.assign({}, THIEF, {jacket: '#33333f', skin: '#f6d2b0'});
+const GUARD = {jacket: '#5a6478', pants: '#2f3442', boots: '#1d1d24', hat: 'cap', cap: '#2e3648', buttons: '#ffd166', skin: '#f2cfa8'};
+const COP = {jacket: '#a07a4a', pants: '#4a3e34', boots: '#2a2018', hat: 'hair', hair: '#2a2020', skin: '#ffe2c2'};
+const VIS = [{jacket: '#3f6fb5', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#4a3020', skin: '#ffe2c2'},
+  {jacket: '#c25a7a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#d6a24a', skin: '#f6d2b0', dress: '#c25a7a'},
+  {jacket: '#5d7a3a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#2a2020', skin: '#e8c09a'}];
+const blink = (t, s) => { const x = ((t + s * 1.7) % 3.3); return x < .12 ? 1 : 0 };
+
+// ---------- Timeline-Helfer ----------
+const Lt = i => MG.L(i), NL = () => MG.TL.lines.length, SPEC = i => MG.TL.lines[i].spec || {};
+function wt(i, re, end) { const l = Lt(i); if (l.words) for (const x of l.words) if (re.test(x[0])) return l.start + (end ? x[2] : x[1]); return l.start + (l.end - l.start) * .4 }
+const nextStart = i => i + 1 < NL() ? Lt(i + 1).start : MG.TL.dur + .5;
+function lineAt(t) { let k = 0; for (let i = 0; i < NL(); i++) if (t >= Lt(i).start - .001) k = i; return k }
+const pop = (t, t0, d = .35) => bo(cl(t, t0, t0 + d));
+const fade = (t, t0, t1) => 1 - ez(cl(t, t0, t1));
+function proj(p) { const v = new THREE.Vector3(...p).project(E.cam); return {x: (v.x + 1) / 2 * 1080, y: (1 - v.y) / 2 * 1920, vis: v.z < 1 && v.z > -1} }
+function stampAt(x, y, t, t0, txt, c, size = 110, rot = -8, t1 = 1e9) {
+  if (t < t0 || t > t1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${lerp(2.4, 1, ez(cl(t, t0, t0 + .15))) * fade(t, t1 - .2, t1)});border:11px solid ${c};border-radius:22px;padding:2px 30px;color:${c};background:#ffffffe8;font:900 ${size}px/1.0 IB,Arial;white-space:nowrap;z-index:2000">${txt}</div>`;
+}
+const PILL = (txt, bg, c = '#fff', fs = 48) => `<div class="pill" style="position:relative;display:inline-block;font-size:${fs}px;color:${c};background:${bg};${c == '#fff' ? 'text-shadow:' + shadowTxt(OL, 3) : ''}">${txt}</div>`;
+function pillAt(x, y, t, t0, t1, txt, bg, c = '#fff', fs = 48) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${pop(t, t0) * fade(t, t1 - .2, t1)});z-index:2200">${PILL(txt, bg, c, fs)}</div>` }
+function labelAt(p, html, t, t0, t1) { if (t < t0 || t > t1) return ''; const q = proj(p); if (!q.vis) return ''; return `<div style="position:absolute;left:${q.x}px;top:${q.y}px;transform:translate(-50%,-100%) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});transform-origin:50% 100%;z-index:2100">${html}</div>` }
+function bigText(x, y, t, t0, t1, html, size = 120, c = '#fff', rot = 0) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});font:900 ${size}px/1.02 IB,Arial;color:${c};text-align:center;white-space:nowrap;text-shadow:${shadowTxt(OL, 7)},0 10px 22px #0007;z-index:2300">${html}</div>` }
+function glowAt(p, r, a) { const q = proj(p); if (!q.vis || a <= 0) return ''; return `<div style="position:absolute;left:${q.x - r}px;top:${q.y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,#ffd96acc 0%,#ffb83a55 35%,#ffb83a00 70%);opacity:${a};mix-blend-mode:screen"></div>` }
+function sparkles(p, t, n, R, a, seed = 1) { const q = proj(p); if (!q.vis || a <= 0) return ''; let h = '';
+  for (let k = 0; k < n; k++) { const r1 = MG.rnd(seed + k * 3.1), r2 = MG.rnd(seed + k * 5.7), tw = .5 + .5 * Math.sin(t * 6 + k * 2.3), s = (10 + 22 * r2) * tw * a;
+    const x = q.x + (r1 - .5) * 2 * R, y = q.y + (r2 - .5) * 2 * R * 1.2;
+    h += `<svg style="position:absolute;left:${x - s}px;top:${y - s}px;width:${2 * s}px;height:${2 * s}px;z-index:1500" viewBox="-10 -10 20 20"><path d="M0,-10 Q1.5,-1.5 10,0 Q1.5,1.5 0,10 Q-1.5,1.5 -10,0 Q-1.5,-1.5 0,-10Z" fill="#fff3b0" stroke="#e0a020" stroke-width="1.2"/></svg>` } return h }
+const fmt$ = v => '$' + Math.round(v).toLocaleString('en-US');
+
+// ---------- Kamera: Liste von Keyframes je Zeile {t0, a:{pos,look,fov,roll}, b:{...}} ----------
+const SHOT = {};
+let CAMS = [];
+function camOf(i) { const s = SHOT[SPEC(i).shot]; let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; return c }
+function camAt(t) {
+  const i = lineAt(t), c = CAMS[i]; let k = 0; c.forEach((x, j) => { if (t >= x.t0 - .001) k = j });
+  const s = c[k], t1 = k + 1 < c.length ? c[k + 1].t0 : nextStart(i), u = (s.ease || ss)(cl(t, s.t0, t1));
+  return {pos: L3(s.a.pos, s.b.pos, u), look: L3(s.a.look, s.b.look, u), fov: lerp(s.a.fov || 40, s.b.fov || 40, u), roll: lerp(s.a.roll || 0, s.b.roll || 0, u)};
+}
+function cutTimes() { const r = []; for (let i = 1; i < NL(); i++) r.push(Lt(i).start); CAMS.forEach(c => c.slice(1).forEach(x => { if (x.cut) r.push(x.t0) })); return r }
+
+// ---------- Saal-Zustand ----------
+function hallState(t) {
+  const sm = SMASH_T(), gone = Lt(4).start;
+  const broken = t >= sm;
+  GLASS.visible = GLASS.edge.visible = !broken;
+  const fly = cl(t, sm, sm + .9);
+  SHARDS.forEach(s => { s.visible = broken; const d = s.userData, f = ez(fly);
+    s.position.set(Math.cos(d.a) * (d.r + 1.4 * f), lerp(d.h, .03, Math.min(1, fly * fly * 1.2)), Math.sin(d.a) * (d.r + 1.4 * f)); s.rotation.set(d.a * 3 + fly * 6, d.a, fly * 4) });
+  HCOIN.visible = t < gone;
+}
+const SMASH_T = () => wt(3, /axe/i) - .05;
+const HERO_A = {pos: [IX + .35, 1.6, 3.0], look: [IX, 1.4, -2], fov: 40}, HERO_B = {pos: [IX + .2, 1.6, 2.2], look: [IX, 1.45, -2], fov: 38};
+function heroPeople(t, u) { // zwei Diebe schleichen auf die Vitrine zu
+  return [{o: THIEF, x: IX - .72 + .2 * u, y: 0, z: -1.1, fo: {expr: 'grin', mode: 'stroll', phase: t * .9, blink: blink(t, 1), look: .6}, seed: 3},
+          {o: THIEF2, x: IX + .74 - .2 * u, y: 0, z: -2.5, fo: {expr: 'whistle', mode: 'stroll', phase: t * .9 + .3, blink: blink(t, 2), look: -.6}, seed: 7, mirror: true}];
+}
+const HOOK_HTML = `<div style="display:inline-block;background:#241726d9;border:6px solid #fff;border-radius:36px;padding:18px 40px 22px;font:900 92px/1.04 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 7)},0 12px 24px #0007">100 KG OF GOLD<br><span style="font-size:132px;color:#ffd166">$4,000,000</span><br><span style="font-size:62px">STOLEN IN ONE NIGHT</span></div>`;
+
+SHOT.hero = {set: 'IN', light: 'night', cam: i => ({a: HERO_A, b: HERO_B}),
+  people: (t, i, u) => heroPeople(t, u), glow: 1, ui: () => '', sfx: i => [{k: 'pop', t: .2}]};
+SHOT.museum = {set: 'IN', light: 'day', dof: 8,
+  cam: i => ({a: {pos: [IX - 2.6, 1.7, 2.4], look: [IX, 1.4, -2], fov: 42}, b: {pos: [IX + 2.2, 1.6, 1.9], look: [IX, 1.45, -2], fov: 40}}),
+  people: (t, i) => [{o: VIS[0], x: IX - 1.1, y: 0, z: -.2, fo: {expr: 'shock', mode: 'stand', blink: blink(t, 1), look: -.5}, seed: 11},
+    {o: VIS[1], x: IX + 1.2, y: 0, z: -.5, fo: {expr: 'smile', mode: 'stand', blink: blink(t, 2), look: .5}, seed: 12},
+    {o: GUARD, x: IX + 4.6, y: 0, z: -6, fo: {expr: 'neutral', mode: 'stand', blink: blink(t, 3)}, seed: 13}],
+  ui: (t, i) => { const t0 = wt(i, /hundred/i) - .1; return pillAt(540, 360, t, Lt(i).start + .2, nextStart(i), '📍 BERLIN, 2017', '#3f6fb5') + bigText(540, 560, t, t0, nextStart(i), '100 KG', 170, '#ffd166') + labelAt([IX, 1.85, -2], PILL('SOLID GOLD', '#e0a020'), t, t0 + .3, nextStart(i)) },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .2}, {k: 'ding', t: wt(i, /hundred/i)}]};
+SHOT.ladder = {set: 'EX', light: 'night', dof: 0,
+  cam: i => { const s = Lt(i).start, m = wt(i, /climbed/i) - .2; return [{t0: s, a: {pos: [-5.5, 4.6, 5.5], look: [-.6, 6.8, -7.4], fov: 46}, b: {pos: [-4.4, 5.4, 3.6], look: [-.4, 7.1, -7.8], fov: 44}},
+    {t0: m, a: {pos: [-4.4, 5.4, 3.6], look: [-.4, 7.1, -7.8], fov: 44}, b: {pos: [-2.0, 7.6, -1.8], look: [0, 8.3, -9.3], fov: 42}}] },
+  people: (t, i) => { const s = Lt(i).start, e = nextStart(i), u = cl(t, s + .4, e);
+    const a = [0, 6.0, -6.2], b = [0, 6.0, -8.3], top = [0, 7.9, -9.6];
+    const p1 = u < .4 ? L3(a, b, u / .4) : L3(b, top, (u - .4) / .6);
+    return [{o: THIEF, x: p1[0] + .1, y: p1[1], z: p1[2], fo: {expr: 'grin', mode: 'march', phase: t * 1.4, blink: blink(t, 1), look: -.4}, seed: 3, scale: .9},
+      {o: THIEF2, x: -1.4 + 1.0 * u, y: 6, z: -6.6, fo: {expr: 'whistle', mode: 'march', phase: t * 1.4 + .4, blink: blink(t, 2)}, seed: 7, scale: .9},
+      {o: THIEF, x: -2.6 + 1.0 * u, y: 6, z: -6.0, fo: {expr: 'nervous', mode: 'march', phase: t * 1.4 + .7, blink: blink(t, 3)}, seed: 9, scale: .9}] },
+  ui: (t, i) => pillAt(540, 360, t, Lt(i).start + .15, nextStart(i), '🕒 3:00 A.M.', '#3a4a8a') + labelAt([0, 6.4, -5], PILL('TRAIN TRACKS', '#6a7488', '#fff', 40), t, wt(i, /train/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .15}, {k: 'whoosh', t: wt(i, /climbed/i) - .3, d: .6}, {k: 'pop', t: wt(i, /train/i)}]};
+SHOT.smash = {set: 'IN', light: 'night', dof: 9,
+  cam: i => { const s = Lt(i).start, m = SMASH_T(); return [{t0: s, a: {pos: [IX + .3, 1.8, 2.4], look: [IX - .45, 1.45, -1.8], fov: 42}, b: {pos: [IX + .2, 1.7, 1.7], look: [IX - .45, 1.45, -1.8], fov: 40}},
+    {t0: m, a: {pos: [IX + .2, 1.7, 1.7], look: [IX - .45, 1.45, -1.8], fov: 40, roll: .06}, b: {pos: [IX + .4, 1.8, 2.5], look: [IX - .4, 1.45, -1.8], fov: 42, roll: 0}, ease: ez}] },
+  people: (t, i) => { const m = SMASH_T(); // prop 0 = Axt oben (ausholen), 1 = unten (Schlag), danach leicht zurueckfedern
+    const k = t < m - .3 ? .35 * (1 - ez(cl(t, Lt(i).start, m - .3))) : t < m ? Math.pow(cl((t - (m - .3)) / .3, 0, 1), 2) : 1 - .25 * ez(cl(t, m, m + .5));
+    return [{o: THIEF, x: IX - .95, y: 0, z: -1.55, fo: {expr: t > m ? 'grin' : 'stern', mode: 'stand', prop: ['axe', k], blink: blink(t, 1)}, seed: 3},
+      {o: THIEF2, x: IX + 1.0, y: 0, z: -3.0, fo: {expr: t > m ? 'shock' : 'nervous', mode: 'stand', blink: blink(t, 2), look: -.6}, seed: 7}] },
+  shake: i => SMASH_T(), glow: 1,
+  ui: (t, i) => { const m = SMASH_T(); return labelAt([IX, 2.15, -2], PILL('BULLETPROOF', '#3f6fb5', '#fff', 42), t, wt(i, /bulletproof/i) - .1, m) + bigText(540, 520, t, m, nextStart(i), 'SMASH!', 170, '#fff', -6) },
+  sfx: i => [{k: 'swish', t: SMASH_T() - .35, d: .3}, {k: 'impact', t: SMASH_T()}, {k: 'pop', t: wt(i, /bulletproof/i)}]};
+SHOT.barrow = {set: 'EX', light: 'night', dof: 0,
+  cam: i => { const s = Lt(i).start, m = wt(i, /four/i) - .45; return [{t0: s, a: {pos: [-3, 8.4, -.4], look: [-1, 6.8, -6.8], fov: 44}, b: {pos: [3.0, 8.3, -.8], look: [4, 6.8, -6.8], fov: 42}},
+    {t0: m, a: {pos: [3.0, 8.3, -.8], look: [4, 6.8, -6.8], fov: 42}, b: {pos: [6.4, 7.6, -3.4], look: [6.8, 6.8, -6.8], fov: 36, roll: -.05}}] },
+  camFn: (t, i) => { const x = BAR.position.x, m = wt(i, /four/i) - .45, u = ss(cl((t - m) / .9, 0, 1));
+    return {pos: L3([x - .4, 8.6, .4], [x + .3, 7.7, -3.9], u), look: L3([x - .8, 6.9, -6.8], [x, 6.8, -6.8], u), fov: lerp(48, 40, u), roll: lerp(0, -.05, u)} },
+  upd: (t, i) => { const s = Lt(i).start, x = lerp(-2.2, 7.8, cl((t - s) / (nextStart(i) - s), 0, 1)); BAR.position.set(x, 6.05, -6.8); BAR.visible = true },
+  people: (t, i) => { const x = BAR.position.x;
+    return [{o: THIEF, x: x - 1.2, y: 6.05, z: -6.8, side: true, fo: {expr: 'grin', mode: 'push', pose: 1, blink: blink(t, 1)}, seed: 3, scale: .95},
+      {o: THIEF2, x: x - 2.1, y: 6.05, z: -6.0, fo: {expr: 'grin', mode: 'march', phase: t * 1.5, blink: blink(t, 2)}, seed: 7, scale: .95}] },
+  glow: 2,
+  ui: (t, i) => { const t0 = wt(i, /four/i) - .1; return labelAt([BAR.position.x, 7.2, -6.8], PILL('🛞 WHEELBARROW', '#3f7fc0', '#fff', 40), t, wt(i, /wheelbarrow/i) - .15, t0) +
+      bigText(540, 520, t, t0, nextStart(i), fmt$(lerp(0, 4000000, ez(cl(t, t0, t0 + .7)))) + '+', 120, '#ffd166') },
+  sfx: i => [{k: 'pop', t: wt(i, /wheelbarrow/i)}, {k: 'cash', t: wt(i, /four/i) + .5}]};
+SHOT.guard = {set: 'IN', light: 'night', dof: 10,
+  cam: i => ({a: {pos: [IX + 4.6, 1.75, 1.6], look: [IX + 4.4, 1.5, -3.6], fov: 40}, b: {pos: [IX + 4.4, 1.7, .4], look: [IX + 4.3, 1.55, -3.6], fov: 36}}),
+  people: (t, i) => [{o: GUARD, x: IX + 4.3, y: 0, z: -3.6, fo: {expr: t > wt(i, /guard/i) ? 'whistle' : 'neutral', mode: 'stand', blink: blink(t, 3), wave: t > wt(i, /inside/i) ? .5 + .5 * Math.sin(t * 8) : undefined}, seed: 13}],
+  ui: (t, i) => labelAt([IX + 4.3, 2.55, -3.6], PILL('🤫 INSIDE MAN', '#c0303a'), t, wt(i, /inside/i) - .1, nextStart(i)) + pillAt(540, 380, t, wt(i, /guard/i) - .1, nextStart(i), 'MUSEUM GUARD', '#5a6478'),
+  sfx: i => [{k: 'pop', t: wt(i, /inside/i)}, {k: 'pop', t: wt(i, /guard/i)}]};
+SHOT.dust = {set: 'PO', light: 'day', dof: 0,
+  cam: i => { const s = Lt(i).start, m = wt(i, /gold/i) - .25; return [{t0: s, a: {pos: [PX - 2.6, 1.8, 2.6], look: [PX - .2, 1.2, -2], fov: 44}, b: {pos: [PX - 1.8, 1.9, 1.6], look: [PX, 1.1, -2], fov: 42}},
+    {t0: m, a: {pos: [PX - 1.8, 1.9, 1.6], look: [PX, 1.1, -2], fov: 42}, b: {pos: [PX - .1, 2.3, -.6], look: [PX, .99, -2.0], fov: 38}}] },
+  people: (t, i) => [{o: COP, x: PX + 1.7, y: 0, z: -2.4, fo: {expr: t > wt(i, /gave/i) ? 'whistle' : 'shock', mode: 'stand', blink: blink(t, 4), look: -.7}, seed: 21}],
+  ui: (t, i) => { const t0 = wt(i, /flecks/i) - .1; return sparkles([PX, 1.0, -2.0], t, 16, 120, ez(cl(t, t0, t0 + .4)), 5) + labelAt([PX, 1.3, -2.0], PILL('✨ GOLD FLECKS', '#e0a020', '#fff', 60), t, wt(i, /gold/i), nextStart(i)) + stampAt(540, 420, t, wt(i, /away/i) - .1, 'CAUGHT', '#c0303a', 110, -8) },
+  sfx: i => [{k: 'ding', t: wt(i, /flecks/i)}, {k: 'pop', t: wt(i, /gold/i)}, {k: 'impact', t: wt(i, /away/i)}]};
+SHOT.empty = {set: 'IN', light: 'day', dof: 8,
+  cam: i => ({a: {pos: [IX + 1.6, 1.8, 2.0], look: [IX, 1.3, -2], fov: 40}, b: {pos: [IX - .4, 2.1, 3.2], look: [IX, 1.3, -2], fov: 44}}),
+  people: (t, i) => [{o: VIS[2], x: IX - 1.3, y: 0, z: -.6, fo: {expr: 'pained', mode: 'stand', blink: blink(t, 5), look: .5}, seed: 31}],
+  ui: (t, i) => stampAt(540, 400, t, wt(i, /convicted/i) - .1, '3 CONVICTED', '#3f6fb5', 92, -6, wt(i, /never/i) - .2) + stampAt(540, 560, t, wt(i, /never/i) - .05, 'NEVER FOUND', '#c0303a', 112, -7),
+  sfx: i => [{k: 'impact', t: wt(i, /convicted/i)}, {k: 'impact', t: wt(i, /never/i)}]};
+SHOT.end = {set: 'IN', light: 'night', cam: i => ({a: HERO_B, b: HERO_A}),
+  people: (t, i, u) => heroPeople(t, 1 - u), glow: 1, endCoin: true,
+  ui: (t, i) => { const t0 = wt(i, /would/i) - .1, k = pop(t, t0, .4);
+    const pm = pillAt(540, 400, t, Lt(i).start + .15, t0 - .05, '🔥 MELTED DOWN?', '#e05a20', '#fff', 58);
+    const btn = (txt, bg, d) => `<div style="flex:1;text-align:center;font:900 64px/1 IB,Arial;color:#fff;background:${bg};border:7px solid ${OL};border-radius:26px;padding:22px 0;text-shadow:${shadowTxt(OL, 3)};transform:scale(${pop(t, t0 + d, .3)})">${txt}</div>`;
+    const o = fade(t, MG.TL.dur - .35, MG.TL.dur - .05);
+    return pm + (t < t0 ? '' : `<div style="position:absolute;left:90px;right:90px;top:250px;opacity:${o};transform:scale(${k});background:#fff;border:8px solid ${OL};border-radius:34px;box-shadow:0 14px 0 #2417264d;padding:30px 34px;text-align:center;z-index:2200">
+    <div style="font:900 60px/1.1 IB,Arial;color:${OL}">Would you have melted it? 🔥</div>
+    <div style="display:flex;gap:30px;margin-top:26px">${btn('YES', '#35a862', .35)}${btn('NO', '#e0303a', .5)}</div></div>`) },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .15}, {k: 'pop', t: wt(i, /would/i)}, {k: 'pop', t: wt(i, /would/i) + .4}]};
+
+// ===================== Vertrag =====================
+window.setTimeline = tl => { MG.TL = tl; CAMS = []; for (let i = 0; i < NL(); i++) CAMS.push(camOf(i)) };
+window.ready = false;
+document.fonts.load('900 40px IB').then(() => window.ready = true).catch(() => window.ready = true);
+window.draw = function (t) {
+  const i = lineAt(t), sh = SHOT[SPEC(i).shot], s = Lt(i).start, u = cl((t - s) / (nextStart(i) - s), 0, 1);
+  showSet(sh.set); BAR.visible = false; hallState(sh.endCoin ? Lt(0).start : t);
+  if (sh.upd) sh.upd(t, i);
+  const c = sh.camFn ? sh.camFn(t, i) : camAt(t);
+  // Aufprall-Shake (7 Frames)
+  if (sh.shake) { const m = sh.shake(i), f = (t - m) * 30; if (f >= 0 && f < 7) { const a = (1 - f / 7) * .05; c.pos = [c.pos[0] + a * Math.sin(f * 2.7), c.pos[1] + a * Math.cos(f * 3.3), c.pos[2]] } }
+  const people = sh.people ? sh.people(t, i, u) : [];
+  const focus = people.length && sh.dof ? [people[0].x, people[0].y + 1.6, people[0].z] : c.look;
+  const cuts = cutTimes(); let fl = 0; cuts.forEach(x => { const f = (t - x) * 30; if (f >= -1 && f < 6) fl = Math.max(fl, .6 * (1 - Math.max(0, f) / 6)) });
+  if (sh.shake) { const f = (t - sh.shake(i)) * 30; if (f >= 0 && f < 4) fl = Math.max(fl, .5 * (1 - f / 4)) }
+  E.render(t, {light: sh.light, cam: {pos: c.pos, look: c.look, fov: c.fov, roll: c.roll}, dof: {cInf: sh.dof || 0, focus}, people, flash: fl, shadowR: 30});
+  let ov = '';
+  if (sh.glow == 1 && HCOIN.visible) ov += glowAt([IX, 1.53, -2], 260, .55 + .1 * Math.sin(t * 3));
+  if (sh.glow == 2) ov += glowAt([BAR.position.x, 6.8, -6.8], 200, .6);
+  $('ov').innerHTML = ov;
+  $('fx').innerHTML = '';
+  let ui = (sh.ui ? sh.ui(t, i) : '') + hookTitle(t);
+  ui += MG.captions(t, {y: 1420, size: 104, maxWords: 2, hl: '#ffd166', stageW: 1080}).replace(/'Arial Black',Arial/, 'IB,Arial');
+  $('ui').innerHTML = ui;
+};
+function hookTitle(t) { const t1 = Lt(1).start + .1; if (t > t1) return ''; const o = fade(t, t1 - .25, t1); return `<div style="position:absolute;left:0;right:0;top:250px;text-align:center;opacity:${o};z-index:2350">${HOOK_HTML}</div>` }
+window.sfxEvents = function () {
+  const ev = [{k: 'whoosh', t: .05, d: .8}];
+  cutTimes().forEach(x => ev.push({k: 'whoosh', t: x - .12, d: .45}));
+  for (let i = 0; i < NL(); i++) { const s = SHOT[SPEC(i).shot]; if (s && s.sfx) s.sfx(i).forEach(e => { if (isFinite(e.t)) ev.push(e) }) }
+  return ev;
+};
+</script></body></html>
