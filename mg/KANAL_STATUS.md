@@ -692,3 +692,12 @@
 - NÄCHSTE TERMINE: Short fällig 05.12. (Lufthansa-Raub 1978 lieber auf 11.12. legen; für 05.12. anderes Gold/Raub-Thema). LANGVIDEO fällig 04.12. – noch NICHT begonnen -> im Lauf 01.12. nachmittags/02.12. starten
   (erstes Langvideo im c3-Look, Wert-Objekt + große Summe, Gemini-Thumbnail).
 - Auswertung nächster Lauf: Ford + yt_found20 (01.12. 19:00), yt_treasure19.
+
+## Lauf 2026-12-01 ~16:50–20:00 MEZ (Routine, Automatik)
+- Chrome erreichbar. Dashboard 16:50: 15 Abos, 28 T: 5.281 Aufrufe, 18,6 h. Fyre 850 (+47) | Brink's-Mat 1.246 | Brinks 272 | treasure19 35 | Heists 3. Ford + found20 gehen heute 19:00 live.
+- LANGVIDEO IN ARBEIT (fällig 04.12. 19:00): yt_ruined21 "6 Priceless Things Ruined in Seconds (One Cost $139 Million)" – erstes Langvideo im c3-Look (16:9).
+  Countdown #6 Hecht-Krug (Haifa 2024) | #5 Fitzwilliam-Vasen (2006) | #4 Taipeh-Gemälde $1,5 Mio (2015) | #3 Satellit NOAA-N Prime, 24 Bolzen, $135 Mio (2003) | #2 Howells-Bitcoin-Festplatte (2013) | #1 Picasso „Le Rêve“ + Ellbogen $139 Mio (2006), Hook = #1 ab Sek. 0.
+  Quellen in mk_project.py/description.txt. Module p1_base (c3-Basis 16:9, Kapitelkarten, cctv/burst/counter), p2_office, p3_jar, p4_stairs, p5_gallery, p6_sat, p7_btc, p8_reve, p8b_extra.
+  Thumbnail: Gemini (neuer Chat „YouTube Thumbnail Background Generation“) -> thumb_v2.jpg „$139M ELBOW / RUINED IN 1 SECOND“ (angesehen, ok).
+  v1 Render Run 46689275592 (5:10) -> Kontaktblätter 1 B/s komplett angesehen: 300+-Text zu früh, Ratsbeamter verdeckte Schild, Standbild 0–0,4 s, zu kurz (<6 Min).
+  v2 (+7 belegte Zeilen, CCTV-Einstellungen, Korrekturen) Render Run 46703921198 gestartet.
