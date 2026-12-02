@@ -24,6 +24,7 @@ jobs:
           echo "l=$L" >> "$GITHUB_OUTPUT"
           echo "a=$(echo $L | awk '{print $3}')" >> "$GITHUB_OUTPUT"; echo "b=$(echo $L | awk '{print $4}')" >> "$GITHUB_OUTPUT"
           echo "c=$(echo $L | awk '$5 ~ /^[0-9]+$/ {print $5}')" >> "$GITHUB_OUTPUT"
+          echo "d=$(echo $L | awk '$5 ~ /^[0-9]+$/ && $6 ~ /^[0-9]+$/ {print $6}')" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with: { pattern: "part-*", path: pa, merge-multiple: true, run-id: "${{ steps.q.outputs.a }}", github-token: "${{ github.token }}" }
       - uses: actions/download-artifact@v4
@@ -31,10 +32,13 @@ jobs:
       - uses: actions/download-artifact@v4
         if: steps.q.outputs.c != ''
         with: { pattern: "part-*", path: pc, merge-multiple: true, run-id: "${{ steps.q.outputs.c }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        if: steps.q.outputs.d != ''
+        with: { pattern: "part-*", path: pd, merge-multiple: true, run-id: "${{ steps.q.outputs.d }}", github-token: "${{ github.token }}" }
       - name: Zusammenfuegen + ablegen
         run: |
           for i in 1 2 3; do command -v ffmpeg >/dev/null && break; sudo apt-get update -q >/dev/null || true; sudo apt-get install -y --no-install-recommends ffmpeg >/dev/null || true; done
-          set -- ${{ steps.q.outputs.l }}; NAME=$1; CRF=$2; shift 4; [ -n "${{ steps.q.outputs.c }}" ] && shift
+          set -- ${{ steps.q.outputs.l }}; NAME=$1; CRF=$2; shift 4; [ -n "${{ steps.q.outputs.c }}" ] && shift; [ -n "${{ steps.q.outputs.d }}" ] && shift
           ls pa pb pc 2>/dev/null || true
           for s in "$@"; do d=p${s:0:1}; r=${s:1}; for k in $(seq ${r%-*} ${r#*-}); do f=$d/part_$(printf %02d $k).mp4; [ -f $f ] || { echo "fehlt $f"; exit 1; }; echo "file '$f'" >> list.txt; done; done
           while read -r _ f; do f=${f//\'/}; echo "ANZ $f $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $f)"; done < list.txt
