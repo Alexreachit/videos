@@ -707,3 +707,15 @@
 - 19:10: Ford ffacpDlXO0g + yt_found20 xsshCNLTbnM sind öffentlich (found20 nach 10 Min. 0 Aufrufe – Auswertung morgen).
 - NÄCHSTE TERMINE: Short fällig 05.12. (Gold/Raub-Thema im c3-Look; Lufthansa-Raub -> 11.12.). Langvideo fällig 07.12. (Start 05./06.12.; c3-Langvideo-Vorlage jetzt mg/yt_ruined21).
 - Auswertung nächster Lauf: Ford + found20 (01.12.), ys_coin (03.12.), yt_treasure19-Verlauf.
+
+## Lauf 2026-12-02 ~09:00 MEZ (Routine, Automatik)
+- Chrome erreichbar. 16 Abos (+1, +5 in 28 T). 28 T: 5.276 Aufrufe, 18,6 h.
+- Shorts: FORD ffacpDlXO0g nach ~14 h: 1.189 Aufrufe (typische Leistung ~1.049), 55,9 % angesehen / 44,1 % weggewischt (KANAL-REKORD, vorher Brink's-Mat 50,4 %), 23 Likes (Rekord), +1 Abo, 4,5 h; Traffic 60 Min.: Shorts-Feed 13, Suche 1.
+  | Fyre 826 | Brink's-Mat 1.256 | Brinks 272 | Cooper 1.178 | Brücke 378 | Louvre 36 | Pizza 30. ys_coin iYUY6PbcFPI 03.12. 19:00 "Geplant" (Liste geprüft).
+- Langform: yt_found20 xsshCNLTbnM nach ~14 h: 0 Aufrufe, 6 Impressionen, CTR 0,0 % -> schwacher Start (treasure19 hatte nach 14 h 12 Aufrufe/99 Impr.). treasure19 35 | Heists 3 | Said-No 4 | Con Artists 2 | Ponzi 23 | Mistakes 20 | Bank 1.217.
+  yt_ruined21 a3s--nhsBUg 04.12. 19:00 "Geplant" (Liste geprüft).
+- Erkenntnis: Ford (Jahrestag 01.12., greifbare Geschichte mit vielen Figuren: Fabrik, Fließband, Menschenmenge, Lohntafel $2.34 -> $5) schlägt alle bisherigen Shorts bei der Bindung -> Jahrestag + konkrete Vorher/Nachher-Zahl im Hook-Text ab Frame 0 + Massenszene funktioniert auch ohne Gold.
+  Langvideo "found a fortune" bekommt kaum Impressionen (Thumbnail/Thema weniger klickstark als Schatz) – morgen erneut prüfen. Nächste Langvideos: konkretes Wert-Objekt + große Summe im Titel beibehalten.
+- Takt: nichts fällig (Short 03.12., Langvideo 04.12. geplant). Keine Korrekturen, nichts hochgeladen.
+- NÄCHSTE TERMINE: Short fällig 05.12. (im Lauf 03.12. bauen, c3-Look; Jahrestag Anfang Dez. + Vorher/Nachher-Zahl wie Ford; Lufthansa-Raub -> 11.12.). Langvideo fällig 07.12. (Start 05./06.12., Vorlage mg/yt_ruined21).
+- Auswertung nächster Lauf: found20 (Impressionen/CTR), Ford-Verlauf, ys_coin (03.12. 19:00).
