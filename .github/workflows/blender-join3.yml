@@ -38,7 +38,7 @@ jobs:
           ls pa pb pc 2>/dev/null || true
           for s in "$@"; do d=p${s:0:1}; r=${s:1}; for k in $(seq ${r%-*} ${r#*-}); do f=$d/part_$(printf %02d $k).mp4; [ -f $f ] || { echo "fehlt $f"; exit 1; }; echo "file '$f'" >> list.txt; done; done
           cat list.txt
-          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c:v libx264 -crf $CRF -preset medium -pix_fmt yuv420p ${NAME}_silent.mp4
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -vf "setpts=N/(30*TB)" -r 30 -fps_mode passthrough -c:v libx264 -crf $CRF -preset medium -pix_fmt yuv420p ${NAME}_silent.mp4
           ls -la ${NAME}_silent.mp4; ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 ${NAME}_silent.mp4
           git config --global user.name "mg-bot"; git config --global user.email "mg-bot@users.noreply.github.com"
           for k in 1 2 3 4 5 6 7 8; do
