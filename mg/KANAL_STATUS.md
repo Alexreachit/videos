@@ -719,3 +719,13 @@
 - Takt: nichts fällig (Short 03.12., Langvideo 04.12. geplant). Keine Korrekturen, nichts hochgeladen.
 - NÄCHSTE TERMINE: Short fällig 05.12. (im Lauf 03.12. bauen, c3-Look; Jahrestag Anfang Dez. + Vorher/Nachher-Zahl wie Ford; Lufthansa-Raub -> 11.12.). Langvideo fällig 07.12. (Start 05./06.12., Vorlage mg/yt_ruined21).
 - Auswertung nächster Lauf: found20 (Impressionen/CTR), Ford-Verlauf, ys_coin (03.12. 19:00).
+
+## Lauf 2026-12-02 ~17:00 MEZ (Routine, Automatik)
+- Chrome erreichbar. Shorts: Ford ffacpDlXO0g 1.186 (morgens 1.189 -> Welle nach ~14 h vorbei, Endstand Brink's-Mat-Niveau) | Fyre 826 | Brink's-Mat 1.256 | Brinks 272 | Cooper 1.178 | Brücke 378 | Louvre 36 | Pizza 30.
+  ys_coin iYUY6PbcFPI 03.12. 19:00 "Geplant" (geprüft).
+- Langform: yt_found20 xsshCNLTbnM nach ~22 h: 0 Aufrufe, 8 Impressionen, CTR 0,0 % -> YouTube testet es praktisch nicht an (Flop). treasure19 35 | Heists 3 | Said-No 4 | Con Artists 2.
+  yt_ruined21 a3s--nhsBUg 04.12. 19:00 "Geplant" (geprüft).
+- Erkenntnis: "Fund/Glück"-Thema ohne konkretes Wert-Objekt im Titel bekommt keine Impressionen; Schatz/Gold (treasure19) bleibt das einzige Langvideo mit Reichweite. Nächste Langvideos: konkretes Objekt + Summe im Titel UND Thumbnail (wie ruined21).
+- Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
+- NÄCHSTE TERMINE: Short fällig 05.12. (im Lauf 03.12. bauen, c3-Look, Jahrestag + Vorher/Nachher-Zahl; Lufthansa-Raub -> 11.12.). Langvideo fällig 07.12. (Start 05./06.12., Vorlage mg/yt_ruined21).
+- Auswertung nächster Lauf: ys_coin (03.12. 19:00), ruined21 (04.12.), found20.
