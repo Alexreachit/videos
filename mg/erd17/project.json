@@ -1,0 +1,93 @@
+{
+ "title": "TikTok-Serie Bis zum Erdkern – Tag 15 (Deutsch)",
+ "_sources": "Zahlen von Alex; Erdradius ~6.370 km (Britannica).",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "elevenlabs:Alexander - Deep TV Narrator (erd17/voice)",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.12,
+ "tail": 1.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.12,
+  "ambience": 0.0,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.55,
+ "lines": [
+  {
+   "text": "Tag 15: Wir graben ein Loch bis zum Erdkern – und heute fliegt ein Auto in die Luft!",
+   "spec": {
+    "type": "intro"
+   },
+   "say": "Tag fünfzehn: Wir graben ein Loch bis zum Erdkern! Und heute fliegt ein Auto in die Luft!"
+  },
+  {
+   "text": "Folgen: Arbeiter. Like: Schaufel. Share: fünf Schaufeln!",
+   "spec": {
+    "type": "rules"
+   }
+  },
+  {
+   "text": "Wir sind jetzt 1.027 Arbeiter!",
+   "spec": {
+    "type": "count"
+   },
+   "say": "Wir sind jetzt tausendsiebenundzwanzig Arbeiter!"
+  },
+  {
+   "text": "Neu dabei: Alex Harvart! Und Daniel, D.ftb und Jan: Ihr seid dabei!",
+   "spec": {
+    "type": "newest"
+   },
+   "say": "Neu dabei: Alex Harvart! Und Daniel, De-Ef-Te-Be und Jan: Ihr seid dabei!"
+  },
+  {
+   "text": "51 Likes, 1 Share: 56 Schaufeln!",
+   "spec": {
+    "type": "calc"
+   },
+   "say": "Einundfünfzig Likes, ein Share: sechsundfünfzig Schaufeln!"
+  },
+  {
+   "text": "Jan, du hast es verdient: Du zündest das Sprengauto!",
+   "spec": {
+    "type": "drill"
+   }
+  },
+  {
+   "text": "Achtung! Drei, zwei, eins!",
+   "spec": {
+    "type": "turbo"
+   }
+  },
+  {
+   "text": "Heute 171,7 Kilometer. Jetzt sind wir über 593 Kilometer tief!",
+   "spec": {
+    "type": "desc"
+   },
+   "say": "Heute hunderteinundsiebzig Komma sieben Kilometer. Jetzt sind wir über fünfhundertdreiundneunzig Kilometer tief!"
+  },
+  {
+   "text": "Noch über 5.776 Kilometer!",
+   "spec": {
+    "type": "earth"
+   },
+   "say": "Noch über fünftausend siebenhundert sechsundsiebzig Kilometer!"
+  },
+  {
+   "text": "Levi will eine Atombombe! Sollen wir das wagen? Schreib es in die Kommentare!",
+   "spec": {
+    "type": "comment"
+   }
+  }
+ ]
+}
