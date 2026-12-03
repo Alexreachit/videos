@@ -29,7 +29,7 @@
    }
   },
   {
-   "text": "In January 1920, America made alcohol illegal.",
+   "text": "In 1920, America made alcohol illegal.",
    "spec": {
     "shot": "ban"
    }
@@ -72,7 +72,7 @@
    }
   },
   {
-   "text": "On December 5th, 1933, America made it legal again.",
+   "text": "In 1933, America finally made it legal again.",
    "spec": {
     "shot": "repeal"
    }

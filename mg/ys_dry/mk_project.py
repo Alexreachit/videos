@@ -13,14 +13,14 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 L = []
 def A(t, s, **k): L.append(dict(text=t, spec=s, **k))
 A("Why banning alcohol created thirty thousand secret bars.", dict(shot="hero"))
-A("In January 1920, America made alcohol illegal.", dict(shot="ban"))
+A("In 1920, America made alcohol illegal.", dict(shot="ban"))
 A("Saloons closed. Agents poured the booze into the gutters.", dict(shot="pour"))
 A("But people kept drinking. They just went underground.", dict(shot="under"))
 A("Behind unmarked doors, speakeasies opened.", dict(shot="door"))
 A("In New York alone, experts estimate over 30,000!", dict(shot="count", cut=True))
 A("Al Capone made about 60 million dollars a year.", dict(shot="capone"))
 A("And the government lost billions in taxes.", dict(shot="tax"))
-A("On December 5th, 1933, America made it legal again.", dict(shot="repeal"))
+A("In 1933, America finally made it legal again.", dict(shot="repeal"))
 A("Would you have knocked on that door?", dict(shot="end", choice=True))
 P = dict(title="Short: Prohibition – 30,000 secret bars (c3 look)",
          _sources=open(__file__).read().split("import json")[0].replace("# ", "").strip(),

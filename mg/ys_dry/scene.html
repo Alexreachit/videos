@@ -222,7 +222,7 @@ SHOT.ban = {set: 'ST', light: 'day', dof: 0,
   people: (t, i) => { const m = wt(i, /illegal/i); return [{o: AGENT, x: -1.3, y: .12, z: -8.6, fo: {expr: 'stern', mode: 'stand', blink: blink(t, 1), look: .5, lift: t > m - .2 && t < m + .5 ? 90 : 60}, seed: 5},
     {o: GUEST[2], x: 1.5, y: .12, z: -8.2, fo: {expr: t > m ? 'shock' : 'smile', mode: 'stand', blink: blink(t, 2), look: -.4}, seed: 6}] },
   closed: i => wt(i, /illegal/i) - .05,
-  ui: (t, i) => { const m = wt(i, /illegal/i) - .05; return pillAt(540, 360, t, Lt(i).start + .15, nextStart(i), '📍 USA, JANUARY 1920', '#3f6fb5') + bigText(540, 560, t, wt(i, /alcohol/i) - .1, m - .05, '🍺 = ❌', 150) + stampAt(540, 560, t, m, 'ILLEGAL', '#c0303a', 130, -7) },
+  ui: (t, i) => { const m = wt(i, /illegal/i) - .05; return pillAt(540, 360, t, Lt(i).start + .15, nextStart(i), '📍 USA, 1920', '#3f6fb5') + bigText(540, 560, t, wt(i, /alcohol/i) - .1, m - .05, '🍺 = ❌', 150) + stampAt(540, 560, t, m, 'ILLEGAL', '#c0303a', 130, -7) },
   sfx: i => [{k: 'pop', t: Lt(i).start + .15}, {k: 'pop', t: wt(i, /alcohol/i)}, {k: 'impact', t: wt(i, /illegal/i)}]};
 SHOT.pour = {set: 'ST', light: 'day', dof: 9, pour: true,
   cam: i => ({a: {pos: [2.4, 1.5, -2.2], look: [-.8, .6, -6.4], fov: 44}, b: {pos: [1.2, 1.2, -3.0], look: [-.9, .45, -6.2], fov: 40}}),
@@ -236,7 +236,7 @@ SHOT.under = {set: 'ST', light: 'night', dof: 0,
     {t0: m, a: {pos: [14.5, 2.2, 1.0], look: [19, .6, -8.4], fov: 44}, b: {pos: [20.1, 1.2, -6.4], look: [20, -1.4, -9.7], fov: 46, roll: -.03}}] },
   people: (t, i) => { const s = Lt(i).start, e = nextStart(i), u = cl((t - s) / (e - s), 0, 1);
     const path = v => v < .5 ? [lerp(12.5, 19.8, v / .5), .12, -6.7] : [19.8 + .2 * (v - .5), lerp(.12, -2.4, (v - .5) / .5), lerp(-7.4, -9.0, (v - .5) / .5)];
-    const a = path(u), b = path(Math.max(0, u - .12));
+    const w = Math.min(1, u * 1.45), a = path(w), b = path(Math.max(0, w - .14));
     return [{o: GUEST[1], x: a[0] + .25, y: a[1], z: a[2], fo: {expr: 'grin', mode: 'stroll', phase: t * 1.3, blink: blink(t, 2)}, seed: 12, scale: .95},
       {o: GUEST[0], x: b[0] - .2, y: b[1], z: b[2] + .3, fo: {expr: 'whistle', mode: 'stroll', phase: t * 1.3 + .4, blink: blink(t, 1)}, seed: 3, scale: .95}] },
   door: () => [0, 0],
