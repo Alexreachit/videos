@@ -29,7 +29,7 @@ function hud(t) {
   const d = TT.depth[MAP[fr(t)]], s = pop(t, Lt(2).start - .1, .4) * (hide ? 0 : 1); if (s <= .01) return '';
   const D = desc(t);
   return `<div class="glass" style="left:34px;top:190px;transform:scale(${s * (D ? 0 : 1) * bumpN});transform-origin:0 0;padding:14px 28px 16px">
-      <div class="sub" style="font-size:28px">ARBEITER</div><div style="font-size:84px;line-height:1">👷 ${n}</div></div>
+      <div class="sub" style="font-size:28px">ARBEITER</div><div style="font-size:84px;line-height:1">👷 ${n.toLocaleString('de-DE')}</div></div>
     <div class="glass" style="${D ? 'left:50%;transform:translateX(-50%) scale(' + s * 1.35 + ');transform-origin:50% 0' : 'right:34px;transform:scale(' + s + ');transform-origin:100% 0'};top:190px;padding:14px 28px 16px;text-align:${D ? 'center' : 'right'};min-width:${D ? 430 : 0}px">
       <div class="sub" style="font-size:28px">TIEFE</div><div style="font-size:84px;line-height:1;color:${D ? ORANGE : '#fff'}">${fmtDepth(d)}</div>
       <div class="sub" style="font-size:26px;margin-top:4px">Ziel: 6.370 km</div></div>`;
@@ -54,7 +54,7 @@ function newestFollower(t) {
     <svg width="1080" height="1920" style="position:absolute;left:0;top:0;opacity:${Math.min(1, ring * s)}"><line x1="${X}" y1="${Y + 215}" x2="${TX}" y2="${TY}" stroke="${GOLD}" stroke-width="6"/></svg>
     <div class="glass" style="left:${TX}px;top:${TY}px;transform:translate(-50%,0) scale(${s});transform-origin:50% 0;padding:14px 32px 18px;text-align:center;border-color:${GOLD}">
       <div class="sub" style="font-size:28px;color:${GOLD}">NEUESTER ARBEITER</div>
-      <div style="font-size:76px;line-height:1.05;margin-top:4px">Alex Harvart</div></div>`;
+      <div style="font-size:76px;line-height:1.05;margin-top:4px;white-space:nowrap">Alex Harvart</div></div>`;
 }
 // Meilensteine beim Abstieg
 function dayCard(t) {
