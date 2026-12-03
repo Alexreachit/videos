@@ -1,0 +1,88 @@
+{
+ "title": "Short: Prohibition – 30,000 secret bars (c3 look)",
+ "_sources": "Short \"Prohibition\" – alcohol banned 1920, 30,000+ speakeasies in New York, repeal 5 Dec 1933. c3 look. Publish 05.12.2026 (93rd anniversary of repeal).\nSources (checked 2026-12-03):\nHISTORY.com \"Prohibition\" (history.com/topics/roaring-twents/prohibition): \"Starting in January 1920, the United States became a dry country\";\n  Al Capone \"earned a staggering $60 million annually from bootleg operations and speakeasies\"; 21st Amendment ratified December 5, 1933.\nHISTORY.com This Day in History, Dec 5 \"21st Amendment is ratified; Prohibition ends\": Utah 36th state; governments lost \"billions in tax revenue\";\n  bootleggers like Al Capone built criminal empires.\nThe Mob Museum \"Ninety Years Ago Today, Prohibition Ended at 2:32 p.m. Pacific Time\": \"In New York alone, experts estimate more than\n  30,000 speakeasies operated during Prohibition\"; Utah ratified at 3:32 p.m. mountain time.\nWikipedia \"Prohibition in the United States\": agents destroyed confiscated liquor (famous photos of liquor poured into sewers/gutters).\nNot used: the often quoted \"$11 billion\" lost taxes / \"$300 million\" enforcement (no primary source found), saloon counts before 1920.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "suspense",
+  "bpm": 140,
+  "gain": 0.24,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why banning alcohol created thirty thousand secret bars.",
+   "spec": {
+    "shot": "hero"
+   }
+  },
+  {
+   "text": "In January 1920, America made alcohol illegal.",
+   "spec": {
+    "shot": "ban"
+   }
+  },
+  {
+   "text": "Saloons closed. Agents poured the booze into the gutters.",
+   "spec": {
+    "shot": "pour"
+   }
+  },
+  {
+   "text": "But people kept drinking. They just went underground.",
+   "spec": {
+    "shot": "under"
+   }
+  },
+  {
+   "text": "Behind unmarked doors, speakeasies opened.",
+   "spec": {
+    "shot": "door"
+   }
+  },
+  {
+   "text": "In New York alone, experts estimate over 30,000!",
+   "spec": {
+    "shot": "count",
+    "cut": true
+   }
+  },
+  {
+   "text": "Al Capone made about 60 million dollars a year.",
+   "spec": {
+    "shot": "capone"
+   }
+  },
+  {
+   "text": "And the government lost billions in taxes.",
+   "spec": {
+    "shot": "tax"
+   }
+  },
+  {
+   "text": "On December 5th, 1933, America made it legal again.",
+   "spec": {
+    "shot": "repeal"
+   }
+  },
+  {
+   "text": "Would you have knocked on that door?",
+   "spec": {
+    "shot": "end",
+    "choice": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IB;src:url(fonts/Inter-Black.otf);font-weight:900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden}
+#ov,#ui,#fx{position:absolute;inset:0}
+#ov{z-index:10}#fx{z-index:3000}#ui{z-index:5000}
+.pill{position:absolute;font-family:IB,Arial;font-weight:900;border:6px solid #241726;border-radius:20px;padding:6px 26px;box-shadow:0 8px 0 #2417264d;white-space:nowrap}
+</style></head><body><div id="stage"><div id="ov"></div><div id="fx"></div><div id="ui"></div></div>
+<script src="../lib/core.js"></script>
+<script src="../lib/c3/c3.js"></script>
+<script>
+// ===================== ys_dry: Prohibition / Speakeasies (c3-Look) =====================
+const {Engine, V, facadeHD, roofHD, cobbleHD, grassHD, stoneHD, planksHD, rep} = C3;
+const {cl, ez, ei, bo, lerp} = MG, PI = Math.PI, OL = '#241726';
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const E = new Engine(stage, {w: 1080, h: 1920});
+E.renderer.domElement.style.zIndex = 1;
+const shadowTxt = (c = OL, r = 5) => MG.outline(r).replace(/#000/g, c);
+const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10);
+const L3 = (a, b, u) => a.map((v, k) => lerp(v, b[k], u));
+const G = (g, m, x, y, z, p) => E.add(g, m, x, y, z, p);
+const col = (k, c) => E.lam(k, {color: c});
+const basic = c => new THREE.MeshBasicMaterial({color: c, fog: false});
+function ctex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+const SETS = {};
+function grp(name) { const g = new THREE.Group(); E.root.add(g); SETS[name] = g; return g }
+function showSet(n) { for (const k in SETS) SETS[k].visible = (k == n) }
+const signTex = (txt, bg, fg, w = 640, h = 180, fs = 110) => ctex(w, h, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.strokeStyle = OL; c.lineWidth = 16; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = fg; c.font = `900 ${fs}px IB,Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, w / 2, h / 2 + 6) });
+// ---------- Fass ----------
+const BARGEO = (() => { const p = []; for (let k = 0; k <= 12; k++) { const y = k / 12; p.push(new THREE.Vector2(.3 + .06 * Math.sin(y * PI), y * .9 - .45)) } return new THREE.LatheGeometry(p, 24) })();
+const BARMAT = E.lam('barrel', {map: rep(planksHD(), 1, 1)}), HOOP = col('hoop', '#3a3440');
+function barrel(parent) { const g = new THREE.Group(); parent.add(g); const b = new THREE.Mesh(BARGEO, BARMAT); b.castShadow = true; g.add(b);
+  for (const y of [-.3, .3]) { const h = new THREE.Mesh(new THREE.TorusGeometry(.335, .02, 6, 28), HOOP); h.rotation.x = PI / 2; h.position.y = y; g.add(h) }
+  const lid = new THREE.Mesh(new THREE.CircleGeometry(.3, 24), col('lid', '#8a5a34')); lid.rotation.x = -PI / 2; lid.position.y = .451; g.add(lid); return g }
+
+// ===================== Set ST: Strasse 1920er (Tag/Nacht) =====================
+const ST = grp('ST');
+let CLOSED, OPEN, BARRELS = [], STREAMS = [], PUDDLE, DOOR, SLOT, EYES;
+(function () {
+  E.box(-80, -.3, -6, 80, 0, 40, E.lam('cob', {map: rep(cobbleHD(), 40, 12)}), 0, ST);
+  const walk = E.lam('walk', {map: rep(stoneHD(), 30, 2)});
+  E.box(-80, 0, -10, 19, .12, -6, walk, 0, ST);
+  E.box(21, 0, -10, 80, .12, -6, walk, 0, ST);
+  E.box(19, 0, -7.4, 21, .12, -6, walk, 0, ST);
+  E.box(-80, -.02, -6.1, 80, .14, -5.95, col('curb', '#8d8a86'), 0, ST);
+  // Haeuserzeile (Front z=-10), Keller bis y=-3
+  const houses = [[-34, -18, 13, {brick: true}], [-18, -4, 11, {wall: '#e8c9a0', shutter: '#3f6f5a'}], [4, 14, 12, {wall: '#cfe0d8', shutter: '#a0503a'}], [14, 30, 14, {brick: true}], [30, 44, 10, {wall: '#f0d8b8', shutter: '#4a5a8a'}], [-48, -34, 12, {wall: '#d8c0e0', shutter: '#5a4a7a'}], [44, 60, 12, {brick: true}]];
+  houses.forEach(([a, b, h, o], k) => { const w = b - a, fac = facadeHD('h' + k, w, h, Object.assign({door: false}, o)), plain = col('side' + k, o.brick ? '#b0604a' : o.wall);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h + 3, 12), [plain, plain, plain, plain, E.lam('fac' + k, {map: fac}), plain]); m.position.set((a + b) / 2, (h - 3) / 2, -16); m.castShadow = m.receiveShadow = true; ST.add(m);
+    E.box(a - .1, h, -22.2, b + .1, h + .5, -9.8, col('corn' + k, '#5a4a52'), 0, ST) });
+  // Saloon (Holz-Ladenfront x -4..4)
+  const wood = E.lam('shopwood', {map: rep(planksHD(), 2, 1)});
+  E.box(-4, 0, -10.05, 4, 3.8, -9.75, wood, 0, ST);
+  G(new THREE.PlaneGeometry(2.4, 1.7), basic('#ffd88a'), -2.4, 1.7, -9.7, ST);
+  G(new THREE.PlaneGeometry(2.4, 1.7), basic('#ffd88a'), 2.4, 1.7, -9.7, ST);
+  E.box(-.75, .12, -9.72, .75, 2.6, -9.62, col('sdoor', '#4a2e22'), 0, ST);
+  G(new THREE.PlaneGeometry(5.6, 1.3), E.lam('saloonsign', {map: signTex('SALOON', '#c0303a', '#ffd166', 760, 180, 130)}), 0, 4.55, -9.7, ST);
+  CLOSED = G(new THREE.PlaneGeometry(1.5, .62), E.lam('closed', {map: signTex('CLOSED', '#fff4e0', '#c0303a', 520, 200, 120)}), 0, 1.75, -9.58, ST);
+  OPEN = G(new THREE.PlaneGeometry(1.5, .62), E.lam('open', {map: signTex('OPEN!', '#fff4e0', '#2a9a5a', 520, 200, 130)}), 0, 1.75, -9.58, ST);
+  // Faesser + Strahlen + Pfuetze am Gully
+  for (let k = 0; k < 3; k++) { const b = barrel(ST); b.position.set(-2.2 + k * 1.15, .57, -6.9); BARRELS.push(b);
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(.05, .08, 1, 10), new THREE.MeshBasicMaterial({color: '#e0a03a', transparent: true, opacity: .85, fog: false})); s.layers.set(C3.NOINK); ST.add(s); STREAMS.push(s) }
+  E.box(-1.6, -.02, -5.9, .6, .01, -5.3, col('grate', '#2a2830'), 0, ST);
+  for (let x = -1.5; x < .6; x += .22) E.box(x, .01, -5.85, x + .08, .02, -5.35, col('grbar', '#5a5660'), 0, ST);
+  PUDDLE = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({color: '#d89a3a', transparent: true, opacity: .8, fog: false})); PUDDLE.rotation.x = -PI / 2; PUDDLE.layers.set(C3.NOINK); ST.add(PUDDLE);
+  // Kellerabgang bei x=20 (Speakeasy)
+  const kw = col('pitwall', '#8a5040');
+  E.box(18.8, -2.7, -10, 19, .12, -7.4, kw, 0, ST); E.box(21, -2.7, -10, 21.2, .12, -7.4, kw, 0, ST);
+  E.box(19, -2.7, -10, 21, -2.4, -8.9, col('pitfloor', '#5a5058'), 0, ST);
+  const stp = col('step', '#9a8e86');
+  for (let k = 0; k < 8; k++) { const y = .12 - (k + 1) * .315, z0 = -7.4 - k * .19; E.box(19, -2.7, z0 - .19, 21, y, z0, stp, 0, ST) }
+  // Gelaender
+  const iron = col('iron', '#2a2830');
+  for (const x of [18.9, 21.1]) { E.box(x - .03, .12, -10, x + .03, 1.0, -9.94, iron, 0, ST); E.box(x - .03, .95, -10, x + .03, 1.0, -7.3, iron, 0, ST); for (let z = -9.6; z < -7.3; z += .4) E.box(x - .02, .12, z - .02, x + .02, 1.0, z + .02, iron, 0, ST) }
+  // Tuer (Scharnier links bei x=19.55)
+  DOOR = new THREE.Group(); DOOR.position.set(19.55, -2.4, -9.93); ST.add(DOOR);
+  G(new THREE.BoxGeometry(.9, 2.05, .08), col('ddoor', '#3a2a26'), .45, 1.025, 0, DOOR);
+  G(new THREE.SphereGeometry(.04, 10, 8), col('knob', '#c9a23c'), .8, 1.0, .06, DOOR);
+  const inside = ctex(330, 645, (c, w, h) => { const g = c.createRadialGradient(w / 2, 150, 20, w / 2, 260, 520); g.addColorStop(0, '#fff0b8'); g.addColorStop(.5, '#ffc870'); g.addColorStop(1, '#c9783a'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#7a3a2a'; c.fillRect(0, 250, w, 14); c.fillRect(0, 360, w, 14); const gl = ['#3a9a5a', '#e07a2a', '#c0303a', '#5a8ac8'];
+    for (const y of [250, 360]) for (let k = 0; k < 9; k++) { c.fillStyle = gl[(k + y) % 4]; c.fillRect(14 + k * 35, y - 52, 20, 52); c.fillRect(19 + k * 35, y - 70, 10, 20) }
+    c.fillStyle = '#6a3424'; c.fillRect(0, 470, w, 175); c.fillStyle = '#9a5a34'; c.fillRect(0, 462, w, 16);
+    c.fillStyle = '#4a2a3a'; [[70, 430], [250, 420]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y - 40, 34, 0, 7); c.fill(); c.fillRect(x - 30, y - 10, 60, 100) });
+    c.fillStyle = '#fff6d0'; c.beginPath(); c.arc(w / 2, 70, 22, 0, 7); c.fill() });
+  G(new THREE.PlaneGeometry(1.1, 2.15), new THREE.MeshBasicMaterial({map: inside, fog: false}), 20.0, -1.33, -9.98, ST); // Blick in die Bar hinter der Tuer
+  SLOT = G(new THREE.PlaneGeometry(.38, .13), basic('#ffcf7a'), .45, 1.55, .045, DOOR);
+  EYES = new THREE.Group(); EYES.position.set(.45, 1.55, .05); DOOR.add(EYES);
+  for (const x of [-.07, .07]) { G(new THREE.CircleGeometry(.04, 16), basic('#ffffff'), x, 0, 0, EYES); G(new THREE.CircleGeometry(.02, 12), basic('#1a1418'), x, 0, .002, EYES) }
+  E.box(19.4, -.35, -10.02, 20.6, -.25, -9.9, col('lintel', '#5a4a52'), 0, ST);
+  // Laternen
+  for (const x of [-9, 9, 26]) { G(new THREE.CylinderGeometry(.07, .09, 4.4, 10), col('post', '#2a2e3a'), x, 2.2, -6.5, ST); G(new THREE.SphereGeometry(.3, 16, 10), basic('#ffe2a0'), x, 4.55, -6.5, ST) }
+})();
+function streetState(t, pourOn) {
+  // Faesser kippen + Strahlen in den Gully
+  const i = MG.TL ? lineAt(t) : 0;
+  const p0 = POUR_T(), p = pourOn ? ez(cl(t, p0, p0 + .5)) : (t > p0 && t < Lt(3).start ? 1 : 0);
+  BARRELS.forEach((b, k) => { const d = k * .12, a = pourOn ? ez(cl(t, p0 + d, p0 + d + .5)) : 0; b.rotation.set(a * 1.2, 0, 0); b.position.set(-2.2 + k * 1.15, .57 - .1 * a, -6.9 - .1 * a);
+    const s = STREAMS[k], on = pourOn && a > .7; s.visible = on; if (on) { const mz = b.position.z + .45 * Math.sin(1.2 * a) + .06, my = b.position.y + .45 * Math.cos(1.2 * a); s.position.set(b.position.x, (my + .12) / 2, mz); s.scale.set(.7, my - .12, .7); s.rotation.set(0, 0, 0) } });
+  const pu = pourOn ? ez(cl(t, p0 + .4, p0 + 2.0)) : 0; PUDDLE.visible = pu > 0; PUDDLE.scale.set(.3 + 1.7 * pu, .25 + .45 * pu, 1); PUDDLE.position.set(-1.05, .135, -6.25);
+}
+
+// ===================== Set SP: Speakeasy (Keller-Bar) =====================
+const SP = grp('SP'), IX = 300;
+let STACK = [];
+(function () {
+  E.box(IX - 12, -.2, -12, IX + 12, 0, 12, E.lam('parq', {map: rep(planksHD(), 4, 4)}), 0, SP);
+  const bf = facadeHD('spwall', 24, 4, {brick: true, door: false});
+  const brk = E.lam('spbrick', {map: bf}), bplain = col('spb', '#9a5444');
+  const back = new THREE.Mesh(new THREE.BoxGeometry(24, 4, .4), [bplain, bplain, bplain, bplain, brk, bplain]); back.position.set(IX, 2, -6.2); SP.add(back);
+  E.box(IX - 6.6, 0, -12, IX - 6.2, 4, 12, bplain, 0, SP); E.box(IX + 6.2, 0, -12, IX + 6.6, 4, 12, bplain, 0, SP);
+  E.box(IX - 12, 3.6, -12, IX + 12, 3.9, 12, col('ceil', '#3a2a30'), 0, SP);
+  // Theke
+  E.box(IX - 4.2, 0, -3.7, IX + 1.6, 1.1, -2.9, E.lam('bar', {map: rep(planksHD(), 3, 1)}), 0, SP);
+  E.box(IX - 4.3, 1.1, -3.8, IX + 1.7, 1.18, -2.8, col('bartop', '#5a3424'), 0, SP);
+  E.box(IX - 4.3, .05, -2.95, IX + 1.7, .12, -2.85, col('brass', '#c9a23c'), 0, SP);
+  // Regal + Flaschen + Spiegel
+  E.box(IX - 4.4, 1.5, -6.0, IX + 1.8, 1.58, -5.6, col('shelf', '#5a3424'), 0, SP);
+  E.box(IX - 4.4, 2.3, -6.0, IX + 1.8, 2.38, -5.6, col('shelf', '#5a3424'), 0, SP);
+  G(new THREE.PlaneGeometry(4.6, .6), basic('#bfd8e8'), IX - 1.3, 3.0, -5.99, SP);
+  const glass = ['#3a9a5a', '#e0a03a', '#c0303a', '#7ab0d8', '#9a6a2a'];
+  for (const y of [1.58, 2.38]) for (let k = 0; k < 18; k++) { const x = IX - 4.2 + k * .33, c = glass[(k * 3 + (y > 2 ? 1 : 0)) % 5];
+    G(new THREE.CylinderGeometry(.07, .07, .32, 12), basic(c), x, y + .16, -5.8, SP); G(new THREE.CylinderGeometry(.025, .04, .14, 8), basic(c), x, y + .39, -5.8, SP) }
+  // Tische
+  for (const [x, z] of [[IX + 3.2, -1.6], [IX + 3.6, 1.2], [IX - 2.2, 1.6]]) { G(new THREE.CylinderGeometry(.55, .55, .06, 24), col('tab', '#5a3424'), x, .78, z, SP); G(new THREE.CylinderGeometry(.06, .08, .76, 10), col('tleg', '#2a2028'), x, .38, z, SP);
+    G(new THREE.CylinderGeometry(.06, .05, .2, 10), basic('#e0a03a'), x - .15, .91, z, SP); G(new THREE.CylinderGeometry(.06, .05, .2, 10), basic('#e0a03a'), x + .2, .91, z + .1, SP) }
+  // Lampen
+  for (const x of [-3, 0, 3]) { G(new THREE.CylinderGeometry(.01, .01, .8, 6), col('cord', '#1a1418'), IX + x, 3.2, -2, SP); G(new THREE.SphereGeometry(.18, 16, 10), basic('#ffe2a0'), IX + x, 2.75, -2, SP) }
+  // Treppe hinten rechts (wo man reinkommt)
+  for (let k = 0; k < 6; k++) E.box(IX + 4.6, 0, -6 + k * .3, IX + 6.2, 3.4 - k * .55, -5.7 + k * .3, col('spstep', '#7a6a62'), 0, SP);
+})();
+
+// ===================== Set CA: Capone-Buero =====================
+const CA = grp('CA'), CX = -300;
+(function () {
+  E.box(CX - 12, -.2, -12, CX + 12, 0, 12, col('carpet', '#7a2a34'), 0, CA);
+  const pan = E.lam('panel', {map: rep(planksHD(), 3, 1)});
+  E.box(CX - 12, 0, -5.6, CX + 12, 5, -5.2, pan, 0, CA);
+  E.box(CX - 5.2, 0, -12, CX - 4.8, 5, 12, pan, 0, CA); E.box(CX + 4.8, 0, -12, CX + 5.2, 5, 12, pan, 0, CA);
+  // Fenster mit Stadt
+  G(new THREE.PlaneGeometry(2.4, 1.8), E.lam('cawin', {map: ctex(480, 360, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#7ab8e8'); g.addColorStop(1, '#d8ecf8'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#6a7a9a'; [[20, 160], [90, 100], [170, 190], [240, 70], [330, 140], [400, 110]].forEach(([x, y]) => c.fillRect(x, y, 70, h - y)); c.strokeStyle = OL; c.lineWidth = 18; c.strokeRect(9, 9, w - 18, h - 18); c.beginPath(); c.moveTo(w / 2, 0); c.lineTo(w / 2, h); c.stroke() })}), CX + 2.2, 2.8, -5.15, CA);
+  // Schreibtisch
+  E.box(CX - 1.4, 0, -1.9, CX + 1.4, .85, -1.0, col('cdesk', '#4a2a1e'), 0, CA);
+  E.box(CX - 1.5, .85, -2.0, CX + 1.5, .93, -.9, col('cdtop', '#3a1e14'), 0, CA);
+  // Geldstapel (wachsen mit dem Zaehler)
+  const bill = E.lam('bill', {map: ctex(256, 128, (c, w, h) => { c.fillStyle = '#7fbf7a'; c.fillRect(0, 0, w, h); c.fillStyle = '#4a8a4a'; c.fillRect(10, 10, w - 20, h - 20); c.fillStyle = '#e8f4e0'; c.fillRect(w / 2 - 22, 0, 44, h); c.fillStyle = '#2a5a2a'; c.font = '900 50px IB,Arial'; c.textAlign = 'center'; c.fillText('$', 50, 82); c.fillText('$', 206, 82) })});
+  for (let k = 0; k < 18; k++) { const col3 = k % 6, row = Math.floor(k / 6); const m = G(new THREE.BoxGeometry(.36, .14, .2), bill, CX - 1.1 + col3 * .44, .99 + row * .15, -1.45 + (col3 % 2) * .05, CA); STACK.push(m) }
+})();
+
+// ===================== Set TR: Schatzamt (Tag) =====================
+const TR = grp('TR'), TX = 600;
+(function () {
+  E.box(TX - 40, -.3, -40, TX + 40, 0, 40, E.lam('trg', {map: rep(cobbleHD(), 30, 30)}), 0, TR);
+  const st = E.lam('trst', {map: rep(stoneHD('trstone', ['#e8e0d0', '#d8d0c0', '#c8c0b0']), 1, 1)}), pl = col('trwall', '#e0d8c8');
+  for (let k = 0; k < 5; k++) E.box(TX - 9 + k * .2, k * .3, -8 + k * .5, TX + 9 - k * .2, (k + 1) * .3, -4 + 0, pl, 0, TR);
+  E.box(TX - 8, 1.5, -14, TX + 8, 9, -9.6, pl, 0, TR);
+  for (let k = 0; k < 6; k++) G(new THREE.CylinderGeometry(.42, .5, 6, 20), st, TX - 6.25 + k * 2.5, 4.5, -8.6, TR);
+  E.box(TX - 8.2, 7.5, -9.6, TX + 8.2, 9.2, -8.0, pl, 0, TR);
+  G(new THREE.PlaneGeometry(10, 1.1), E.lam('trtxt', {map: ctex(1000, 110, (c, w, h) => { c.fillStyle = '#e0d8c8'; c.fillRect(0, 0, w, h); c.fillStyle = '#5a5048'; c.font = '900 84px IB,Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('U.S. TREASURY', w / 2, h / 2 + 4) })}), TX, 8.35, -7.98, TR);
+  const tri = new THREE.Shape(); tri.moveTo(-8.4, 0); tri.lineTo(8.4, 0); tri.lineTo(0, 2.6); tri.closePath();
+  const ped = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, {depth: 1.4, bevelEnabled: false}), pl); ped.position.set(TX, 9.2, -9.6); ped.castShadow = true; TR.add(ped);
+  for (const [x, z] of [[-16, 6], [15, 4], [-22, -6], [22, -10]]) { G(new THREE.CylinderGeometry(.3, .4, 3, 12), col('bark', '#6a4a34'), TX + x, 1.5, z, TR); for (const [dx, dy, r] of [[0, 3.8, 1.8], [1, 3.2, 1.3], [-1, 3.1, 1.3]]) G(new THREE.SphereGeometry(r, 24, 14), col('leaf', '#4f8f4a'), TX + x + dx, dy, z, TR) }
+})();
+
+// ---------- Figuren ----------
+const AGENT = {jacket: '#3a4a6a', pants: '#2a3040', boots: '#18181e', hat: 'cap', cap: '#2a3448', buttons: '#ffd166', skin: '#ffe2c2'};
+const AGENT2 = Object.assign({}, AGENT, {skin: '#f2cfa8'});
+const GUEST = [{jacket: '#6a3a5a', pants: '#2a2430', boots: '#1d1d24', hat: 'tophat', skin: '#ffe2c2'},
+  {jacket: '#c25a7a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#1a1418', skin: '#f6d2b0', dress: '#c25a7a'},
+  {jacket: '#3f6fb5', pants: '#2a2e3a', boots: '#2a2018', hat: 'hair', hair: '#4a3020', skin: '#e8c09a'},
+  {jacket: '#e0a020', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#d6a24a', skin: '#ffe2c2', dress: '#2a9a8a'},
+  {jacket: '#5d7a3a', pants: '#2a2e3a', boots: '#2a2018', hat: 'cap', cap: '#4a3a2a', skin: '#f2cfa8'}];
+const BARMAN = {jacket: '#f4efe2', pants: '#2a2430', boots: '#1d1d24', hat: 'hair', hair: '#2a2020', skin: '#ffe2c2', buttons: '#241726'};
+const CAPONE = {jacket: '#3a3a4a', pants: '#2a2a36', boots: '#18181e', hat: 'tophat', skin: '#f2cfa8', buttons: '#ffd166'};
+const OFFICIAL = {jacket: '#5a5a6a', pants: '#3a3a46', boots: '#1d1d24', hat: 'hair', hair: '#8a8a8a', skin: '#ffe2c2'};
+const blink = (t, s) => { const x = ((t + s * 1.7) % 3.3); return x < .12 ? 1 : 0 };
+
+// ---------- Timeline-Helfer ----------
+const Lt = i => MG.L(i), NL = () => MG.TL.lines.length, SPEC = i => MG.TL.lines[i].spec || {};
+function wt(i, re, end) { const l = Lt(i); if (l.words) for (const x of l.words) if (re.test(x[0])) return l.start + (end ? x[2] : x[1]); return l.start + (l.end - l.start) * .4 }
+const nextStart = i => i + 1 < NL() ? Lt(i + 1).start : MG.TL.dur + .5;
+function lineAt(t) { let k = 0; for (let i = 0; i < NL(); i++) if (t >= Lt(i).start - .001) k = i; return k }
+const pop = (t, t0, d = .35) => bo(cl(t, t0, t0 + d));
+const fade = (t, t0, t1) => 1 - ez(cl(t, t0, t1));
+function proj(p) { const v = new THREE.Vector3(...p).project(E.cam); return {x: (v.x + 1) / 2 * 1080, y: (1 - v.y) / 2 * 1920, vis: v.z < 1 && v.z > -1} }
+function stampAt(x, y, t, t0, txt, c, size = 110, rot = -8, t1 = 1e9) {
+  if (t < t0 || t > t1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${lerp(2.4, 1, ez(cl(t, t0, t0 + .15))) * fade(t, t1 - .2, t1)});border:11px solid ${c};border-radius:22px;padding:2px 30px;color:${c};background:#ffffffe8;font:900 ${size}px/1.0 IB,Arial;white-space:nowrap;z-index:2000">${txt}</div>`;
+}
+const PILL = (txt, bg, c = '#fff', fs = 48) => `<div class="pill" style="position:relative;display:inline-block;font-size:${fs}px;color:${c};background:${bg};${c == '#fff' ? 'text-shadow:' + shadowTxt(OL, 3) : ''}">${txt}</div>`;
+function pillAt(x, y, t, t0, t1, txt, bg, c = '#fff', fs = 48) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${pop(t, t0) * fade(t, t1 - .2, t1)});z-index:2200">${PILL(txt, bg, c, fs)}</div>` }
+function labelAt(p, html, t, t0, t1) { if (t < t0 || t > t1) return ''; const q = proj(p); if (!q.vis) return ''; return `<div style="position:absolute;left:${q.x}px;top:${q.y}px;transform:translate(-50%,-100%) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});transform-origin:50% 100%;z-index:2100">${html}</div>` }
+function bigText(x, y, t, t0, t1, html, size = 120, c = '#fff', rot = 0) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});font:900 ${size}px/1.02 IB,Arial;color:${c};text-align:center;white-space:nowrap;text-shadow:${shadowTxt(OL, 7)},0 10px 22px #0007;z-index:2300">${html}</div>` }
+function glowAt(p, r, a, c1 = '#ffd96acc', c2 = '#ffb83a55') { const q = proj(p); if (!q.vis || a <= 0) return ''; return `<div style="position:absolute;left:${q.x - r}px;top:${q.y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,${c1} 0%,${c2} 35%,#ffb83a00 70%);opacity:${a};mix-blend-mode:screen"></div>` }
+const fmtN = v => Math.round(v).toLocaleString('en-US');
+
+// ---------- Kamera ----------
+const SHOT = {};
+let CAMS = [];
+function camOf(i) { const s = SHOT[SPEC(i).shot]; let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; return c }
+function camAt(t) {
+  const i = lineAt(t), c = CAMS[i]; let k = 0; c.forEach((x, j) => { if (t >= x.t0 - .001) k = j });
+  const s = c[k], t1 = k + 1 < c.length ? c[k + 1].t0 : nextStart(i), u = (s.ease || ss)(cl(t, s.t0, t1));
+  return {pos: L3(s.a.pos, s.b.pos, u), look: L3(s.a.look, s.b.look, u), fov: lerp(s.a.fov || 40, s.b.fov || 40, u), roll: lerp(s.a.roll || 0, s.b.roll || 0, u)};
+}
+function cutTimes() { const r = []; for (let i = 1; i < NL(); i++) r.push(Lt(i).start); CAMS.forEach(c => c.slice(1).forEach(x => { if (x.cut) r.push(x.t0) })); return r }
+
+const POUR_T = () => wt(2, /poured/i) - .1;
+const KNOCK = (t, t0) => t > t0 ? .5 + .5 * Math.sin((t - t0) * 14) : undefined;
+// Hook: Tuer unten im Kellerabgang, Gast klopft, Schlitz offen mit Augen
+const HERO_A = {pos: [20.15, 1.0, -6.7], look: [20.0, -1.3, -9.9], fov: 46}, HERO_B = {pos: [20.05, .7, -7.1], look: [20.0, -1.3, -9.9], fov: 44};
+function heroPeople(t) { return [{o: GUEST[0], x: 20.5, y: -2.4, z: -9.2, fo: {expr: 'grin', mode: 'stand', blink: blink(t, 1), look: -.7, wave: .5 + .5 * Math.sin(t * 14)}, seed: 3, scale: .95}] }
+function doorState(t, open, slot) { DOOR.rotation.y = -1.6 * open; SLOT.visible = slot > .02; SLOT.scale.set(Math.max(.01, slot), 1, 1); EYES.visible = slot > .8 && open < .1 }
+const HOOK_HTML = `<div style="display:inline-block;background:#241726d9;border:6px solid #fff;border-radius:36px;padding:18px 40px 22px;font:900 84px/1.04 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 7)},0 12px 24px #0007">ALCOHOL BANNED…<br><span style="font-size:150px;color:#ffd166">30,000</span><br><span style="font-size:72px">SECRET BARS</span></div>`;
+
+SHOT.hero = {set: 'ST', light: 'night', cam: i => ({a: HERO_A, b: HERO_B}), people: (t) => heroPeople(t), door: () => [0, 1], glow: 1,
+  ui: () => '', sfx: i => [{k: 'tap', t: .25}, {k: 'tap', t: .45}, {k: 'tap', t: .65}]};
+SHOT.ban = {set: 'ST', light: 'day', dof: 0,
+  cam: i => { const s = Lt(i).start, m = wt(i, /illegal/i) - .3; return [{t0: s, a: {pos: [6.5, 2.6, 6.5], look: [0, 2.6, -9.8], fov: 46}, b: {pos: [4.0, 2.2, 3.4], look: [0, 2.3, -9.8], fov: 44}},
+    {t0: m, a: {pos: [4.0, 2.2, 3.4], look: [0, 2.3, -9.8], fov: 44}, b: {pos: [1.0, 1.9, -2.4], look: [0, 1.85, -9.8], fov: 40, roll: .05}, ease: ez}] },
+  people: (t, i) => { const m = wt(i, /illegal/i); return [{o: AGENT, x: -1.3, y: .12, z: -8.6, fo: {expr: 'stern', mode: 'stand', blink: blink(t, 1), look: .5, lift: t > m - .2 && t < m + .5 ? 90 : 60}, seed: 5},
+    {o: GUEST[2], x: 1.5, y: .12, z: -8.2, fo: {expr: t > m ? 'shock' : 'smile', mode: 'stand', blink: blink(t, 2), look: -.4}, seed: 6}] },
+  closed: i => wt(i, /illegal/i) - .05,
+  ui: (t, i) => { const m = wt(i, /illegal/i) - .05; return pillAt(540, 360, t, Lt(i).start + .15, nextStart(i), '📍 USA, JANUARY 1920', '#3f6fb5') + bigText(540, 560, t, wt(i, /alcohol/i) - .1, m - .05, '🍺 = ❌', 150) + stampAt(540, 560, t, m, 'ILLEGAL', '#c0303a', 130, -7) },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .15}, {k: 'pop', t: wt(i, /alcohol/i)}, {k: 'impact', t: wt(i, /illegal/i)}]};
+SHOT.pour = {set: 'ST', light: 'day', dof: 9, pour: true,
+  cam: i => ({a: {pos: [2.4, 1.5, -2.2], look: [-.8, .6, -6.4], fov: 44}, b: {pos: [1.2, 1.2, -3.0], look: [-.9, .45, -6.2], fov: 40}}),
+  people: (t, i) => [{o: AGENT, x: -2.9, y: .12, z: -7.6, fo: {expr: 'stern', mode: 'stand', blink: blink(t, 1), look: .6}, seed: 5},
+    {o: AGENT2, x: 1.4, y: .12, z: -7.9, fo: {expr: 'whistle', mode: 'stand', blink: blink(t, 3), look: -.6}, seed: 8}],
+  closed: i => -1,
+  ui: (t, i) => pillAt(540, 360, t, Lt(i).start + .1, nextStart(i), '🚫 SALOONS CLOSED', '#c0303a') + labelAt([-.6, .4, -5.6], PILL('INTO THE GUTTER', '#e0a020', '#fff', 42), t, wt(i, /gutters/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'swish', t: POUR_T(), d: .5}, {k: 'pop', t: wt(i, /gutters/i)}]};
+SHOT.under = {set: 'ST', light: 'night', dof: 0,
+  cam: i => { const s = Lt(i).start, m = wt(i, /underground/i) - .5; return [{t0: s, a: {pos: [12, 2.4, 2.5], look: [17, 1.0, -8], fov: 46}, b: {pos: [14.5, 2.2, 1.0], look: [19, .6, -8.4], fov: 44}},
+    {t0: m, a: {pos: [14.5, 2.2, 1.0], look: [19, .6, -8.4], fov: 44}, b: {pos: [20.1, 1.2, -6.4], look: [20, -1.4, -9.7], fov: 46, roll: -.03}}] },
+  people: (t, i) => { const s = Lt(i).start, e = nextStart(i), u = cl((t - s) / (e - s), 0, 1);
+    const path = v => v < .5 ? [lerp(12.5, 19.8, v / .5), .12, -6.7] : [19.8 + .2 * (v - .5), lerp(.12, -2.4, (v - .5) / .5), lerp(-7.4, -9.0, (v - .5) / .5)];
+    const a = path(u), b = path(Math.max(0, u - .12));
+    return [{o: GUEST[1], x: a[0] + .25, y: a[1], z: a[2], fo: {expr: 'grin', mode: 'stroll', phase: t * 1.3, blink: blink(t, 2)}, seed: 12, scale: .95},
+      {o: GUEST[0], x: b[0] - .2, y: b[1], z: b[2] + .3, fo: {expr: 'whistle', mode: 'stroll', phase: t * 1.3 + .4, blink: blink(t, 1)}, seed: 3, scale: .95}] },
+  door: () => [0, 0],
+  ui: (t, i) => pillAt(540, 360, t, wt(i, /kept/i) - .1, nextStart(i), '🍸 STILL DRINKING', '#7a3a8a') + labelAt([20, .3, -9.0], PILL('⬇ UNDERGROUND', '#241726', '#fff', 44), t, wt(i, /underground/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'pop', t: wt(i, /kept/i)}, {k: 'whoosh', t: wt(i, /underground/i) - .5, d: .6}, {k: 'pop', t: wt(i, /underground/i)}]};
+SHOT.door = {set: 'ST', light: 'night', dof: 0,
+  cam: i => ({a: {pos: [20.05, 1.0, -6.8], look: [20.0, -1.3, -9.9], fov: 46}, b: {pos: [20.0, -.15, -7.7], look: [20.0, -1.3, -10.5], fov: 46}}),
+  people: (t, i) => [{o: GUEST[3], x: 20.6, y: -2.4, z: -9.0, fo: {expr: 'smile', mode: 'stand', blink: blink(t, 4), look: -.6}, seed: 14, scale: .95}],
+  door: (t, i) => { const s = Lt(i).start, k = wt(i, /speakeasies/i) - .4; return [ez(cl(t, k, k + .45)), t < k ? 1 : 0] }, glow: 1,
+  ui: (t, i) => labelAt([20, -.1, -9.9], PILL('NO SIGN', '#241726', '#fff', 44), t, wt(i, /unmarked/i) - .1, wt(i, /speakeasies/i) - .4) + bigText(540, 520, t, wt(i, /speakeasies/i) - .05, nextStart(i), 'SPEAKEASY', 140, '#ffd166', -4),
+  sfx: i => [{k: 'tap', t: wt(i, /unmarked/i)}, {k: 'tap', t: wt(i, /unmarked/i) + .2}, {k: 'whoosh', t: wt(i, /speakeasies/i) - .4, d: .5}, {k: 'pop', t: wt(i, /speakeasies/i)}]};
+function barPeople(t, i) { const P = [{o: BARMAN, x: IX - 1.6, y: 0, z: -4.4, fo: {expr: 'smile', mode: 'stand', blink: blink(t, 6), wave: .5 + .5 * Math.sin(t * 5)}, seed: 40}];
+  [[-3.2, -2.2, 0, 'laugh'], [-.6, -2.1, 1, 'grin'], [.9, -2.3, 2, 'smile'], [3.2, -.9, 3, 'laugh'], [3.9, .4, 4, 'grin'], [-2.0, 2.2, 2, 'smile']].forEach(([x, z, g, e], k) =>
+    P.push({o: GUEST[g], x: IX + x, y: 0, z, fo: {expr: e, mode: k == 3 ? 'stroll' : 'stand', phase: t * 1.1 + k, blink: blink(t, k + 1), look: (k % 2 ? .4 : -.4), tilt: .06 * Math.sin(t * 3 + k)}, seed: 50 + k, mirror: k % 2 == 1}));
+  return P }
+SHOT.count = {set: 'SP', light: 'golden', dof: 0,
+  cam: i => ({a: {pos: [IX - 3.4, 1.8, 6.8], look: [IX - .6, 1.4, -3], fov: 46}, b: {pos: [IX + 1.6, 1.9, 5.6], look: [IX + .2, 1.3, -3], fov: 44}}),
+  people: (t, i) => barPeople(t, i), glow: 3,
+  ui: (t, i) => { const t0 = wt(i, /30|thirty/i) - .6; return pillAt(540, 360, t, Lt(i).start + .1, nextStart(i), '🗽 NEW YORK ALONE', '#3f6fb5') +
+      bigText(540, 560, t, t0, nextStart(i), fmtN(lerp(0, 30000, ez(cl(t, t0, t0 + .8)))) + '+', 170, '#ffd166') + pillAt(540, 700, t, t0 + .8, nextStart(i), 'SECRET BARS', '#241726', '#fff', 56) },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'cash', t: wt(i, /30|thirty/i) + .2}, {k: 'pop', t: wt(i, /30|thirty/i) + .2}]};
+SHOT.capone = {set: 'CA', light: 'golden', dof: 10,
+  cam: i => { const s = Lt(i).start, m = wt(i, /million/i) - .5; return [{t0: s, a: {pos: [CX - 1.2, 1.7, 3.0], look: [CX, 1.4, -2], fov: 42}, b: {pos: [CX - .6, 1.6, 2.4], look: [CX, 1.35, -2], fov: 40}},
+    {t0: m, a: {pos: [CX - .6, 1.6, 2.4], look: [CX, 1.35, -2], fov: 40}, b: {pos: [CX + .3, 1.55, 1.7], look: [CX, 1.3, -2], fov: 38, roll: .04}}] },
+  stack: i => [wt(i, /60|sixty/i) - .5, nextStart(i) - .3],
+  people: (t, i) => [{o: CAPONE, x: CX, y: 0, z: -2.6, fo: {expr: t > wt(i, /60|sixty/i) ? 'laugh' : 'grin', mode: 'stand', blink: blink(t, 2), headTilt: .05 * Math.sin(t * 4)}, seed: 61}],
+  ui: (t, i) => { const t0 = wt(i, /60|sixty/i) - .3; return labelAt([CX, 2.75, -2.6], PILL('AL CAPONE', '#241726', '#fff', 46), t, Lt(i).start + .1, t0) +
+      bigText(540, 520, t, t0, nextStart(i), '$' + fmtN(lerp(0, 60000000, ez(cl(t, t0, t0 + .8)))), 120, '#35e08a') + pillAt(540, 660, t, wt(i, /year/i) - .1, nextStart(i), 'EVERY YEAR', '#2a9a5a', '#fff', 56) },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'cash', t: wt(i, /60|sixty/i) + .3}, {k: 'pop', t: wt(i, /year/i)}]};
+SHOT.tax = {set: 'TR', light: 'day', dof: 0,
+  cam: i => ({a: {pos: [TX + 5, 2.0, 12], look: [TX, 6.2, -8], fov: 50}, b: {pos: [TX + 2.0, 1.8, 8.5], look: [TX, 5.6, -8], fov: 50}}),
+  people: (t, i) => [{o: OFFICIAL, x: TX + .2, y: 1.5, z: -5.0, fo: {expr: t > wt(i, /billions/i) ? 'pained' : 'nervous', mode: 'stand', blink: blink(t, 3)}, seed: 71}],
+  ui: (t, i) => { const t0 = wt(i, /billions/i) - .1; const ar = t < t0 ? '' : `<svg style="position:absolute;left:800px;top:${760 + 160 * ez(cl(t, t0, t0 + .5))}px;width:200px;height:260px;z-index:2250" viewBox="0 0 100 130"><path d="M35,0 H65 V80 H90 L50,128 L10,80 H35Z" fill="#ff5d5d" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/></svg>`;
+    return ar + stampAt(540, 1170, t, t0, '💸 BILLIONS LOST', '#c0303a', 96, -6) + labelAt([TX + .2, 3.9, -5.0], PILL('TAX MONEY', '#5a5a6a', '#fff', 44), t, Lt(i).start + .15, t0) },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'impact', t: wt(i, /billions/i)}]};
+function crowd(t, i) { const P = []; const base = [[-2.6, -7.6, 0], [-1.4, -6.8, 1], [-.2, -7.4, 2], [1.0, -6.7, 3], [2.2, -7.5, 4], [3.2, -6.9, 2], [-3.6, -6.9, 3]];
+  base.forEach(([x, z, g], k) => P.push({o: GUEST[g], x, y: .12, z, fo: {expr: k % 2 ? 'laugh' : 'grin', mode: 'stand', blink: blink(t, k), wave: .5 + .5 * Math.sin(t * 9 + k * 1.3), tilt: .05 * Math.sin(t * 4 + k)}, seed: 80 + k, mirror: k % 2 == 1}));
+  return P }
+SHOT.repeal = {set: 'ST', light: 'golden', dof: 0,
+  cam: i => ({a: {pos: [5.5, 2.4, 6.0], look: [0, 2.0, -8.5], fov: 46}, b: {pos: [-1.5, 2.2, 3.6], look: [0, 1.9, -8.5], fov: 44}}),
+  people: (t, i) => crowd(t, i), closed: i => 1e9, open: i => wt(i, /legal/i) - .1,
+  ui: (t, i) => { const t0 = Lt(i).start + .05, k = ez(cl(t, t0, t0 + .6)); const o = fade(t, nextStart(i) - .25, nextStart(i));
+    const paper = `<div style="position:absolute;left:540px;top:560px;transform:translate(-50%,-50%) rotate(${lerp(720, -4, k)}deg) scale(${lerp(.05, 1, k)});opacity:${o};width:760px;background:#f6f0e0;border:8px solid ${OL};border-radius:12px;padding:20px 26px 26px;text-align:center;box-shadow:0 18px 0 #2417264d;z-index:2250">
+      <div style="font:900 40px/1 IB,Arial;color:#5a5048;letter-spacing:6px;border-bottom:5px solid ${OL};padding-bottom:12px">EXTRA! EXTRA!</div>
+      <div style="font:900 104px/1.0 IB,Arial;color:#c0303a;margin-top:14px">PROHIBITION<br>ENDS!</div>
+      <div style="font:900 50px/1 IB,Arial;color:${OL};margin-top:14px">DEC. 5, 1933</div></div>`;
+    return paper },
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .05, d: .6}, {k: 'impact', t: Lt(i).start + .6}, {k: 'ding', t: wt(i, /legal/i)}]};
+SHOT.end = {set: 'ST', light: 'night', cam: i => ({a: HERO_B, b: HERO_A}), people: (t) => heroPeople(t), door: () => [0, 1], glow: 1,
+  ui: (t, i) => { const t0 = wt(i, /would/i) - .1, k = pop(t, t0, .4);
+    const btn = (txt, bg, d) => `<div style="flex:1;text-align:center;font:900 64px/1 IB,Arial;color:#fff;background:${bg};border:7px solid ${OL};border-radius:26px;padding:22px 0;text-shadow:${shadowTxt(OL, 3)};transform:scale(${pop(t, t0 + d, .3)})">${txt}</div>`;
+    const o = fade(t, MG.TL.dur - .35, MG.TL.dur - .05);
+    return t < t0 ? '' : `<div style="position:absolute;left:90px;right:90px;top:250px;opacity:${o};transform:scale(${k});background:#fff;border:8px solid ${OL};border-radius:34px;box-shadow:0 14px 0 #2417264d;padding:30px 34px;text-align:center;z-index:2200">
+    <div style="font:900 60px/1.1 IB,Arial;color:${OL}">Would you have knocked? 🚪</div>
+    <div style="display:flex;gap:30px;margin-top:26px">${btn('YES', '#35a862', .35)}${btn('NO', '#e0303a', .5)}</div></div>` },
+  sfx: i => [{k: 'pop', t: wt(i, /would/i)}, {k: 'pop', t: wt(i, /would/i) + .4}, {k: 'tap', t: MG.TL.dur - .5}]};
+
+// ===================== Vertrag =====================
+window.setTimeline = tl => { MG.TL = tl; CAMS = []; for (let i = 0; i < NL(); i++) CAMS.push(camOf(i)) };
+window.ready = false;
+document.fonts.load('900 40px IB').then(() => window.ready = true).catch(() => window.ready = true);
+window.draw = function (t) {
+  const i = lineAt(t), sh = SHOT[SPEC(i).shot], s = Lt(i).start, u = cl((t - s) / (nextStart(i) - s), 0, 1);
+  showSet(sh.set);
+  streetState(t, !!sh.pour);
+  const cT = sh.closed ? sh.closed(i) : -1, oT = sh.open ? sh.open(i) : 1e9;
+  CLOSED.visible = t >= cT && t < oT; if (CLOSED.visible) { const k = bo(cl(t, cT, cT + .3)); CLOSED.scale.set(k, k, 1) }
+  OPEN.visible = t >= oT; if (OPEN.visible) { const k = bo(cl(t, oT, oT + .3)); OPEN.scale.set(k, k, 1) }
+  const d = sh.door ? sh.door(t, i) : [0, 0]; doorState(t, d[0], d[1]);
+  if (sh.stack) { const [a, b] = sh.stack(i), n = Math.round(lerp(4, STACK.length, ez(cl(t, a, b)))); STACK.forEach((m, k) => m.visible = k < n) } else STACK.forEach(m => m.visible = true);
+  const c = sh.camFn ? sh.camFn(t, i) : camAt(t);
+  const people = sh.people ? sh.people(t, i, u) : [];
+  const focus = people.length && sh.dof ? [people[0].x, people[0].y + 1.6, people[0].z] : c.look;
+  const cuts = cutTimes(); let fl = 0; cuts.forEach(x => { const f = (t - x) * 30; if (f >= -1 && f < 6) fl = Math.max(fl, .6 * (1 - Math.max(0, f) / 6)) });
+  E.render(t, {light: sh.light, cam: {pos: c.pos, look: c.look, fov: c.fov, roll: c.roll}, dof: {cInf: sh.dof || 0, focus}, people, flash: fl, shadowR: 30});
+  let ov = '';
+  if (sh.glow == 1) ov += glowAt([20.0, -1.0, -9.9], 300, d[0] > .1 ? .5 + .4 * d[0] : .35);
+  if (sh.glow == 3) for (const x of [-3, 0, 3]) ov += glowAt([IX + x, 2.75, -2], 170, .55);
+  if (sh.light == 'night' && sh.set == 'ST') for (const x of [9, 26]) ov += glowAt([x, 4.55, -6.5], 160, .5);
+  $('ov').innerHTML = ov;
+  $('fx').innerHTML = '';
+  let ui = (sh.ui ? sh.ui(t, i) : '') + hookTitle(t);
+  ui += MG.captions(t, {y: 1420, size: 104, maxWords: 2, hl: '#ffd166', stageW: 1080}).replace(/'Arial Black',Arial/, 'IB,Arial');
+  $('ui').innerHTML = ui;
+};
+function hookTitle(t) { const t1 = Lt(1).start + .1; if (t > t1) return ''; const o = fade(t, t1 - .25, t1); return `<div style="position:absolute;left:0;right:0;top:250px;text-align:center;opacity:${o};z-index:2350">${HOOK_HTML}</div>` }
+window.sfxEvents = function () {
+  const ev = [{k: 'whoosh', t: .05, d: .8}];
+  cutTimes().forEach(x => ev.push({k: 'whoosh', t: x - .12, d: .45}));
+  for (let i = 0; i < NL(); i++) { const s = SHOT[SPEC(i).shot]; if (s && s.sfx) s.sfx(i).forEach(e => { if (isFinite(e.t)) ev.push(e) }) }
+  return ev;
+};
+</script></body></html>
