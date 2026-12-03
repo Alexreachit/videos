@@ -352,7 +352,7 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 29.11.): … Brink's-Mat 27.11. | ys_fyre v1QJSStIPnE 29.11. (geplant) | ys_ford ffacpDlXO0g 01.12. (geplant) -> dann 03.12. …
+- Short-Termine (Stand 03.12.): … ys_ford 01.12. | ys_coin iYUY6PbcFPI 03.12. (geplant) | ys_dry opU4At4sP6E 05.12. (geplant) -> nächster fällig 07.12. …
 - Langvideo-Termine (Stand 01.12.): yt_treasure19 28.11. | yt_found20 01.12. | yt_ruined21 a3s--nhsBUg 04.12. (geplant) -> nächstes fällig 07.12. Langvideo in Arbeit: –
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
@@ -729,3 +729,22 @@
 - Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
 - NÄCHSTE TERMINE: Short fällig 05.12. (im Lauf 03.12. bauen, c3-Look, Jahrestag + Vorher/Nachher-Zahl; Lufthansa-Raub -> 11.12.). Langvideo fällig 07.12. (Start 05./06.12., Vorlage mg/yt_ruined21).
 - Auswertung nächster Lauf: ys_coin (03.12. 19:00), ruined21 (04.12.), found20.
+
+## Lauf 2026-12-03 ~08:50–10:00 MEZ (Routine, Automatik)
+- Chrome erreichbar. 16 Abos (+6 in 28 T). 28 T: 6.512 Aufrufe, 24,4 h (vorher 5.276 / 18,6 h). 48 h: Ford 1.453, Fyre 58, Brink's-Mat 14.
+- Shorts: Ford ffacpDlXO0g 1.191 (Welle vorbei) | Fyre 823 | Brink's-Mat 1.256 | Brinks 272 | Cooper 1.178 | Brücke 378 | Louvre 36 | Pizza 30. ys_coin iYUY6PbcFPI heute 03.12. 19:00 "Geplant".
+- Langform: yt_found20 xsshCNLTbnM nach ~38 h weiter 0 Aufrufe (Flop bestätigt) | treasure19 35 | Heists 3. yt_ruined21 a3s--nhsBUg 04.12. 19:00 "Geplant".
+- Erkenntnis: nichts Neues; Fazit 02.12. gilt (Jahrestag + Vorher/Nachher-Zahl im Hook-Text + Massenszenen; Langvideos nur mit konkretem Wert-Objekt + Summe im Titel).
+- SHORT GEBAUT + GEPLANT: ys_dry "America Banned Alcohol – and Got 30,000 Secret Bars 🍸" ID opU4At4sP6E, öffentlich 05.12.2026 19:00 (= 93. Jahrestag Ende der Prohibition), nicht für Kinder,
+  Beschreibung mit 3 Quellen (HISTORY.com x2, Mob Museum) + #prohibition #history #alcapone #truestory #shorts. 32,8 s, Ø -20,7 dB / max -0,6 dB. Zweiter Short im c3-Look.
+  Hook "Why banning alcohol created thirty thousand secret bars." + Hook-Text "ALCOHOL BANNED… / 30,000 / SECRET BARS" (Kellertür mit Sehschlitz + Augen, Gast mit Zylinder klopft, Nacht).
+  c3-Sets: 1920er-Straße (Backstein-/Putzfassaden, Saloon mit Schild, CLOSED-Schild, Fässer kippen zum Gully mit Strahl + Pfütze, Kellerabgang mit Geländer + Treppe), Tür öffnet -> Blick in die Bar,
+  Speakeasy-Keller (Theke, Flaschenregale, Lampen, Gäste) + Zähler 0 -> 30,000+, Capone-Büro (Geldstapel wachsen mit Zähler $60,000,000 "EVERY YEAR"), U.S. Treasury (Säulen, Giebel, "BILLIONS LOST" + Pfeil),
+  Straße golden mit jubelnder Menge + rotierende Zeitung "PROHIBITION ENDS! DEC. 5, 1933" + OPEN-Schild, Ende = Hook-Bild + YES/NO "Would you have knocked?" (Loop).
+  Fakten: HISTORY.com (Jan. 1920, Capone $60 Mio./Jahr, "billions in tax revenue", 05.12.1933), Mob Museum (>30.000 Speakeasies in NY). NICHT verwendet: "$11 Mrd. Steuern" (keine Primärquelle).
+  Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Treppenkante verdeckte die Kellertür -> Kamera tiefer/näher; Fässer kippten seitlich + Strahlen wie Bretter -> kippen zum Gully, senkrechte Strahlen;
+  Fahrt endete in flacher gelber Lichtfläche -> gemalter Blick in die Bar; Treasury-Schild vom Pill verdeckt, Giebel kaputt -> korrigiert). Render v1 mg-chunks Run 47062500208 (34,0 s) -> Kontaktblätter 2 B/s komplett angesehen:
+  zu lang (Datumszeile 4,5 s), Gäste-Köpfe füllten die Treppenfahrt -> Zeilen 1+8 gekürzt, Figuren gehen voraus; v2 Run 47064295277 (32,8 s) -> Kontaktblätter komplett angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 2050k = 9,0 MB.
+- NÄCHSTE TERMINE: Short fällig 07.12. (im Lauf 05.12. bauen; Lufthansa-Raub -> 11.12.). Langvideo fällig 07.12. (Start 05./06.12., Vorlage mg/yt_ruined21, Wert-Objekt + Summe im Titel, Gemini-Thumbnail).
+- Auswertung nächster Lauf: ys_coin (03.12. 19:00), ruined21 (04.12.), später ys_dry (05.12.).
+
