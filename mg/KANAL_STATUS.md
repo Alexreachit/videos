@@ -352,7 +352,7 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 03.12.): … ys_ford 01.12. | ys_coin iYUY6PbcFPI 03.12. (geplant) | ys_dry opU4At4sP6E 05.12. (geplant) -> nächster fällig 07.12. …
+- Short-Termine (Stand 04.12.): … ys_ford 01.12. | ys_coin iYUY6PbcFPI 03.12. (geplant) | ys_dry opU4At4sP6E 05.12. (geplant) -> nächster fällig 07.12. …
 - Langvideo-Termine (Stand 01.12.): yt_treasure19 28.11. | yt_found20 01.12. | yt_ruined21 a3s--nhsBUg 04.12. (geplant) -> nächstes fällig 07.12. Langvideo in Arbeit: –
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
@@ -747,4 +747,14 @@
   zu lang (Datumszeile 4,5 s), Gäste-Köpfe füllten die Treppenfahrt -> Zeilen 1+8 gekürzt, Figuren gehen voraus; v2 Run 47064295277 (32,8 s) -> Kontaktblätter komplett angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 2050k = 9,0 MB.
 - NÄCHSTE TERMINE: Short fällig 07.12. (im Lauf 05.12. bauen; Lufthansa-Raub -> 11.12.). Langvideo fällig 07.12. (Start 05./06.12., Vorlage mg/yt_ruined21, Wert-Objekt + Summe im Titel, Gemini-Thumbnail).
 - Auswertung nächster Lauf: ys_coin (03.12. 19:00), ruined21 (04.12.), später ys_dry (05.12.).
+
+## Lauf 2026-12-04 ~08:50 MEZ (Routine, Automatik)
+- Chrome erreichbar. 17 Abos (+1). 28 T: 6.604 Aufrufe. 48 h: 1.704.
+- Shorts: ys_coin iYUY6PbcFPI nach ~14 h: 1.435 Aufrufe, 46,3 % angesehen / 53,7 % weggewischt (3. bester Wert nach Ford 55,9 % und Brink's-Mat 50,4 %), 18 Likes, +1 Abo, 4,4 h; Welle flacht ab (60 Min.: 5).
+  | Ford 1.459 | Fyre 823 | Brink's-Mat 1.256. ys_dry opU4At4sP6E 05.12. 19:00 "Geplant".
+- Langform: yt_found20 xsshCNLTbnM nach ~62 h weiter 0 Aufrufe (Flop) | treasure19 36 | Heists 4 | Said-No 4. yt_ruined21 a3s--nhsBUg heute 04.12. 19:00 "Geplant".
+- Erkenntnis: erster c3-Short (Gold-Münze, Raub, Museum bei Nacht, Hook-Text mit Zahl) läuft auf Ford/Brink's-Mat-Niveau -> c3-Look wird angenommen. Raub/Gold + Zahl im Hook-Frame bleibt das stärkste Muster.
+- Takt: nichts fällig. Keine Korrekturen, nichts hochgeladen.
+- NÄCHSTE TERMINE: Short fällig 07.12. (im Lauf 05.12. bauen, c3-Look; Lufthansa-Raub 1978 -> 11.12.). Langvideo fällig 07.12. (Start 05.12., Vorlage mg/yt_ruined21, Wert-Objekt + Summe im Titel, Gemini-Thumbnail; Idee: Raub/Gold-Thema wie treasure19/heists).
+- Auswertung nächster Lauf: ruined21 (04.12. 19:00, Impressionen/CTR), ys_dry (05.12.), ys_coin-Verlauf.
 
