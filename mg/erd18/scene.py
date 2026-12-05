@@ -770,7 +770,7 @@ tube(SH.PIT_R, .05, -3.0, SSOIL, "soil"); tube(SH.PIT_R, -2.95, -SH.CRUST, SROCK
 prim("cylinder", (0, 0, -SH.DEPTH - .3), (SH.PIT_R + .2, SH.PIT_R + .2, .3), m=MANTLE, vertices=48)
 LAMPM = pbr("lamp", "#ffcf8a", .4, emis="#ffc27a", es=18.)
 bpy.ops.mesh.primitive_torus_add(major_radius=SH.PIT_R - .1, minor_radius=.035, major_segments=32, minor_segments=6, location=(0, 0, -6)); lr = bpy.context.active_object; lr.data.materials.append(LAMPM); lr.visible_shadow = False
-ar = lr.modifiers.new("arr", "ARRAY"); ar.use_relative_offset = False; ar.use_constant_offset = True; ar.constant_offset_displace = (0, 0, -20); ar.count = int((SH.DEPTH - 10) // 20)
+ar = lr.modifiers.new("arr", "ARRAY"); ar.use_relative_offset = False; ar.use_constant_offset = True; ar.constant_offset_displace = (0, 0, -60); ar.count = int((SH.DEPTH - 10) // 60)   # Tag 16: 60 m Abstand (sonst > 55.000 Ringe, Speicher voll)
 for k, (xx, zz) in enumerate(((.5, SH.ZB + .9), (-.6, SH.ZB + .5))):            # Arbeitslicht unten
     vl_ = bpy.data.lights.new("work%d" % k, "POINT"); vl_.energy = 30; vl_.color = (1., .93, .82); vl_.shadow_soft_size = .1
     vo_ = bpy.data.objects.new("work%d" % k, vl_); link(vo_); vo_.location = (xx, 1.0, zz)
