@@ -1,0 +1,757 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IB;src:url(fonts/Inter-Black.otf);font-weight:900}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden}
+#ov,#ui,#fx{position:absolute;inset:0}
+#ov{z-index:10}#fx{z-index:3000}#ui{z-index:5000}
+.pill{position:absolute;font-family:IB,Arial;font-weight:900;border:6px solid #241726;border-radius:20px;padding:6px 26px;box-shadow:0 8px 0 #2417264d;white-space:nowrap}
+</style></head><body><div id="stage"><div id="ov"></div><div id="fx"></div><div id="ui"></div></div>
+<script src="../lib/core.js"></script>
+<script src="../lib/c3/c3.js"></script>
+<script>
+// ===================== YT22 Tunnel Heists – Basis (c3-Look, 16:9) =====================
+const W = 1920, H = 1080;
+const {Engine, V, facadeHD, roofHD, cobbleHD, grassHD, stoneHD, planksHD, rep} = C3;
+const {cl, ez, ei, bo, lerp} = MG, PI = Math.PI, OL = '#241726';
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const E = new Engine(stage, {w: W, h: H});
+E.renderer.domElement.style.zIndex = 1;
+const shadowTxt = (c = OL, r = 5) => MG.outline(r).replace(/#000/g, c);
+const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10);
+const L3 = (a, b, u) => a.map((v, k) => lerp(v, b[k], u));
+const G = (g, m, x, y, z, p) => E.add(g, m, x, y, z, p);
+const col = (k, c) => E.lam(k, {color: c});
+const basic = c => new THREE.MeshBasicMaterial({color: c, fog: false});
+function ctex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+const SETS = {};
+function grp(name, x0 = 0) { const g = new THREE.Group(); E.root.add(g); SETS[name] = g; g.userData.x0 = x0; return g }
+function showSet(n) { for (const k in SETS) SETS[k].visible = (k == n) }
+const BOXT = (g, x0, y0, z0, x1, y1, z1, m, tile = 0) => E.box(x0, y0, z0, x1, y1, z1, m, tile, g);
+// gerahmtes Bild an der Wand (Canvas-Textur)
+function framed(g, x, y, z, w, h, tex, frame = '#c9a23c', ry = 0) {
+  const f = new THREE.Group(); f.position.set(x, y, z); f.rotation.y = ry; g.add(f);
+  G(new THREE.BoxGeometry(w + .16, h + .16, .06), col('frame' + frame, frame), 0, 0, 0, f);
+  const p = G(new THREE.PlaneGeometry(w, h), E.lam('pic' + tex.uuid, {map: tex}), 0, 0, .035, f);
+  f.pic = p; return f;
+}
+// Drehkoerper (Vase, Krug) aus Profil [[r,y],...]
+function lathe(pts, mat, seg = 40) { const g = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg); return new THREE.Mesh(g, mat) }
+
+// ---------- Figuren (c3 toon) ----------
+const SK = ['#ffe2c2', '#f6d2b0', '#e8c09a', '#d9a87e'];
+const LOOK = {
+  thief: {jacket: '#2b2b36', pants: '#24242e', boots: '#18181e', hat: 'cap', cap: '#1c1c24', skin: SK[0]},
+  thief2: {jacket: '#3a3a48', pants: '#24242e', boots: '#18181e', hat: 'cap', cap: '#30303c', skin: SK[1]},
+  thief3: {jacket: '#4a3a2e', pants: '#2a2420', boots: '#18181e', hat: 'cap', cap: '#3a2e24', skin: SK[2]},
+  digger: {jacket: '#c07a3a', pants: '#3a3f55', boots: '#2a2018', hat: 'cap', cap: '#ffd166', skin: SK[1]},
+  digger2: {jacket: '#7a8a4a', pants: '#3a3f55', boots: '#2a2018', hat: 'cap', cap: '#ffd166', skin: SK[3]},
+  cop: {jacket: '#2e3a5e', pants: '#22283a', boots: '#18181e', hat: 'cap', cap: '#1e2640', skin: SK[0], buttons: '#ffd166'},
+  cop2: {jacket: '#2e3a5e', pants: '#22283a', boots: '#18181e', hat: 'cap', cap: '#1e2640', skin: SK[2], buttons: '#ffd166'},
+  radio: {jacket: '#8a5a3a', pants: '#3b3f52', boots: '#2a2018', hat: 'hair', hair: '#4a3020', skin: SK[0]},
+  photog: {jacket: '#c2b48a', pants: '#3b3f52', boots: '#2a2018', hat: 'hair', hair: '#2a2020', skin: SK[1]},
+  judge: {jacket: '#1c1c24', pants: '#1c1c24', boots: '#1c1c24', hat: 'hair', hair: '#e8e8ee', skin: SK[1]},
+  clerk: {jacket: '#5a6478', pants: '#2f3442', boots: '#1d1d24', hat: 'hair', hair: '#4a3020', skin: SK[1]},
+  hostA: {jacket: '#c25a7a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#d6a24a', skin: SK[1], dress: '#c25a7a'},
+  hostB: {jacket: '#5d7a3a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#2a2020', skin: SK[2]},
+  hostC: {jacket: '#3f6fb5', pants: '#2f3442', boots: '#2a2018', hat: 'hair', hair: '#6a4a30', skin: SK[0]},
+  wife: {jacket: '#e0a040', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#4a3020', skin: SK[1], dress: '#e0a040'},
+  guard: {jacket: '#5a6478', pants: '#2f3442', boots: '#1d1d24', hat: 'cap', cap: '#2e3648', skin: SK[0], buttons: '#ffd166'},
+};
+const blink = (t, s) => { const x = ((t + s * 1.7) % 3.3); return x < .12 ? 1 : 0 };
+// Figur: P(look, x, z, fo, extra)
+const P = (o, x, z, fo = {}, ex = {}) => Object.assign({o: LOOK[o] || o, x, y: 0, z, fo: Object.assign({expr: 'neutral', mode: 'stand'}, fo), seed: ex.seed || (x * 7 + z * 3) | 0}, ex);
+
+// ---------- Timeline-Helfer ----------
+const Lt = i => MG.L(i), NL = () => MG.TL.lines.length, SPEC = i => MG.TL.lines[i].spec || {};
+function wt(i, re, end) { const l = Lt(i); if (l.words) for (const x of l.words) if (re.test(x[0])) return l.start + (end ? x[2] : x[1]); return l.start + (l.end - l.start) * .4 }
+const nextStart = i => i + 1 < NL() ? Lt(i + 1).start : MG.TL.dur + .5;
+function lineAt(t) { let k = 0; for (let i = 0; i < NL(); i++) if (t >= Lt(i).start - .001) k = i; return k }
+const pop = (t, t0, d = .35) => bo(cl(t, t0, t0 + d));
+const fade = (t, t0, t1) => 1 - ez(cl(t, t0, t1));
+function proj(p) { const v = new THREE.Vector3(...p).project(E.cam); return {x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, vis: v.z < 1 && v.z > -1} }
+function stampAt(x, y, t, t0, txt, c, size = 100, rot = -8, t1 = 1e9) {
+  if (t < t0 || t > t1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${lerp(2.4, 1, ez(cl(t, t0, t0 + .15))) * fade(t, t1 - .2, t1)});border:10px solid ${c};border-radius:22px;padding:2px 30px;color:${c};background:#ffffffe8;font:900 ${size}px/1.0 IB,Arial;white-space:nowrap;z-index:2000">${txt}</div>`;
+}
+const PILL = (txt, bg, c = '#fff', fs = 44) => `<div class="pill" style="position:relative;display:inline-block;font-size:${fs}px;color:${c};background:${bg};${c == '#fff' ? 'text-shadow:' + shadowTxt(OL, 3) : ''}">${txt}</div>`;
+function pillAt(x, y, t, t0, t1, txt, bg, c = '#fff', fs = 44) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${pop(t, t0) * fade(t, t1 - .2, t1)});z-index:2200">${PILL(txt, bg, c, fs)}</div>` }
+function labelAt(p, html, t, t0, t1) { if (t < t0 || t > t1) return ''; const q = proj(p); if (!q.vis) return ''; return `<div style="position:absolute;left:${q.x}px;top:${q.y}px;transform:translate(-50%,-100%) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});transform-origin:50% 100%;z-index:2100">${html}</div>` }
+function bigText(x, y, t, t0, t1, html, size = 120, c = '#fff', rot = 0) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});font:900 ${size}px/1.02 IB,Arial;color:${c};text-align:center;white-space:nowrap;text-shadow:${shadowTxt(OL, 7)},0 10px 22px #0007;z-index:2300">${html}</div>` }
+function counter(x, y, t, t0, t1, ta, tb, v0, v1, fmt, size = 120, c = '#ffd166') { if (t < t0 || t > t1) return ''; return bigText(x, y, t, t0, t1, fmt(lerp(v0, v1, ez(cl(t, ta, tb)))), size, c) }
+const fmt$ = v => '$' + Math.round(v).toLocaleString('en-US');
+function sparkles(p, t, n, R, a, seed = 1) { const q = proj(p); if (!q.vis || a <= 0) return ''; let h = '';
+  for (let k = 0; k < n; k++) { const r1 = MG.rnd(seed + k * 3.1), r2 = MG.rnd(seed + k * 5.7), tw = .5 + .5 * Math.sin(t * 6 + k * 2.3), s = (10 + 22 * r2) * tw * a;
+    const x = q.x + (r1 - .5) * 2 * R, y = q.y + (r2 - .5) * 2 * R;
+    h += `<svg style="position:absolute;left:${x - s}px;top:${y - s}px;width:${2 * s}px;height:${2 * s}px;z-index:1500" viewBox="-10 -10 20 20"><path d="M0,-10 Q1.5,-1.5 10,0 Q1.5,1.5 0,10 Q-1.5,1.5 -10,0 Q-1.5,-1.5 0,-10Z" fill="#fff3b0" stroke="#e0a020" stroke-width="1.2"/></svg>` } return h }
+// Comic-Einschlag (Sternform) an Bildschirmposition
+function burst(x, y, t, t0, txt, c = '#ffd166', size = 90, t1 = 1e9) { if (t < t0 || t > t1) return ''; const k = pop(t, t0, .25) * fade(t, t1 - .2, t1); let pts = '';
+  for (let a = 0; a < 16; a++) { const r = a % 2 ? 60 : 100, w = a / 16 * PI * 2; pts += `${(Math.cos(w) * r).toFixed(1)},${(Math.sin(w) * r * .75).toFixed(1)} ` }
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${k}) rotate(-6deg);z-index:2250"><svg width="${size * 3.4}" height="${size * 2.6}" viewBox="-110 -80 220 160" style="position:absolute;left:${-size * 1.7}px;top:${-size * 1.3}px"><polygon points="${pts}" fill="${c}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/></svg><div style="position:relative;transform:translate(-50%,-50%);font:900 ${size}px/1 IB,Arial;color:#fff;white-space:nowrap;text-shadow:${shadowTxt(OL, 6)}">${txt}</div></div>` }
+
+// ---------- Kamera: Keyframes je Zeile {t0, a:{pos,look,fov,roll}, b:{...}, cut} ----------
+const SHOT = {};
+let CAMS = [];
+function camOf(i) { const s = SHOT[SPEC(i).shot]; if (!s) return [{t0: Lt(i).start, a: {pos: [0, 2, 8], look: [0, 1, 0]}, b: {pos: [0, 2, 8], look: [0, 1, 0]}}];
+  if (!s.cam) return [{t0: Lt(i).start, a: {pos: [0, 2, 8], look: [0, 1, 0]}, b: {pos: [0, 2, 8], look: [0, 1, 0]}}];
+  let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; if (i == 0) c[0].t0 = 0; return c }
+function camAt(t) {
+  const i = lineAt(t), c = CAMS[i]; let k = 0; c.forEach((x, j) => { if (t >= x.t0 - .001) k = j });
+  const s = c[k], t1 = k + 1 < c.length ? c[k + 1].t0 : nextStart(i), u = (s.ease || ss)(cl(t, s.t0, t1));
+  return {pos: L3(s.a.pos, s.b.pos, u), look: L3(s.a.look, s.b.look, u), fov: lerp(s.a.fov || 40, s.b.fov || 40, u), roll: lerp(s.a.roll || 0, s.b.roll || 0, u)};
+}
+// harte Schnitte: Setwechsel zwischen Zeilen + markierte Keyframes (cut:true)
+function cutTimes() { const r = []; for (let i = 1; i < NL(); i++) { const a = SHOT[SPEC(i - 1).shot], b = SHOT[SPEC(i).shot]; if (!a || !b || a.set != b.set || typeof b.set == 'function' || b.hard) r.push(Lt(i).start) }
+  CAMS.forEach(c => c.slice(1).forEach(x => { if (x.cut) r.push(x.t0) })); return r }
+const cm = (pos, look, fov = 40, roll = 0) => ({pos, look, fov, roll});
+const mv = (a, b) => ({a, b});
+// Einstellung in zwei Teilen: Wechsel bei Wort re (glatte Fahrt, oder Schnitt mit cut=true)
+const two = (i, re, a1, b1, a2, b2, cut = false, dt = -.15) => [{t0: Lt(i).start, a: a1, b: b1}, {t0: wt(i, re) + dt, a: a2, b: b2, cut}];
+
+// ---------- Kapitel (#6 ... #1) ----------
+const CHAP = [   // line = spec.ui der Titelzeile
+  {line: 'n6', n: 6, title: 'The Radio Amateur', place: 'London', year: '1971'},
+  {line: 'n5', n: 5, title: 'The Parking Garage', place: 'Berlin', year: '2013'},
+  {line: 'n4', n: 4, title: 'The 500-Meter Tunnel', place: 'São Paulo', year: '2017'},
+  {line: 'n3', n: 3, title: 'Through the Sewers', place: 'Nice', year: '1976'},
+  {line: 'n2', n: 2, title: 'The Toy Guns', place: 'Buenos Aires', year: '2006'},
+  {line: 'n1', n: 1, title: '3.5 Tons of Cash', place: 'Fortaleza', year: '2005'},
+];
+function chapterUI(t) {
+  let h = '', cur = null; CHAP.forEach(c => { if (c.i >= 0 && t >= Lt(c.i).start) cur = c });
+  if (!cur) return '';
+  const t0 = Lt(cur.i).start, big = t < t0 + 2.6;
+  if (big) {
+    const k = pop(t, t0 + .05, .45), o = fade(t, t0 + 2.3, t0 + 2.6);
+    h += `<div style="position:absolute;left:0;right:0;top:110px;text-align:center;opacity:${o};z-index:2400">
+      <div style="display:inline-block;transform:scale(${k}) rotate(-3deg);font:900 230px/1 IB,Arial;color:#ffd166;text-shadow:${shadowTxt(OL, 10)},0 16px 30px #0008">#${cur.n}</div>
+      <div style="margin-top:8px;transform:scale(${pop(t, t0 + .35, .4)});font:900 78px/1.05 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 7)}">${cur.title}</div></div>`;
+  } else {
+    const k = ez(cl(t, t0 + 2.4, t0 + 2.8));
+    h += `<div style="position:absolute;left:40px;top:34px;opacity:${k};z-index:2400;display:flex;gap:14px;align-items:center">
+      <div style="font:900 64px/1 IB,Arial;color:#ffd166;text-shadow:${shadowTxt(OL, 5)}">#${cur.n}</div>
+      ${PILL(cur.place + ' · ' + cur.year, '#241726cc', '#fff', 34)}</div>`;
+  }
+  return h;
+}
+const UI0 = i => Lt(i).start + (CHAP.some(c => c.i == i) ? 2.7 : .15);   // Labels erst nach der Kapitelkarte
+// Ueberwachungskamera-Rahmen (REC)
+function cctv(t, t0, t1, label = 'CAM 02') { if (t < t0 || t > t1) return ''; const on = Math.floor(t * 2) % 2 == 0;
+  return `<div style="position:absolute;inset:0;z-index:1900;pointer-events:none;box-shadow:inset 0 0 0 14px #ffffff55;background:repeating-linear-gradient(0deg,#ffffff08 0 2px,#0000 2px 6px)">
+   <div style="position:absolute;left:60px;top:150px;font:900 44px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${on ? '<span style="color:#ff3a3a">●</span>' : '&nbsp;&nbsp;'} REC</div>
+   <div style="position:absolute;right:60px;bottom:200px;font:900 36px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${label}</div></div>` }
+// ===================== Sets =====================
+// Textur-Helfer: Schild mit Text
+function signTex(txt, bg = '#241726', fg = '#ffd166', w = 640, h = 160, fs = 92) {
+  return ctex(w, h, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.strokeStyle = fg; c.lineWidth = 10; c.strokeRect(10, 10, w - 20, h - 20);
+    c.fillStyle = fg; c.font = `900 ${fs}px IB,Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, w / 2, h / 2 + 4) });
+}
+const signMat = (txt, bg, fg, w, h, fs) => new THREE.MeshBasicMaterial({map: signTex(txt, bg, fg, w, h, fs), fog: false});
+// Erdschichten-Textur (Querschnitt)
+const SOILTEX = ctex(512, 512, (c, w, h) => {
+  const bands = ['#8a5a3a', '#7a4e32', '#6c442c', '#5e3a26', '#523222'];
+  bands.forEach((b, k) => { c.fillStyle = b; c.fillRect(0, k * h / 5, w, h / 5 + 1) });
+  for (let k = 0; k < 160; k++) { const x = MG.rnd(k * 1.7) * w, y = MG.rnd(k * 2.9) * h, r = 3 + 9 * MG.rnd(k * 4.1); c.fillStyle = k % 3 ? '#9a7a5a' : '#4a2e1e'; c.beginPath(); c.ellipse(x, y, r * 1.4, r, MG.rnd(k) * 3, 0, 7); c.fill() }
+});
+const TUNTEX = ctex(256, 256, (c, w, h) => { c.fillStyle = '#b08058'; c.fillRect(0, 0, w, h); for (let k = 0; k < 60; k++) { c.fillStyle = k % 2 ? '#c09068' : '#9a6c48'; c.beginPath(); c.arc(MG.rnd(k * 3.3) * w, MG.rnd(k * 5.1) * h, 4 + 10 * MG.rnd(k), 0, 7); c.fill() } });
+const BOXWALL = ctex(512, 512, (c, w, h) => { c.fillStyle = '#7a8088'; c.fillRect(0, 0, w, h);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 6; x++) { const X = x * 85 + 4, Y = y * 64 + 4; c.fillStyle = '#b8bec6'; c.fillRect(X, Y, 77, 56); c.strokeStyle = '#5a6068'; c.lineWidth = 3; c.strokeRect(X, Y, 77, 56);
+    c.fillStyle = '#3a3f46'; c.beginPath(); c.arc(X + 62, Y + 28, 6, 0, 7); c.fill(); c.fillStyle = '#d9a631'; c.fillRect(X + 10, Y + 22, 22, 12) } });
+const WOOD = () => E.lam('beam', {map: rep(planksHD(), 1, 1)});
+
+// ---------- Querschnitt (Tunnel unter der Strasse) ----------
+// cfg: {len, depth, start:'shop'|'garage'|'house'|'sewer', sl (Schild Start), bl (Schild Bank), mid (Anzahl Zwischenhaeuser), long}
+const CUTS = {};
+function makeCut(name, x0, cfg) {
+  const g = grp(name, x0), len = cfg.len, ty = -(cfg.depth || 3), th = 1.7, y0 = ty - th / 2, y1 = ty + th / 2;
+  const xs = x0, xb = x0 + len;   // Schacht Start / Bank-Tresor
+  const soil = new THREE.MeshBasicMaterial({map: rep(SOILTEX, 1, 1), color: '#d8c8c0', fog: false}), tun = new THREE.MeshBasicMaterial({map: rep(TUNTEX, 1, 1), fog: false}), beam = WOOD();
+  const X0 = xs - 14, X1 = xb + 16, D = -12;
+  // Erde: oben, unten, Rueckwand (z -1.4 .. -1.2 = Tunnel-Rueckwand)
+  const soilBox = (a, b, c, d) => E.box(a, b, -1.3, c, d, 0, soil, 3, g);
+  soilBox(X0, D, X1, y0);                          // unter dem Tunnel
+  soilBox(X0, y1, xs - .7, 0); soilBox(xs + .7, y1, xb - 2.6, 0);   // ueber dem Tunnel (Schacht bei xs frei)
+  soilBox(xb + 2.6, y1, X1, 0);
+  soilBox(X0, y0, xs - .7, y1);                    // links vom Schacht
+  E.box(X0, D, -4, X1, 0, -1.3, tun, 2.5, g);        // Rueckwand (heller)
+  // Schacht am Start (senkrecht von der Oberflaeche / vom Keller)
+  // Tresorraum unter der Bank (x xb-2.6 .. xb+2.6, y y0 .. y1+1.4)
+  const vy0 = y0, vy1 = y1 + 1.4;
+  soilBox(xb - 2.6, vy1, xb + 2.6, 0);
+  E.box(xb - 2.6, vy0, -4, xb + 2.6, vy1, -1.25, new THREE.MeshBasicMaterial({map: rep(BOXWALL, 1, 1), color: '#e8e8f0', fog: false}), 2.6, g);
+  E.box(xb - 2.7, vy0 - .1, -1.3, xb + 2.7, vy0, 0, col('vaultfloor', '#8a8e96'), 0, g);
+  E.box(xb + 2.4, vy0, -1.3, xb + 2.6, vy1, 0, col('vaultside', '#6a7078'), 0, g);
+  // Filler (noch nicht gegrabener Teil) – wird ueber scale.x gesteuert
+  const fill = new THREE.Mesh(new THREE.BoxGeometry(1, th, 1.3), soil); fill.position.set(0, ty, -.65); g.add(fill);
+  // Stuetzbalken + Lampen entlang des Tunnels
+  const beams = [], step = cfg.long ? 2.4 : 1.3;
+  for (let x = xs + 1; x < xb - 2.7; x += step) {
+    const b = new THREE.Group(); b.position.set(x, 0, 0); g.add(b);
+    G(new THREE.BoxGeometry(.12, th, .12), beam, 0, ty, -1.15, b);
+    G(new THREE.BoxGeometry(.14, .12, 1.2), beam, 0, y1 - .06, -.65, b);
+    if (Math.round((x - xs) / step) % 3 == 0) G(new THREE.SphereGeometry(.07, 10, 8), basic('#ffe9a8'), 0, y1 - .2, -.9, b);
+    beams.push(b);
+  }
+  // Oberflaeche: Gehweg/Strasse + Haeuser (Fassaden zeigen nach +z, Front bei z=-1.3)
+  E.box(X0, -.05, -14, X1, 0, -1.3, col('pave', '#9a9aa4'), 0, g);
+  const house = (a, b, h, wall, key, shutter = '#4a5a7a') => { const w = b - a, fac = facadeHD(key, w, h, {wall, shutter, door: false}), plain = col('hw' + wall, wall);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 8), [plain, plain, plain, plain, E.lam('hf' + key, {map: fac}), plain]); m.position.set((a + b) / 2, h / 2, -5.3); g.add(m); return m };
+  // Startgebaeude
+  const sW = cfg.start == 'garage' ? 7 : 5;
+  if (cfg.start != 'sewer') {
+    if (cfg.start == 'garage') { E.box(xs - sW / 2, 0, -9.3, xs + sW / 2, 3.2, -1.3, col('garage', '#8a8e96'), 0, g); E.box(xs - 2.2, .2, -1.32, xs + 1.2, 2.4, -1.28, col('garageopen', '#2a2e36'), 0, g) }
+    else house(xs - sW / 2, xs + sW / 2, cfg.start == 'house' ? 4.2 : 7.5, cfg.start == 'house' ? '#e8d2a8' : '#d8b8a0', name + 's');
+    const sg = G(new THREE.PlaneGeometry(3.6, .9), signMat(cfg.sl, '#241726', '#ffd166', 640, 160, cfg.sl.length > 10 ? 64 : 88), xs, cfg.start == 'garage' ? 2.75 : 3.2, -1.2, g);
+    // Kellerschacht: Leiter
+    for (const dx of [-.3, .3]) G(new THREE.BoxGeometry(.06, -y0, .06), beam, xs + dx, y0 / 2, -.5, g);
+    for (let y = y0 + .3; y < -.1; y += .35) G(new THREE.BoxGeometry(.6, .05, .05), beam, xs, y, -.5, g);
+  }
+  // Zwischenhaeuser
+  const nMid = Math.max(1, Math.floor((len - 7) / 7)), mw = (len - sW / 2 - 4.5) / nMid;
+  const walls = ['#e8c8a0', '#c8d8e0', '#e0b8b8', '#d0e0c0', '#e8dcc0'];
+  for (let k = 0; k < nMid; k++) house(xs + sW / 2 + k * mw + .05, xs + sW / 2 + (k + 1) * mw - .05, 6 + 2 * MG.rnd(k + x0), walls[k % 5], name + 'm' + k);
+  // Bank (Saeulen + Schild)
+  house(xb - 4.5, xb + 4.5, 9, '#e6dcc4', name + 'b', '#5a6a8a');
+  for (let k = 0; k < 4; k++) G(new THREE.CylinderGeometry(.28, .3, 5, 14), col('bcol', '#f2ead8'), xb - 2.4 + k * 1.6, 2.5, -1.0, g);
+  E.box(xb - 3.2, 5, -1.4, xb + 3.2, 5.6, -.7, col('bent', '#d8ccb0'), 0, g);
+  G(new THREE.PlaneGeometry(5.2, 1.0), signMat(cfg.bl, '#f2ead8', '#241726', 900, 170, cfg.bl.length > 14 ? 70 : 96), xb, 6.3, -1.25, g);
+  // Strasse vor den Haeusern (Front)
+  E.box(X0, -.06, 0, X1, 0, 6, col('road', '#5a5e68'), 0, g);
+  // Abwasserkanal (Nice / Acassuso): Rohr-Querschnitt unter dem Startpunkt
+  if (cfg.start == 'sewer') { const c = G(new THREE.CylinderGeometry(1.4, 1.4, .1, 32), col('sewerin', '#3a4a4a'), xs - 1.2, ty - .4, -.02, g); c.rotation.x = PI / 2;
+    const w = G(new THREE.CylinderGeometry(1.4, 1.4, .12, 32, 1, false, PI * .62, PI * .76), col('sewerwater', '#3f8f8a'), xs - 1.2, ty - .4, .0, g); w.rotation.x = PI / 2; w.rotation.z = PI; }
+  if (cfg.rails) for (const z of [-.85, -.45]) E.box(xs + .7, y0 + .02, z - .03, xb - 2.6, y0 + .08, z + .03, col('rail', '#9aa0a8'), 0, g);
+  const cash = [];
+  if (cfg.cash) for (let k = 0; k < 10; k++) { const h = .3 + .4 * MG.rnd(k * 2.2); cash.push(G(new THREE.BoxGeometry(.42, h, .42), col('cutcash', '#c9a07a'), xb - 1.8 + (k % 5) * .55, vy0 + h / 2, -.5 - Math.floor(k / 5) * .5, g)) }
+  const o = {g, x0, xs, xb, ty, cash, y0, y1, len, fill, beams,
+    setP(p) { const a = xs + .7, b = xb - 2.6, e = lerp(a, b, cl(p, 0, 1)); fill.visible = e < b - .01; fill.scale.x = Math.max(.01, b - e); fill.position.x = (e + b) / 2;
+      beams.forEach(bm => bm.visible = bm.position.x < e); return e }};
+  CUTS[name] = o; return o;
+}
+const CUT_BS = makeCut('CUT_BS', 1000, {len: 12, depth: 3, start: 'shop', sl: 'LE SAC', bl: 'LLOYDS BANK'});
+const CUT_BE = makeCut('CUT_BE', 2000, {len: 30, depth: 3.2, start: 'garage', sl: 'PARKING', bl: 'VOLKSBANK'});
+const CUT_SP = makeCut('CUT_SP', 3000, {len: 80, depth: 4, start: 'house', sl: 'FOR RENT', bl: 'BANCO DO BRASIL', long: true, rails: true});
+const CUT_NI = makeCut('CUT_NI', 4000, {len: 9, depth: 4.5, start: 'sewer', sl: '', bl: 'SOCIETE GENERALE'});
+const CUT_AC = makeCut('CUT_AC', 5000, {len: 9, depth: 3.5, start: 'sewer', sl: '', bl: 'BANCO RIO'});
+const CUT_FO = makeCut('CUT_FO', 6000, {len: 50, depth: 4, start: 'house', sl: 'GRASS & LAWN', bl: 'BANCO CENTRAL', long: true, cash: true});
+
+// ---------- Tresorraum (generisch) ----------
+const VX = -1000, VAULT = grp('VAULT', VX);
+let VDOOR, VHOLE, VNOTE, VCASH = [], VDRAW = [];
+(function () {
+  const g = VAULT, bw = E.lam('boxwall', {map: rep(BOXWALL, 1, 1)});
+  E.box(VX - 8, -.2, -8, VX + 8, 0, 8, col('vfloor', '#8a8e96'), 0, g);
+  E.box(VX - 4, 0, -4.4, VX + 4, 3.6, -4, bw, 2.4, g);
+  E.box(VX - 4.4, 0, -4.4, VX - 4, 3.6, 4, bw, 2.4, g);
+  E.box(VX + 4, 0, -4.4, VX + 4.4, 3.6, 4, col('vside', '#6a7078'), 0, g);
+  // runde Tresortuer rechts
+  VDOOR = new THREE.Group(); VDOOR.position.set(VX + 3.95, 1.6, -1.2); g.add(VDOOR);
+  const d = G(new THREE.CylinderGeometry(1.25, 1.25, .25, 40), col('vdoor', '#b8bec6'), 0, 0, 0, VDOOR); d.rotation.z = PI / 2;
+  const hub = G(new THREE.CylinderGeometry(.25, .25, .3, 20), col('vhub', '#d9a631'), -.12, 0, 0, VDOOR); hub.rotation.z = PI / 2;
+  for (let k = 0; k < 3; k++) { const s = G(new THREE.BoxGeometry(.06, 1.1, .08), col('vspoke', '#d9a631'), -.2, 0, 0, VDOOR); s.rotation.x = k * PI / 3 }
+  // Loch im Boden
+  VHOLE = G(new THREE.CircleGeometry(.6, 24), basic('#1a1016'), VX - 1.2, .01, -1.2, g); VHOLE.rotation.x = -PI / 2;
+  VHOLE.rim = []; for (let k = 0; k < 9; k++) { const r = G(new THREE.BoxGeometry(.22, .1, .16), col('rubble', '#9a9aa4'), VX - 1.2 + .72 * Math.cos(k * .7), .05, -1.2 + .72 * Math.sin(k * .7), g); r.rotation.y = k; VHOLE.rim.push(r) }
+  // herausgezogene Schliessfaecher (sichtbar je nach Shot)
+  for (let k = 0; k < 14; k++) { const x = VX - 3.4 + (k % 7) * 1.0, y = .6 + Math.floor(k / 7) * 1.25;
+    const b = G(new THREE.BoxGeometry(.5, .3, .5), col('drawer', '#c8ced6'), x, y, -3.75, g); VDRAW.push(b) }
+  // Geldstapel (Fortaleza)
+  for (let k = 0; k < 24; k++) { const x = VX - 2.6 + (k % 6) * .55, z = -2.6 + Math.floor(k / 6) * .55; const h = .25 + .5 * MG.rnd(k * 3.1);
+    const c = G(new THREE.BoxGeometry(.42, h, .42), E.lam('cashstack', {map: ctex(128, 128, (c, w) => { c.fillStyle = '#c9a07a'; c.fillRect(0, 0, w, w); c.fillStyle = '#a07a5a'; for (let y = 0; y < w; y += 10) c.fillRect(0, y, w, 3); c.fillStyle = '#e8d8c0'; c.fillRect(0, 54, w, 20) })}), x, h / 2, z, g); VCASH.push(c) }
+  // Botschaft an der Wand
+  VNOTE = G(new THREE.PlaneGeometry(3.4, .9), new THREE.MeshBasicMaterial({transparent: true, fog: false}), VX - 1.0, 2.6, -3.95, g); VNOTE.visible = false;
+  // Lampe
+  G(new THREE.SphereGeometry(.12, 12, 8), basic('#fff6d8'), VX, 3.5, -1, g);
+  E.box(VX - 4.4, 3.6, -4.4, VX + 4.4, 3.8, 4, col('vceil', '#5a6068'), 0, g);
+  g.traverse(m => { if (m.isMesh) m.castShadow = false });
+})();
+const NOTE_NI = ctex(1024, 270, (c, w, h) => { c.font = '900 78px IB,Arial'; c.fillStyle = '#e8303a'; c.textAlign = 'center'; c.fillText('SANS ARMES, NI HAINE,', w / 2, 110); c.fillText('NI VIOLENCE', w / 2, 220) });
+const NOTE_AC = ctex(1024, 270, (c, w, h) => { c.fillStyle = '#f4efe2'; c.fillRect(0, 0, w, h); c.font = '900 50px IB,Arial'; c.fillStyle = '#241726'; c.textAlign = 'center';
+  c.fillText('EN BARRIO DE RICACHONES,', w / 2, 80); c.fillText('SIN ARMAS NI RENCORES,', w / 2, 150); c.fillText('ES SOLO PLATA Y NO AMORES', w / 2, 220) });
+function vaultState(o = {}) {
+  VHOLE.visible = !!o.hole; VHOLE.rim.forEach(r => r.visible = !!o.hole);
+  VDRAW.forEach((b, k) => { b.visible = k < (o.drawers || 0); b.position.z = -3.75 + (o.out || .25) });
+  VCASH.forEach((c, k) => { c.visible = k < (o.cash || 0) });
+  VNOTE.visible = !!o.note; if (o.note) { VNOTE.material.map = o.note; VNOTE.material.needsUpdate = true }
+}
+
+// ---------- Strasse (generisch, Tag/Nacht) ----------
+const SX = -2000, STREET = grp('STREET', SX);
+let ST_SIGN, ST_BSIGN, POLICE = [], TRUCK, MOTO, STCAR;
+(function () {
+  const g = STREET;
+  E.box(SX - 60, -.06, -2, SX + 60, 0, 14, col('stroad', '#5a5e68'), 0, g);
+  E.box(SX - 60, 0, -4, SX + 60, .15, -2, col('stwalk', '#a8a8b0'), 0, g);
+  for (let x = -58; x < 60; x += 4) E.box(SX + x, .001, 5.9, SX + x + 2, .01, 6.1, basic('#e8e8e8'), 0, g);
+  const house = (a, b, h, wall, key) => { const w = b - a, fac = facadeHD(key, w, h, {wall, shutter: '#4a5a7a', door: false}), plain = col('sw' + wall, wall);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 10), [plain, plain, plain, plain, E.lam('sf' + key, {map: fac}), plain]); m.position.set(SX + (a + b) / 2, h / 2, -9); g.add(m) };
+  house(-30, -12, 9, '#e8c8a0', 'st1'); house(-12, -5, 8, '#d8b8a0', 'st2');      // Laden / Haus links (x -12..-5)
+  house(-5, 1, 7, '#c8d8e0', 'st3');                                               // Zwischenhaus
+  house(1, 11, 10, '#e6dcc4', 'st4'); house(11, 30, 8, '#e0b8b8', 'st5');           // Bank x 1..11
+  for (let k = 0; k < 5; k++) G(new THREE.CylinderGeometry(.3, .32, 5.5, 14), col('stcol', '#f2ead8'), SX + 2.2 + k * 1.9, 2.75, -3.6, g);
+  E.box(SX + 1.4, 5.5, -4.2, SX + 10.6, 6.1, -3.3, col('stent', '#d8ccb0'), 0, g);
+  ST_BSIGN = G(new THREE.PlaneGeometry(6, 1.1), signMat('BANK', '#f2ead8', '#241726', 900, 170, 96), SX + 6, 6.9, -3.95, g);
+  ST_SIGN = G(new THREE.PlaneGeometry(4.4, 1.0), signMat('SHOP', '#241726', '#ffd166'), SX - 8.5, 3.4, -3.95, g);
+  E.box(SX - 10.2, .15, -4.02, SX - 6.8, 2.6, -3.98, col('stdoor', '#3a2e3a'), 0, g);
+  for (const x of [-20, -2, 14, 26]) { G(new THREE.CylinderGeometry(.07, .09, 4.2, 10), col('stpost', '#2a2e3a'), SX + x, 2.1, -2.4, g); G(new THREE.SphereGeometry(.26, 14, 10), basic('#ffe2a0'), SX + x, 4.4, -2.4, g) }
+  // Polizeiautos
+  for (let k = 0; k < 3; k++) { const c = new THREE.Group(); c.position.set(SX + 1 + k * 5, 0, 3 + (k % 2) * 1.6); c.rotation.y = .3 - k * .3; g.add(c);
+    G(new THREE.BoxGeometry(4.2, .6, 1.8), col('pcar', '#f2f4f8'), 0, .62, 0, c); G(new THREE.BoxGeometry(2.0, .5, 1.6), col('pcar2', '#2e3a5e'), -.3, 1.15, 0, c);
+    for (const [x, z] of [[1.3, .9], [1.3, -.9], [-1.3, .9], [-1.3, -.9]]) G(new THREE.CylinderGeometry(.34, .34, .25, 16), col('tyre', '#1c1c22'), x, .34, z, c).rotation.x = PI / 2;
+    c.light = G(new THREE.BoxGeometry(.5, .14, .3), basic('#3a7aff'), -.3, 1.47, 0, c); POLICE.push(c) }
+  // Autotransporter mit Pickups
+  TRUCK = new THREE.Group(); g.add(TRUCK);
+  G(new THREE.BoxGeometry(2.4, 2.2, 2.4), col('cab', '#e05a3a'), 6.2, 1.5, 0, TRUCK); G(new THREE.BoxGeometry(.1, .9, 2.0), col('cabwin', '#4a6a9a'), 7.42, 2.0, 0, TRUCK);
+  E.box(-6, .7, -1.2, 5, .95, 1.2, col('trailer', '#5a5e68'), 0, TRUCK);
+  for (const x of [-4.6, -1.4, 3, 6.2]) for (const z of [-1.1, 1.1]) G(new THREE.CylinderGeometry(.45, .45, .3, 16), col('tyre', '#1c1c22'), x, .45, z, TRUCK).rotation.x = PI / 2;
+  TRUCK.picks = [];
+  for (const [x, c] of [[-3.6, '#3f6fb5'], [.2, '#e8e8ee'], [3.2, '#35a862']]) { const p = new THREE.Group(); p.position.set(x, .95, 0); TRUCK.add(p);
+    G(new THREE.BoxGeometry(3.0, .5, 1.5), col('pk' + c, c), 0, .45, 0, p); G(new THREE.BoxGeometry(1.2, .5, 1.4), col('pk' + c, c), .55, .95, 0, p);
+    for (const [xx, z] of [[1, .7], [1, -.7], [-1, .7], [-1, -.7]]) G(new THREE.CylinderGeometry(.28, .28, .2, 14), col('tyre', '#1c1c22'), xx, .25, z, p).rotation.x = PI / 2; TRUCK.picks.push(p) }
+  // geparktes Auto + Motorrad (Nice)
+  STCAR = new THREE.Group(); STCAR.position.set(SX - 8.5, 0, -.8); g.add(STCAR);
+  G(new THREE.BoxGeometry(4.0, .6, 1.8), col('stcar', '#c0303a'), 0, .62, 0, STCAR); G(new THREE.BoxGeometry(2.0, .55, 1.6), col('stcar', '#c0303a'), -.2, 1.2, 0, STCAR);
+  for (const [x, z] of [[1.3, .9], [1.3, -.9], [-1.3, .9], [-1.3, -.9]]) G(new THREE.CylinderGeometry(.34, .34, .25, 16), col('tyre', '#1c1c22'), x, .34, z, STCAR).rotation.x = PI / 2;
+  MOTO = new THREE.Group(); g.add(MOTO);
+  for (const x of [-.6, .6]) G(new THREE.TorusGeometry(.3, .07, 8, 20), col('tyre', '#1c1c22'), x, .37, 0, MOTO);
+  G(new THREE.BoxGeometry(1.1, .25, .3), col('moto', '#ffd166'), 0, .75, 0, MOTO);
+  G(new THREE.BoxGeometry(.08, .5, .5), col('motobar', '#2a2e3a'), .55, 1.0, 0, MOTO);
+})();
+const SIGNS = {};
+function streetState(o = {}) {
+  if (o.sign) { if (!SIGNS[o.sign]) SIGNS[o.sign] = signTex(o.sign, '#241726', '#ffd166', 640, 160, o.sign.length > 10 ? 64 : 88); ST_SIGN.material.map = SIGNS[o.sign]; ST_SIGN.material.needsUpdate = true }
+  if (o.bank) { const k = 'b' + o.bank; if (!SIGNS[k]) SIGNS[k] = signTex(o.bank, '#f2ead8', '#241726', 900, 170, o.bank.length > 14 ? 70 : 96); ST_BSIGN.material.map = SIGNS[k]; ST_BSIGN.material.needsUpdate = true }
+  POLICE.forEach(c => c.visible = !!o.police);
+  TRUCK.visible = !!o.truck; STCAR.visible = !!o.car; MOTO.visible = !!o.moto;
+}
+
+// ---------- Abwasserkanal (Blick entlang des Kanals, -z) ----------
+const WX = -3000, SEWER = grp('SEWER', WX);
+let RAFT;
+(function () {
+  const g = SEWER, brick = E.lam('swbrick', {map: rep(stoneHD(), 2, 6)});
+  const arch = new THREE.CylinderGeometry(2.6, 2.6, 80, 28, 1, true, -PI / 2, PI); arch.rotateX(PI / 2);
+  const a = new THREE.Mesh(arch, brick); a.material.side = THREE.DoubleSide; a.position.set(WX, 1.2, -30); a.rotation.z = 0; g.add(a);
+  E.box(WX - 2.6, -.4, -70, WX - 1.3, .3, 10, col('swwalk', '#7a7a82'), 0, g);
+  E.box(WX + 1.3, -.4, -70, WX + 2.6, .3, 10, col('swwalk', '#7a7a82'), 0, g);
+  const water = G(new THREE.PlaneGeometry(2.6, 80), E.lam('swwater', {map: ctex(128, 512, (c, w, h) => { c.fillStyle = '#2f6f6a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#5fa8a0'; c.lineWidth = 3; for (let y = 10; y < h; y += 26) { c.beginPath(); c.moveTo(10 + 30 * MG.rnd(y), y); c.lineTo(50 + 60 * MG.rnd(y + 1), y); c.stroke() } })}), WX, -.1, -30, g); water.rotation.x = -PI / 2;
+  E.box(WX - 2.6, -1, -70, WX + 2.6, -.3, 10, col('swbed', '#2a3a3a'), 0, g);
+  for (let z = 4; z > -66; z -= 7) G(new THREE.SphereGeometry(.1, 10, 8), basic('#ffe9a8'), WX - 2.2, 2.4, z, g);
+  RAFT = new THREE.Group(); g.add(RAFT);
+  const r = G(new THREE.TorusGeometry(.55, .22, 10, 24), col('raft', '#e8702a'), 0, .05, 0, RAFT); r.rotation.x = PI / 2; r.scale.set(1, 1.7, 1);
+  G(new THREE.BoxGeometry(.9, .08, 1.6), col('raftfloor', '#c0601f'), 0, -.05, 0, RAFT);
+  G(new THREE.BoxGeometry(.5, .35, .5), col('loot', '#3a3f46'), 0, .2, .35, RAFT);
+})();
+
+// ---------- Funkraum (Baker Street) ----------
+const RX = -4000, RADIO = grp('RADIO', RX);
+let REELS = [];
+(function () {
+  const g = RADIO;
+  E.box(RX - 8, -.2, -8, RX + 8, 0, 8, E.lam('rrfloor', {map: rep(planksHD(), 4, 4)}), 0, g);
+  E.box(RX - 8, 0, -4.4, RX + 8, 4, -4, col('rrwall', '#c8b89a'), 0, g);
+  E.box(RX - 4.4, 0, -8, RX - 4, 4, 8, col('rrwall2', '#b8a88a'), 0, g);
+  E.box(RX - 1.6, 0, -3.6, RX + 1.6, .85, -2.6, col('rrdesk', '#6a4a34'), 0, g);
+  E.box(RX - 1.7, .85, -3.7, RX + 1.7, .93, -2.5, col('rrdesktop', '#4a3426'), 0, g);
+  const rt = ctex(512, 256, (c, w, h) => { c.fillStyle = '#3a3f46'; c.fillRect(0, 0, w, h); c.fillStyle = '#f2e2a8'; c.fillRect(30, 30, 300, 90); c.strokeStyle = '#241726'; c.lineWidth = 4;
+    for (let x = 50; x < 320; x += 24) { c.beginPath(); c.moveTo(x, 90); c.lineTo(x, 110); c.stroke() } c.strokeStyle = '#e8303a'; c.lineWidth = 6; c.beginPath(); c.moveTo(200, 40); c.lineTo(200, 115); c.stroke();
+    c.fillStyle = '#c8ced6'; for (const [x, y] of [[400, 80], [460, 80], [400, 180], [460, 180], [80, 190], [180, 190]]) { c.beginPath(); c.arc(x, y, 24, 0, 7); c.fill() } });
+  const radio = new THREE.Mesh(new THREE.BoxGeometry(1.2, .6, .45), [col('rbx', '#3a3f46'), col('rbx', '#3a3f46'), col('rbx', '#3a3f46'), col('rbx', '#3a3f46'), E.lam('rface', {map: rt}), col('rbx', '#3a3f46')]);
+  radio.position.set(RX - .7, 1.23, -3.3); g.add(radio);
+  G(new THREE.CylinderGeometry(.015, .015, 1.4, 6), col('ant', '#2a2e3a'), RX - 1.1, 2.2, -3.4, g);
+  E.box(RX + .2, .93, -3.5, RX + 1.3, 1.15, -2.9, col('tape', '#8a8e96'), 0, g);
+  for (const x of [.45, 1.05]) { const r = G(new THREE.CylinderGeometry(.2, .2, .04, 20), col('reel', '#241726'), RX + x, 1.18, -3.2, g); REELS.push(r) }
+  const win = G(new THREE.PlaneGeometry(2.2, 1.6), new THREE.MeshBasicMaterial({map: ctex(512, 360, (c, w, h) => { c.fillStyle = '#1b2c5a'; c.fillRect(0, 0, w, h); for (let k = 0; k < 14; k++) { const x = k * 38, bh = 80 + 180 * MG.rnd(k * 2.3); c.fillStyle = '#0d1633'; c.fillRect(x, h - bh, 34, bh); c.fillStyle = '#ffd88a'; for (let y = h - bh + 10; y < h; y += 22) if (MG.rnd(k + y) > .5) c.fillRect(x + 8, y, 8, 10) } }), fog: false}), RX + 2.6, 2.3, -3.95, g);
+  E.box(RX + 1.4, 1.4, -4.0, RX + 3.8, 1.5, -3.9, col('sill', '#9a8a70'), 0, g);
+  g.traverse(m => { if (m.isMesh) m.castShadow = false });
+})();
+
+// ---------- Schalterhalle (Acassuso) ----------
+const LX = -5000, LOBBY = grp('LOBBY', LX);
+(function () {
+  const g = LOBBY;
+  const mt = ctex(256, 256, (c, w) => { for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) { c.fillStyle = (x + y) % 2 ? '#e8e2d6' : '#c8c0b0'; c.fillRect(x * 128, y * 128, 128, 128) } });
+  E.box(LX - 10, -.2, -10, LX + 10, 0, 10, E.lam('lbfloor', {map: rep(mt, 8, 8)}), 0, g);
+  E.box(LX - 10, 0, -5.4, LX + 10, 4.5, -5, col('lbwall', '#d8e4ea'), 0, g);
+  E.box(LX - 5.4, 0, -10, LX - 5, 4.5, 10, col('lbwall2', '#c8d4da'), 0, g);
+  E.box(LX - 4, 0, -3.6, LX + 4, 1.1, -2.8, col('counter', '#6a4a34'), 0, g);
+  E.box(LX - 4.1, 1.1, -3.7, LX + 4.1, 1.2, -2.7, col('countertop', '#c9a23c'), 0, g);
+  for (let k = 0; k < 4; k++) G(new THREE.PlaneGeometry(1.6, .5), signMat(['CAJA 1', 'CAJA 2', 'CAJA 3', 'CAJA 4'][k], '#3f6fb5', '#fff', 400, 120, 70), LX - 3 + k * 2, 2.6, -4.95, g);
+  for (const x of [-2, 2]) G(new THREE.PlaneGeometry(2.4, 2.4), new THREE.MeshBasicMaterial({color: '#9fc8e8', fog: false}), LX + x, 2.0, 4.9, g).rotation.y = PI;
+})();
+// ===================== Shots =====================
+// ---------- Overlays ----------
+function smoke(x, y, t, a = 1, n = 9) { if (a <= 0) return ''; let h = '';
+  for (let k = 0; k < n; k++) { const ph = ((t * .35 + k / n) % 1), r = 60 + 160 * ph, xx = x + (MG.rnd(k * 3.3) - .5) * 160 + 60 * ph * Math.sin(k), yy = y - 420 * ph;
+    h += `<div style="position:absolute;left:${xx - r}px;top:${yy - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,#6a6a74ee 0%,#5a5a6488 50%,#5a5a6400 72%);opacity:${a * (1 - ph) * 1.2};z-index:1400"></div>` }
+  return h }
+function sparks(x, y, t, a = 1) { if (a <= 0) return ''; let h = '';
+  for (let k = 0; k < 16; k++) { const ph = ((t * 2.2 + MG.rnd(k)) % 1), ang = -PI / 2 + (MG.rnd(k * 7.1) - .5) * 2.6, d = 30 + 150 * ph;
+    const x1 = x + Math.cos(ang) * d, y1 = y + Math.sin(ang) * d + 120 * ph * ph;
+    h += `<div style="position:absolute;left:${x1}px;top:${y1}px;width:${16 * (1 - ph) + 4}px;height:5px;border-radius:3px;background:#fff2a0;box-shadow:0 0 12px #ffb020;transform:rotate(${ang}rad);opacity:${a * (1 - ph)};z-index:1500"></div>` }
+  return h + `<div style="position:absolute;left:${x - 70}px;top:${y - 70}px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#ffffffee,#ffd06a55 40%,#ffd06a00 70%);opacity:${a * (.7 + .3 * Math.sin(t * 40))};mix-blend-mode:screen;z-index:1500"></div>` }
+function waves(x, y, t, a = 1, c = '#60a5fa') { if (a <= 0) return ''; let h = '';
+  for (let k = 0; k < 4; k++) { const ph = ((t * .9 + k / 4) % 1), r = 30 + 220 * ph;
+    h += `<div style="position:absolute;left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;border:8px solid ${c};clip-path:polygon(50% 50%,100% 0,100% 100%);opacity:${a * (1 - ph)};z-index:1500"></div>` }
+  return h }
+function glow(p, r, a, c = '#ffd96a') { const q = proj(p); if (!q.vis || a <= 0) return ''; return `<div style="position:absolute;left:${q.x - r}px;top:${q.y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,${c}cc 0%,${c}55 35%,${c}00 70%);opacity:${a};mix-blend-mode:screen;z-index:20"></div>` }
+function quoteCard(t, t0, t1, txt, who) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:260px;right:260px;top:150px;transform:scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});background:#fff;border:8px solid ${OL};border-radius:34px;box-shadow:0 14px 0 #2417264d;padding:34px 46px;z-index:2300">
+  <div style="font:900 62px/1.15 IB,Arial;color:${OL}">“${txt}”</div><div style="margin-top:18px;font:900 36px IB,Arial;color:#3f6fb5">— ${who}</div></div>` }
+const NUMF = (pre = '', suf = '') => v => pre + Math.round(v).toLocaleString('en-US') + suf;
+
+// ---------- Fabrik: Querschnitt-Shot ----------
+// o: {cut, p:[p0,p1] oder fn(u), cam:'wide'|'follow'|'start'|'bank'|fn, light, diggers, ui, sfx, counter:[re,v0,v1,fmt]}
+function diggers(t, c, e, n = 2) { const r = [], y = c.y0 + .02; 
+  for (let k = 0; k < n; k++) { const x = e - .55 - k * 1.25; if (x < c.xs + .3) continue;
+    const sw = .5 + .5 * Math.sin(t * 5.5 + k * 1.7);
+    r.push(P(k % 2 ? 'digger2' : 'digger', x, -.62, {expr: k ? 'stern' : 'grin', prop: k == 0 ? ['axe', sw] : undefined, mode: k == 0 ? 'stand' : 'march', phase: t * 1.3 + k, blink: blink(t, k + 1)}, {scale: .7, y, seed: 50 + k, side: k > 0})) }
+  return r }
+function cutCam(c, kind, e, u) {
+  const mid = (c.xs + c.xb) / 2, wideD = Math.min(20, Math.max(14, c.len * .9 + 6));
+  if (kind == 'wide') return cm([mid + lerp(-1, 1, u), -.4, wideD + lerp(0, 1.5, u)], [mid, -1.2, 0], 40);
+  if (kind == 'follow') return cm([e + .5, c.ty + 1.4, 7.5], [e - .3, c.ty + .2, 0], 40);
+  if (kind == 'close') return cm([e + .2, c.ty + .5, 3.6], [e - .8, c.ty + .1, -.8], 44);
+  if (kind == 'start') return cm([c.xs + 2 + lerp(0, 1, u), lerp(1.8, .8, u), 12], [c.xs + 1.5, -.9, 0], 40);
+  if (kind == 'bank') return cm([c.xb - 1 + lerp(0, -.6, u), c.ty + 1.6, 7.5 - u], [c.xb - .8, c.ty + .8, 0], 40);
+  if (kind == 'fly') return cm([e + 1.5, c.ty + 2.6, 11], [e - .5, c.ty + .6, 0], 40);
+  return kind(e, u);
+}
+function CUTSHOT(o) {
+  const c = o.cut;
+  return Object.assign({set: Object.keys(SETS).find(k => SETS[k] === c.g), light: 'day', dof: 0, clouds: true,
+    camFn: (t, i) => { const s = Lt(i).start, u = ss(cl((t - s) / (nextStart(i) - s), 0, 1)), uu = cl((t - s) / (nextStart(i) - s), 0, 1);
+      const p = typeof o.p == 'function' ? o.p(t, i, uu) : lerp(o.p[0], o.p[1], uu); const e = c.setP(p);
+      return cutCam(c, o.cam || 'wide', e, u) },
+    upd: (t, i) => { const s = Lt(i).start, uu = cl((t - s) / (nextStart(i) - s), 0, 1); const p = typeof o.p == 'function' ? o.p(t, i, uu) : lerp(o.p[0], o.p[1], uu); c.setP(p); c.cash.forEach(x => x.visible = !!o.cashOn) },
+    people: (t, i) => { const s = Lt(i).start, uu = cl((t - s) / (nextStart(i) - s), 0, 1); const p = typeof o.p == 'function' ? o.p(t, i, uu) : lerp(o.p[0], o.p[1], uu);
+      const e = lerp(c.xs + .7, c.xb - 2.6, cl(p, 0, 1)); return (o.diggers === 0 ? [] : diggers(t, c, Math.min(e, c.xb - 2.7), o.diggers || 2)).concat(o.people ? o.people(t, i, e) : []) },
+    ui: (t, i) => { let h = '';
+      if (o.counter) { const [re, v0, v1, fmt, y] = o.counter, t0 = wt(i, re) - .3; h += counter(960, y || 200, t, UI0(i), nextStart(i), Math.max(UI0(i), t0 - 1.2), t0 + .3, v0, v1, fmt, 120) }
+      return h + (o.ui ? o.ui(t, i) : '') },
+    sfx: o.sfx || (i => [])}, o.extra || {});
+}
+// Strassen-Shot
+function STREETSHOT(o) {
+  return {set: 'STREET', light: o.light || 'day', dof: o.dof || 0,
+    cam: o.cam, upd: (t, i) => { streetState(o.st || {}); if (o.upd) o.upd(t, i) },
+    people: o.people, ui: o.ui, sfx: o.sfx || (i => []), shake: o.shake, ov: o.ov};
+}
+function VAULTSHOT(o) {
+  return {set: 'VAULT', light: 'golden', dof: o.dof || 0,
+    cam: o.cam, upd: (t, i) => { vaultState(typeof o.v == 'function' ? o.v(t, i) : (o.v || {})); if (o.upd) o.upd(t, i) },
+    people: o.people, ui: o.ui, sfx: o.sfx || (i => []), shake: o.shake, ov: o.ov};
+}
+const SXc = (x, y, z) => [SX + x, y, z], VXc = (x, y, z) => [VX + x, y, z];
+const thieves = (t, xs, z = -1.5, e = 'grin', mode = 'stand') => xs.map((x, k) => P(['thief', 'thief2', 'thief3'][k % 3], VX + x, z - (k % 2) * .6, {expr: Array.isArray(e) ? e[k] : e, mode, phase: t * 1.3 + k, blink: blink(t, k + 2), look: (k % 2 ? -.5 : .5)}, {seed: 60 + k}));
+const STW = (a, b) => mv(cm(SXc(a[0], a[1], a[2]), SXc(a[3], a[4], a[5]), a[6] || 40), cm(SXc(b[0], b[1], b[2]), SXc(b[3], b[4], b[5]), b[6] || 40));
+const VW = (a, b) => mv(cm(VXc(a[0], a[1], a[2]), VXc(a[3], a[4], a[5]), a[6] || 42), cm(VXc(b[0], b[1], b[2]), VXc(b[3], b[4], b[5]), b[6] || 42));
+
+// ===================== Hook =====================
+const HOOK_HTML = `<div style="display:inline-block;font:900 104px/1.0 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 8)},0 12px 24px #0007"><span style="color:#ffd166">3.5 TONS OF CASH</span><br><span style="font-size:70px">…THROUGH A TUNNEL</span></div>`;
+SHOT.h_hook = CUTSHOT({cut: CUT_FO, light: 'night', p: (t, i, u) => lerp(.8, 1, cl(u * 1.6, 0, 1)), cashOn: true, diggers: 2,
+  cam: (e, u) => cm([lerp(e - 1, CUT_FO.xb - 1.5, u), CUT_FO.ty + lerp(1.8, 2.4, u), lerp(7, 8.5, u)], [lerp(e - 1.5, CUT_FO.xb - 1.5, u), CUT_FO.ty + .5, 0], 40),
+  people: (t, i, e) => t > wt(i, /carried/i) - .3 ? [P('thief', CUT_FO.xb - 1.6, -.5, {expr: 'grin', mode: 'march', phase: t * 1.4, blink: blink(t, 3)}, {scale: .75, y: CUT_FO.y0, seed: 71}), P('thief2', CUT_FO.xb - .4, -.8, {expr: 'laugh', blink: blink(t, 4)}, {scale: .75, y: CUT_FO.y0, seed: 72})] : [],
+  ui: (t, i) => labelAt([CUT_FO.xb, 6.9, -1.2], PILL('🏦 CENTRAL BANK', '#3f6fb5'), t, 1.0, nextStart(i)) + glow([CUT_FO.xb - .8, CUT_FO.y0 + .5, -.6], 220, ez(cl(t, wt(i, /cash/i) - .4, wt(i, /cash/i))) * .7),
+  sfx: i => [{k: 'thud', t: .4}, {k: 'thud', t: .9}, {k: 'impact', t: wt(i, /bank/i)}, {k: 'cash', t: wt(i, /cash/i)}]});
+SHOT.h_list = VAULTSHOT({v: {cash: 24, hole: true}, cam: i => VW([1.5, 1.8, 3.5, -.5, 1, -2.5, 44], [-.5, 2.6, 5.5, -.5, 1, -2.5, 48]),
+  people: (t, i) => thieves(t, [-2.2, .6, 1.8], -1.0, ['grin', 'laugh', 'grin']),
+  ui: (t, i) => stampAt(960, 300, t, wt(i, /one/i) - .05, '#1', '#c0303a', 150, -8, wt(i, /five/i) - .1) + bigText(960, 300, t, wt(i, /five/i) - .05, nextStart(i), '5 MORE BEFORE THAT…', 96, '#ffd166', -3),
+  sfx: i => [{k: 'impact', t: wt(i, /one/i)}, {k: 'pop', t: wt(i, /five/i)}]});
+const TEASE = [['📻', 'radio'], ['🚗', 'parking'], ['🚇', 'record'], ['🐀', 'sewers'], ['📜', 'poem']];
+SHOT.h_teaser = STREETSHOT({light: 'night', st: {sign: 'LE SAC', bank: 'BANK'}, cam: i => STW([-14, 2.2, 16, 0, 2.4, -4, 40], [8, 2.2, 15, 4, 2.6, -4, 40]),
+  ui: (t, i) => { let h = '';
+    TEASE.forEach(([e, re], k) => { const t0 = wt(i, new RegExp(re, 'i')) - .1; if (t < t0) return;
+      h += `<div style="position:absolute;left:${300 + k * 330}px;top:330px;transform:translate(-50%,-50%) scale(${pop(t, t0)}) rotate(${(k % 2 ? 4 : -4)}deg);width:250px;height:250px;border-radius:40px;background:#fff;border:8px solid ${OL};box-shadow:0 12px 0 #2417264d;display:flex;align-items:center;justify-content:center;font-size:150px;z-index:2200">${e}</div>`;
+      h += `<div style="position:absolute;left:${300 + k * 330}px;top:500px;transform:translate(-50%,-50%) scale(${pop(t, t0 + .1)});z-index:2210">${PILL('#' + (6 - k), '#241726', '#ffd166', 46)}</div>` });
+    return h },
+  sfx: i => TEASE.map(([e, re]) => ({k: 'pop', t: wt(i, new RegExp(re, 'i'))}))});
+
+// ===================== #6 Baker Street =====================
+const BSST = {sign: 'LE SAC', bank: 'LLOYDS BANK'};
+SHOT.bs_title = STREETSHOT({st: BSST, cam: i => STW([-18, 3, 20, -2, 3, -4, 40], [-10, 2.4, 16, -2, 2.6, -4, 40]),
+  people: (t, i) => [P('clerk', SX - 14, 1, {mode: 'march', phase: t * 1.2, blink: blink(t, 1)}, {side: true, seed: 3})]});
+SHOT.bs_street = STREETSHOT({st: BSST, cam: i => two(i, /two/i, cm(SXc(-8.5, 1.9, 7), SXc(-8.5, 2.2, -4), 40), cm(SXc(-7.5, 2.0, 8), SXc(-7, 2.4, -4), 42), cm(SXc(-3, 2.4, 13), SXc(-1.5, 3, -4), 42), cm(SXc(1, 2.6, 15), SXc(1, 3.2, -4), 44)),
+  people: (t, i) => { const u = cl((t - Lt(i).start) / 2.2, 0, 1); return [P('thief', SX - 9 + 0 * u, lerp(-1, -3.5, u), {expr: 'grin', mode: 'march', phase: t * 1.3, blink: blink(t, 1)}, {seed: 61}), P('thief2', SX - 7.6, lerp(-.4, -3.0, u), {expr: 'whistle', mode: 'march', phase: t * 1.3 + .3, blink: blink(t, 2)}, {seed: 62})] },
+  ui: (t, i) => labelAt(SXc(-8.5, 4.4, -3.9), PILL('👜 LEATHER SHOP', '#c07a3a'), t, UI0(i), wt(i, /two/i) - .2) + labelAt(SXc(6, 7.9, -3.9), PILL('🏦 LLOYDS BANK', '#3f6fb5'), t, wt(i, /lloyds/i) - .1, nextStart(i)) + pillAt(960, 200, t, wt(i, /two/i), nextStart(i), '↔ 2 DOORS AWAY', '#241726', '#ffd166', 50),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /two/i)}, {k: 'pop', t: wt(i, /lloyds/i)}]});
+SHOT.bs_cut = CUTSHOT({cut: CUT_BS, light: 'night', p: [0, 1], cam: 'wide', counter: [/forty/i, 0, 40, NUMF('', ' FT')],
+  ui: (t, i) => labelAt([CUT_BS.xs + 6, 7.8, -1.2], PILL('🍗 RESTAURANT', '#e0a020', '#fff', 38), t, wt(i, /restaurant/i) - .1, nextStart(i)) + pillAt(960, 330, t, UI0(i), nextStart(i), '📅 SEVERAL WEEKENDS', '#3a4a8a', '#fff', 40),
+  sfx: i => [{k: 'thud', t: Lt(i).start + .5}, {k: 'thud', t: Lt(i).start + 1.6}, {k: 'pop', t: wt(i, /restaurant/i)}]});
+const BLAST_T = i => wt(i, /explosives/i) + .3;
+SHOT.bs_blast = CUTSHOT({cut: CUT_BS, light: 'night', p: [1, 1], cam: 'bank', diggers: 0,
+  people: (t, i, e) => [P('thief', CUT_BS.xb - 3.6, -.6, {expr: t > BLAST_T(i) ? 'shock' : 'stern', blink: blink(t, 1)}, {scale: .7, y: CUT_BS.y0, seed: 61}), P('thief2', CUT_BS.xb - 4.8, -.7, {expr: 'nervous', blink: blink(t, 2)}, {scale: .7, y: CUT_BS.y0, seed: 62})],
+  ui: (t, i) => burst(620, 330, t, wt(i, /lance/i), 'LANCE ✗', '#ff5d5d', 64, wt(i, /jack/i) - .1) + burst(1300, 330, t, wt(i, /jack/i), 'JACK ✗', '#ff5d5d', 64, BLAST_T(i) - .1) + burst(960, 330, t, BLAST_T(i), 'BOOM!', '#ffd166', 110, nextStart(i)) + glow([CUT_BS.xb - 1, CUT_BS.y1, -.6], 300, t > BLAST_T(i) ? fade(t, BLAST_T(i), BLAST_T(i) + .8) : 0, '#ffb040'),
+  extra: {shake: i => BLAST_T(i)},
+  sfx: i => [{k: 'error', t: wt(i, /lance/i) + .2}, {k: 'error', t: wt(i, /jack/i) + .2}, {k: 'impact', t: BLAST_T(i)}]});
+SHOT.bs_roof = STREETSHOT({light: 'night', st: BSST, cam: i => STW([-6, 1.6, 9, -2, 6.2, -6, 44], [-4.5, 2.4, 8, -2, 6.8, -6, 42]),
+  people: (t, i) => [P('thief3', SX - 2, -6, {expr: 'grin', blink: blink(t, 3), wave: .5 + .5 * Math.sin(t * 6), look: .4}, {y: 7, seed: 63})],
+  ui: (t, i) => labelAt(SXc(-2, 9.4, -6), PILL('📻 WALKIE-TALKIE', '#3f6fb5'), t, wt(i, /walkie/i) - .1, nextStart(i)) + pillAt(960, 200, t, UI0(i), nextStart(i), '👀 LOOKOUT', '#241726', '#ffd166', 46) + (t > wt(i, /talks/i) ? waves(proj(SXc(-1.5, 8.5, -6)).x, proj(SXc(-1.5, 8.5, -6)).y, t, 1) : ''),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'beep', t: wt(i, /walkie/i), f: 900}, {k: 'beep', t: wt(i, /walkie/i) + .25, f: 1200}]});
+const RXc = (x, y, z) => [RX + x, y, z];
+const ROW = (t, e = 'neutral', ex = {}) => P('radio', RX - .1, -2.0, Object.assign({expr: e, blink: blink(t, 1), look: -.4}, ex), {seed: 81});
+SHOT.bs_radio = {set: 'RADIO', light: 'golden', dof: 9, cam: i => mv(cm(RXc(1.6, 1.7, 1.8), RXc(-.5, 1.3, -3), 42), cm(RXc(.8, 1.6, .8), RXc(-.5, 1.3, -3), 40)),
+  upd: (t, i) => REELS.forEach(r => r.rotation.y = 0),
+  people: (t, i) => [ROW(t, t > wt(i, /everything/i) - .2 ? 'shock' : 'neutral')],
+  ui: (t, i) => labelAt(RXc(-.1, 2.6, -2.0), PILL('📻 ROBERT ROWLANDS', '#c07a3a'), t, wt(i, /robert/i) - .1, nextStart(i)) + waves(proj(RXc(-.7, 1.5, -3.3)).x, proj(RXc(-.7, 1.5, -3.3)).y, t, cl((t - wt(i, /scanning/i)) * 2, 0, 1), '#35e08a') +
+    (t > wt(i, /everything/i) ? burst(1400, 300, t, wt(i, /everything/i), '"WE\'RE IN!"', '#60a5fa', 54, nextStart(i)) : ''),
+  sfx: i => [{k: 'pop', t: wt(i, /robert/i)}, {k: 'beep', t: wt(i, /scanning/i), f: 700}, {k: 'pop', t: wt(i, /everything/i)}]};
+SHOT.bs_record = {set: 'RADIO', light: 'golden', dof: 9, cam: i => mv(cm(RXc(1.8, 1.5, -1.2), RXc(.7, 1.1, -3.2), 40), cm(RXc(1.4, 1.4, -1.8), RXc(.75, 1.15, -3.2), 36)),
+  upd: (t, i) => REELS.forEach(r => r.rotation.y = t > wt(i, /record/i) ? (t - wt(i, /record/i)) * 6 : 0),
+  people: (t, i) => [ROW(t, 'nervous', {wave: t < wt(i, /first/i) ? .8 : undefined})],
+  ui: (t, i) => pillAt(960, 220, t, wt(i, /calls/i), wt(i, /tell/i), '☎️ POLICE', '#3a4a8a') + quoteCard(t, wt(i, /tell/i), nextStart(i), 'Just record it.', 'local police'),
+  sfx: i => [{k: 'pop', t: wt(i, /calls/i)}, {k: 'pop', t: wt(i, /tell/i)}, {k: 'click', t: wt(i, /record/i)}]};
+SHOT.bs_yard = {set: 'RADIO', light: 'golden', dof: 0, cam: i => mv(cm(RXc(2.5, 2.2, 3.2), RXc(0, 1.3, -3), 42), cm(RXc(1, 2.4, 4.4), RXc(0, 1.3, -3), 46)),
+  upd: (t, i) => REELS.forEach(r => r.rotation.y = t * 6),
+  people: (t, i) => { const u = ez(cl(t - Lt(i).start - .5, 0, 1.5) / 1.5); return [ROW(t, 'grin'), P('cop', RX + lerp(3.5, 1.2, u), -1.6, {expr: 'stern', mode: u < 1 ? 'march' : 'stand', phase: t * 1.3, blink: blink(t, 2), look: -.6}, {seed: 82}), P('cop2', RX + lerp(4.5, 2.2, u), -2.4, {expr: 'shock', mode: u < 1 ? 'march' : 'stand', phase: t * 1.3 + .4, blink: blink(t, 3), look: -.6}, {seed: 83})] },
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), nextStart(i), '🕑 MIDDLE OF THE NIGHT', '#3a4a8a') + labelAt(RXc(1.7, 2.35, -2), PILL('🚔 SCOTLAND YARD', '#2e3a5e'), t, wt(i, /scotland/i) - .1, nextStart(i)) + bigText(960, 340, t, wt(i, /checking/i), nextStart(i), '🏦 🏦 🏦 CHECK EVERY BANK', 64, '#fff'),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /scotland/i)}, {k: 'whoosh', t: wt(i, /checking/i), d: .5}]};
+SHOT.bs_door = VAULTSHOT({v: {hole: true, drawers: 6}, light: 'night', dof: 8, cam: i => VW([-1.0, 1.7, 2.6, 2.6, 1.5, -1.2, 40], [-.4, 1.6, 1.8, 2.6, 1.5, -1.2, 36]),
+  people: (t, i) => { const r = t > wt(i, /leave/i); return thieves(t, [1.0, 2.0], -.4, r ? ['relief', 'relief'] : ['shock', 'nervous']) },
+  ui: (t, i) => labelAt(VXc(3.8, 3.1, -1.2), PILL('👮 POLICE OUTSIDE', '#2e3a5e'), t, wt(i, /look/i) - .1, wt(i, /leave/i)) + stampAt(1300, 260, t, wt(i, /untouched/i), 'LOOKS FINE', '#35a862', 72, -6, nextStart(i)) + pillAt(960, 200, t, wt(i, /behind/i), nextStart(i), '😮‍💨 JUST BEHIND THE DOOR', '#241726', '#ffd166', 46),
+  sfx: i => [{k: 'heartbeat', t: wt(i, /look/i), n: 3}, {k: 'pop', t: wt(i, /untouched/i)}, {k: 'pop', t: wt(i, /behind/i)}]});
+SHOT.bs_boxes = VAULTSHOT({v: (t, i) => ({hole: true, drawers: Math.round(14 * ez(cl(t, Lt(i).start, wt(i, /boxes/i)))), out: .45}), cam: i => VW([0, 2.0, 3.8, 0, 1.4, -4, 44], [1, 2.2, 4.6, 0, 1.4, -4, 48]),
+  people: (t, i) => thieves(t, [-2.4, -.4, 1.6], -2.4, 'grin'),
+  ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /worth/i) - .1, UI0(i), wt(i, /boxes/i), 0, 268, NUMF('', ' BOXES'), 110) + counter(960, 200, t, wt(i, /worth/i) - .05, nextStart(i), wt(i, /worth/i), wt(i, /pounds/i), 0, 1500000, NUMF('£', '+'), 120),
+  sfx: i => [{k: 'tick', t: Lt(i).start + .6, f: 1200}, {k: 'ding', t: wt(i, /boxes/i)}, {k: 'cash', t: wt(i, /pounds/i)}]});
+SHOT.bs_end = STREETSHOT({st: Object.assign({police: true}, BSST), cam: i => STW([0, 2.2, 16, 4, 1.5, 0, 42], [4, 2.0, 14, 5, 1.6, 0, 42]),
+  people: (t, i) => [P('cop', SX + 3, 1.2, {expr: 'stern', blink: blink(t, 1)}, {seed: 84}), P('thief', SX + 4.2, 1.0, {expr: 'pained', blink: blink(t, 2)}, {seed: 61}), P('thief2', SX + 5.4, 1.2, {expr: 'dazed', blink: blink(t, 3)}, {seed: 62}), P('cop2', SX + 6.6, 1.4, {expr: 'stern', blink: blink(t, 4)}, {seed: 85})],
+  ui: (t, i) => stampAt(960, 220, t, wt(i, /four/i), '4 ARRESTED', '#3f6fb5', 96, -6, wt(i, /most/i) - .2) + stampAt(960, 220, t, wt(i, /never/i), 'LOOT: MOSTLY GONE', '#c0303a', 90, -6),
+  sfx: i => [{k: 'impact', t: wt(i, /four/i)}, {k: 'impact', t: wt(i, /never/i)}]});
+
+// ===================== #5 Berlin =====================
+const BEST = {sign: 'PARKING', bank: 'VOLKSBANK'};
+SHOT.be_title = STREETSHOT({light: 'night', st: BEST, cam: i => STW([-20, 3.5, 18, -4, 2, -4, 40], [-12, 2.6, 15, -4, 2.4, -4, 40])});
+SHOT.be_garage = CUTSHOT({cut: CUT_BE, p: [0, 0], cam: 'start', diggers: 0,
+  people: (t, i) => [P('thief', CUT_BE.xs - .8, .6, {expr: 'grin', blink: blink(t, 1), look: .4}, {seed: 61})],
+  ui: (t, i) => pillAt(960, 200, t, wt(i, /four/i) - .1, nextStart(i), '🅿️ 4 PARKING SPACES', '#3f6fb5') + labelAt([CUT_BE.xs - .8, 2.7, .6], PILL('🪪 FAKE PASSPORT', '#c0303a', '#fff', 36), t, wt(i, /fake/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'pop', t: wt(i, /four/i)}, {k: 'pop', t: wt(i, /fake/i)}]});
+SHOT.be_wall = CUTSHOT({cut: CUT_BE, p: (t, i, u) => lerp(0, .08, cl((t - wt(i, /digging/i)) / 1.5, 0, 1)), cam: (e, u) => cm([CUT_BE.xs + 1.5, -.9, 7], [CUT_BE.xs + 1, -1.8, 0], 42),
+  ui: (t, i) => labelAt([CUT_BE.xs, 3.6, -1.2], PILL('🧱 FAKE WALL', '#c07a3a'), t, wt(i, /fake/i) - .1, nextStart(i)) + labelAt([CUT_BE.xs + 1.2, -1.2, -.5], PILL('🔧 WORKSHOP', '#3a4a8a', '#fff', 36), t, wt(i, /workshop/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'pop', t: wt(i, /fake/i)}, {k: 'pop', t: wt(i, /workshop/i)}, {k: 'thud', t: wt(i, /digging/i)}]});
+SHOT.be_cut = CUTSHOT({cut: CUT_BE, light: 'night', p: [.08, 1], cam: 'fly', counter: [/meters/i, 0, 45, NUMF('', ' M')],
+  ui: (t, i) => pillAt(960, 330, t, wt(i, /high/i) - .3, nextStart(i), '↕ 1.6 M HIGH', '#3a4a8a', '#fff', 42) + pillAt(960, 330, t, UI0(i), wt(i, /high/i) - .35, '🗓️ ABOUT A YEAR', '#3a4a8a', '#fff', 42),
+  sfx: i => [{k: 'thud', t: Lt(i).start + .5}, {k: 'thud', t: Lt(i).start + 2.0}, {k: 'pop', t: wt(i, /high/i)}]});
+SHOT.be_beams = CUTSHOT({cut: CUT_BE, light: 'night', p: [1, 1], cam: (e, u) => cm([CUT_BE.xs + 8 + 6 * u, CUT_BE.ty + .6, 4.2], [CUT_BE.xs + 6 + 6 * u, CUT_BE.ty + .2, -1], 44), diggers: 0,
+  ui: (t, i) => counter(960, 200, t, UI0(i), nextStart(i), UI0(i), wt(i, /thousand/i) + .3, 0, 1000, NUMF('🪵 ', ' SUPPORTS'), 100), sfx: i => [{k: 'ding', t: wt(i, /thousand/i) + .3}]});
+SHOT.be_vault = VAULTSHOT({v: (t, i) => ({hole: true, drawers: Math.round(14 * ez(cl(t, wt(i, /open/i) - .3, wt(i, /boxes/i))))}), cam: i => two(i, /open/i, cm(VXc(1.4, 1.3, 2.0), VXc(-1.2, .5, -1.2), 42), cm(VXc(1.0, 1.2, 1.4), VXc(-1.2, .7, -1.2), 40), cm(VXc(0, 2.0, 3.8), VXc(0, 1.4, -4), 44), cm(VXc(.8, 2.2, 4.4), VXc(0, 1.4, -4), 46), true),
+  people: (t, i) => t < wt(i, /open/i) - .15 ? [P('thief', VX - 1.2, -1.2, {expr: 'grin', blink: blink(t, 1)}, {y: lerp(-1.6, 0, ez(cl(t, Lt(i).start + .3, wt(i, /vault/i)))), seed: 61})] : thieves(t, [-2.2, 0, 1.8], -2.4, 'grin'),
+  ui: (t, i) => counter(960, 200, t, wt(i, /open/i), nextStart(i), wt(i, /open/i), wt(i, /boxes/i), 0, 300, NUMF('~', ' BOXES'), 110) + pillAt(960, 200, t, UI0(i), wt(i, /open/i) - .1, '📅 ONE WEEKEND', '#3a4a8a'),
+  sfx: i => [{k: 'impact', t: wt(i, /vault/i)}, {k: 'ding', t: wt(i, /boxes/i)}]});
+SHOT.be_fire = STREETSHOT({light: 'day', st: BEST, cam: i => STW([0, 2, 18, 5, 4, -4, 40], [3, 2.4, 15, 6, 5, -4, 42]),
+  people: (t, i) => [P('clerk', SX + 3, 2.5, {expr: t > wt(i, /smoke/i) ? 'shock' : 'neutral', blink: blink(t, 1)}, {seed: 86}), P('hostB', SX + 8.5, 3, {expr: t > wt(i, /smoke/i) ? 'shock' : 'neutral', blink: blink(t, 2)}, {seed: 87})],
+  ov: (t, i) => { const q = proj(SXc(6, 1.5, -3.6)); return smoke(q.x, q.y, t, cl((t - wt(i, /smoke/i)) * 1.5, 0, 1), 12) },
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), nextStart(i), '☀️ MONDAY MORNING', '#3a4a8a') + labelAt(SXc(6, 8.6, -3.9), PILL('🔥 FIRE IN THE VAULT', '#c0303a'), t, wt(i, /fire/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'whoosh', t: wt(i, /smoke/i), d: 1}, {k: 'pop', t: wt(i, /fire/i)}]});
+SHOT.be_loot = VAULTSHOT({v: {hole: true, drawers: 14, out: .45}, cam: i => VW([1.8, 1.7, 2.2, -.5, 1.4, -4, 42], [.6, 1.6, 1.4, -.5, 1.4, -4, 40]),
+  ui: (t, i) => counter(960, 220, t, UI0(i), nextStart(i), UI0(i), wt(i, /euros/i), 0, 10000000, NUMF('€'), 130),
+  sfx: i => [{k: 'cash', t: wt(i, /euros/i)}]});
+SHOT.be_end = STREETSHOT({light: 'night', st: BEST, cam: i => STW([2, 2, 16, 6, 3, -4, 42], [6, 2.4, 18, 6, 3, -4, 46]),
+  ui: (t, i) => stampAt(960, 230, t, wt(i, /never/i), 'NEVER SOLVED', '#c0303a', 100, -6) + stampAt(960, 400, t, wt(i, /expired/i), 'CASE CLOSED · 2023', '#3f6fb5', 70, 5),
+  sfx: i => [{k: 'impact', t: wt(i, /never/i)}, {k: 'impact', t: wt(i, /expired/i)}]});
+
+// ===================== #4 Sao Paulo =====================
+const SPST = {sign: 'FOR RENT', bank: 'BANCO DO BRASIL'};
+SHOT.sp_title = STREETSHOT({st: SPST, cam: i => STW([-22, 4, 20, 0, 2, -4, 40], [-14, 3, 16, 0, 2.4, -4, 40])});
+SHOT.sp_house = CUTSHOT({cut: CUT_SP, p: [0, .03], cam: 'start',
+  ui: (t, i) => labelAt([CUT_SP.xs, 5.4, -1.2], PILL('🏠 RENTED HOUSE', '#c07a3a'), t, UI0(i), nextStart(i)) + pillAt(1500, 300, t, wt(i, /banco/i) - .1, nextStart(i), 'BANK → A FEW BLOCKS', '#3f6fb5'),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /banco/i)}]});
+SHOT.sp_rails = CUTSHOT({cut: CUT_SP, light: 'night', p: [.1, .3], cam: 'close', diggers: 2,
+  ui: (t, i) => { const L = [['💡 LIGHTS', /lights/i], ['🌀 FANS', /fans/i], ['⚡ ELECTRICITY', /electricity/i], ['🛤️ RAILS', /rails/i]]; let h = '';
+    L.forEach(([s, re], k) => h += pillAt(360 + k * 400, 220, t, wt(i, re) - .1, nextStart(i), s, ['#e0a020', '#3f6fb5', '#c07a3a', '#35a862'][k], '#fff', 42)); return h },
+  sfx: i => [/lights/i, /fans/i, /electricity/i, /rails/i].map(re => ({k: 'pop', t: wt(i, re)}))});
+SHOT.sp_cut = CUTSHOT({cut: CUT_SP, light: 'night', p: [.3, .97], cam: 'fly', counter: [/meters/i, 0, 500, NUMF('', '+ M')],
+  ui: (t, i) => { const t0 = wt(i, /football/i) - .2; return t < t0 ? '' : bigText(960, 340, t, t0, nextStart(i), '⚽ ⚽ ⚽ ⚽ ⚽', 90, '#fff') + pillAt(960, 450, t, t0 + .3, nextStart(i), '≈ 5 FOOTBALL FIELDS', '#35a862', '#fff', 46) },
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .3, d: 1.2}, {k: 'ding', t: wt(i, /meters/i)}, {k: 'pop', t: wt(i, /football/i)}]});
+SHOT.sp_target = CUTSHOT({cut: CUT_SP, light: 'night', p: [.97, .97], cam: 'bank', diggers: 2,
+  ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /more/i) - .1, UI0(i), wt(i, /billion/i), 0, 1000000000, NUMF('R$'), 110) + counter(960, 200, t, wt(i, /more/i) - .05, nextStart(i), wt(i, /more/i), wt(i, /dollars/i), 0, 300000000, NUMF('$', '+'), 120) + labelAt([CUT_SP.xb, CUT_SP.y1 + 1.6, -1.2], PILL('🎯 VAULT', '#c0303a'), t, UI0(i), nextStart(i)),
+  sfx: i => [{k: 'cash', t: wt(i, /billion/i)}, {k: 'cash', t: wt(i, /dollars/i)}]});
+SHOT.sp_watch = STREETSHOT({light: 'night', st: Object.assign({}, SPST), cam: i => STW([-15.5, 1.7, 6.5, -8.5, 2, -4, 40], [-15, 1.7, 6, -8.5, 2.2, -4, 38]), dof: 8,
+  people: (t, i) => [P('cop', SX - 13.0, 2.6, {expr: 'stern', blink: blink(t, 1), look: .7}, {seed: 84}), P('cop2', SX - 13.9, 1.9, {expr: 'grin', blink: blink(t, 2), look: .7}, {seed: 85})],
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), nextStart(i), '👀 WATCHED FOR 3 MONTHS', '#2e3a5e'), sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'heartbeat', t: Lt(i).start + .5, n: 2}]});
+SHOT.sp_arrest = CUTSHOT({cut: CUT_SP, light: 'night', p: [.97, .97], cam: (e, u) => cm([e - 2 + u, CUT_SP.ty + .6, 4.5], [e - 2.5 + u, CUT_SP.ty + .1, -1], 44), diggers: 0,
+  people: (t, i, e) => { const a = t > wt(i, /arrested/i) - .3; return [P('digger', e - 1.0, -.62, {expr: a ? 'shock' : 'grin', blink: blink(t, 1), prop: a ? undefined : ['axe', .5 + .5 * Math.sin(t * 5)]}, {scale: .7, y: CUT_SP.y0, seed: 50}), P('digger2', e - 2.0, -.62, {expr: a ? 'pained' : 'stern', blink: blink(t, 2)}, {scale: .7, y: CUT_SP.y0, seed: 51})]
+    .concat(a ? [P('cop', e - 3.4, -.62, {expr: 'stern', blink: blink(t, 3), wave: .9}, {scale: .7, y: CUT_SP.y0, seed: 84})] : []) },
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), wt(i, /arrested/i) - .2, '⏱ HOURS BEFORE THE VAULT', '#3a4a8a') + stampAt(960, 230, t, wt(i, /sixteen/i), '16 ARRESTED', '#3f6fb5', 100, -6),
+  extra: {shake: i => wt(i, /sixteen/i)}, sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'impact', t: wt(i, /sixteen/i)}]});
+SHOT.sp_quote = STREETSHOT({light: 'day', st: Object.assign({police: true}, SPST), cam: i => STW([4, 2, 16, 4, 2, 0, 42], [5, 2.2, 14, 4.5, 2.2, 0, 40]),
+  people: (t, i) => [P('cop', SX + 3.5, 1.0, {expr: 'grin', blink: blink(t, 1), wave: .5 + .5 * Math.sin(t * 4)}, {seed: 84})],
+  ui: (t, i) => quoteCard(t, wt(i, /would/i) - .2, nextStart(i), "It would have been the world's biggest heist.", 'São Paulo police chief'), sfx: i => [{k: 'pop', t: wt(i, /would/i)}]});
+SHOT.sp_end = CUTSHOT({cut: CUT_SP, light: 'night', p: [.97, .97], cam: 'wide', diggers: 0,
+  ui: (t, i) => counter(960, 200, t, UI0(i), nextStart(i), UI0(i), wt(i, /million/i) + .2, 0, 1000000, NUMF('SPENT: $', '+'), 96) + stampAt(960, 380, t, wt(i, /nothing/i), 'GOT: $0', '#c0303a', 110, -6),
+  sfx: i => [{k: 'cash', t: wt(i, /million/i)}, {k: 'error', t: wt(i, /nothing/i)}]});
+
+// ===================== #3 Nice =====================
+const NIST = {sign: 'CAFÉ', bank: 'SOCIÉTÉ GÉNÉRALE'};
+SHOT.ni_title = STREETSHOT({st: NIST, cam: i => STW([-16, 2.4, 18, 2, 3, -4, 40], [-6, 2.2, 15, 4, 3.2, -4, 40])});
+SHOT.ni_sewer = CUTSHOT({cut: CUT_NI, p: [0, 0], cam: (e, u) => cm([CUT_NI.xs + 4, lerp(3, -1, u), 14], [CUT_NI.xs + 4, lerp(1, -2.8, u), 0], 40), diggers: 0,
+  ui: (t, i) => labelAt([CUT_NI.xs - 1.2, CUT_NI.ty + 1.1, 0], PILL('🐀 SEWER', '#35a862'), t, wt(i, /sewer/i) - .1, nextStart(i)) + labelAt([CUT_NI.xb, 7, -1.2], PILL('🏦 BANK', '#3f6fb5'), t, UI0(i), nextStart(i)),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /sewer/i)}]});
+const RAFTSHOT = (o) => ({set: o.set || 'SEWER', light: 'night', dof: 0,
+  camFn: o.camFn || ((t, i) => { const z = RAFT.position.z; return cm([WX + 1.2, 1.5, z + 4.2], [WX - .2, .6, z - 2], 46) }),
+  upd: (t, i) => { const s = Lt(i).start; RAFT.position.set(WX, .1, lerp(2, -14, cl((t - s) / (nextStart(i) - s), 0, 1))); RAFT.rotation.y = .06 * Math.sin(t * 1.3) },
+  people: (t, i) => { const z = RAFT.position.z; return [P('thief', WX - .15, z - .3, {expr: 'grin', mode: 'sit', blink: blink(t, 1)}, {y: .1, scale: .8, seed: 61}), P('thief2', WX + .2, z + .45, {expr: 'whistle', mode: 'sit', blink: blink(t, 2)}, {y: .1, scale: .8, seed: 62})] },
+  ui: o.ui, sfx: o.sfx || (i => [])});
+const NI_SPLIT = i => wt(i, /digs/i) - .2;
+SHOT.ni_cut = Object.assign(RAFTSHOT({ui: (t, i) => t < NI_SPLIT(i) ? pillAt(960, 200, t, UI0(i), NI_SPLIT(i), '🛶 RUBBER RAFTS · 2 MONTHS', '#3a4a8a') : counter(960, 200, t, NI_SPLIT(i), nextStart(i), NI_SPLIT(i), wt(i, /meter/i) + .4, 0, 8, NUMF('', ' M')), sfx: i => [{k: 'splash', t: UI0(i)}, {k: 'thud', t: NI_SPLIT(i) + .3}, {k: 'ding', t: wt(i, /meter/i) + .4}]}), {});
+(function () { const base = SHOT.ni_cut, cs = CUTSHOT({cut: CUT_NI, light: 'night', p: (t, i, u) => cl((t - NI_SPLIT(i)) / (nextStart(i) - NI_SPLIT(i)), 0, 1), cam: (e, u) => cm([CUT_NI.xs + 4, CUT_NI.ty + 1.6, 9.5], [CUT_NI.xs + 4, CUT_NI.ty + .6, 0], 40)});
+  SHOT.ni_cut = Object.assign({}, base, {set: (t, i) => t < NI_SPLIT(i) ? 'SEWER' : 'CUT_NI',
+    camFn: (t, i) => t < NI_SPLIT(i) ? base.camFn(t, i) : cs.camFn(t, i),
+    upd: (t, i) => { base.upd(t, i); cs.upd(t, i) },
+    people: (t, i) => t < NI_SPLIT(i) ? base.people(t, i) : cs.people(t, i)}) })();
+SHOT.ni_weld = VAULTSHOT({v: {hole: true}, dof: 8, cam: i => VW([1.0, 1.7, 2.6, 3.4, 1.5, -1.2, 40], [1.8, 1.6, 1.6, 3.6, 1.5, -1.2, 36]),
+  people: (t, i) => [P('thief', VX + 3.1, -.6, {expr: 'stern', blink: blink(t, 1), wave: .3}, {seed: 61}), ...thieves(t, [-1.6], -1.6, 'grin')],
+  ov: (t, i) => { const q = proj(VXc(3.8, 1.6, -.8)); return sparks(q.x, q.y, t, cl((t - wt(i, /weld/i)) * 3, 0, 1)) },
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), nextStart(i), '🇫🇷 BASTILLE DAY WEEKEND', '#3f6fb5') + stampAt(1300, 360, t, wt(i, /shut/i), 'WELDED SHUT', '#c0303a', 76, -6),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'type', t: wt(i, /weld/i), n: 8}, {k: 'impact', t: wt(i, /shut/i)}]});
+SHOT.ni_boxes = VAULTSHOT({v: (t, i) => ({hole: true, drawers: Math.round(14 * ez(cl(t, Lt(i).start, wt(i, /boxes/i)))), out: .45}), cam: i => VW([0, 2.0, 3.8, 0, 1.4, -4, 44], [-1, 2.2, 4.6, 0, 1.4, -4, 48]),
+  people: (t, i) => thieves(t, [-2.4, -.4, 1.6], -2.4, ['grin', 'laugh', 'grin']),
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), wt(i, /nearly/i), '📅 4 DAYS', '#3a4a8a') + counter(960, 200, t, wt(i, /nearly/i), wt(i, /burning/i) - .1, wt(i, /nearly/i), wt(i, /boxes/i), 0, 200, NUMF('~', ' BOXES'), 110) + counter(960, 200, t, wt(i, /burning/i), nextStart(i), wt(i, /burning/i), wt(i, /gas/i), 0, 30, NUMF('🔥 ', ' GAS TANKS'), 100),
+  sfx: i => [{k: 'ding', t: wt(i, /boxes/i)}, {k: 'ding', t: wt(i, /gas/i)}]});
+SHOT.ni_loot = VAULTSHOT({v: {hole: true, drawers: 14, out: .45}, cam: i => VW([-1.8, 1.7, 2.2, .5, 1.4, -4, 42], [-.6, 1.6, 1.4, .5, 1.4, -4, 40]),
+  ui: (t, i) => counter(960, 220, t, UI0(i), nextStart(i), UI0(i), wt(i, /francs/i), 0, 46000000, NUMF('', ' FRANCS'), 110), sfx: i => [{k: 'cash', t: wt(i, /francs/i)}]});
+SHOT.ni_note = VAULTSHOT({v: {hole: true, drawers: 14, out: .45, note: NOTE_NI}, cam: i => VW([-1.0, 2.4, 1.2, -1.0, 2.5, -4, 40], [-1.0, 2.5, .2, -1.0, 2.55, -4, 38]),
+  ui: (t, i) => pillAt(960, 200, t, wt(i, /without/i) - .1, nextStart(i), '“Without weapons, without hate, without violence”', '#241726', '#fff', 40), sfx: i => [{k: 'pop', t: wt(i, /message/i)}, {k: 'pop', t: wt(i, /without/i)}]});
+SHOT.ni_arrest = STREETSHOT({st: Object.assign({police: true}, NIST), cam: i => STW([2, 1.8, 9, 4, 1.8, 0, 40], [3, 1.8, 7.5, 4, 1.9, 0, 38]), dof: 8,
+  people: (t, i) => [P('photog', SX + 3.6, 1.1, {expr: t > wt(i, /claims/i) ? 'grin' : 'neutral', blink: blink(t, 1)}, {seed: 88}), P('cop', SX + 2.4, 1.4, {expr: 'stern', blink: blink(t, 2)}, {seed: 84}), P('cop2', SX + 4.8, 1.4, {expr: 'stern', blink: blink(t, 3)}, {seed: 85})],
+  ui: (t, i) => labelAt(SXc(3.6, 3.2, 1.1), PILL('📸 ALBERT SPAGGIARI', '#c07a3a'), t, wt(i, /photographer/i) - .1, nextStart(i)) + pillAt(960, 200, t, wt(i, /claims/i) - .1, nextStart(i), '“I PLANNED IT ALL”', '#241726', '#ffd166', 46),
+  sfx: i => [{k: 'pop', t: wt(i, /photographer/i)}, {k: 'pop', t: wt(i, /claims/i)}]});
+const JUMP = i => wt(i, /jumps/i), LAND = i => wt(i, /lands/i), MOTO_T = i => wt(i, /escapes/i);
+SHOT.ni_jump = STREETSHOT({st: {sign: 'CAFÉ', bank: 'PALAIS DE JUSTICE', car: true, moto: true},
+  cam: i => two(i, /escapes/i, cm(SXc(-12, 2.6, 9), SXc(-8.5, 3.0, -2), 42), cm(SXc(-12.5, 2.4, 9.5), SXc(-8.5, 2.4, -2), 42), cm(SXc(-6, 1.8, 10), SXc(-5, 1.2, 0), 42), cm(SXc(2, 1.8, 11), SXc(4, 1.2, 1), 42)),
+  upd: (t, i) => { const m = MOTO_T(i), u = cl((t - m - .3) / 2.5, 0, 1); MOTO.position.set(SX - 6.5 + 14 * ez(u) * u, 0, .8); MOTO.rotation.y = 0 },
+  people: (t, i) => { const j = JUMP(i), l = LAND(i), m = MOTO_T(i);
+    let y = 4.6, x = SX - 8.5, z = -3.6, mode = 'stand', e = 'stern';
+    if (t > j) { const u = cl((t - j) / Math.max(.3, l - j), 0, 1); y = lerp(4.6, 1.45, u * u); z = lerp(-3.6, -.8, u); mode = u < 1 ? 'fall' : 'stand'; e = 'shock' }
+    if (t > l + .2) { const u = cl((t - l - .2) / Math.max(.3, m - l), 0, 1); x = lerp(SX - 8.5, SX - 6.5, u); y = lerp(1.45, .6, u); z = lerp(-.8, .8, u); mode = 'march'; e = 'grin' }
+    if (t > m + .3) { x = MOTO.position.x; y = .7; z = .8; mode = 'sit'; e = 'laugh' }
+    const r = [P('photog', x, z, {expr: e, mode, phase: t * 1.5, blink: blink(t, 1)}, {y, seed: 88})];
+    if (t > m) r.push(P('thief2', MOTO.position.x + .4, .9, {expr: 'grin', mode: 'sit', blink: blink(t, 2)}, {y: .7, seed: 62}));
+    return r },
+  ui: (t, i) => labelAt(SXc(-8.5, 6.6, -3.9), PILL('⚖️ JUDGE\'S OFFICE', '#241726', '#ffd166', 38), t, UI0(i), JUMP(i)) + burst(1300, 300, t, LAND(i), 'THUD!', '#ffd166', 70, MOTO_T(i)) + (t > MOTO_T(i) + .3 ? bigText(960, 230, t, MOTO_T(i) + .3, nextStart(i), '🏍️ VROOM!', 100, '#fff', -4) : ''),
+  shake: i => LAND(i), sfx: i => [{k: 'swish', t: JUMP(i), d: .4}, {k: 'thud', t: LAND(i)}, {k: 'whoosh', t: MOTO_T(i) + .3, d: 1.0}]});
+SHOT.ni_end = STREETSHOT({st: NIST, cam: i => STW([-8, 2, 14, -2, 2, -4, 40], [-2, 2.4, 18, 0, 2.4, -4, 44]),
+  ui: (t, i) => stampAt(960, 230, t, wt(i, /never/i), 'NEVER CAUGHT', '#c0303a', 100, -6) + stampAt(960, 400, t, wt(i, /money/i), 'MONEY: NEVER FOUND', '#3f6fb5', 76, 5),
+  sfx: i => [{k: 'impact', t: wt(i, /never/i)}, {k: 'impact', t: wt(i, /money/i) + .3}]});
+
+// ===================== #2 Acassuso =====================
+const ACST = {sign: 'ACASSUSO', bank: 'BANCO RÍO'};
+const LXc = (x, y, z) => [LX + x, y, z];
+const HOST = (t, sc = 'nervous') => [['hostA', -2.6, -1.0], ['hostB', -1.4, -.4], ['hostC', -.2, -1.2], ['hostA', 1.0, -.5], ['hostB', 2.2, -1.1], ['hostC', 3.0, -.3]].map(([o, x, z], k) =>
+  P(o, LX + x, z, {expr: sc, mode: 'sit', blink: blink(t, k + 1), look: (k % 2 ? .4 : -.4)}, {seed: 90 + k}));
+SHOT.ac_title = STREETSHOT({st: ACST, cam: i => STW([-14, 2.4, 18, 4, 3, -4, 40], [-4, 2.2, 15, 5, 3.2, -4, 40])});
+SHOT.ac_bank = {set: 'LOBBY', light: 'day', dof: 0, cam: i => mv(cm(LXc(0, 2.6, 6), LXc(0, 1, -2), 46), cm(LXc(1, 2.4, 5), LXc(.3, 1, -2), 44)),
+  people: (t, i) => { const h = t > wt(i, /hostages/i) - .6; return (h ? HOST(t, 'shock') : []).concat([P('thief', LX - 3.6, -2.3, {expr: 'stern', blink: blink(t, 1), wave: h ? .9 : undefined}, {seed: 61}), P('thief2', LX + 3.8, -2.0, {expr: 'stern', blink: blink(t, 2)}, {seed: 62})]) },
+  ui: (t, i) => counter(960, 200, t, wt(i, /twenty/i) - .2, nextStart(i), wt(i, /twenty/i) - .2, wt(i, /hostages/i), 0, 23, NUMF('', ' HOSTAGES'), 110) + pillAt(960, 200, t, UI0(i), wt(i, /twenty/i) - .3, '📍 ACASSUSO · WEALTHY SUBURB', '#3f6fb5'),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'impact', t: wt(i, /hostages/i)}]};
+SHOT.ac_police = STREETSHOT({st: Object.assign({police: true}, ACST), cam: i => STW([0, 2.2, 17, 5, 2, -2, 42], [4, 2.4, 15, 6, 2.2, -2, 42]),
+  people: (t, i) => [P('cop', SX + 2, 1.0, {expr: 'stern', blink: blink(t, 1), look: -.5}, {seed: 84}), P('cop2', SX + 9, 1.8, {expr: 'nervous', blink: blink(t, 2), look: -.5}, {seed: 85})],
+  ov: (t, i) => POLICE.map((c, k) => glow([c.position.x - .3, 1.5, c.position.z], 90, Math.floor(t * 3 + k) % 2 ? .9 : .2, k % 2 ? '#ff3a3a' : '#3a7aff')).join(''),
+  ui: (t, i) => pillAt(960, 200, t, wt(i, /hours/i) - .1, nextStart(i), '⏱ HOURS OF TALKS', '#3a4a8a') + pillAt(960, 320, t, wt(i, /food/i) - .1, nextStart(i), '🥪 “SEND FOOD!”', '#e0a020'),
+  sfx: i => [{k: 'pop', t: wt(i, /hours/i)}, {k: 'pop', t: wt(i, /food/i)}]});
+SHOT.ac_gone = {set: 'LOBBY', light: 'day', dof: 0, cam: i => mv(cm(LXc(0, 2.6, 6), LXc(0, 1, -2), 46), cm(LXc(-1, 2.8, 7), LXc(0, 1, -2), 48)),
+  people: (t, i) => HOST(t, 'relief').concat([P('cop', LX - 2, 2.2, {expr: t > wt(i, /gone/i) - .2 ? 'shock' : 'stern', blink: blink(t, 1)}, {seed: 84}), P('cop2', LX + 2, 2.4, {expr: t > wt(i, /gone/i) - .2 ? 'dazed' : 'stern', blink: blink(t, 2)}, {seed: 85})]),
+  ui: (t, i) => stampAt(960, 230, t, wt(i, /gone/i), 'ROBBERS: GONE', '#c0303a', 100, -6), sfx: i => [{k: 'impact', t: wt(i, /gone/i)}]};
+const AC_SPLIT = i => wt(i, /leads/i) - .1;
+SHOT.ac_hole = (function () { const v = VAULTSHOT({v: {hole: true, drawers: 14, out: .45}, cam: i => VW([.4, 2.4, 1.6, -1.2, 0, -1.2, 46], [-.6, 1.4, .2, -1.2, -.5, -1.2, 50])}),
+  c = CUTSHOT({cut: CUT_AC, light: 'night', p: [1, 1], diggers: 0, cam: (e, u) => cm([CUT_AC.xs + 4, CUT_AC.ty + 1.2, 10 + u], [CUT_AC.xs + 3, CUT_AC.ty, 0], 40)});
+  return {set: (t, i) => t < AC_SPLIT(i) ? 'VAULT' : 'CUT_AC', light: 'night', dof: 0,
+    camFn: (t, i) => t < AC_SPLIT(i) ? camAt(t) : c.camFn(t, i), cam: v.cam,
+    upd: (t, i) => { v.upd(t, i); c.upd(t, i) }, people: (t, i) => [],
+    ui: (t, i) => labelAt(VXc(-1.2, .4, -1.2), PILL('🕳️ A HOLE', '#241726', '#ffd166'), t, wt(i, /hole/i) - .1, AC_SPLIT(i)) + (t > AC_SPLIT(i) ? labelAt([CUT_AC.xs - 1.2, CUT_AC.ty + 1.1, 0], PILL('🌧️ STORM DRAIN', '#35a862'), t, wt(i, /storm/i) - .1, nextStart(i)) : ''),
+    sfx: i => [{k: 'pop', t: wt(i, /hole/i)}, {k: 'whoosh', t: AC_SPLIT(i), d: .5}, {k: 'pop', t: wt(i, /storm/i)}]} })();
+SHOT.ac_hole.hard = true;
+SHOT.ac_boat = RAFTSHOT({ui: (t, i) => pillAt(960, 200, t, wt(i, /dammed/i) - .1, wt(i, /escaped/i) - .1, '🧱 DAM → WATER RISES', '#3a4a8a') + pillAt(960, 200, t, wt(i, /escaped/i), nextStart(i), '🛶 ESCAPE BY RUBBER BOAT', '#e8702a'),
+  sfx: i => [{k: 'pop', t: wt(i, /dammed/i)}, {k: 'whoosh', t: wt(i, /escaped/i), d: .8}]});
+SHOT.ac_toys = {set: 'LOBBY', light: 'day', dof: 9, cam: i => mv(cm(LXc(-1.6, 1.7, 1.6), LXc(-3, 1.2, -3), 40), cm(LXc(-2.2, 1.6, .8), LXc(-3, 1.2, -3), 36)),
+  people: (t, i) => [P('cop', LX - 3, -2.6, {expr: t > wt(i, /toys/i) - .2 ? 'laugh' : 'stern', blink: blink(t, 1)}, {seed: 84})],
+  ui: (t, i) => stampAt(960, 260, t, wt(i, /toys/i), '🧸 TOY GUNS', '#e0a020', 100, -6), sfx: i => [{k: 'pop', t: wt(i, /guns/i)}, {k: 'impact', t: wt(i, /toys/i)}]};
+SHOT.ac_loot = VAULTSHOT({v: (t, i) => ({hole: true, drawers: Math.round(14 * ez(cl(t, Lt(i).start, wt(i, /boxes/i)))), out: .45}), cam: i => VW([0, 2.0, 3.8, 0, 1.4, -4, 44], [1, 2.2, 4.6, 0, 1.4, -4, 48]),
+  ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /around/i) - .1, UI0(i), wt(i, /boxes/i), 0, 145, NUMF('~', ' BOXES'), 110) + counter(960, 200, t, wt(i, /around/i), nextStart(i), wt(i, /around/i), wt(i, /dollars/i), 0, 19000000, NUMF('$'), 120),
+  sfx: i => [{k: 'ding', t: wt(i, /boxes/i)}, {k: 'cash', t: wt(i, /dollars/i)}]});
+SHOT.ac_note = VAULTSHOT({v: {hole: true, drawers: 14, out: .45, note: NOTE_AC}, cam: i => VW([-1.0, 2.4, 1.2, -1.0, 2.5, -4, 40], [-1.0, 2.5, .2, -1.0, 2.55, -4, 38]),
+  ui: (t, i) => pillAt(960, 210, t, wt(i, /rich/i) - .1, nextStart(i), '“…without weapons or grudges, it\'s just money, not love”', '#241726', '#fff', 36), sfx: i => [{k: 'pop', t: wt(i, /note/i)}, {k: 'pop', t: wt(i, /rich/i)}]});
+SHOT.ac_end = STREETSHOT({st: Object.assign({police: true}, ACST), cam: i => STW([0, 2.2, 16, 4, 1.5, 0, 42], [4, 2.0, 13, 5, 1.6, 0, 40]),
+  people: (t, i) => [P('cop', SX + 3, 1.2, {expr: 'stern', blink: blink(t, 1)}, {seed: 84}), P('thief', SX + 4.2, 1.0, {expr: 'pained', blink: blink(t, 2)}, {seed: 61}), P('wife', SX + 6.4, 1.6, {expr: 'stern', blink: blink(t, 3), look: -.6}, {seed: 89})],
+  ui: (t, i) => stampAt(960, 220, t, wt(i, /caught/i), 'CAUGHT', '#3f6fb5', 110, -6) + labelAt(SXc(6.4, 3.0, 1.6), PILL('💔 A TIP FROM HIS WIFE', '#c25a7a', '#fff', 38), t, wt(i, /wife/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'impact', t: wt(i, /caught/i)}, {k: 'pop', t: wt(i, /wife/i)}]});
+
+// ===================== #1 Fortaleza =====================
+const FOST = {sign: 'GRASS & LAWN', bank: 'BANCO CENTRAL'};
+SHOT.fo_title = STREETSHOT({st: FOST, cam: i => STW([-20, 3, 18, 2, 3, -4, 40], [-8, 2.4, 15, 4, 3.2, -4, 40])});
+SHOT.fo_house = STREETSHOT({st: FOST, cam: i => STW([-9, 1.9, 7.5, -8.5, 2.4, -4, 40], [-8, 1.9, 6.5, -8.5, 2.6, -4, 38]),
+  people: (t, i) => [P('thief', SX - 8.4, -2.6, {expr: 'smile', blink: blink(t, 1), wave: t > wt(i, /grass/i) ? .5 + .5 * Math.sin(t * 5) : undefined}, {seed: 61})],
+  ui: (t, i) => labelAt(SXc(-8.5, 4.5, -3.9), PILL('🌱 ARTIFICIAL GRASS', '#35a862'), t, wt(i, /grass/i) - .1, nextStart(i)) + pillAt(960, 200, t, UI0(i), nextStart(i), '🏠 RENTED HOUSE', '#c07a3a'),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /grass/i)}]});
+SHOT.fo_dig = CUTSHOT({cut: CUT_FO, light: 'night', p: [0, .06], cam: 'start', diggers: 3,
+  ui: (t, i) => stampAt(960, 220, t, wt(i, /cover/i), 'JUST A COVER', '#c0303a', 90, -6, wt(i, /underneath/i) - .1) + pillAt(960, 220, t, wt(i, /ten/i) - .1, nextStart(i), '⛏️ ~10 MEN DIGGING', '#c07a3a'),
+  sfx: i => [{k: 'impact', t: wt(i, /cover/i)}, {k: 'thud', t: wt(i, /digging/i)}]});
+SHOT.fo_cut = CUTSHOT({cut: CUT_FO, light: 'night', p: [.06, .95], cam: 'fly', counter: [/meters/i, 0, 80, NUMF('', ' M')],
+  ui: (t, i) => pillAt(960, 330, t, UI0(i), nextStart(i), '🗓️ 3 MONTHS · BY HAND', '#3a4a8a', '#fff', 40), sfx: i => [{k: 'thud', t: Lt(i).start + .5}, {k: 'whoosh', t: Lt(i).start + 1.5, d: 1.2}, {k: 'ding', t: wt(i, /meters/i)}]});
+SHOT.fo_ac = CUTSHOT({cut: CUT_FO, light: 'night', p: [.95, .95], cam: (e, u) => cm([CUT_FO.xs + 20 + 4 * u, CUT_FO.ty + .5, 3.6], [CUT_FO.xs + 18 + 4 * u, CUT_FO.ty + .1, -.8], 44), diggers: 0,
+  ui: (t, i) => { const L = [['🪵 WOODEN WALLS', /wooden/i], ['💡 LIGHTS', /lights/i], ['❄️ AIR CONDITIONING', /air/i]]; let h = '';
+    L.forEach(([s, re], k) => h += pillAt(460 + k * 500, 220, t, wt(i, re) - .1, nextStart(i), s, ['#c07a3a', '#e0a020', '#60a5fa'][k], '#fff', 42)); return h },
+  sfx: i => [/wooden/i, /lights/i, /air/i].map(re => ({k: 'pop', t: wt(i, re)}))});
+SHOT.fo_break = CUTSHOT({cut: CUT_FO, light: 'night', p: (t, i, u) => lerp(.95, 1, cl((t - wt(i, /break/i)) / .6, 0, 1)), cam: 'bank', diggers: 2,
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), nextStart(i), '🌙 SATURDAY NIGHT', '#3a4a8a') + burst(960, 340, t, wt(i, /vault/i), 'WE\'RE IN!', '#ffd166', 90, nextStart(i)),
+  extra: {shake: i => wt(i, /vault/i)}, sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'impact', t: wt(i, /vault/i)}]});
+SHOT.fo_cash = VAULTSHOT({v: (t, i) => ({hole: true, cash: 24}), cam: i => VW([2.0, 1.8, 3.0, -.8, .8, -2.5, 42], [.5, 2.6, 4.8, -.8, .8, -2.5, 46]),
+  people: (t, i) => thieves(t, [-3.2, .9, 2.2], -.6, ['laugh', 'grin', 'laugh'], 'march'),
+  ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /around/i) - .1, UI0(i), wt(i, /tons/i), 0, 3.5, v => v.toFixed(1) + ' TONS', 120) + counter(960, 200, t, wt(i, /around/i), nextStart(i), wt(i, /around/i), wt(i, /reais/i), 0, 165000000, NUMF('R$'), 120) + pillAt(960, 330, t, wt(i, /fifty/i) - .1, wt(i, /around/i), '💵 R$50 NOTES', '#35a862', '#fff', 42),
+  sfx: i => [{k: 'thud', t: wt(i, /tons/i)}, {k: 'pop', t: wt(i, /fifty/i)}, {k: 'cash', t: wt(i, /reais/i)}]});
+SHOT.fo_usd = VAULTSHOT({v: {hole: true, cash: 24}, cam: i => VW([-2.0, 1.6, 2.4, -.5, .8, -2.5, 42], [-1.0, 1.5, 1.6, -.5, .8, -2.5, 38]), dof: 0,
+  ui: (t, i) => counter(960, 220, t, UI0(i), nextStart(i), UI0(i), wt(i, /dollars/i), 0, 70000000, NUMF('$'), 140), sfx: i => [{k: 'cash', t: wt(i, /dollars/i)}]});
+SHOT.fo_monday = STREETSHOT({st: FOST, cam: i => STW([4, 1.8, 9, 6, 1.8, -3, 40], [5, 1.8, 7.5, 6, 1.9, -3, 38]), dof: 8,
+  people: (t, i) => [P('guard', SX + 6, -2.4, {expr: t > wt(i, /monday/i) ? 'shock' : 'whistle', blink: blink(t, 1)}, {seed: 91})],
+  ui: (t, i) => pillAt(960, 200, t, wt(i, /monday/i) - .2, nextStart(i), '☀️ MONDAY MORNING', '#3a4a8a') + stampAt(960, 340, t, wt(i, /morning/i) + .2, 'VAULT: EMPTY', '#c0303a', 90, -6),
+  sfx: i => [{k: 'pop', t: wt(i, /monday/i)}, {k: 'impact', t: wt(i, /morning/i) + .2}]});
+SHOT.fo_truck = STREETSHOT({st: Object.assign({truck: true}, FOST), cam: i => STW([-6, 2.4, 16, 0, 1.5, 3, 42], [2, 2.6, 15, 4, 1.5, 3, 42]),
+  upd: (t, i) => { const s = Lt(i).start, st = wt(i, /stop/i) + .3; const x = t < st ? lerp(-26, -2, ez(cl((t - s) / (st - s), 0, 1))) : -2; TRUCK.position.set(SX + x, 0, 3.2) },
+  people: (t, i) => t > wt(i, /stop/i) ? [P('cop', SX + 7, 1.2, {expr: 'stern', blink: blink(t, 1), wave: .9}, {seed: 84}), P('cop2', SX + 8.2, 1.4, {expr: t > wt(i, /hidden/i) ? 'shock' : 'stern', blink: blink(t, 2)}, {seed: 85})] : [],
+  ui: (t, i) => pillAt(960, 200, t, wt(i, /stop/i) - .1, wt(i, /hidden/i) - .1, '🚔 STOP!', '#2e3a5e') + labelAt(SXc(-2, 3.2, 3.2), PILL('💵 IN THE SEATS', '#35a862', '#fff', 38), t, wt(i, /seats/i) - .1, nextStart(i)) + labelAt(SXc(1.2, 2.6, 4.6), PILL('🛞 SPARE TIRES', '#c07a3a', '#fff', 38), t, wt(i, /spare/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .3, d: 1.2}, {k: 'pop', t: wt(i, /stop/i)}, {k: 'pop', t: wt(i, /seats/i)}, {k: 'pop', t: wt(i, /spare/i)}]});
+SHOT.fo_end = VAULTSHOT({v: {hole: true, cash: 8}, cam: i => VW([0, 2.2, 4.6, 0, 1.2, -3, 46], [0, 2.8, 6.0, 0, 1.2, -3, 48]),
+  ui: (t, i) => stampAt(960, 220, t, wt(i, /convicted/i), '100+ CONVICTED', '#3f6fb5', 96, -6, wt(i, /only/i) - .2) + stampAt(960, 220, t, wt(i, /third/i), 'ONLY ⅓ RECOVERED', '#c0303a', 96, -6),
+  sfx: i => [{k: 'impact', t: wt(i, /convicted/i)}, {k: 'impact', t: wt(i, /third/i)}]});
+
+// ===================== Outro =====================
+SHOT.outro = CUTSHOT({cut: CUT_FO, light: 'night', p: [1, 1], cam: 'wide', diggers: 2, cashOn: true,
+  ui: (t, i) => { const a = Lt(i).start + .2, b = wt(i, /subscribe/i) - .1;
+    const card = (e, l) => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:150px;height:150px;border-radius:30px;background:#fff;border:7px solid ${OL};display:flex;align-items:center;justify-content:center;font-size:92px">${e}</div><div style="font:900 30px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${l}</div></div>`;
+    let h = t < a ? '' : `<div style="position:absolute;left:0;right:0;top:110px;text-align:center;transform:scale(${pop(t, a)});z-index:2300"><div style="font:900 72px/1.1 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 7)}">Which tunnel would you have dug? 👇</div>
+      <div style="display:flex;justify-content:center;gap:34px;margin-top:26px">${card('📻', '#6')}${card('🚗', '#5')}${card('🚇', '#4')}${card('🐀', '#3')}${card('📜', '#2')}${card('💵', '#1')}</div></div>`;
+    if (t > b) h += `<div style="position:absolute;left:960px;top:640px;transform:translate(-50%,-50%) scale(${pop(t, b)});background:#e0303a;border:7px solid ${OL};border-radius:24px;padding:12px 40px;font:900 60px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)};z-index:2300">🔔 SUBSCRIBE</div>`;
+    return h },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .2}, {k: 'pop', t: wt(i, /subscribe/i)}]});
+// ===================== Vertrag / Draw =====================
+window.setTimeline = tl => {
+  MG.TL = tl; CAMS = []; for (let i = 0; i < NL(); i++) CAMS.push(camOf(i));
+  CHAP.forEach(c => { c.i = MG.TL.lines.findIndex(l => (l.spec || {}).ui == c.line) });
+};
+window.ready = false;
+document.fonts.load('900 40px IB').then(() => window.ready = true).catch(() => window.ready = true);
+window.draw = function (t) {
+  const i = lineAt(t), sh = SHOT[SPEC(i).shot] || {set: 'OFF', light: 'day'}, s = Lt(i).start, u = cl((t - s) / (nextStart(i) - s), 0, 1);
+  showSet(typeof sh.set == 'function' ? sh.set(t, i) : sh.set);
+  if (sh.upd) sh.upd(t, i);
+  const c = sh.camFn ? sh.camFn(t, i) : camAt(t);
+  if (sh.shake) { const m = sh.shake(i), f = (t - m) * 30; if (f >= 0 && f < 7) { const a = (1 - f / 7) * .05; c.pos = [c.pos[0] + a * Math.sin(f * 2.7), c.pos[1] + a * Math.cos(f * 3.3), c.pos[2]] } }
+  const people = sh.people ? sh.people(t, i, u) : [];
+  const focus = sh.focus ? sh.focus(t, i) : people.length && sh.dof ? [people[0].x, people[0].y + 1.6, people[0].z] : c.look;
+  let fl = 0; cutTimes().forEach(x => { const f = (t - x) * 30; if (f >= -1 && f < 6) fl = Math.max(fl, .6 * (1 - Math.max(0, f) / 6)) });
+  if (sh.shake) { const f = (t - sh.shake(i)) * 30; if (f >= 0 && f < 4) fl = Math.max(fl, .5 * (1 - f / 4)) }
+  E.render(t, {light: typeof sh.light == 'function' ? sh.light(t, i) : sh.light, cam: c, dof: {cInf: sh.dof || 0, focus}, people, fx: sh.fx ? sh.fx(t, i) : [], flash: fl, shadowR: sh.shadowR || 30, clouds: sh.clouds, moon: sh.moon});
+  $('ov').innerHTML = sh.ov ? sh.ov(t, i) : '';
+  $('fx').innerHTML = '';
+  let ui = chapterUI(t) + (sh.ui ? sh.ui(t, i) : '') + hookTitle(t);
+  ui += MG.captions(t, {y: 905, size: 80, maxWords: 2, hl: '#ffd166', stageW: W}).replace(/'Arial Black',Arial/, 'IB,Arial');
+  $('ui').innerHTML = ui;
+};
+function hookTitle(t) { const t1 = Lt(1).start + .1; if (t > t1) return ''; const o = fade(t, t1 - .25, t1); return `<div style="position:absolute;left:0;right:0;top:40px;text-align:center;opacity:${o};z-index:2350">${HOOK_HTML}</div>` }
+window.sfxEvents = function () {
+  const ev = [{k: 'whoosh', t: .05, d: .8}];
+  cutTimes().forEach(x => ev.push({k: 'whoosh', t: x - .12, d: .45}));
+  CHAP.forEach(c => { if (c.i >= 0) ev.push({k: 'impact', t: Lt(c.i).start + .1, g: .6}) });
+  for (let i = 0; i < NL(); i++) { const s = SHOT[SPEC(i).shot]; if (s && s.sfx) s.sfx(i).forEach(e => { if (isFinite(e.t)) ev.push(e) }) }
+  return ev;
+};
+</script></body></html>

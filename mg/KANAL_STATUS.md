@@ -352,7 +352,7 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 04.12.): … ys_ford 01.12. | ys_coin iYUY6PbcFPI 03.12. (geplant) | ys_dry opU4At4sP6E 05.12. (geplant) -> nächster fällig 07.12. …
+- Short-Termine (Stand 05.12.): … ys_coin iYUY6PbcFPI 03.12. | ys_dry opU4At4sP6E 05.12. | ys_toilet 4NPAuj_8avE 07.12. (geplant) -> nächster fällig 09.12. (Lufthansa-Raub -> 11.12.) …
 - Langvideo-Termine (Stand 01.12.): yt_treasure19 28.11. | yt_found20 01.12. | yt_ruined21 a3s--nhsBUg 04.12. (geplant) -> nächstes fällig 07.12. Langvideo in Arbeit: –
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
@@ -758,3 +758,17 @@
 - NÄCHSTE TERMINE: Short fällig 07.12. (im Lauf 05.12. bauen, c3-Look; Lufthansa-Raub 1978 -> 11.12.). Langvideo fällig 07.12. (Start 05.12., Vorlage mg/yt_ruined21, Wert-Objekt + Summe im Titel, Gemini-Thumbnail; Idee: Raub/Gold-Thema wie treasure19/heists).
 - Auswertung nächster Lauf: ruined21 (04.12. 19:00, Impressionen/CTR), ys_dry (05.12.), ys_coin-Verlauf.
 
+
+## Lauf 2026-12-05 ~08:50 MEZ (Routine, Automatik)
+- Chrome erreichbar. 17 Abos (+7 in 28 T). 28 T: 7.905 Aufrufe, 28,8 h. 48 h: ys_coin 1.541, ruined21 17, Ford 7.
+- Langform: yt_ruined21 a3s--nhsBUg nach ~14 h: 17 Aufrufe, 875 Impressionen (!), CTR 1,4 %, 0,4 h Wiedergabe (Ø ~1:25 von 6:00), 0 Abos.
+  -> YouTube testet ruined21 deutlich breiter an als alle Langvideos zuvor (treasure19 hatte nach 14 h 99 Impr.), aber CTR schwach -> Thumbnail/Titel noch zu wenig klickstark.
+- Shorts: ys_dry opU4At4sP6E heute 05.12. 19:00 "Geplant".
+- Erkenntnis: Countdown-Format mit konkretem Objekt + Summe im Titel bekommt Impressionen; nächstes Langvideo: Thumbnail mit EINEM klaren Motiv (Tunnel + Geld), sehr große Zahl.
+- SHORT GEBAUT + GEPLANT: ys_toilet "Thieves Stole a Solid Gold Toilet – in 5 Minutes 🚽" ID 4NPAuj_8avE, öffentlich 07.12.2026 19:00 (GMT+1), nicht für Kinder,
+  Beschreibung mit 4 Quellen (CPS, AP/KSL, ITV, AP/AOL) + #truecrime #heist #gold #history #shorts. 29,8 s, Ø -20,3 dB / max -3,6 dB. Dritter c3-Short.
+  Hook "Why you should never put a gold toilet in a palace." + Hook-Text "SOLID GOLD TOILET / $6,000,000 / GONE IN 5 MINUTES" (Gold-Toilette im Palastzimmer bei Nacht, 2 Diebe).
+  NEU: Gold per MeshMatcapMaterial (gemalte Gold-Matcap-Textur) -> glänzt unabhängig vom Licht (viel besser als Lambert-Gold). Sets: Palastzimmer (Marmor-Schachbrett, Damast-Tapete, Fenster, Kronleuchter),
+  Palast außen bei Nacht (Portikus, Torpfeiler, Holztor springt auf, 2 Autos, Toilette im Kofferraum), Werkstatt (Goldbrocken + £-Stapel), leeres Zimmer mit Rohrstumpf, Auktionssaal (Zwilling dreht sich, $12,100,000, SOLD!).
+  Sichtprüfung: Fake-TTS-Standbilder 4 Runden (Toilette sah beige aus -> Matcap; Absperrseil verdeckte Schüssel; Tor öffnete nach außen; Kamera zu nah am Torpfeiler -> Schnitt außen/innen; Besucher verdeckten Toilette).
+  Render v1 mg-chunks Run 47496692108 -> Kontaktblätter 2 B/s angesehen: Besucher verdeckte Toilette, leeres Zimmer ohne Figur -> v2 Run 47498097680 -> Kontaktblätter komplett angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 2300k = 9,1 MB.
