@@ -17,6 +17,8 @@ const BOXWALL = ctex(512, 512, (c, w, h) => { c.fillStyle = '#7a8088'; c.fillRec
     c.fillStyle = '#3a3f46'; c.beginPath(); c.arc(X + 62, Y + 28, 6, 0, 7); c.fill(); c.fillStyle = '#d9a631'; c.fillRect(X + 10, Y + 22, 22, 12) } });
 const WOOD = () => E.lam('beam', {map: rep(planksHD(), 1, 1)});
 
+const CASHTEX = ctex(128, 128, (c, w) => { c.fillStyle = '#5fae5a'; c.fillRect(0, 0, w, w); c.fillStyle = '#3f8a42'; for (let y = 0; y < w; y += 12) c.fillRect(0, y, w, 3); c.fillStyle = '#f2e6b8'; c.fillRect(0, 52, w, 22) });
+const CASHMAT = new THREE.MeshBasicMaterial({map: CASHTEX, fog: false});
 // ---------- Querschnitt (Tunnel unter der Strasse) ----------
 // cfg: {len, depth, start:'shop'|'garage'|'house'|'sewer', sl (Schild Start), bl (Schild Bank), mid (Anzahl Zwischenhaeuser), long}
 const CUTS = {};
@@ -80,7 +82,7 @@ function makeCut(name, x0, cfg) {
     const w = G(new THREE.CylinderGeometry(1.4, 1.4, .12, 32, 1, false, PI * .62, PI * .76), col('sewerwater', '#3f8f8a'), xs - 1.2, ty - .4, .0, g); w.rotation.x = PI / 2; w.rotation.z = PI; }
   if (cfg.rails) for (const z of [-.85, -.45]) E.box(xs + .7, y0 + .02, z - .03, xb - 2.6, y0 + .08, z + .03, col('rail', '#9aa0a8'), 0, g);
   const cash = [];
-  if (cfg.cash) for (let k = 0; k < 10; k++) { const h = .3 + .4 * MG.rnd(k * 2.2); cash.push(G(new THREE.BoxGeometry(.42, h, .42), col('cutcash', '#c9a07a'), xb - 1.8 + (k % 5) * .55, vy0 + h / 2, -.5 - Math.floor(k / 5) * .5, g)) }
+  if (cfg.cash) for (let k = 0; k < 10; k++) { const h = .3 + .4 * MG.rnd(k * 2.2); cash.push(G(new THREE.BoxGeometry(.42, h, .42), CASHMAT, xb - 1.8 + (k % 5) * .55, vy0 + h / 2, -.5 - Math.floor(k / 5) * .5, g)) }
   const o = {g, x0, xs, xb, ty, cash, y0, y1, len, fill, beams,
     setP(p) { const a = xs + .7, b = xb - 2.6, e = lerp(a, b, cl(p, 0, 1)); fill.visible = e < b - .01; fill.scale.x = Math.max(.01, b - e); fill.position.x = (e + b) / 2;
       beams.forEach(bm => bm.visible = bm.position.x < e); return e }};
@@ -115,9 +117,9 @@ let VDOOR, VHOLE, VNOTE, VCASH = [], VDRAW = [];
     const b = G(new THREE.BoxGeometry(.5, .3, .5), col('drawer', '#c8ced6'), x, y, -3.75, g); VDRAW.push(b) }
   // Geldstapel (Fortaleza)
   for (let k = 0; k < 24; k++) { const x = VX - 2.6 + (k % 6) * .55, z = -2.6 + Math.floor(k / 6) * .55; const h = .25 + .5 * MG.rnd(k * 3.1);
-    const c = G(new THREE.BoxGeometry(.42, h, .42), E.lam('cashstack', {map: ctex(128, 128, (c, w) => { c.fillStyle = '#c9a07a'; c.fillRect(0, 0, w, w); c.fillStyle = '#a07a5a'; for (let y = 0; y < w; y += 10) c.fillRect(0, y, w, 3); c.fillStyle = '#e8d8c0'; c.fillRect(0, 54, w, 20) })}), x, h / 2, z, g); VCASH.push(c) }
+    const c = G(new THREE.BoxGeometry(.42, h, .42), CASHMAT, x, h / 2, z, g); VCASH.push(c) }
   // Botschaft an der Wand
-  VNOTE = G(new THREE.PlaneGeometry(3.4, .9), new THREE.MeshBasicMaterial({transparent: true, fog: false}), VX - 1.0, 2.6, -3.95, g); VNOTE.visible = false;
+  VNOTE = G(new THREE.PlaneGeometry(4.4, 1.17), new THREE.MeshBasicMaterial({transparent: true, fog: false}), VX - 1.0, 2.6, -3.95, g); VNOTE.visible = false;
   // Lampe
   G(new THREE.SphereGeometry(.12, 12, 8), basic('#fff6d8'), VX, 3.5, -1, g);
   E.box(VX - 4.4, 3.6, -4.4, VX + 4.4, 3.8, 4, col('vceil', '#5a6068'), 0, g);

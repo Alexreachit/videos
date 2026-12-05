@@ -122,7 +122,7 @@ SHOT.bs_record = {set: 'RADIO', light: 'golden', dof: 9, cam: i => mv(cm(RXc(1.8
 SHOT.bs_yard = {set: 'RADIO', light: 'golden', dof: 0, cam: i => mv(cm(RXc(2.5, 2.2, 3.2), RXc(0, 1.3, -3), 42), cm(RXc(1, 2.4, 4.4), RXc(0, 1.3, -3), 46)),
   upd: (t, i) => REELS.forEach(r => r.rotation.y = t * 6),
   people: (t, i) => { const u = ez(cl(t - Lt(i).start - .5, 0, 1.5) / 1.5); return [ROW(t, 'grin'), P('cop', RX + lerp(3.5, 1.2, u), -1.6, {expr: 'stern', mode: u < 1 ? 'march' : 'stand', phase: t * 1.3, blink: blink(t, 2), look: -.6}, {seed: 82}), P('cop2', RX + lerp(4.5, 2.2, u), -2.4, {expr: 'shock', mode: u < 1 ? 'march' : 'stand', phase: t * 1.3 + .4, blink: blink(t, 3), look: -.6}, {seed: 83})] },
-  ui: (t, i) => pillAt(960, 200, t, UI0(i), nextStart(i), '🕑 MIDDLE OF THE NIGHT', '#3a4a8a') + labelAt(RXc(1.7, 2.35, -2), PILL('🚔 SCOTLAND YARD', '#2e3a5e'), t, wt(i, /scotland/i) - .1, nextStart(i)) + bigText(960, 340, t, wt(i, /checking/i), nextStart(i), '🏦 🏦 🏦 CHECK EVERY BANK', 64, '#fff'),
+  ui: (t, i) => pillAt(960, 200, t, UI0(i), nextStart(i), '🕑 MIDDLE OF THE NIGHT', '#3a4a8a') + labelAt(RXc(1.7, 2.35, -2), PILL('🚔 SCOTLAND YARD', '#2e3a5e'), t, wt(i, /scotland/i) - .1, nextStart(i)) + bigText(960, 430, t, wt(i, /checking/i), nextStart(i), '🏦 🏦 🏦 CHECK EVERY BANK', 64, '#fff'),
   sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /scotland/i)}, {k: 'whoosh', t: wt(i, /checking/i), d: .5}]};
 SHOT.bs_door = VAULTSHOT({v: {hole: true, drawers: 6}, light: 'night', dof: 8, cam: i => VW([-1.0, 1.7, 2.6, 2.6, 1.5, -1.2, 40], [-.4, 1.6, 1.8, 2.6, 1.5, -1.2, 36]),
   people: (t, i) => { const r = t > wt(i, /leave/i); return thieves(t, [1.0, 2.0], -.4, r ? ['relief', 'relief'] : ['shock', 'nervous']) },
@@ -142,9 +142,9 @@ const BEST = {sign: 'PARKING', bank: 'VOLKSBANK'};
 SHOT.be_title = STREETSHOT({light: 'night', st: BEST, cam: i => STW([-20, 3.5, 18, -4, 2, -4, 40], [-12, 2.6, 15, -4, 2.4, -4, 40])});
 SHOT.be_garage = CUTSHOT({cut: CUT_BE, p: [0, 0], cam: 'start', diggers: 0,
   people: (t, i) => [P('thief', CUT_BE.xs - .8, .6, {expr: 'grin', blink: blink(t, 1), look: .4}, {seed: 61})],
-  ui: (t, i) => pillAt(960, 200, t, wt(i, /four/i) - .1, nextStart(i), '🅿️ 4 PARKING SPACES', '#3f6fb5') + labelAt([CUT_BE.xs - .8, 2.7, .6], PILL('🪪 FAKE PASSPORT', '#c0303a', '#fff', 36), t, wt(i, /fake/i) - .1, nextStart(i)),
+  ui: (t, i) => pillAt(960, 200, t, wt(i, /four/i) - .1, nextStart(i), '🅿️ 4 PARKING SPACES', '#3f6fb5') + pillAt(960, 330, t, wt(i, /fake/i) - .1, nextStart(i), '🪪 FAKE DUTCH PASSPORT', '#c0303a', '#fff', 40),
   sfx: i => [{k: 'pop', t: wt(i, /four/i)}, {k: 'pop', t: wt(i, /fake/i)}]});
-SHOT.be_wall = CUTSHOT({cut: CUT_BE, p: (t, i, u) => lerp(0, .08, cl((t - wt(i, /digging/i)) / 1.5, 0, 1)), cam: (e, u) => cm([CUT_BE.xs + 1.5, -.9, 7], [CUT_BE.xs + 1, -1.8, 0], 42),
+SHOT.be_wall = CUTSHOT({cut: CUT_BE, p: (t, i, u) => lerp(0, .08, cl((t - wt(i, /digging/i)) / 1.5, 0, 1)), cam: (e, u) => cm([CUT_BE.xs + 1.5 + .8 * u, -.9 + .4 * u, 7 - u], [CUT_BE.xs + 1 + .5 * u, -1.8, 0], 42),
   ui: (t, i) => labelAt([CUT_BE.xs, 3.6, -1.2], PILL('🧱 FAKE WALL', '#c07a3a'), t, wt(i, /fake/i) - .1, nextStart(i)) + labelAt([CUT_BE.xs + 1.2, -1.2, -.5], PILL('🔧 WORKSHOP', '#3a4a8a', '#fff', 36), t, wt(i, /workshop/i) - .1, nextStart(i)),
   sfx: i => [{k: 'pop', t: wt(i, /fake/i)}, {k: 'pop', t: wt(i, /workshop/i)}, {k: 'thud', t: wt(i, /digging/i)}]});
 SHOT.be_cut = CUTSHOT({cut: CUT_BE, light: 'night', p: [.08, 1], cam: 'fly', counter: [/meters/i, 0, 45, NUMF('', ' M')],
@@ -228,14 +228,14 @@ SHOT.ni_boxes = VAULTSHOT({v: (t, i) => ({hole: true, drawers: Math.round(14 * e
   sfx: i => [{k: 'ding', t: wt(i, /boxes/i)}, {k: 'ding', t: wt(i, /gas/i)}]});
 SHOT.ni_loot = VAULTSHOT({v: {hole: true, drawers: 14, out: .45}, cam: i => VW([-1.8, 1.7, 2.2, .5, 1.4, -4, 42], [-.6, 1.6, 1.4, .5, 1.4, -4, 40]),
   ui: (t, i) => counter(960, 220, t, UI0(i), nextStart(i), UI0(i), wt(i, /francs/i), 0, 46000000, NUMF('', ' FRANCS'), 110), sfx: i => [{k: 'cash', t: wt(i, /francs/i)}]});
-SHOT.ni_note = VAULTSHOT({v: {hole: true, drawers: 14, out: .45, note: NOTE_NI}, cam: i => VW([-1.0, 2.4, 1.2, -1.0, 2.5, -4, 40], [-1.0, 2.5, .2, -1.0, 2.55, -4, 38]),
+SHOT.ni_note = VAULTSHOT({v: {hole: true, drawers: 14, out: .45, note: NOTE_NI}, cam: i => VW([-1.0, 2.5, .8, -1.0, 2.6, -4, 40], [-1.0, 2.55, -.2, -1.0, 2.6, -4, 38]),
   ui: (t, i) => pillAt(960, 200, t, wt(i, /without/i) - .1, nextStart(i), '“Without weapons, without hate, without violence”', '#241726', '#fff', 40), sfx: i => [{k: 'pop', t: wt(i, /message/i)}, {k: 'pop', t: wt(i, /without/i)}]});
 SHOT.ni_arrest = STREETSHOT({st: Object.assign({police: true}, NIST), cam: i => STW([2, 1.8, 9, 4, 1.8, 0, 40], [3, 1.8, 7.5, 4, 1.9, 0, 38]), dof: 8,
   people: (t, i) => [P('photog', SX + 3.6, 1.1, {expr: t > wt(i, /claims/i) ? 'grin' : 'neutral', blink: blink(t, 1)}, {seed: 88}), P('cop', SX + 2.4, 1.4, {expr: 'stern', blink: blink(t, 2)}, {seed: 84}), P('cop2', SX + 4.8, 1.4, {expr: 'stern', blink: blink(t, 3)}, {seed: 85})],
   ui: (t, i) => labelAt(SXc(3.6, 2.75, 1.1), PILL('📸 ALBERT SPAGGIARI', '#c07a3a'), t, wt(i, /photographer/i) - .1, nextStart(i)) + pillAt(960, 150, t, wt(i, /claims/i) - .1, nextStart(i), '“I PLANNED IT ALL”', '#241726', '#ffd166', 46),
   sfx: i => [{k: 'pop', t: wt(i, /photographer/i)}, {k: 'pop', t: wt(i, /claims/i)}]});
 const JUMP = i => wt(i, /jumps/i), LAND = i => wt(i, /lands/i), MOTO_T = i => wt(i, /escapes/i);
-SHOT.ni_jump = STREETSHOT({st: {sign: 'CAFÉ', bank: 'PALAIS DE JUSTICE', car: true, moto: true},
+SHOT.ni_jump = STREETSHOT({st: {sign: 'PALAIS DE JUSTICE', bank: 'SOCIÉTÉ GÉNÉRALE', car: true, moto: true},
   cam: i => two(i, /escapes/i, cm(SXc(-12, 2.6, 9), SXc(-8.5, 3.0, -2), 42), cm(SXc(-12.5, 2.4, 9.5), SXc(-8.5, 2.4, -2), 42), cm(SXc(-6, 1.8, 10), SXc(-5, 1.2, 0), 42), cm(SXc(2, 1.8, 11), SXc(4, 1.2, 1), 42)),
   upd: (t, i) => { const m = MOTO_T(i), u = cl((t - m - .3) / 2.5, 0, 1); MOTO.position.set(SX - 6.5 + 14 * ez(u) * u, 0, .8); MOTO.rotation.y = 0 },
   people: (t, i) => { const j = JUMP(i), l = LAND(i), m = MOTO_T(i);
@@ -287,7 +287,7 @@ SHOT.ac_toys = {set: 'LOBBY', light: 'day', dof: 9, cam: i => mv(cm(LXc(-1.6, 1.
 SHOT.ac_loot = VAULTSHOT({v: (t, i) => ({hole: true, drawers: Math.round(14 * ez(cl(t, Lt(i).start, wt(i, /boxes/i)))), out: .45}), cam: i => VW([0, 2.0, 3.8, 0, 1.4, -4, 44], [1, 2.2, 4.6, 0, 1.4, -4, 48]),
   ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /around/i) - .1, UI0(i), wt(i, /boxes/i), 0, 145, NUMF('~', ' BOXES'), 110) + counter(960, 200, t, wt(i, /around/i), nextStart(i), wt(i, /around/i), wt(i, /dollars/i), 0, 19000000, NUMF('$'), 120),
   sfx: i => [{k: 'ding', t: wt(i, /boxes/i)}, {k: 'cash', t: wt(i, /dollars/i)}]});
-SHOT.ac_note = VAULTSHOT({v: {hole: true, drawers: 14, out: .45, note: NOTE_AC}, cam: i => VW([-1.0, 2.4, 1.2, -1.0, 2.5, -4, 40], [-1.0, 2.5, .2, -1.0, 2.55, -4, 38]),
+SHOT.ac_note = VAULTSHOT({v: {hole: true, drawers: 14, out: .45, note: NOTE_AC}, cam: i => VW([-1.0, 2.5, .8, -1.0, 2.6, -4, 40], [-1.0, 2.55, -.2, -1.0, 2.6, -4, 38]),
   ui: (t, i) => pillAt(960, 210, t, wt(i, /rich/i) - .1, nextStart(i), '“…without weapons or grudges, it\'s just money, not love”', '#241726', '#fff', 36), sfx: i => [{k: 'pop', t: wt(i, /note/i)}, {k: 'pop', t: wt(i, /rich/i)}]});
 SHOT.ac_end = STREETSHOT({st: Object.assign({police: true}, ACST), cam: i => STW([0, 2.2, 16, 4, 1.5, 0, 42], [4, 2.0, 13, 5, 1.6, 0, 40]),
   people: (t, i) => [P('cop', SX + 3, 1.2, {expr: 'stern', blink: blink(t, 1)}, {seed: 84}), P('thief', SX + 4.2, 1.0, {expr: 'pained', blink: blink(t, 2)}, {seed: 61}), P('wife', SX + 6.4, 1.6, {expr: 'stern', blink: blink(t, 3), look: -.6}, {seed: 89})],
