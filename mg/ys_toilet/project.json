@@ -1,0 +1,82 @@
+{
+ "title": "Short: Blenheim Palace gold toilet heist 2019 (c3 look)",
+ "_sources": "Short \"America\" – the 18-carat gold toilet stolen from Blenheim Palace (14 Sept 2019). c3 look.\nSources (checked 2026-12-05):\nCPS \"Two men jailed for gold toilet burglary at Blenheim Palace\" (cps.gov.uk/node/26621, 13.06.2025): 18-carat gold toilet,\n  \"audacious five-minute raid\" in 2019, sledgehammer with DNA, stolen car, James Sheen 4 years, Michael Jones 27 months,\n  Fred Doe suspended sentence (May 2025).\nAP via KSL (ksl.com/article/51329740, 13.06.2025): September 2019, five burglars drove two stolen vehicles through the wooden gates,\n  smashed a window, sledgehammers + crowbar wrenched the toilet out, \"no more than 5 1/2 minutes\"; insured for more than $6 million,\n  gold worth $3.5 million; believed chopped up and sold; neither toilet nor gold ever recovered.\nITV Meridian 19.05.2025 (itv.com/news/meridian/2025-05-19/...): 14 September 2019, early hours, hours after a launch party,\n  about five minutes, insured for $6 million (£4.75m), ~98 kg, believed split up or melted down and sold, none recovered.\nAP via AOL/GMA 19.11.2025 (\"Fully functional 18-karat gold toilet sells for $12M at Sotheby's auction\"): Cattelan's identical\n  second toilet sold for $12.1 million (Nov. 2025, New York), 223 lb of 18-karat gold, starting bid = gold value ~$10 million.\nNot used: exact time of night, flooding, buyer identity, number of visitors who used it.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "suspense",
+  "bpm": 140,
+  "gain": 0.24,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why you should never put a gold toilet in a palace.",
+   "spec": {
+    "shot": "hero"
+   }
+  },
+  {
+   "text": "In 2019, Blenheim Palace showed off a toilet made of solid gold.",
+   "spec": {
+    "shot": "palace"
+   }
+  },
+  {
+   "text": "Hours after the launch party, two stolen cars crashed through the gates.",
+   "spec": {
+    "shot": "gates"
+   }
+  },
+  {
+   "text": "Thieves smashed a window and ripped it out with sledgehammers.",
+   "spec": {
+    "shot": "smash"
+   }
+  },
+  {
+   "text": "Five minutes later, a six-million-dollar toilet was gone!",
+   "spec": {
+    "shot": "escape",
+    "cut": true
+   }
+  },
+  {
+   "text": "Police think the gold was chopped up and sold.",
+   "spec": {
+    "shot": "chop"
+   }
+  },
+  {
+   "text": "Two men went to prison. The toilet was never found.",
+   "spec": {
+    "shot": "empty"
+   }
+  },
+  {
+   "text": "And its twin sold at auction last year for twelve million dollars!",
+   "spec": {
+    "shot": "auction"
+   }
+  },
+  {
+   "text": "So, would you sit on it?",
+   "spec": {
+    "shot": "end",
+    "choice": true
+   }
+  }
+ ]
+}

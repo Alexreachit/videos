@@ -1,2 +1,2 @@
-ys_dry
-# v2 2026-12-03 kuerzer (Zeilen 1+8), Treppen-Fahrt korrigiert
+ys_toilet
+# v1 2026-12-05 Gold-Toilette Blenheim
