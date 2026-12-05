@@ -182,7 +182,7 @@ SHOT.sp_cut = CUTSHOT({cut: CUT_SP, light: 'night', p: [.3, .97], cam: 'fly', co
   ui: (t, i) => { const t0 = wt(i, /football/i) - .2; return t < t0 ? '' : bigText(960, 340, t, t0, nextStart(i), '⚽ ⚽ ⚽ ⚽ ⚽', 90, '#fff') + pillAt(960, 450, t, t0 + .3, nextStart(i), '≈ 5 FOOTBALL FIELDS', '#35a862', '#fff', 46) },
   sfx: i => [{k: 'whoosh', t: Lt(i).start + .3, d: 1.2}, {k: 'ding', t: wt(i, /meters/i)}, {k: 'pop', t: wt(i, /football/i)}]});
 SHOT.sp_target = CUTSHOT({cut: CUT_SP, light: 'night', p: [.97, .97], cam: 'bank', diggers: 2,
-  ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /more/i) - .1, UI0(i), wt(i, /billion/i), 0, 1000000000, NUMF('R$'), 110) + counter(960, 200, t, wt(i, /more/i) - .05, nextStart(i), wt(i, /more/i), wt(i, /dollars/i), 0, 300000000, NUMF('$', '+'), 120) + labelAt([CUT_SP.xb, CUT_SP.y1 + 1.6, -1.2], PILL('🎯 VAULT', '#c0303a'), t, UI0(i), nextStart(i)),
+  ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /more/i) - .1, UI0(i), wt(i, /billion/i), 0, 1000000000, NUMF('R$'), 110) + counter(960, 200, t, wt(i, /more/i) - .05, nextStart(i), wt(i, /more/i), wt(i, /dollars/i), 0, 300000000, NUMF('$', '+'), 120) + labelAt([CUT_SP.xb, CUT_SP.y0 - .2, -.2], PILL('🎯 VAULT', '#c0303a'), t, UI0(i), nextStart(i)),
   sfx: i => [{k: 'cash', t: wt(i, /billion/i)}, {k: 'cash', t: wt(i, /dollars/i)}]});
 SHOT.sp_watch = STREETSHOT({light: 'night', st: Object.assign({}, SPST), cam: i => STW([-15.5, 1.7, 6.5, -8.5, 2, -4, 40], [-15, 1.7, 6, -8.5, 2.2, -4, 38]), dof: 8,
   people: (t, i) => [P('cop', SX - 13.0, 2.6, {expr: 'stern', blink: blink(t, 1), look: .7}, {seed: 84}), P('cop2', SX - 13.9, 1.9, {expr: 'grin', blink: blink(t, 2), look: .7}, {seed: 85})],
@@ -232,7 +232,7 @@ SHOT.ni_note = VAULTSHOT({v: {hole: true, drawers: 14, out: .45, note: NOTE_NI},
   ui: (t, i) => pillAt(960, 200, t, wt(i, /without/i) - .1, nextStart(i), '“Without weapons, without hate, without violence”', '#241726', '#fff', 40), sfx: i => [{k: 'pop', t: wt(i, /message/i)}, {k: 'pop', t: wt(i, /without/i)}]});
 SHOT.ni_arrest = STREETSHOT({st: Object.assign({police: true}, NIST), cam: i => STW([2, 1.8, 9, 4, 1.8, 0, 40], [3, 1.8, 7.5, 4, 1.9, 0, 38]), dof: 8,
   people: (t, i) => [P('photog', SX + 3.6, 1.1, {expr: t > wt(i, /claims/i) ? 'grin' : 'neutral', blink: blink(t, 1)}, {seed: 88}), P('cop', SX + 2.4, 1.4, {expr: 'stern', blink: blink(t, 2)}, {seed: 84}), P('cop2', SX + 4.8, 1.4, {expr: 'stern', blink: blink(t, 3)}, {seed: 85})],
-  ui: (t, i) => labelAt(SXc(3.6, 3.2, 1.1), PILL('📸 ALBERT SPAGGIARI', '#c07a3a'), t, wt(i, /photographer/i) - .1, nextStart(i)) + pillAt(960, 200, t, wt(i, /claims/i) - .1, nextStart(i), '“I PLANNED IT ALL”', '#241726', '#ffd166', 46),
+  ui: (t, i) => labelAt(SXc(3.6, 2.75, 1.1), PILL('📸 ALBERT SPAGGIARI', '#c07a3a'), t, wt(i, /photographer/i) - .1, nextStart(i)) + pillAt(960, 150, t, wt(i, /claims/i) - .1, nextStart(i), '“I PLANNED IT ALL”', '#241726', '#ffd166', 46),
   sfx: i => [{k: 'pop', t: wt(i, /photographer/i)}, {k: 'pop', t: wt(i, /claims/i)}]});
 const JUMP = i => wt(i, /jumps/i), LAND = i => wt(i, /lands/i), MOTO_T = i => wt(i, /escapes/i);
 SHOT.ni_jump = STREETSHOT({st: {sign: 'CAFÉ', bank: 'PALAIS DE JUSTICE', car: true, moto: true},
