@@ -353,7 +353,7 @@
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
 - Short-Termine (Stand 05.12.): … ys_coin iYUY6PbcFPI 03.12. | ys_dry opU4At4sP6E 05.12. | ys_toilet 4NPAuj_8avE 07.12. (geplant) -> nächster fällig 09.12. (Lufthansa-Raub -> 11.12.) …
-- Langvideo-Termine (Stand 01.12.): yt_treasure19 28.11. | yt_found20 01.12. | yt_ruined21 a3s--nhsBUg 04.12. (geplant) -> nächstes fällig 07.12. Langvideo in Arbeit: –
+- Langvideo-Termine (Stand 05.12.): yt_found20 01.12. | yt_ruined21 a3s--nhsBUg 04.12. | yt_tunnels22 4DmcQvtV8s8 07.12. (geplant) -> nächstes fällig 10.12. Langvideo in Arbeit: –
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
 - 2026-11-16 13:45: ys_pizza FERTIG (mg-batch Run 43867215996, 25,9 s, Ø -20,6 dB / max -3,5 dB, Loop geprüft, Kontaktblätter angesehen: Endkarte überlappte mit Hook-Titel -> korrigiert, neu gerendert).
@@ -772,3 +772,15 @@
   Palast außen bei Nacht (Portikus, Torpfeiler, Holztor springt auf, 2 Autos, Toilette im Kofferraum), Werkstatt (Goldbrocken + £-Stapel), leeres Zimmer mit Rohrstumpf, Auktionssaal (Zwilling dreht sich, $12,100,000, SOLD!).
   Sichtprüfung: Fake-TTS-Standbilder 4 Runden (Toilette sah beige aus -> Matcap; Absperrseil verdeckte Schüssel; Tor öffnete nach außen; Kamera zu nah am Torpfeiler -> Schnitt außen/innen; Besucher verdeckten Toilette).
   Render v1 mg-chunks Run 47496692108 -> Kontaktblätter 2 B/s angesehen: Besucher verdeckte Toilette, leeres Zimmer ohne Figur -> v2 Run 47498097680 -> Kontaktblätter komplett angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 2300k = 9,1 MB.
+- LANGVIDEO GEBAUT + GEPLANT: yt_tunnels22 "Thieves Dug Into a Bank and Took 3.5 Tons of Cash (6 Tunnel Heists)" ID 4DmcQvtV8s8 (6:07), öffentlich 07.12.2026 19:00 (GMT+1), nicht für Kinder,
+  Gemini-Thumbnail thumb_v2.jpg ("3.5 TONS / OF CASH / THROUGH A TUNNEL": Dieb mit Schubkarre voller Geld im Tunnel-Durchbruch zum Tresor; neuer Gemini-Chat "Underground Bank Heist"),
+  Beschreibung mit 8 Kapiteln + 13 Quellen + #history #heist #truecrime #money #bank (im Edit-Formular per JS geprüft). Faktenrecherche per Subagent (Quellen + "sicherste Version" bei Widersprüchen; z. B. keine Pizza in Acassuso, Länge SP "500+ m").
+  Countdown #6 Baker Street 1971 (Funkamateur) | #5 Berlin-Steglitz 2013 (Parkhaus, nie gelöst) | #4 São Paulo 2017 (500-m-Tunnel, vereitelt) | #3 Nizza 1976 (Kanalisation, Spaggiari-Sprung) | #2 Acassuso 2006 (Spielzeugwaffen, Gedicht) | #1 Fortaleza 2005 (3,5 t Bargeld, Hook ab Sek. 0).
+  NEU c3-Langvideo-Vorlage mg/yt_tunnels22: p2_sets.js makeCut() = Querschnitt "Ameisenfarm" (Erde/Tunnel als MeshBasic -> gut lesbar, Tunnel wächst per setP(p), Stützbalken, Gräber mit Hacke, Tresorraum unter der Bank, Häuserzeile oben),
+  generische Sets VAULT/STREET (Schilder per streetState tauschbar, Polizei, Autotransporter, Motorrad)/SEWER (Schlauchboot)/RADIO/LOBBY; p3_shots.js Fabriken CUTSHOT/STREETSHOT/VAULTSHOT.
+  Licht-Lehre: Innenräume mit Decke wirken im c3-Licht blau/dunkel -> castShadow=false für Raum-Geometrie; Querschnitt-Erde unbeleuchtet (MeshBasic); Geld als grüne MeshBasic-Textur.
+  Sichtprüfung: Fake-TTS-Standbilder aller 64 Zeilen 3 Runden (alles zu dunkel/blau, Gräber standen auf der Oberfläche, Kameras zu weit) korrigiert; Render v1 mg-chunks Run 47499847260 (6:06) -> 13 Kontaktblätter 1 B/s angesehen:
+  Standbild be_wall (freezedetect 1:44), Label "FAKE PASSPORT" abgeschnitten, Justizgebäude hieß "CAFÉ", Geld lila, Text-Überlappungen -> v2 Run 47504146479 (6:07) -> 13 Kontaktblätter angesehen: ok; freeze/blackdetect ohne Befund, Ø -21,2 dB / max -3,4 dB.
+  Upload 2,4 Mbit/s (117 MB) in 13 Teilen + DataTransfer.
+- NÄCHSTE TERMINE: Short fällig 09.12. (Lauf 07./08.12. bauen; Lufthansa-Raub 1978 -> 11.12.). Langvideo fällig 10.12. (Start 08.12., Vorlage mg/yt_tunnels22 oder yt_ruined21).
+- Auswertung nächster Lauf: ys_dry (05.12. 19:00), ruined21 (Impressionen/CTR), ys_coin-Verlauf.
