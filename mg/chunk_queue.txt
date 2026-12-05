@@ -1,2 +1,2 @@
 ys_toilet
-# v1 2026-12-05 Gold-Toilette Blenheim
+# v2 2026-12-05 Besucher/Kamera nach Sichtpruefung

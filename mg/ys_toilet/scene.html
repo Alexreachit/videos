@@ -245,8 +245,8 @@ const HOOK_HTML = `<div style="display:inline-block;background:#241726d9;border:
 SHOT.hero = {set: 'PAL', light: 'night', room: 'full', cam: i => ({a: HERO_A, b: HERO_B}),
   people: (t, i, u) => heroPeople(t, u), glow: 1, ui: () => '', sfx: i => [{k: 'pop', t: .2}]};
 SHOT.palace = {set: 'PAL', light: 'day', room: 'full', dof: 8,
-  cam: i => ({a: {pos: [IX - 1.2, 1.6, 2.7], look: [IX, 1.0, -2], fov: 42}, b: {pos: [IX + 1.0, 1.5, 2.1], look: [IX, 1.0, -2], fov: 40}}),
-  people: (t, i) => [{o: VIS[0], x: IX - .75, y: 0, z: -.5, fo: {expr: t > wt(i, /gold/i) ? 'shock' : 'smile', mode: 'stand', blink: blink(t, 1), look: -.5}, seed: 11},
+  cam: i => ({a: {pos: [IX - .3, 1.6, 2.8], look: [IX, 1.0, -2], fov: 42}, b: {pos: [IX + 1.0, 1.5, 2.1], look: [IX, 1.0, -2], fov: 40}}),
+  people: (t, i) => [{o: VIS[0], x: IX - .9, y: 0, z: -1.1, fo: {expr: t > wt(i, /gold/i) ? 'shock' : 'smile', mode: 'stand', blink: blink(t, 1), look: -.5}, seed: 11},
     {o: VIS[1], x: IX + .8, y: 0, z: -.9, fo: {expr: 'laugh', mode: 'stand', blink: blink(t, 2), look: .5}, seed: 12},
     {o: GUIDE, x: IX + 2.6, y: 0, z: -3.6, fo: {expr: 'smile', mode: 'stand', blink: blink(t, 3), wave: .5 + .5 * Math.sin(t * 5)}, seed: 13}],
   glow: 1,
@@ -300,9 +300,9 @@ SHOT.chop = {set: 'WS', light: 'night', dof: 9,
   sfx: i => { const c = wt(i, /chopped/i), r = [{k: 'pop', t: Lt(i).start + .15}, {k: 'cash', t: wt(i, /sold/i) + .1}]; for (let k = 0; k < 3; k++) r.push({k: 'thud', t: c + .05 + k / 3.2}); return r }};
 SHOT.empty = {set: 'PAL', light: 'day', room: 'empty', dof: 8,
   cam: i => ({a: {pos: [IX + 1.4, 1.7, 1.8], look: [IX, .5, -2], fov: 40}, b: {pos: [IX - .4, 2.0, 3.0], look: [IX, .6, -2], fov: 44}}),
-  people: (t, i) => [{o: VIS[2], x: IX - 1.3, y: 0, z: -.7, fo: {expr: 'pained', mode: 'stand', blink: blink(t, 5), look: .5}, seed: 31},
+  people: (t, i) => [{o: VIS[2], x: IX + .75, y: 0, z: -2.6, fo: {expr: 'pained', mode: 'stand', blink: blink(t, 5), look: .5}, seed: 31},
     {o: GUIDE, x: IX + 1.4, y: 0, z: -3.0, fo: {expr: 'dazed', mode: 'stand', blink: blink(t, 6), look: -.4}, seed: 32}],
-  ui: (t, i) => stampAt(540, 400, t, wt(i, /prison/i) - .1, '2 JAILED', '#3f6fb5', 100, -6, wt(i, /never/i) - .2) + stampAt(540, 560, t, wt(i, /never/i) - .05, 'NEVER FOUND', '#c0303a', 112, -7),
+  ui: (t, i) => stampAt(540, 330, t, wt(i, /prison/i) - .1, '2 JAILED', '#3f6fb5', 100, -6, wt(i, /never/i) - .2) + stampAt(540, 470, t, wt(i, /never/i) - .05, 'NEVER FOUND', '#c0303a', 112, -7),
   sfx: i => [{k: 'impact', t: wt(i, /prison/i)}, {k: 'impact', t: wt(i, /never/i)}]};
 SHOT.auction = {set: 'AU', light: 'golden', dof: 0,
   cam: i => { const s = Lt(i).start, m = wt(i, /twelve/i) - .4; return [{t0: s, a: {pos: [AX - 2.4, 2.4, 4.6], look: [AX, 1.1, -3], fov: 44}, b: {pos: [AX - 1.6, 2.2, 3.6], look: [AX, 1.1, -3], fov: 42}},
