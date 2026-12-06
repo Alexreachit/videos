@@ -8,7 +8,7 @@ const fr = t => Math.max(0, Math.min(TT.nf - 1, Math.round(t * TT.fps)));
 const zs = t => (t >= TT.zoomEnd && t < TT.back) ? 1 + .025 * (t - TT.zoomEnd) : 1;   // Erde: langsamer Zoom, damit das Bild nicht steht
 const anc = (k, t) => { const p = ANCH[k][MAP[fr(t)]], z = zs(t); return (p && z !== 1) ? [540 + (p[0] - 540) * z, 960 + (p[1] - 960) * z] : p };
 const inSpace = t => t >= TT.space && t < TT.back;
-const fmtDepth = d => d >= 10000 ? (d / 1000).toFixed(1).replace('.', ',') + ' km' : d >= 100 ? Math.round(d).toLocaleString('de-DE') + ' m' : d.toFixed(1).replace('.', ',') + ' m';
+const fmtDepth = d => d >= 10000 ? (d / 1000).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km' : d >= 100 ? Math.round(d).toLocaleString('de-DE') + ' m' : d.toFixed(1).replace('.', ',') + ' m';
 let lastBg = -1;
 async function setBg(t) {
   const f = fr(t); if (f === lastBg) return; lastBg = f;
