@@ -1,0 +1,94 @@
+{
+ "title": "Short: 300 million yen robbery, Tokyo 1968 (c3 look)",
+ "_sources": "Short: the \"300 million yen robbery\" – Tokyo, 10 Dec 1968 (fake motorcycle cop, flare \"bomb\", never solved). c3 look.\nSources (checked 2026-12-08):\nWikipedia \"300 million yen robbery\": 10 Dec 1968, morning, next to Fuchu Prison; Nihon Shintaku Ginko (Kokubunji branch);\n  294,307,500 yen (~US$817,520) in metal boxes in the trunk = bonuses for Toshiba Fuchu factory workers; man in motorcycle police\n  uniform said a bomb was planted in the car (threat letters to the branch manager beforehand), crawled under the car, smoke + flames\n  from a lit flare, employees fled, he drove off in the car; 170,000 police, 110,000 names on suspect list; statute of limitations expired Dec 1975.\nMoneyWeek \"10 December 1968: the 300 million yen robbery\": four bank employees, motorcycle policeman, \"dynamite\" under the car,\n  ordinary flare, guards fled, ~170,000 police officers, 110,000 suspects, no arrest, unsolved.\nSCMP \"Who was the mysterious motorcyclist behind infamous Japanese heist?\" (2018): 294 million yen, winter bonuses for Toshiba\n  workers in Fuchu, fake Tokyo police motorcycle officer, flare dropped under the car, four employees fled, never identified.\nUnseen Japan \"50 Years Later, Japan's Most Brazen Robbery Remains a Mystery\": roadside stop \"took all of three minutes\",\n  more than 170,000 officers, 110,000 suspects, limitation lapsed 10 Dec 1975, loss covered by insurance, workers got their bonuses.\nNot used: identity theories, suicide of a suspect, exact time of day, weather.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "suspense",
+  "bpm": 140,
+  "gain": 0.24,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why you should never trust this police officer.",
+   "spec": {
+    "shot": "hero"
+   }
+  },
+  {
+   "text": "Tokyo, 1968. A bank car carries almost three hundred million yen.",
+   "spec": {
+    "shot": "drive"
+   }
+  },
+  {
+   "text": "Suddenly, a motorcycle cop waves it down.",
+   "spec": {
+    "shot": "stop"
+   }
+  },
+  {
+   "text": "He shouts: there's a bomb under your car!",
+   "spec": {
+    "shot": "bomb"
+   }
+  },
+  {
+   "text": "He crawls underneath, and smoke pours out.",
+   "spec": {
+    "shot": "smoke"
+   }
+  },
+  {
+   "text": "The four bank workers run for their lives.",
+   "spec": {
+    "shot": "run"
+   }
+  },
+  {
+   "text": "Three minutes later, the cop and the money are gone!",
+   "spec": {
+    "shot": "gone",
+    "cut": true
+   }
+  },
+  {
+   "text": "The bomb was a road flare. The cop was fake.",
+   "spec": {
+    "shot": "flare"
+   }
+  },
+  {
+   "text": "A hundred and seventy thousand cops hunted him.",
+   "spec": {
+    "shot": "hunt"
+   }
+  },
+  {
+   "text": "Seven years later, the case expired. He was never found.",
+   "spec": {
+    "shot": "never"
+   }
+  },
+  {
+   "text": "So, would you have stopped?",
+   "spec": {
+    "shot": "end",
+    "choice": true
+   }
+  }
+ ]
+}

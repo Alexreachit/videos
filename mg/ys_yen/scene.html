@@ -1,0 +1,293 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IB;src:url(fonts/Inter-Black.otf);font-weight:900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden}
+#ov,#ui,#fx{position:absolute;inset:0}
+#ov{z-index:10}#fx{z-index:3000}#ui{z-index:5000}
+.pill{position:absolute;font-family:IB,Arial;font-weight:900;border:6px solid #241726;border-radius:20px;padding:6px 26px;box-shadow:0 8px 0 #2417264d;white-space:nowrap}
+</style></head><body><div id="stage"><div id="ov"></div><div id="fx"></div><div id="ui"></div></div>
+<script src="../lib/core.js"></script>
+<script src="../lib/c3/c3.js"></script>
+<script>
+// ===================== ys_yen: 300-Millionen-Yen-Raub, Tokio 1968 (c3-Look) =====================
+const {Engine, V, facadeHD, roofHD, cobbleHD, grassHD, stoneHD, planksHD, rep} = C3;
+const {cl, ez, ei, bo, lerp} = MG, PI = Math.PI, OL = '#241726';
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const E = new Engine(stage, {w: 1080, h: 1920});
+E.renderer.domElement.style.zIndex = 1;
+const shadowTxt = (c = OL, r = 5) => MG.outline(r).replace(/#000/g, c);
+const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10);
+const L3 = (a, b, u) => a.map((v, k) => lerp(v, b[k], u));
+const G = (g, m, x, y, z, p) => E.add(g, m, x, y, z, p);
+const col = (k, c) => E.lam(k, {color: c});
+const basic = c => new THREE.MeshBasicMaterial({color: c, fog: false});
+function ctex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+const SETS = {};
+function grp(name) { const g = new THREE.Group(); E.root.add(g); SETS[name] = g; return g }
+function showSet(n) { for (const k in SETS) SETS[k].visible = (k == n) }
+
+// ===================== Set RD: Strasse an der Gefaengnismauer =====================
+const RD = grp('RD');
+(function () {
+  E.box(-160, -.3, -200, 160, -.06, 200, E.lam('grass', {map: rep(grassHD(), 50, 60)}), 0, RD);
+  const asph = ctex(256, 512, (c, w, h) => { c.fillStyle = '#5d6170'; c.fillRect(0, 0, w, h); for (let k = 0; k < 600; k++) { c.fillStyle = MG.rnd(k) > .5 ? '#676b7a' : '#555867'; c.fillRect(MG.rnd(k * 3.1) * w, MG.rnd(k * 7.7) * h, 3, 3) }
+    c.fillStyle = '#f4f0e0'; c.fillRect(w / 2 - 5, 0, 10, h * .55) });
+  E.box(-3.2, -.2, -200, 3.2, 0, 200, E.lam('asph', {map: rep(asph, 1, 50)}), 0, RD);
+  E.box(-4.2, -.2, -200, -3.2, .12, 200, col('curb', '#c9c4b8'), 0, RD);   // Gehweg links
+  E.box(3.2, -.2, -200, 4.2, .12, 200, col('curb2', '#c9c4b8'), 0, RD);
+  // Gefaengnismauer links (lang, hell, Betonfelder)
+  const conc = ctex(256, 256, (c, w, h) => { c.fillStyle = '#d8d2c4'; c.fillRect(0, 0, w, h); c.strokeStyle = '#b9b2a2'; c.lineWidth = 5; c.strokeRect(3, 3, w - 6, h - 6); for (let k = 0; k < 40; k++) { c.fillStyle = '#c8c1b0'; c.fillRect(MG.rnd(k) * w, MG.rnd(k * 2.3) * h, 6, 3) } });
+  E.box(-6.4, 0, -200, -5.6, 5, 200, E.lam('pwall', {map: rep(conc, 80, 2)}), 0, RD);
+  E.box(-6.6, 5, -200, -5.4, 5.3, 200, col('pwalltop', '#a9a294'), 0, RD);
+  // Baeume rechts, Laternen
+  for (let k = 0; k < 16; k++) { const z = -80 + k * 11 + 3 * MG.rnd(k), x = 6 + 2 * MG.rnd(k * 3.3);
+    G(new THREE.CylinderGeometry(.22, .3, 3, 12), col('bark', '#6a4a34'), x, 1.5, z, RD);
+    for (const [dx, dy, r] of [[0, 3.8, 1.6], [.8, 3.2, 1.1], [-.8, 3.1, 1.1]]) G(new THREE.SphereGeometry(r, 22, 14), col('leaf' + (k % 2), k % 2 ? '#c98a3a' : '#d9a441'), x + dx, dy, z, RD) }  // Herbstlaub
+  for (let k = 0; k < 10; k++) { const z = -60 + k * 16; G(new THREE.CylinderGeometry(.06, .07, 5, 8), col('pole', '#4a4f5c'), 3.9, 2.5, z, RD); E.box(3.0, 4.9, z - .15, 3.95, 5.0, z + .15, col('pole', '#4a4f5c'), 0, RD) }
+  // Huegel/Haeuser in der Ferne
+  for (let k = 0; k < 8; k++) G(new THREE.SphereGeometry(18, 24, 12), col('hill', '#7fae6a'), -40 + k * 14, -9, -150 - 10 * MG.rnd(k), RD);
+})();
+
+// ---------- Bankauto (vorne = -z) ----------
+function car(parent, color) {
+  const g = new THREE.Group(); parent.add(g);
+  const m = col('car' + color, color), dk = col('tyre', '#1c1c22'), chrome = col('chrome', '#dfe3ea');
+  G(new THREE.BoxGeometry(1.8, .55, 4.4), m, 0, .62, 0, g);
+  G(new THREE.BoxGeometry(1.62, .52, 2.1), m, 0, 1.15, .3, g);
+  G(new THREE.BoxGeometry(1.66, .4, 2.0), col('carglass', '#8fb4dc'), 0, 1.16, .3, g);
+  G(new THREE.BoxGeometry(1.84, .1, .12), chrome, 0, .5, -2.22, g);     // Stossstange vorn
+  G(new THREE.BoxGeometry(1.84, .1, .12), chrome, 0, .5, 2.22, g);
+  G(new THREE.BoxGeometry(1.2, .22, .04), col('grille', '#3a3e48'), 0, .7, -2.21, g);
+  for (const [x, z] of [[-.9, 1.4], [.9, 1.4], [-.9, -1.4], [.9, -1.4]]) G(new THREE.CylinderGeometry(.34, .34, .25, 18), dk, x, .34, z, g).rotation.z = PI / 2;
+  for (const x of [-.65, .65]) G(new THREE.CylinderGeometry(.13, .13, .05, 16), basic('#fff6c8'), x, .74, -2.22, g).rotation.x = PI / 2;
+  for (const x of [-.65, .65]) G(new THREE.BoxGeometry(.3, .14, .05), basic('#ff3a3a'), x, .74, 2.21, g);
+  g.traverse(k => { if (k.isMesh) k.castShadow = true });
+  return g;
+}
+const CAR = car(RD, '#2c4a86');
+// ---------- weisses Polizeimotorrad (vorne = -z) ----------
+function bike(parent) {
+  const g = new THREE.Group(); parent.add(g);
+  const w = col('bikew', '#f4f4f6'), dk = col('tyre', '#1c1c22'), bl = col('bikeb', '#2f5fb5');
+  for (const z of [-.7, .7]) { const r = G(new THREE.TorusGeometry(.3, .09, 12, 28), dk, 0, .36, z, g); r.rotation.y = PI / 2; G(new THREE.CylinderGeometry(.12, .12, .1, 14), col('hub', '#b8bcc6'), 0, .36, z, g).rotation.z = PI / 2 }
+  G(new THREE.BoxGeometry(.4, .4, .9), w, 0, .72, 0, g);                      // Tank/Motor
+  G(new THREE.BoxGeometry(.42, .08, .92), bl, 0, .74, 0, g);                  // blauer Streifen
+  G(new THREE.BoxGeometry(.34, .12, .6), col('seat', '#2a2a30'), 0, .96, .25, g);
+  G(new THREE.BoxGeometry(.5, .5, .1), w, 0, 1.12, -.55, g);                  // Verkleidung
+  G(new THREE.CylinderGeometry(.03, .03, .9, 8), col('chrome', '#dfe3ea'), 0, 1.2, -.45, g).rotation.z = PI / 2;   // Lenker
+  G(new THREE.CylinderGeometry(.11, .11, .06, 16), basic('#fff6c8'), 0, .98, -.62, g).rotation.x = PI / 2;          // Scheinwerfer
+  G(new THREE.SphereGeometry(.09, 12, 8), basic('#ff3030'), 0, 1.44, -.55, g);                                    // Rotlicht
+  G(new THREE.BoxGeometry(.5, .3, .4), w, 0, .75, .75, g);                    // Koffer hinten
+  g.traverse(k => { if (k.isMesh) k.castShadow = true });
+  return g;
+}
+const BIKE = bike(RD);
+// ---------- Rauch + Fackel ----------
+const SMOKE = [];
+for (let k = 0; k < 16; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), new THREE.MeshBasicMaterial({color: '#f3f1ee', transparent: true, opacity: .85, fog: false})); m.layers.set(C3.NOINK); RD.add(m); m.userData = {a: MG.rnd(k * 3.3) * 6.28, r: MG.rnd(k * 5.1), d: k * .06}; SMOKE.push(m) }
+const FLARE = new THREE.Group(); RD.add(FLARE);
+G(new THREE.CylinderGeometry(.035, .035, .42, 10), col('flare', '#e0302e'), 0, .035, 0, FLARE).rotation.z = PI / 2;
+G(new THREE.SphereGeometry(.07, 10, 8), basic('#fff1a0'), .23, .04, 0, FLARE);
+function smokeState(t, t0, on, x0 = 0, z0 = 0) {
+  SMOKE.forEach((m, k) => { const d = m.userData, f = t - t0 - d.d; m.visible = on && f > 0;
+    if (!m.visible) return; const g = Math.min(1, f / 1.6), out = 1 - .75 * cl((f - 2.2) / 2.5, 0, 1);
+    m.position.set(x0 + Math.cos(d.a) * (.5 + .9 * g) * (.6 + d.r), .25 + 1.2 * g * (.4 + d.r) + .1 * Math.sin(f * 2 + k), z0 + Math.sin(d.a) * (.9 + .9 * g));
+    m.scale.setScalar((.18 + .42 * ez(g) * (.6 + .6 * d.r)) * out) });
+}
+
+// ===================== Set PO: Ermittlungszentrale =====================
+const PO = grp('PO'), PX = 400;
+(function () {
+  E.box(PX - 14, -.2, -14, PX + 14, 0, 14, E.lam('pofloor', {map: rep(planksHD(), 6, 6)}), 0, PO);
+  E.box(PX - 14, 0, -6.2, PX + 14, 7, -5.8, col('powall', '#e8dcc0'), 0, PO);
+  E.box(PX - 5, 0, -14, PX - 4.6, 7, 14, col('powall2', '#dccfae'), 0, PO);
+  E.box(PX + 4.6, 0, -14, PX + 5, 7, 14, col('powall2', '#dccfae'), 0, PO);
+  // Wand voller Phantombilder
+  const wall = ctex(1024, 512, (c, w, h) => { c.fillStyle = '#c9a77a'; c.fillRect(0, 0, w, h);
+    for (let y = 0; y < 3; y++) for (let x = 0; x < 8; x++) { const px = 14 + x * 126 + 8 * MG.rnd(x + y * 9), py = 16 + y * 164 + 6 * MG.rnd(x * 3 + y);
+      c.save(); c.translate(px + 55, py + 75); c.rotate((MG.rnd(x * 7 + y * 3) - .5) * .12); c.translate(-55, -75);
+      c.fillStyle = '#fbf7ec'; c.fillRect(0, 0, 110, 150); c.fillStyle = '#d23a3a'; c.fillRect(0, 0, 110, 26);
+      c.fillStyle = '#fff'; c.font = '900 19px IB,Arial'; c.textAlign = 'center'; c.fillText('WANTED', 55, 20);
+      c.fillStyle = '#f1dcc0'; c.strokeStyle = '#241726'; c.lineWidth = 4; c.beginPath(); c.arc(55, 80, 30, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = '#f4f4f6'; c.beginPath(); c.arc(55, 74, 31, PI, 2 * PI); c.fill(); c.stroke();   // weisser Helm
+      c.fillStyle = '#241726'; c.beginPath(); c.arc(45, 86, 3.5, 0, 7); c.arc(65, 86, 3.5, 0, 7); c.fill(); c.fillRect(48, 98, 14, 3);
+      c.fillStyle = '#7a6a5a'; c.fillRect(20, 122, 70, 6); c.fillRect(30, 134, 50, 6); c.restore() } });
+  G(new THREE.PlaneGeometry(9.4, 4.7), E.lam('wanted', {map: wall}), PX, 3.1, -5.78, PO);
+  // Schreibtische
+  for (const [x, z] of [[-2.2, -2.2], [2.2, -2.2], [-2.2, .8], [2.2, .8]]) { E.box(PX + x - .9, 0, z - .5, PX + x + .9, .78, z + .5, col('desk', '#7a5a3e'), 0, PO);
+    G(new THREE.BoxGeometry(.5, .04, .35), col('paper', '#f6f2e6'), PX + x - .3, .8, z, PO); G(new THREE.CylinderGeometry(.12, .12, .25, 12), col('phone', '#2a2a30'), PX + x + .5, .9, z - .1, PO) }
+  G(new THREE.BoxGeometry(.5, .5, .5), col('lamp', '#fff'), PX, 6.6, -1, PO);
+})();
+
+// ---------- Figuren ----------
+const COP = {jacket: '#2c3e6e', pants: '#2c3e6e', boots: '#141418', hat: 'cap', cap: '#f6f6f8', skin: '#ffe2c2', buttons: '#ffd166'};
+const BANK = [{jacket: '#5a5f6e', pants: '#4a4e5a', boots: '#2a2220', hat: 'hair', hair: '#1e1a1a', skin: '#ffe2c2'},
+  {jacket: '#6e5a48', pants: '#4a4036', boots: '#2a2220', hat: 'hair', hair: '#2a2020', skin: '#f6d2b0'},
+  {jacket: '#3e4a62', pants: '#333a4a', boots: '#2a2220', hat: 'hair', hair: '#151212', skin: '#f2cfa8'},
+  {jacket: '#5e6a5a', pants: '#3e463e', boots: '#2a2220', hat: 'hair', hair: '#3a2a20', skin: '#ffe2c2'}];
+const DET = [{jacket: '#3a3e4a', pants: '#2e323c', boots: '#1d1d24', hat: 'hair', hair: '#1a1616', skin: '#f2cfa8'},
+  {jacket: '#2c3e6e', pants: '#2c3e6e', boots: '#141418', hat: 'cap', cap: '#2c3e6e', skin: '#ffe2c2', buttons: '#ffd166'},
+  {jacket: '#6a5a4a', pants: '#3e3a36', boots: '#1d1d24', hat: 'hair', hair: '#2a2020', skin: '#f6d2b0'}];
+const blink = (t, s) => { const x = ((t + s * 1.7) % 3.3); return x < .12 ? 1 : 0 };
+
+// ---------- Timeline-Helfer ----------
+const Lt = i => MG.L(i), NL = () => MG.TL.lines.length, SPEC = i => MG.TL.lines[i].spec || {};
+function wt(i, re, end) { const l = Lt(i); if (l.words) for (const x of l.words) if (re.test(x[0])) return l.start + (end ? x[2] : x[1]); return l.start + (l.end - l.start) * .4 }
+const nextStart = i => i + 1 < NL() ? Lt(i + 1).start : MG.TL.dur + .5;
+function lineAt(t) { let k = 0; for (let i = 0; i < NL(); i++) if (t >= Lt(i).start - .001) k = i; return k }
+const pop = (t, t0, d = .35) => bo(cl(t, t0, t0 + d));
+const fade = (t, t0, t1) => 1 - ez(cl(t, t0, t1));
+function proj(p) { const v = new THREE.Vector3(...p).project(E.cam); return {x: (v.x + 1) / 2 * 1080, y: (1 - v.y) / 2 * 1920, vis: v.z < 1 && v.z > -1} }
+function stampAt(x, y, t, t0, txt, c, size = 110, rot = -8, t1 = 1e9) {
+  if (t < t0 || t > t1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${lerp(2.4, 1, ez(cl(t, t0, t0 + .15))) * fade(t, t1 - .2, t1)});border:11px solid ${c};border-radius:22px;padding:2px 30px;color:${c};background:#ffffffe8;font:900 ${size}px/1.0 IB,Arial;white-space:nowrap;z-index:2000">${txt}</div>`;
+}
+const PILL = (txt, bg, c = '#fff', fs = 48) => `<div class="pill" style="position:relative;display:inline-block;font-size:${fs}px;color:${c};background:${bg};${c == '#fff' ? 'text-shadow:' + shadowTxt(OL, 3) : ''}">${txt}</div>`;
+function pillAt(x, y, t, t0, t1, txt, bg, c = '#fff', fs = 48) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${pop(t, t0) * fade(t, t1 - .2, t1)});z-index:2200">${PILL(txt, bg, c, fs)}</div>` }
+function labelAt(p, html, t, t0, t1) { if (t < t0 || t > t1) return ''; const q = proj(p); if (!q.vis) return ''; return `<div style="position:absolute;left:${q.x}px;top:${q.y}px;transform:translate(-50%,-100%) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});transform-origin:50% 100%;z-index:2100">${html}</div>` }
+function bigText(x, y, t, t0, t1, html, size = 120, c = '#fff', rot = 0) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});font:900 ${size}px/1.02 IB,Arial;color:${c};text-align:center;white-space:nowrap;text-shadow:${shadowTxt(OL, 7)},0 10px 22px #0007;z-index:2300">${html}</div>` }
+function glowAt(p, r, a, c = '#ffd96a') { const q = proj(p); if (!q.vis || a <= 0) return ''; return `<div style="position:absolute;left:${q.x - r}px;top:${q.y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,${c}cc 0%,${c}55 35%,${c}00 70%);opacity:${a};mix-blend-mode:screen"></div>` }
+function sparkles(p, t, n, R, a, seed = 1, fill = '#fff3b0', stroke = '#e0a020') { const q = proj(p); if (!q.vis || a <= 0) return ''; let h = '';
+  for (let k = 0; k < n; k++) { const r1 = MG.rnd(seed + k * 3.1), r2 = MG.rnd(seed + k * 5.7), tw = .5 + .5 * Math.sin(t * 9 + k * 2.3), s = (10 + 22 * r2) * tw * a;
+    const x = q.x + (r1 - .5) * 2 * R, y = q.y + (r2 - .5) * 2 * R * 1.2;
+    h += `<svg style="position:absolute;left:${x - s}px;top:${y - s}px;width:${2 * s}px;height:${2 * s}px;z-index:1500" viewBox="-10 -10 20 20"><path d="M0,-10 Q1.5,-1.5 10,0 Q1.5,1.5 0,10 Q-1.5,1.5 -10,0 Q-1.5,-1.5 0,-10Z" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/></svg>` } return h }
+const fmtY = v => '¥' + Math.round(v).toLocaleString('en-US');
+
+// ---------- Kamera ----------
+const SHOT = {};
+let CAMS = [];
+function camOf(i) { const s = SHOT[SPEC(i).shot]; let c = s.cam ? s.cam(i) : {a: {pos: [0, 2, 5], look: [0, 1, 0]}, b: {pos: [0, 2, 5], look: [0, 1, 0]}}; if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; return c }
+function camAt(t) {
+  const i = lineAt(t), c = CAMS[i]; let k = 0; c.forEach((x, j) => { if (t >= x.t0 - .001) k = j });
+  const s = c[k], t1 = k + 1 < c.length ? c[k + 1].t0 : nextStart(i), u = (s.ease || ss)(cl(t, s.t0, t1));
+  return {pos: L3(s.a.pos, s.b.pos, u), look: L3(s.a.look, s.b.look, u), fov: lerp(s.a.fov || 40, s.b.fov || 40, u), roll: lerp(s.a.roll || 0, s.b.roll || 0, u)};
+}
+function cutTimes() { const r = []; for (let i = 1; i < NL(); i++) r.push(Lt(i).start); CAMS.forEach(c => c.slice(1).forEach(x => { if (x.cut) r.push(x.t0) })); return r }
+
+// ---------- Grundstellung: Auto steht bei z=0, Motorrad schraeg davor ----------
+const BIKE_P = [-.6, 0, -3.6], BIKE_R = .55;
+function parked(carOn = true) { CAR.visible = carOn; CAR.position.set(0, 0, 0); CAR.rotation.y = 0; BIKE.visible = true; BIKE.position.set(...BIKE_P); BIKE.rotation.y = BIKE_R; FLARE.visible = false }
+const HERO_A = {pos: [-.2, 1.5, -10.0], look: [0, 1.15, -2.0], fov: 40}, HERO_B = {pos: [-.15, 1.45, -9.0], look: [0, 1.15, -2.0], fov: 38};
+function heroPeople(t, u) {
+  return [{o: COP, x: .4, y: 0, z: -3.1, fo: {expr: 'stern', mode: 'stand', wave: .75 + .25 * Math.sin(t * 5), blink: blink(t, 1), look: -.2}, seed: 5}];
+}
+const HOOK_HTML = `<div style="display:inline-block;background:#241726d9;border:6px solid #fff;border-radius:36px;padding:18px 40px 22px;font:900 80px/1.04 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 7)},0 12px 24px #0007">A FAKE COP STOLE NEARLY<br><span style="font-size:124px;color:#ffd166">¥300,000,000</span><br><span style="font-size:62px">IN 3 MINUTES</span></div>`;
+
+SHOT.hero = {set: 'RD', light: 'day', dof: 9, cam: i => ({a: HERO_A, b: HERO_B}), upd: () => parked(),
+  people: (t, i, u) => heroPeople(t, u), ui: () => '', sfx: i => [{k: 'pop', t: .2}]};
+SHOT.drive = {set: 'RD', light: 'day', dof: 0,
+  camFn: (t, i) => { const s = Lt(i).start, e = nextStart(i), u = ss(cl((t - s) / (e - s), 0, 1)), z = CAR.position.z;
+    return {pos: [lerp(-4.0, -3.3, u), lerp(2.0, 1.6, u), z - 5.8], look: [0, 1.0, z - .3], fov: 42} },
+  upd: (t, i) => { const s = Lt(i).start, e = nextStart(i); parked(); BIKE.visible = false; CAR.position.z = lerp(40, 18, (t - s) / (e - s)) },
+  ui: (t, i) => { const y = wt(i, /three/i) - .1, b = wt(i, /car/i) - .1; return pillAt(540, 360, t, Lt(i).start + .15, nextStart(i), '📍 TOKYO, DEC. 10, 1968', '#3f6fb5', '#fff', 44) +
+    bigText(540, 560, t, y, nextStart(i), fmtY(lerp(0, 294307500, ez(cl(t, y, y + .9)))), 112, '#ffd166') +
+    pillAt(540, 760, t, b, nextStart(i), '💴 WORKERS’ BONUSES', '#35a862', '#fff', 46) + sparkles([0, .9, CAR.position.z + 1.9], t, 8, 110, ez(cl(t, b, b + .4)), 4) },
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .05, d: .8}, {k: 'pop', t: Lt(i).start + .15}, {k: 'cash', t: wt(i, /three/i) + .7}, {k: 'pop', t: wt(i, /car/i)}]};
+SHOT.stop = {set: 'RD', light: 'day', dof: 0,
+  cam: i => ({a: {pos: [-5.0, 2.8, -10.0], look: [0, .9, -1.5], fov: 44}, b: {pos: [-4.0, 2.3, -8.8], look: [0, 1.0, -2], fov: 42}}),
+  upd: (t, i) => { const s = Lt(i).start, w = wt(i, /waves/i), e = nextStart(i); parked();
+    const u = cl((t - s) / (w + .3 - s), 0, 1); CAR.position.z = lerp(9, 0, ez(u));
+    const v = ez(cl((t - s) / (w - s), 0, 1)); BIKE.position.set(lerp(1.4, BIKE_P[0], v), 0, lerp(16, BIKE_P[2], v)); BIKE.rotation.y = lerp(0, BIKE_R, ez(cl(t, w - .4, w + .2))) },
+  people: (t, i) => { const w = wt(i, /waves/i), on = t < w; const bp = BIKE.position;
+    return [on ? {o: COP, x: bp.x, y: .35, z: bp.z, fo: {expr: 'stern', mode: 'sit', blink: blink(t, 1)}, seed: 5, scale: .95}
+      : {o: COP, x: lerp(bp.x, .4, ez(cl(t, w, w + .4))), y: 0, z: -3.1, fo: {expr: 'stern', mode: 'stand', wave: .7 + .3 * Math.sin(t * 6), blink: blink(t, 1)}, seed: 5}] },
+  ui: (t, i) => labelAt([BIKE.position.x, 2.6, BIKE.position.z], PILL('🏍 POLICE?', '#3f6fb5', '#fff', 42), t, wt(i, /motorcycle/i) - .1, nextStart(i)) + bigText(540, 520, t, wt(i, /waves/i), nextStart(i), 'STOP!', 170, '#fff', -6),
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .1, d: .9}, {k: 'pop', t: wt(i, /motorcycle/i)}, {k: 'impact', t: wt(i, /waves/i)}]};
+SHOT.bomb = {set: 'RD', light: 'day', dof: 10,
+  cam: i => ({a: {pos: [-1.6, 1.6, -6.6], look: [.2, 1.4, -3.1], fov: 40}, b: {pos: [-1.1, 1.55, -5.7], look: [.25, 1.45, -3.1], fov: 36, roll: .05}}),
+  upd: () => parked(),
+  people: (t, i) => { const b = wt(i, /bomb/i);
+    return [{o: COP, x: .4, y: 0, z: -3.1, fo: {expr: t > b ? 'shock' : 'stern', mode: 'stand', wave: t > b ? .9 + .1 * Math.sin(t * 12) : .4, blink: blink(t, 1), look: -.4}, seed: 5},
+      {o: BANK[0], x: -1.5, y: 0, z: -1.2, fo: {expr: t > b ? 'shock' : 'neutral', mode: 'stand', blink: blink(t, 2), look: .5}, seed: 11},
+      {o: BANK[1], x: -1.4, y: 0, z: .3, fo: {expr: t > b + .15 ? 'shock' : 'neutral', mode: 'stand', blink: blink(t, 3), look: .5}, seed: 12}] },
+  shake: i => wt(i, /bomb/i),
+  ui: (t, i) => bigText(540, 560, t, wt(i, /bomb/i), nextStart(i), '💣 BOMB!', 170, '#ff5d5d', -6),
+  sfx: i => [{k: 'impact', t: wt(i, /bomb/i)}]};
+SHOT.smoke = {set: 'RD', light: 'day', dof: 0,
+  cam: i => ({a: {pos: [-4.6, 1.9, -6.6], look: [-.6, .8, -.6], fov: 42}, b: {pos: [-3.9, 1.6, -5.6], look: [-.6, .7, -.4], fov: 40}}),
+  upd: (t, i) => { parked(); smokeState(t, wt(i, /smoke/i), true, -1.0, -1.3) },
+  people: (t, i) => { const s = Lt(i).start, c = wt(i, /crawls/i), sm = wt(i, /smoke/i), k = ez(cl(t, s, c + .3));
+    return [{o: COP, x: lerp(.4, -1.15, k), y: 0, z: lerp(-3.1, -1.8, k), fo: {expr: 'stern', mode: t > c ? 'sit' : 'stroll', phase: t * 1.3, blink: blink(t, 1)}, seed: 5, scale: t > c ? .9 : 1}] },
+  ui: (t, i) => glowAt([-1.0, .2, -1.3], 200, ez(cl(t, wt(i, /smoke/i), wt(i, /smoke/i) + .4)) * (.75 + .2 * Math.sin(t * 17)), '#ff7a2a') +
+    labelAt([-1.15, 1.55, -1.8], PILL('🔧 "CHECKING"', '#3f6fb5', '#fff', 40), t, wt(i, /crawls/i), wt(i, /smoke/i)),
+  sfx: i => [{k: 'swish', t: wt(i, /crawls/i), d: .4}, {k: 'whoosh', t: wt(i, /smoke/i), d: 1.2}]};
+SHOT.run = {set: 'RD', light: 'day', dof: 0,
+  cam: i => ({a: {pos: [-1.6, 2.2, -12], look: [-.8, 1.0, -2], fov: 44}, b: {pos: [-1.4, 1.9, -10.5], look: [-.8, 1.0, -3], fov: 42}}),
+  upd: (t, i) => { parked(); smokeState(t, wt(i - 1, /smoke/i), true, -1.0, -1.3); FLARE.visible = true; FLARE.position.set(-.9, 0, -1.3) },
+  people: (t, i) => { const s = Lt(i).start, r = wt(i, /run/i) - .2, f = Math.max(0, t - r);
+    const out = []; for (let k = 0; k < 4; k++) { const sp = 3.0 + .4 * k, z0 = [-.2, 1.1, -1.0, .6][k], x0 = [-2.3, -2.0, -1.5, -1.3][k];
+      out.push({o: BANK[k], x: x0 + .25 * Math.sin(k), y: 0, z: z0 - sp * f, side: false, fo: {expr: 'shock', mode: t > r ? 'march' : 'stand', phase: t * 2.6 + k * .3, blink: blink(t, k + 2), look: .3}, seed: 11 + k}) }
+    out.push({o: COP, x: -1.15, y: 0, z: -1.8, fo: {expr: 'grin', mode: 'sit', blink: blink(t, 1)}, seed: 5, scale: .9});
+    return out },
+  ui: (t, i) => pillAt(540, 360, t, wt(i, /four/i) - .1, nextStart(i), '🏃 4 BANK WORKERS', '#c0303a', '#fff', 48) + glowAt([-.7, .1, -1.3], 160, .6 + .2 * Math.sin(t * 17), '#ff7a2a'),
+  sfx: i => [{k: 'pop', t: wt(i, /four/i)}, {k: 'swish', t: wt(i, /run/i) - .1, d: .5}]};
+SHOT.gone = {set: 'RD', light: 'day', dof: 0,
+  camFn: (t, i) => { const s = Lt(i).start, e = nextStart(i), u = ss(cl((t - s) / (e - s), 0, 1));
+    return {pos: L3([3.2, 1.7, 6], [2.6, 2.4, 7.5], u), look: L3([0, 1.0, -2], [0, .9, -14], u), fov: lerp(42, 40, u), roll: lerp(0, -.04, u)} },
+  upd: (t, i) => { const s = Lt(i).start, e = nextStart(i), d = s + .25; parked(); CAR.position.z = -30 * Math.pow(cl((t - d) / (e - d), 0, 1), 1.6); FLARE.visible = true; FLARE.position.set(-.9, 0, -1.3) },
+  ui: (t, i) => { const s = Lt(i).start, m = wt(i, /gone/i), mm = Math.min(3, 3 * ez(cl(t, s + .1, m)));
+    return pillAt(540, 360, t, s + .1, nextStart(i), '⏱ ' + Math.floor(mm) + ':' + String(Math.floor((mm % 1) * 60)).padStart(2, '0') + ' MIN', '#c0303a', '#fff', 58) +
+      stampAt(540, 600, t, m - .05, 'GONE', '#c0303a', 140, -7) + glowAt([-.67, .06, -1.3], 110, .7 + .2 * Math.sin(t * 19), '#ff5a2a') },
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .25, d: 1.2}, {k: 'impact', t: wt(i, /gone/i)}]};
+SHOT.flare = {set: 'RD', light: 'day', dof: 10,
+  cam: i => { const s = Lt(i).start, m = wt(i, /cop/i) - .35; return [{t0: s, a: {pos: [-.35, .55, -2.9], look: [-.9, .05, -1.3], fov: 40}, b: {pos: [-.5, .5, -2.5], look: [-.9, .05, -1.3], fov: 36}},
+    {t0: m, cut: true, a: {pos: [-2.6, 1.5, -8.0], look: [-.6, .8, -3.6], fov: 40}, b: {pos: [-2.2, 1.4, -7.1], look: [-.6, .8, -3.6], fov: 38, roll: .04}}] },
+  upd: (t, i) => { parked(false); FLARE.visible = true; FLARE.position.set(-.9, 0, -1.3) },
+  ui: (t, i) => { const m = wt(i, /cop/i) - .35; return (t < m ? glowAt([-.67, .06, -1.3], 170, .85 + .15 * Math.sin(t * 19), '#ff5a2a') + sparkles([-.67, .1, -1.3], t, 10, 70, 1, 7, '#fff3b0', '#ff5a2a') +
+      labelAt([-.9, .35, -1.3], PILL('🔥 JUST A ROAD FLARE', '#e0a020', '#fff', 42), t, wt(i, /flare/i) - .2, m) : '') +
+    stampAt(540, 560, t, wt(i, /fake/i), 'FAKE COP', '#c0303a', 130, -7) },
+  sfx: i => [{k: 'pop', t: wt(i, /flare/i)}, {k: 'impact', t: wt(i, /fake/i)}]};
+SHOT.hunt = {set: 'PO', light: 'night', dof: 0,
+  cam: i => ({a: {pos: [PX + .3, 2.0, 5.4], look: [PX, 2.4, -5.8], fov: 44}, b: {pos: [PX + .1, 2.2, 3.6], look: [PX, 2.7, -5.8], fov: 42}}),
+  people: (t, i) => [{o: DET[0], x: PX - 2.2, y: 0, z: -1.4, fo: {expr: 'stern', mode: 'stand', blink: blink(t, 1), look: .4}, seed: 21},
+    {o: DET[1], x: PX + 2.0, y: 0, z: -1.5, fo: {expr: 'nervous', mode: 'stand', blink: blink(t, 2), look: -.4}, seed: 22},
+    {o: DET[2], x: PX - .9, y: 0, z: -.4, fo: {expr: 'stern', mode: 'stand', blink: blink(t, 3), wave: .6 + .3 * Math.sin(t * 4)}, seed: 23},
+    {o: COP, x: PX + 1.2, y: 0, z: 1.7, fo: {expr: 'dazed', mode: 'stand', blink: blink(t, 4), look: -.3}, seed: 24}],
+  ui: (t, i) => { const s = Lt(i).start, m = wt(i, /seventy/i) - .2; return pillAt(540, 360, t, s + .15, nextStart(i), '🕵️ 110,000 SUSPECTS', '#3a4a8a', '#fff', 46) +
+    bigText(540, 560, t, m, nextStart(i), Math.round(lerp(0, 170000, ez(cl(t, m, m + .9)))).toLocaleString('en-US') + '<br><span style="font-size:70px">POLICE OFFICERS</span>', 140, '#ffd166') },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .15}, {k: 'ding', t: wt(i, /seventy/i) + .7}]};
+SHOT.never = {set: 'RD', light: 'golden', dof: 0,
+  cam: i => ({a: {pos: [-2.2, 1.7, -8.6], look: [-.6, .8, -3.6], fov: 42}, b: {pos: [-2.6, 2.5, -10.5], look: [-.5, 1.1, -2.6], fov: 44}}),
+  upd: () => { parked(false) },
+  ui: (t, i) => stampAt(540, 380, t, wt(i, /expired/i) - .1, 'CASE CLOSED 1975', '#3f6fb5', 84, -5, wt(i, /never/i) - .2) + stampAt(540, 560, t, wt(i, /never/i) - .05, 'NEVER FOUND', '#c0303a', 112, -7),
+  sfx: i => [{k: 'impact', t: wt(i, /expired/i)}, {k: 'impact', t: wt(i, /never/i)}]};
+SHOT.end = {set: 'RD', light: 'day', dof: 9, cam: i => ({a: HERO_B, b: HERO_A}), upd: () => parked(),
+  people: (t, i, u) => heroPeople(t, 1 - u),
+  ui: (t, i) => { const t0 = Lt(i).start + .1, k = pop(t, t0, .4);
+    const btn = (txt, bg, d) => `<div style="flex:1;text-align:center;font:900 64px/1 IB,Arial;color:#fff;background:${bg};border:7px solid ${OL};border-radius:26px;padding:22px 0;text-shadow:${shadowTxt(OL, 3)};transform:scale(${pop(t, t0 + d, .3)})">${txt}</div>`;
+    const o = fade(t, MG.TL.dur - .35, MG.TL.dur - .05);
+    return `<div style="position:absolute;left:90px;right:90px;top:250px;opacity:${o};transform:scale(${k});background:#fff;border:8px solid ${OL};border-radius:34px;box-shadow:0 14px 0 #2417264d;padding:30px 34px;text-align:center;z-index:2200">
+    <div style="font:900 60px/1.1 IB,Arial;color:${OL}">Would you have stopped? 🏍</div>
+    <div style="display:flex;gap:30px;margin-top:26px">${btn('YES', '#35a862', .35)}${btn('NO', '#e0303a', .5)}</div></div>` },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'pop', t: Lt(i).start + .5}]};
+
+// ===================== Vertrag =====================
+window.setTimeline = tl => { MG.TL = tl; CAMS = []; for (let i = 0; i < NL(); i++) CAMS.push(camOf(i)) };
+window.ready = false;
+document.fonts.load('900 40px IB').then(() => window.ready = true).catch(() => window.ready = true);
+window.draw = function (t) {
+  const i = lineAt(t), sh = SHOT[SPEC(i).shot], s = Lt(i).start, u = cl((t - s) / (nextStart(i) - s), 0, 1);
+  showSet(sh.set); SMOKE.forEach(m => m.visible = false);
+  if (sh.upd) sh.upd(t, i);
+  const c = sh.camFn ? sh.camFn(t, i) : camAt(t);
+  if (sh.shake) { const m = sh.shake(i), f = (t - m) * 30; if (f >= 0 && f < 7) { const a = (1 - f / 7) * .05; c.pos = [c.pos[0] + a * Math.sin(f * 2.7), c.pos[1] + a * Math.cos(f * 3.3), c.pos[2]] } }
+  const people = sh.people ? sh.people(t, i, u) : [];
+  const focus = people.length && sh.dof ? [people[0].x, people[0].y + 1.6, people[0].z] : c.look;
+  const cuts = cutTimes(); let fl = 0; cuts.forEach(x => { const f = (t - x) * 30; if (f >= -1 && f < 6) fl = Math.max(fl, .6 * (1 - Math.max(0, f) / 6)) });
+  if (sh.shake) { const f = (t - sh.shake(i)) * 30; if (f >= 0 && f < 4) fl = Math.max(fl, .5 * (1 - f / 4)) }
+  E.render(t, {light: sh.light, cam: {pos: c.pos, look: c.look, fov: c.fov, roll: c.roll}, dof: {cInf: sh.dof || 0, focus}, people, flash: fl, shadowR: 30});
+  $('ov').innerHTML = '';
+  $('fx').innerHTML = '';
+  let ui = (sh.ui ? sh.ui(t, i) : '') + hookTitle(t);
+  ui += MG.captions(t, {y: 1420, size: 104, maxWords: 2, hl: '#ffd166', stageW: 1080}).replace(/'Arial Black',Arial/, 'IB,Arial');
+  $('ui').innerHTML = ui;
+};
+function hookTitle(t) { const t1 = Lt(1).start + .1; if (t > t1) return ''; const o = fade(t, t1 - .25, t1); return `<div style="position:absolute;left:0;right:0;top:250px;text-align:center;opacity:${o};z-index:2350">${HOOK_HTML}</div>` }
+window.sfxEvents = function () {
+  const ev = [{k: 'whoosh', t: .05, d: .8}];
+  cutTimes().forEach(x => ev.push({k: 'whoosh', t: x - .12, d: .45}));
+  for (let i = 0; i < NL(); i++) { const s = SHOT[SPEC(i).shot]; if (s && s.sfx) s.sfx(i).forEach(e => { if (isFinite(e.t)) ev.push(e) }) }
+  return ev;
+};
+</script></body></html>
