@@ -352,8 +352,8 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 05.12.): … ys_coin iYUY6PbcFPI 03.12. | ys_dry opU4At4sP6E 05.12. | ys_toilet 4NPAuj_8avE 07.12. (geplant) -> nächster fällig 09.12. (Lufthansa-Raub -> 11.12.) …
-- Langvideo-Termine (Stand 05.12.): yt_found20 01.12. | yt_ruined21 a3s--nhsBUg 04.12. | yt_tunnels22 4DmcQvtV8s8 07.12. (geplant) -> nächstes fällig 10.12. Langvideo in Arbeit: –
+- Short-Termine (Stand 08.12.): … ys_dry opU4At4sP6E 05.12. | ys_toilet 4NPAuj_8avE 07.12. | ys_yen 2WmyYD-AdsU 09.12. (geplant) -> nächster fällig 11.12. (Lufthansa-Raub 1978) …
+- Langvideo-Termine (Stand 08.12.): yt_ruined21 a3s--nhsBUg 04.12. | yt_tunnels22 4DmcQvtV8s8 07.12. -> nächstes fällig 10.12. Langvideo in Arbeit: yt_diamonds23 (Recherche fertig: mg/research_diamonds.md, Bau ab Lauf 09.12.)
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
 - 2026-11-16 13:45: ys_pizza FERTIG (mg-batch Run 43867215996, 25,9 s, Ø -20,6 dB / max -3,5 dB, Loop geprüft, Kontaktblätter angesehen: Endkarte überlappte mit Hook-Titel -> korrigiert, neu gerendert).
@@ -784,3 +784,24 @@
   Upload 2,4 Mbit/s (117 MB) in 13 Teilen + DataTransfer.
 - NÄCHSTE TERMINE: Short fällig 09.12. (Lauf 07./08.12. bauen; Lufthansa-Raub 1978 -> 11.12.). Langvideo fällig 10.12. (Start 08.12., Vorlage mg/yt_tunnels22 oder yt_ruined21).
 - Auswertung nächster Lauf: ys_dry (05.12. 19:00), ruined21 (Impressionen/CTR), ys_coin-Verlauf.
+
+## Lauf 2026-12-08 ~15:40–17:45 MEZ (Routine, Automatik, geplant 07:47 UTC, verspätet gestartet)
+- Chrome erreichbar. 18 Abos (+8 in 28 T). 28 T: 10.856 Aufrufe, 35,6 h.
+- Shorts: ys_toilet 4NPAuj_8avE nach ~21 h: 1.396 Aufrufe, 37,4 % bis zum Ende angesehen / 62,7 % weggewischt, 23 Likes, +2 Abos, 4,5 h (Welle fast vorbei, 60 Min.: 1).
+  ys_dry opU4At4sP6E nach 3 Tagen: 1.556, 29,3 % / 70,7 % weggewischt, 12 Likes, 0 Abos, 3,1 h (48 h: 131, Suche 13). ys_coin 1.541 | Ford 1.449 | Fyre 824.
+  (Studio zeigt jetzt "Bis zum Ende angesehen" – evtl. andere Kennzahl als früher "angesehen", Vergleich mit alten %-Werten vorsichtig.)
+- Langform: yt_tunnels22 4DmcQvtV8s8 nach ~21 h: 9 Impressionen, 1 Aufruf, CTR 0,0 % -> Flop (wie found20). yt_ruined21 a3s--nhsBUg: 935 Impr., 17 Aufrufe, CTR 1,4 %, Ø 1:29 – stagniert seit 05.12.
+- Erkenntnis: Shorts mit Raub + Gold/Wert-Objekt + Zahl im Hook bleiben stabil bei ~1.400–1.550 Aufrufen; Prohibition (kein Raub) hat die schlechteste Bindung der c3-Shorts.
+  Langvideos: nur ruined21 (Countdown "Priceless Things … $139 Million") bekam Impressionen; Tunnel-Countdown wurde praktisch nicht ausgespielt. Nächstes Langvideo: Countdown mit sehr bekanntem Wert-Objekt (Diamanten) + Summe im Titel.
+- SHORT GEBAUT + GEPLANT: ys_yen "A Fake Cop Stole ¥300 Million – and Was Never Caught 🏍" ID 2WmyYD-AdsU, öffentlich 09.12.2026 19:00 (GMT+1, = Vorabend des 58. Jahrestags), nicht für Kinder,
+  Beschreibung mit 4 Quellen (Wikipedia, MoneyWeek, SCMP, Unseen Japan) + #truecrime #heist #japan #history #shorts. 31,4 s, Ø -20,1 dB / max -2,7 dB. Vierter c3-Short.
+  Hook "Why you should never trust this police officer." + Hook-Text "A FAKE COP STOLE NEARLY / ¥300,000,000 / IN 3 MINUTES" (falscher Polizist mit erhobener Hand vor weißem Motorrad + Bankauto).
+  Set: Straße an Gefängnismauer mit Herbstbäumen (Tag), blaues Bankauto, weißes Polizeimotorrad (Code-Modell), Rauchkugeln + Fackel-Glow, Ermittlungsraum mit WANTED-Phantombild-Wand, golden "NEVER FOUND".
+  Zähler ¥294,307,500, STOP!/BOMB!, Timer 0:00->3:00 + GONE, FAKE COP, 170,000 POLICE OFFICERS, CASE CLOSED 1975, Ende YES/NO "Would you have stopped?".
+  Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Kamera auf Mauer-Seite = graue Fläche -> Kamera links; Rauch verdeckte alles; Hero-Figur angeschnitten; Label am Bildrand); Render v1 mg-chunks Run 48085883051 -> Kontaktblätter 2 B/s
+  angesehen: Rauch machte 14,5–17 s weiß -> dünner/kleiner; v2 Run 48090602381 -> Kontaktblätter komplett angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 2300k = 9,6 MB.
+- LANGVIDEO fällig 10.12.: noch nicht gebaut. Thema yt_diamonds23 "6 Biggest Diamond Heists" (Recherche per Subagent mit Quellen in mg/research_diamonds.md: #6 Brüssel Flughafen 2013 $50M | #5 Graff London 2009 £40M |
+  #4 Antwerpen 2003 >$100M (Sandwich-DNA) | #3 Harry Winston Paris 2008 €85M | #2 Dresden Grünes Gewölbe 2019 >€113M | #1 Carlton Cannes 2013 $136M, ~1 Min., ein Mann). Hook #1 ab Sek. 0, Thumbnail "$136 MILLION / IN 60 SECONDS" (Gemini).
+  -> Lauf 09.12. morgens: bauen (Vorlage mg/yt_ruined21 / yt_tunnels22), rendern, Thumbnail, planen 10.12. 19:00.
+- NÄCHSTE TERMINE: Langvideo 10.12. (s. o.). Short fällig 11.12. (Lufthansa-Raub 1978, Jahrestag; im Lauf 09./10.12. bauen).
+- Auswertung nächster Lauf: ys_yen (09.12. 19:00), ys_toilet/ys_dry-Verlauf, ruined21/tunnels22.
