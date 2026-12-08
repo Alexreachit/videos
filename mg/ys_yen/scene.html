@@ -85,15 +85,15 @@ function bike(parent) {
 const BIKE = bike(RD);
 // ---------- Rauch + Fackel ----------
 const SMOKE = [];
-for (let k = 0; k < 16; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), new THREE.MeshBasicMaterial({color: '#f3f1ee', transparent: true, opacity: .85, fog: false})); m.layers.set(C3.NOINK); RD.add(m); m.userData = {a: MG.rnd(k * 3.3) * 6.28, r: MG.rnd(k * 5.1), d: k * .06}; SMOKE.push(m) }
+for (let k = 0; k < 10; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), new THREE.MeshBasicMaterial({color: '#eceae6', transparent: true, opacity: .55, depthWrite: false, fog: false})); m.layers.set(C3.NOINK); RD.add(m); m.userData = {a: MG.rnd(k * 3.3) * 6.28, r: MG.rnd(k * 5.1), d: k * .06}; SMOKE.push(m) }
 const FLARE = new THREE.Group(); RD.add(FLARE);
 G(new THREE.CylinderGeometry(.035, .035, .42, 10), col('flare', '#e0302e'), 0, .035, 0, FLARE).rotation.z = PI / 2;
 G(new THREE.SphereGeometry(.07, 10, 8), basic('#fff1a0'), .23, .04, 0, FLARE);
 function smokeState(t, t0, on, x0 = 0, z0 = 0) {
   SMOKE.forEach((m, k) => { const d = m.userData, f = t - t0 - d.d; m.visible = on && f > 0;
     if (!m.visible) return; const g = Math.min(1, f / 1.6), out = 1 - .75 * cl((f - 2.2) / 2.5, 0, 1);
-    m.position.set(x0 + Math.cos(d.a) * (.5 + .9 * g) * (.6 + d.r), .25 + 1.2 * g * (.4 + d.r) + .1 * Math.sin(f * 2 + k), z0 + Math.sin(d.a) * (.9 + .9 * g));
-    m.scale.setScalar((.18 + .42 * ez(g) * (.6 + .6 * d.r)) * out) });
+    m.position.set(x0 + Math.cos(d.a) * (.4 + .6 * g) * (.6 + d.r) - .5 * g, .25 + 1.0 * g * (.4 + d.r) + .1 * Math.sin(f * 2 + k), z0 + Math.sin(d.a) * (.9 + .9 * g));
+    m.scale.setScalar((.14 + .3 * ez(g) * (.6 + .6 * d.r)) * out) });
 }
 
 // ===================== Set PO: Ermittlungszentrale =====================
