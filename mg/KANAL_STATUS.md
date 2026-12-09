@@ -353,7 +353,7 @@
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
 - Short-Termine (Stand 08.12.): … ys_dry opU4At4sP6E 05.12. | ys_toilet 4NPAuj_8avE 07.12. | ys_yen 2WmyYD-AdsU 09.12. (geplant) -> nächster fällig 11.12. (Lufthansa-Raub 1978) …
-- Langvideo-Termine (Stand 08.12.): yt_ruined21 a3s--nhsBUg 04.12. | yt_tunnels22 4DmcQvtV8s8 07.12. -> nächstes fällig 10.12. Langvideo in Arbeit: yt_diamonds23 (Recherche fertig: mg/research_diamonds.md, Bau ab Lauf 09.12.)
+- Langvideo-Termine (Stand 09.12.): yt_ruined21 a3s--nhsBUg 04.12. | yt_tunnels22 4DmcQvtV8s8 07.12. | yt_diamonds23 6U-YYFhNxck 10.12. (geplant) -> nächstes fällig 13.12. Langvideo in Arbeit: keins.
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
 - 2026-11-16 13:45: ys_pizza FERTIG (mg-batch Run 43867215996, 25,9 s, Ø -20,6 dB / max -3,5 dB, Loop geprüft, Kontaktblätter angesehen: Endkarte überlappte mit Hook-Titel -> korrigiert, neu gerendert).
@@ -805,3 +805,19 @@
   -> Lauf 09.12. morgens: bauen (Vorlage mg/yt_ruined21 / yt_tunnels22), rendern, Thumbnail, planen 10.12. 19:00.
 - NÄCHSTE TERMINE: Langvideo 10.12. (s. o.). Short fällig 11.12. (Lufthansa-Raub 1978, Jahrestag; im Lauf 09./10.12. bauen).
 - Auswertung nächster Lauf: ys_yen (09.12. 19:00), ys_toilet/ys_dry-Verlauf, ruined21/tunnels22.
+
+## Lauf 2026-12-09 ~08:45–12:40 MEZ (Routine, Automatik)
+- Chrome erreichbar. Shorts: ys_toilet 1.386 | ys_dry 1.539 | ys_coin 1.543 | Ford 1.449 | Fyre 824. ys_yen 2WmyYD-AdsU heute 09.12. 19:00 "Geplant" (Liste geprüft).
+  Langform: yt_tunnels22 weiter 1 Aufruf (Flop) | ruined21 17 | found20 3. Keine neue Erkenntnis ggü. 08.12.
+- LANGVIDEO GEBAUT + GEPLANT: yt_diamonds23 "He Stole $136 Million in Jewels in 60 Seconds (6 Biggest Diamond Heists)" ID 6U-YYFhNxck (6:18), öffentlich 10.12.2026 19:00 (GMT+1), nicht für Kinder,
+  Gemini-Thumbnail thumb_v2.jpg ("$136M / IN 60 SEC / ONE MAN": Dieb mit Mütze rennt mit Juwelen-Sack aus dem Ausstellungsraum, Riviera-Terrasse; neuer Gemini-Chat "Riviera Jewel Heist Thumbnail"),
+  Beschreibung mit 8 Kapiteln + 21 Quellen + #history #heist #truecrime #diamonds #money (per JS geprüft). Fakten aus mg/research_diamonds.md, NOT-SAFE-Punkte weggelassen (Cannes nur "never publicly identified").
+  Countdown #6 Brüssel Flughafen 2013 | #5 Graff London 2009 | #4 Antwerpen 2003 (Sandwich) | #3 Harry Winston Paris 2008 | #2 Grünes Gewölbe Dresden 2019 | #1 Carlton Cannes 2013 (Hook ab Sek. 0).
+  NEUE c3-Sets (p2b_sets.js): APRON (Flugzeug, Geldtransporter, Zaun, Autos mit Blaulicht), STORE (Juwelier: roter Teppich, Vitrinen mit Matcap-Diamanten/Gold-Ringen/Ketten/Uhren, Fenster Stadt/Meer per storeState({sea})),
+  HOTEL (weiße Fassade mit Kuppeln, Terrasse, Palmen), MUSEUM (Grünes Gewölbe, Spiegelwände, Vitrine, Gitterfenster), CASTLE (Nacht, Laternen aus, Stromkasten-Feuer, Tiefgarage), ROADSIDE (Autobahn, Müllsack, Sandwich, Gully), COURT (Gericht).
+  Diamant-Material = MeshMatcapMaterial mit flatShading (glitzert facettiert). Helfer SPLIT(a,b,/wort/) = Setwechsel mitten in einer Zeile. Licht-Lehre: Innenräume 'golden' -> Wände lila; Museum/Tresor mit 'day' lesbarer.
+  Sichtprüfung: Fake-TTS-Standbilder 4 Runden (Figuren ohne Set-Offset unsichtbar, gelber Boden, Palmen vor der Kamera, Meerblick in London/Paris, verdeckte Figuren, Kamera über Tresordecke, Fenster-Gitter-Einstellung) -> korrigiert.
+  Render v1 mg-chunks Run 48257644486 (6:16) -> 16 Kontaktblätter 1 B/s angesehen: Zähler über Ladenschild (Graff, Cannes), "0+ BOXES" -> v2 Run 48267563412 (6:17) -> geänderte Stellen 1 B/s + Gesamtübersicht angesehen: ok; freeze/blackdetect ohne Befund, Ø -20,9 dB / max -3,5 dB.
+  Upload 2-Pass 2,3 Mbit/s (116 MB) in 13 Teilen + DataTransfer (SHA-256 im Browser = lokal).
+- NÄCHSTE TERMINE: Short fällig 11.12. (Lufthansa-Raub JFK 1978 – im Lauf 10.12. bauen, c3-Look). Langvideo fällig 13.12. (Start 11.12.; Idee: Countdown mit bekanntem Wert-Objekt + Summe, z. B. Gold/Kunst).
+- Auswertung nächster Lauf: ys_yen (09.12. 19:00), yt_diamonds23 (10.12. 19:00, Impressionen/CTR).
