@@ -1,0 +1,498 @@
+{
+ "title": "YouTube 23: 6 Biggest Diamond Heists",
+ "_sources": "see mg/research_diamonds.md and description.txt",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+4%",
+ "lead": 0.3,
+ "gap": 0.42,
+ "tail": 3.0,
+ "crf": 21,
+ "music": {
+  "style": "suspense",
+  "bpm": 96,
+  "gain": 0.13,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.42,
+ "lines": [
+  {
+   "text": "One man. One pistol. About sixty seconds. And one hundred and thirty-six million dollars in jewels were gone.",
+   "spec": {
+    "shot": "h_hook",
+    "ui": "hook"
+   }
+  },
+  {
+   "text": "That's number one on this list. But first, five other diamond heists that sound like movies.",
+   "spec": {
+    "shot": "h_list",
+    "ui": "list"
+   }
+  },
+  {
+   "text": "Fake police on an airport runway. A thief in a latex mask. A half-eaten sandwich. Robbers in high heels. And an axe in a royal treasure room.",
+   "spec": {
+    "shot": "h_teaser",
+    "ui": "teaser"
+   }
+  },
+  {
+   "text": "Number six. Brussels Airport, February 2013.",
+   "spec": {
+    "shot": "br_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n6"
+   }
+  },
+  {
+   "text": "A passenger plane to Zurich is waiting on the runway. An armored truck is loading it with diamonds.",
+   "spec": {
+    "shot": "br_plane",
+    "ui": "plane"
+   }
+  },
+  {
+   "text": "Suddenly, two black cars with flashing blue lights drive through a hole in the airport fence.",
+   "spec": {
+    "shot": "br_cars",
+    "mood": "tense",
+    "ui": "fence"
+   }
+  },
+  {
+   "text": "Eight masked men jump out. They're dressed like police, and they carry machine guns.",
+   "spec": {
+    "shot": "br_men",
+    "ui": "men8"
+   }
+  },
+  {
+   "text": "They hold the pilots and guards at gunpoint, and grab one hundred and twenty parcels of diamonds.",
+   "spec": {
+    "shot": "br_grab",
+    "ui": "parcels"
+   }
+  },
+  {
+   "text": "Not a single shot is fired, and no one is hurt. The whole robbery takes about five minutes.",
+   "spec": {
+    "shot": "br_time",
+    "ui": "min5"
+   }
+  },
+  {
+   "text": "Later, police find their van, burned out.",
+   "spec": {
+    "shot": "br_van",
+    "ui": "van"
+   }
+  },
+  {
+   "text": "The loot: diamonds worth around fifty million dollars.",
+   "spec": {
+    "shot": "br_loot",
+    "ui": "usd50m"
+   }
+  },
+  {
+   "text": "A few months later, thirty-one people were arrested in three countries. But years later, it still looked like an almost perfect crime.",
+   "spec": {
+    "shot": "br_end",
+    "mood": "calm",
+    "ui": "arrest"
+   }
+  },
+  {
+   "text": "Number five. London, August 2009.",
+   "spec": {
+    "shot": "gr_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n5"
+   }
+  },
+  {
+   "text": "Two men in suits take a taxi to Graff, a luxury jewelry store on New Bond Street.",
+   "spec": {
+    "shot": "gr_taxi",
+    "ui": "taxi"
+   }
+  },
+  {
+   "text": "But their faces aren't real. A professional makeup artist had changed them with latex and wigs.",
+   "spec": {
+    "shot": "gr_mask",
+    "ui": "latex"
+   }
+  },
+  {
+   "text": "Reportedly, the artist thought it was for a music video.",
+   "spec": {
+    "shot": "gr_video",
+    "ui": "video"
+   }
+  },
+  {
+   "text": "Inside, they pull out two handguns, and force a saleswoman to empty the display cases.",
+   "spec": {
+    "shot": "gr_guns",
+    "mood": "tense",
+    "ui": "guns"
+   }
+  },
+  {
+   "text": "One necklace alone was worth three and a half million pounds.",
+   "spec": {
+    "shot": "gr_neck",
+    "ui": "neck"
+   }
+  },
+  {
+   "text": "In total: forty-three pieces of jewelry, worth forty million pounds. The biggest jewelry robbery Britain had ever seen.",
+   "spec": {
+    "shot": "gr_loot",
+    "ui": "gbp40m"
+   }
+  },
+  {
+   "text": "They take the saleswoman outside as a hostage, fire a shot into the air, and escape through a chain of getaway cars.",
+   "spec": {
+    "shot": "gr_escape",
+    "ui": "cars"
+   }
+  },
+  {
+   "text": "The gang was caught, and sentenced to up to twenty-three years in prison.",
+   "spec": {
+    "shot": "gr_court",
+    "mood": "calm",
+    "ui": "yrs23"
+   }
+  },
+  {
+   "text": "But the jewels were never recovered.",
+   "spec": {
+    "shot": "gr_end",
+    "ui": "never"
+   }
+  },
+  {
+   "text": "Number four. Antwerp, Belgium, February 2003.",
+   "spec": {
+    "shot": "an_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n4"
+   }
+  },
+  {
+   "text": "Two floors below the Antwerp Diamond Centre lies a vault that seemed impossible to rob.",
+   "spec": {
+    "shot": "an_vault",
+    "ui": "vault"
+   }
+  },
+  {
+   "text": "It has a combination lock, heat sensors, radar, a magnetic field, and a seismic sensor.",
+   "spec": {
+    "shot": "an_sensors",
+    "ui": "sensors"
+   }
+  },
+  {
+   "text": "A gang rents an office in the building, posing as diamond traders. And they prepare for years.",
+   "spec": {
+    "shot": "an_office",
+    "ui": "office"
+   }
+  },
+  {
+   "text": "A hidden camera films the combination. Hairspray blinds the heat sensor. And tape and an aluminum plate beat the magnetic lock.",
+   "spec": {
+    "shot": "an_tricks",
+    "mood": "tense",
+    "ui": "tricks"
+   }
+  },
+  {
+   "text": "Over one weekend, they open more than a hundred safe deposit boxes. The loot is estimated at more than one hundred million dollars.",
+   "spec": {
+    "shot": "an_boxes",
+    "ui": "usd100m"
+   }
+  },
+  {
+   "text": "But on the way out, they dump a bag of trash near a highway. Inside: a half-eaten sandwich.",
+   "spec": {
+    "shot": "an_trash",
+    "ui": "sandwich"
+   }
+  },
+  {
+   "text": "The DNA on it leads police to the gang's leader, Leonardo Notarbartolo. He gets ten years in prison.",
+   "spec": {
+    "shot": "an_dna",
+    "mood": "calm",
+    "ui": "dna"
+   }
+  },
+  {
+   "text": "He later claimed the loot was much smaller. Experts doubt his story.",
+   "spec": {
+    "shot": "an_claim",
+    "ui": "claim"
+   }
+  },
+  {
+   "text": "The diamonds were never found. To this day, it is called the heist of the century.",
+   "spec": {
+    "shot": "an_end",
+    "ui": "never"
+   }
+  },
+  {
+   "text": "Number three. Paris, December 2008.",
+   "spec": {
+    "shot": "hw_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n3"
+   }
+  },
+  {
+   "text": "The same store had already been robbed a year earlier.",
+   "spec": {
+    "shot": "hw_before",
+    "ui": "y2007"
+   }
+  },
+  {
+   "text": "Late in the afternoon, four people walk into the Harry Winston store on Avenue Montaigne.",
+   "spec": {
+    "shot": "hw_street",
+    "ui": "store"
+   }
+  },
+  {
+   "text": "At least two of them are dressed as women. With wigs, and high heels.",
+   "spec": {
+    "shot": "hw_heels",
+    "ui": "heels"
+   }
+  },
+  {
+   "text": "They pull out guns, and threaten about fifteen employees. They even know some of them by name.",
+   "spec": {
+    "shot": "hw_guns",
+    "mood": "tense",
+    "ui": "staff15"
+   }
+  },
+  {
+   "text": "In under twenty minutes, they fill their bags with rings, necklaces, and watches.",
+   "spec": {
+    "shot": "hw_bags",
+    "ui": "min20"
+   }
+  },
+  {
+   "text": "Worth around eighty-five million euros. France's biggest jewel heist at the time.",
+   "spec": {
+    "shot": "hw_loot",
+    "ui": "eur85m"
+   }
+  },
+  {
+   "text": "Months later, twenty-five people are arrested. One of the helpers was a security guard who worked at the store.",
+   "spec": {
+    "shot": "hw_arrest",
+    "mood": "calm",
+    "ui": "guard"
+   }
+  },
+  {
+   "text": "And in 2011, police found part of the jewels in a sewer drain, sealed in cement.",
+   "spec": {
+    "shot": "hw_sewer",
+    "ui": "sewer"
+   }
+  },
+  {
+   "text": "But many pieces are still missing.",
+   "spec": {
+    "shot": "hw_end",
+    "ui": "missing"
+   }
+  },
+  {
+   "text": "Number two. Dresden, Germany, November 2019.",
+   "spec": {
+    "shot": "dr_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n2"
+   }
+  },
+  {
+   "text": "The Green Vault in Dresden Castle is full of royal jewels from the seventeen hundreds.",
+   "spec": {
+    "shot": "dr_room",
+    "ui": "green"
+   }
+  },
+  {
+   "text": "Early one morning, a fire breaks out in a power box nearby. And the streetlights go dark.",
+   "spec": {
+    "shot": "dr_fire",
+    "mood": "tense",
+    "ui": "dark"
+   }
+  },
+  {
+   "text": "Days before, the thieves had sawed through the bars on a window, and put them back so no one would notice.",
+   "spec": {
+    "shot": "dr_bars",
+    "ui": "bars"
+   }
+  },
+  {
+   "text": "They climb inside, and smash a display case with an axe.",
+   "spec": {
+    "shot": "dr_axe",
+    "ui": "axe"
+   }
+  },
+  {
+   "text": "Within minutes, they're gone with twenty-one pieces, covered in more than four thousand diamonds.",
+   "spec": {
+    "shot": "dr_gone",
+    "ui": "d4300"
+   }
+  },
+  {
+   "text": "Their value: at least one hundred and thirteen million euros.",
+   "spec": {
+    "shot": "dr_loot",
+    "ui": "eur113m"
+   }
+  },
+  {
+   "text": "Their getaway car is later found burning in an underground garage.",
+   "spec": {
+    "shot": "dr_car",
+    "ui": "car"
+   }
+  },
+  {
+   "text": "Luckily, the famous Dresden Green diamond was not there. It was on loan in New York.",
+   "spec": {
+    "shot": "dr_green",
+    "ui": "ny"
+   }
+  },
+  {
+   "text": "In 2023, five men were convicted. Many of the jewels came back, some of them damaged.",
+   "spec": {
+    "shot": "dr_court",
+    "mood": "calm",
+    "ui": "court"
+   }
+  },
+  {
+   "text": "But one famous diamond, the forty-nine carat White Stone of Saxony, is still missing.",
+   "spec": {
+    "shot": "dr_end",
+    "ui": "white"
+   }
+  },
+  {
+   "text": "And number one. Cannes, France, July 2013.",
+   "spec": {
+    "shot": "ca_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n1"
+   }
+  },
+  {
+   "text": "The Carlton Hotel on the French Riviera. Hitchcock filmed parts of his jewel thief movie To Catch a Thief here.",
+   "spec": {
+    "shot": "ca_hotel",
+    "ui": "hotel"
+   }
+  },
+  {
+   "text": "Inside, a diamond exhibition is about to open. Three security guards are on duty.",
+   "spec": {
+    "shot": "ca_show",
+    "ui": "guards3"
+   }
+  },
+  {
+   "text": "Then a man walks in through a glass door from the terrace. Wearing a cap, a scarf, and gloves.",
+   "spec": {
+    "shot": "ca_door",
+    "mood": "tense",
+    "ui": "door"
+   }
+  },
+  {
+   "text": "He has a pistol. He grabs the jewels, and runs out a side door. On foot.",
+   "spec": {
+    "shot": "ca_grab",
+    "ui": "grab"
+   }
+  },
+  {
+   "text": "The whole thing takes about one minute. A few jewels even fall out of his bag as he runs.",
+   "spec": {
+    "shot": "ca_run",
+    "ui": "min1"
+   }
+  },
+  {
+   "text": "At first, police estimate the loot at forty million euros. After counting, it's one hundred and three million euros.",
+   "spec": {
+    "shot": "ca_count",
+    "ui": "eur103m"
+   }
+  },
+  {
+   "text": "That's about one hundred and thirty-six million dollars. Guinness lists it as the greatest jewel robbery ever.",
+   "spec": {
+    "shot": "ca_usd",
+    "ui": "usd136m"
+   }
+  },
+  {
+   "text": "And it was not the first time. This same hotel had already been robbed in 1994.",
+   "spec": {
+    "shot": "ca_1994",
+    "ui": "y1994"
+   }
+  },
+  {
+   "text": "The insurer offered a one-million-euro reward. But the thief was never publicly identified.",
+   "spec": {
+    "shot": "ca_end",
+    "mood": "calm",
+    "ui": "reward"
+   }
+  },
+  {
+   "text": "Which heist was the most clever? Tell me in the comments. And subscribe to Roundhead Stories for more true money stories.",
+   "spec": {
+    "shot": "outro",
+    "ui": "end"
+   }
+  }
+ ]
+}
