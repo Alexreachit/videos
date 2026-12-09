@@ -143,8 +143,8 @@ SHOT.gr_neck = STS({st: {sign: 'GRAFF'}, dof: 8, cam: i => JW([0, 1.75, -1.3, 0,
   ui: (t, i) => counter(960, 220, t, UI0(i), nextStart(i), wt(i, /three/i) - .4, wt(i, /pounds/i), 0, 3500000, NUMF('£'), 130) + sparkAt([JX, 1.05, -2.65], t, 1, 12, 220, 7),
   sfx: i => [{k: 'cash', t: wt(i, /pounds/i)}]});
 SHOT.gr_loot = STS({st: {sign: 'GRAFF', empty: [1, 1, 1, 1]}, cam: i => JW([-2, 2.6, 6, 0, 1.2, -3], [2, 2.6, 6, 0, 1.2, -3], 44),
-  ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /worth/i) - .1, wt(i, /forty/i) - .4, wt(i, /pieces/i), 0, 43, v => Math.round(v) + ' PIECES', 110) + counter(960, 200, t, wt(i, /worth/i), nextStart(i), wt(i, /worth/i), wt(i, /pounds/i), 0, 40000000, NUMF('£'), 130) +
-    stampAt(960, 340, t, wt(i, /biggest/i), 'UK RECORD', '#c0303a', 80, -6),
+  ui: (t, i) => counter(960, 420, t, UI0(i), wt(i, /worth/i) - .1, wt(i, /forty/i) - .4, wt(i, /pieces/i), 0, 43, v => Math.round(v) + ' PIECES', 110) + counter(960, 420, t, wt(i, /worth/i), nextStart(i), wt(i, /worth/i), wt(i, /pounds/i), 0, 40000000, NUMF('£'), 130) +
+    stampAt(960, 570, t, wt(i, /biggest/i), 'UK RECORD', '#c0303a', 80, -6),
   sfx: i => [{k: 'ding', t: wt(i, /pieces/i)}, {k: 'cash', t: wt(i, /pounds/i)}, {k: 'impact', t: wt(i, /biggest/i)}]});
 SHOT.gr_escape = STR({st: (t, i) => Object.assign({g1: [lerp(-8.5, 30, ei(u01(t, i, .55, 1))), 1.6, 0], g2: t > wt(i, /chain/i) ? [lerp(-20, 4, ez(u01(t, i, .7, 1))), 4.2, 0] : null}, GRST),
   cam: i => SW([-16, 2.2, 13, -8, 1.5, -1], [-6, 2.6, 15, 2, 1.5, 1]),
@@ -180,7 +180,7 @@ SHOT.an_tricks = VTS({st: {drawers: 0}, cam: i => VW([2.6, 1.7, 2.6, 3.7, 1.6, -
   sfx: i => TRICK.flatMap(([e, l, re]) => [{k: 'pop', t: wt(i, re)}, {k: 'ding', t: wt(i, re) + .9}])});
 SHOT.an_boxes = VTS({st: (t, i) => ({drawers: Math.round(14 * u01(t, i, .05, .45)), out: .45}), cam: i => VW([0, 2.0, 4.5, -.5, 1.2, -3.5, 44], [-.5, 2.4, 5.6, -.5, 1.2, -3.5, 48]),
   people: (t, i) => [F('thief', VX - 2.6, -2.4, t, {seed: 61}, {expr: 'laugh'}), F('thief2', VX + .2, -2.5, t, {seed: 62}, {expr: 'grin'}), F('thief3', VX + 2.4, -2.3, t, {seed: 63}, {expr: 'whistle'})],
-  ui: (t, i) => counter(960, 200, t, UI0(i), wt(i, /loot/i) - .2, wt(i, /more/i), wt(i, /boxes/i), 0, 100, v => Math.round(v) + '+ BOXES', 110) + counter(960, 200, t, wt(i, /loot/i), nextStart(i), wt(i, /estimated/i), wt(i, /dollars/i), 0, 100000000, v => '>' + fmt$(v), 120),
+  ui: (t, i) => counter(960, 200, t, wt(i, /more/i) - .1, wt(i, /loot/i) - .2, wt(i, /more/i), wt(i, /boxes/i), 0, 100, v => Math.round(v) + '+ BOXES', 110) + counter(960, 200, t, wt(i, /loot/i), nextStart(i), wt(i, /estimated/i), wt(i, /dollars/i), 0, 100000000, v => '>' + fmt$(v), 120),
   sfx: i => [{k: 'ding', t: wt(i, /boxes/i)}, {k: 'cash', t: wt(i, /dollars/i)}]});
 SHOT.an_trash = RDS({cam: i => two(i, /inside/i, cm([RDX - 6, 2.4, 9], [RDX, .6, 2], 40), cm([RDX - 3, 1.8, 7], [RDX, .5, 2.2], 40), cm([RDX + .75, .9, 4.2], [RDX + .75, .15, 2.75], 38), cm([RDX + .75, .75, 3.7], [RDX + .75, .15, 2.75], 32), false), dof: 0,
   ui: (t, i) => labelAt([RDX, 1.4, 2.2], PILL('🗑️ TRASH BAG', '#35a862'), t, wt(i, /trash/i) - .1, wt(i, /inside/i) - .3) + labelAt([RDX + .75, .55, 2.75], PILL('🥪 HALF-EATEN SANDWICH', '#e0a020', '#fff', 46), t, wt(i, /sandwich/i) - .1, nextStart(i)),
@@ -321,7 +321,7 @@ SHOT.ca_count = STS({st: {sea: true, sign: 'DIAMOND SHOW', empty: [1, 1, 1, 1]},
     counter(960, 200, t, wt(i, /hundred/i) - .3, nextStart(i), wt(i, /hundred/i) - .3, wt(i, /three/i) + .4, 40000000, 103000000, NUMF('€'), 140, '#ff5d5d'),
   sfx: i => [{k: 'ding', t: wt(i, /forty/i) + .3}, {k: 'pop', t: wt(i, /counting/i)}, {k: 'impact', t: wt(i, /three/i)}]});
 SHOT.ca_usd = STS({st: {sea: true, sign: 'DIAMOND SHOW', empty: [1, 1, 1, 1]}, cam: i => JW([0, 1.6, 3, 0, 1.1, -2.6, 40], [0, 1.9, 4.2, 0, 1.1, -2.6, 44]),
-  ui: (t, i) => counter(960, 220, t, Lt(i).start, nextStart(i), Lt(i).start, wt(i, /dollars/i), 0, 136000000, fmt$, 140) + stampAt(960, 360, t, wt(i, /guinness/i), '🏆 WORLD RECORD', '#c0303a', 86, -6),
+  ui: (t, i) => counter(960, 420, t, Lt(i).start, nextStart(i), Lt(i).start, wt(i, /dollars/i), 0, 136000000, fmt$, 140) + stampAt(960, 580, t, wt(i, /guinness/i), '🏆 WORLD RECORD', '#c0303a', 86, -6),
   sfx: i => [{k: 'cash', t: wt(i, /dollars/i)}, {k: 'impact', t: wt(i, /guinness/i)}]});
 SHOT.ca_1994 = HTS({cam: i => HW([18, 3, 10, 0, 6, -10, 44], [8, 2.6, 10, 0, 6, -10, 44]),
   ui: (t, i) => stampAt(960, 240, t, wt(i, /1994/i) - .2, 'ROBBED BEFORE: 1994', '#c0303a', 90, -6), sfx: i => [{k: 'impact', t: wt(i, /1994/i) - .2}]});
