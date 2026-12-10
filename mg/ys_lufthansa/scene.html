@@ -278,7 +278,7 @@ SHOT.missing = {set: 'PO', light: 'night', dof: 0,
 SHOT.never = {set: 'AP', light: 'golden', dof: 0,
   cam: i => ({a: {pos: [8, 2.6, 16], look: [-14, 3.2, -6], fov: 44}, b: {pos: [10, 3.4, 19], look: [-14, 3.6, -6], fov: 46}}),
   upd: () => { reset(); VAN.visible = false },
-  ui: (t, i) => stampAt(540, 400, t, wt(i, /prison/i) - .1, '1 MAN IN PRISON', '#3f6fb5', 92, -5, wt(i, /almost/i) - .2) +
+  ui: (t, i) => stampAt(540, 560, t, wt(i, /one/i) - .1, '1 MAN IN PRISON', '#3f6fb5', 76, -5, wt(i, /money/i) - .15) +
     bigText(540, 380, t, wt(i, /money/i) - .1, nextStart(i), 'MONEY FOUND:', 84, '#fff') + stampAt(540, 560, t, wt(i, /found/i) - .05, 'ALMOST $0', '#c0303a', 130, -7),
   sfx: i => [{k: 'impact', t: wt(i, /prison/i)}, {k: 'pop', t: wt(i, /money/i)}, {k: 'impact', t: wt(i, /found/i)}]};
 SHOT.end = {set: 'AP', light: 'night', dof: 9, cam: i => ({a: HERO_B, b: HERO_A}), upd: () => reset(),
