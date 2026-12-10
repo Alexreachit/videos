@@ -1,0 +1,88 @@
+{
+ "title": "Short: Lufthansa heist, JFK 1978 (c3 look)",
+ "_sources": "Short: the Lufthansa heist – JFK Airport, New York, 11 Dec 1978 (c3 look).\nSources (checked 2026-12-10):\nWikipedia \"Lufthansa heist\": Mon 11 Dec 1978, ~3:00-4:30 a.m., Lufthansa cargo Building 261 at JFK; six men in a black Ford Econoline van;\n  $5 million cash + $875,000 jewelry = $5.875 million, largest cash robbery in U.S. history at the time; never recovered;\n  insider Louis Werner owed bookmaker Martin Krugman $20,000 in gambling debts; Werner the only person convicted (1979); Goodfellas (1990).\nHISTORY.com \"This Day in History, Dec. 11: Lufthansa heist\": ~3 a.m., about half a dozen masked men, night-shift workers handcuffed in the\n  break room, a supervisor forced to open the vault, >$5 million cash + almost $1 million jewelry; by summer 1979 eight men tied to the\n  robbery were dead or missing; only part of the cash recovered.\nBritannica \"Lufthansa heist\": ~3 a.m., about $5.8 million in cash and jewels, biggest cash theft in the U.S. at the time,\n  almost none of the money recovered, only Louis Werner convicted.\nNot used: exact death count beyond HISTORY's \"eight dead or missing\", names of victims, murders in detail, Asaro trial.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "suspense",
+  "bpm": 140,
+  "gain": 0.24,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why you should never rob an airport with the Mob.",
+   "spec": {
+    "shot": "hero"
+   }
+  },
+  {
+   "text": "December 1978. At three a.m., a black van stops at JFK Airport.",
+   "spec": {
+    "shot": "drive"
+   }
+  },
+  {
+   "text": "Six masked men handcuff the night shift.",
+   "spec": {
+    "shot": "tie"
+   }
+  },
+  {
+   "text": "Then they force a supervisor to open the vault.",
+   "spec": {
+    "shot": "vault"
+   }
+  },
+  {
+   "text": "Inside: nearly six million dollars in cash and jewels!",
+   "spec": {
+    "shot": "cash",
+    "cut": true
+   }
+  },
+  {
+   "text": "The biggest cash robbery in America at the time.",
+   "spec": {
+    "shot": "record"
+   }
+  },
+  {
+   "text": "The tip came from a worker who owed a bookie twenty thousand dollars.",
+   "spec": {
+    "shot": "insider"
+   }
+  },
+  {
+   "text": "Within months, eight men tied to the heist were dead or missing.",
+   "spec": {
+    "shot": "missing"
+   }
+  },
+  {
+   "text": "Only one man went to prison. Almost none of the money was found.",
+   "spec": {
+    "shot": "never"
+   }
+  },
+  {
+   "text": "So, would you have taken the job?",
+   "spec": {
+    "shot": "end",
+    "choice": true
+   }
+  }
+ ]
+}
