@@ -821,3 +821,22 @@
   Upload 2-Pass 2,3 Mbit/s (116 MB) in 13 Teilen + DataTransfer (SHA-256 im Browser = lokal).
 - NÄCHSTE TERMINE: Short fällig 11.12. (Lufthansa-Raub JFK 1978 – im Lauf 10.12. bauen, c3-Look). Langvideo fällig 13.12. (Start 11.12.; Idee: Countdown mit bekanntem Wert-Objekt + Summe, z. B. Gold/Kunst).
 - Auswertung nächster Lauf: ys_yen (09.12. 19:00), yt_diamonds23 (10.12. 19:00, Impressionen/CTR).
+
+## Lauf 2026-12-10 ~09:00–10:40 MEZ (Routine, Automatik)
+- Chrome erreichbar. Shorts: ys_yen 2WmyYD-AdsU nach ~14 h: 1.551 Aufrufe, 46,1 % bis zum Ende angesehen / 53,9 % weggewischt (bester c3-Wert unter der neuen Kennzahl; toilet 37,4 %, dry 29,3 %),
+  12 Likes, +2 Abos, 5,2 h, Ø 0:21 von 0:32; Welle fast vorbei (60 Min.: 2). | ys_toilet 1.492 | ys_dry 1.543 | ys_coin 1.543 | Ford 1.449 | Fyre 824.
+  Langform: yt_diamonds23 6U-YYFhNxck heute 10.12. 19:00 "Geplant" (Liste geprüft) | tunnels22 1 | ruined21 18 | found20 3 | treasure19 37.
+- Erkenntnis: ys_yen (Raub + EIN Gegenstand/Trick, Polizist als Hook-Figur, Timer-Pill 0:00->3:00, Zähler, golden "NEVER FOUND") hat die beste Bindung der c3-Shorts -> Raub-Geschichte mit klarer Täuschung + Uhr/Zähler beibehalten.
+  Shorts liegen konstant bei ~1.450–1.550 Aufrufen; Durchbruch fehlt noch -> beim nächsten Short Hook-Frame noch stärker (Figur in Aktion + Zahl).
+- SHORT GEBAUT + GEPLANT: ys_lufthansa "They Stole $5.8 Million From JFK Airport – Then the Gang Started Disappearing ✈️" ID YhmBFDZfjs8, öffentlich 11.12.2026 19:00 (GMT+1, = 48. Jahrestag), nicht für Kinder,
+  Beschreibung mit 3 Quellen (Wikipedia, HISTORY.com, Britannica) + #truecrime #heist #history #nyc #shorts (per JS geprüft). 33,0 s, Ø -20,3 dB / max -3,6 dB. Fünfter c3-Short.
+  Hook "Why you should never rob an airport with the Mob." + Hook-Text "THEY STOLE NEARLY / $6,000,000 / FROM JFK AIRPORT" (2 Maskierte vor schwarzem Van, Frachthalle "CARGO BUILDING 261", Nacht).
+  Sets: AP (Frachthalle Nacht, Rolltore, beleuchtetes Tor, Flutlicht, Jet, Van fährt vor/weg), IN (Pausenraum mit Uhr 3:00 + gefesselter Nachtschicht, Tresortür schwingt auf, Geldkisten + Schmuck, Würfeltisch Insider/Buchmacher),
+  PO (Fotowand: 8 Karten werden nacheinander "MISSING" + Zähler 1->8 "DEAD OR MISSING"), AP golden "1 MAN IN PRISON" / "MONEY FOUND: ALMOST $0", Ende YES/NO "Would you take the job?".
+  Fakten: Wikipedia ($5 Mio. + $875.000 Schmuck, Insider $20.000 Spielschulden beim Buchmacher, nie zurückgeholt, nur Werner verurteilt), HISTORY.com (~3 Uhr, maskiert, gefesselt, Supervisor öffnet Tresor, bis Sommer 1979 acht Männer tot/vermisst), Britannica (fast nichts zurück, größter Bargeldraub damals).
+  NICHT verwendet: Morde im Detail, Namen der Opfer, Asaro-Prozess.
+  Sichtprüfung: Fake-TTS-Standbilder 2 Runden (Nacht-Szenen einfarbig blau -> Halle heller/warm, Figuren heller; Hook ohne Van -> Kamera weiter; Kamera im Tresor zu nah; Pills über Schild; Schlussbild leer -> Blick auf Jet + Halle golden);
+  Render v1 mg-chunks Run 48499973941 -> Kontaktblätter 2 B/s komplett angesehen: Stempel "1 MAN IN PRISON" links abgeschnitten + nur 0,5 s -> v2 Run 48503135528 -> Gesamtübersicht 1 B/s + Schluss 4 B/s angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 2200k = 9,7 MB.
+  Licht-Lehre: c3 'night' färbt Außen-Sets komplett blau -> für Nachtszenen warme, helle Fassaden + beleuchtete Flächen (MeshBasic) einbauen.
+- NÄCHSTE TERMINE: Langvideo fällig 13.12. (Start 11.12.; Countdown mit bekanntem Wert-Objekt + Summe im Titel, Vorlage mg/yt_diamonds23; Auswertung diamonds23 abwarten). Short fällig 13.12. (Lauf 11./12.12. bauen).
+- Auswertung nächster Lauf: yt_diamonds23 (10.12. 19:00, Impressionen/CTR), ys_lufthansa (11.12. 19:00), ys_yen-Verlauf.
