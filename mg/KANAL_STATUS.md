@@ -352,8 +352,8 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 08.12.): … ys_dry opU4At4sP6E 05.12. | ys_toilet 4NPAuj_8avE 07.12. | ys_yen 2WmyYD-AdsU 09.12. (geplant) -> nächster fällig 11.12. (Lufthansa-Raub 1978) …
-- Langvideo-Termine (Stand 09.12.): yt_ruined21 a3s--nhsBUg 04.12. | yt_tunnels22 4DmcQvtV8s8 07.12. | yt_diamonds23 6U-YYFhNxck 10.12. (geplant) -> nächstes fällig 13.12. Langvideo in Arbeit: keins.
+- Short-Termine (Stand 12.12.): … ys_yen 2WmyYD-AdsU 09.12. | ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. (geplant) -> nächster fällig 15.12.
+- Langvideo-Termine (Stand 12.12.): yt_tunnels22 4DmcQvtV8s8 07.12. | yt_diamonds23 6U-YYFhNxck 10.12. -> nächstes fällig 13.12. Langvideo in Arbeit: yt_gold24 "6 Biggest Gold Heists" – nur Recherche fertig (mg/research_gold.md), Bau noch nicht begonnen.
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
 - 2026-11-16 13:45: ys_pizza FERTIG (mg-batch Run 43867215996, 25,9 s, Ø -20,6 dB / max -3,5 dB, Loop geprüft, Kontaktblätter angesehen: Endkarte überlappte mit Hook-Titel -> korrigiert, neu gerendert).
@@ -840,3 +840,26 @@
   Licht-Lehre: c3 'night' färbt Außen-Sets komplett blau -> für Nachtszenen warme, helle Fassaden + beleuchtete Flächen (MeshBasic) einbauen.
 - NÄCHSTE TERMINE: Langvideo fällig 13.12. (Start 11.12.; Countdown mit bekanntem Wert-Objekt + Summe im Titel, Vorlage mg/yt_diamonds23; Auswertung diamonds23 abwarten). Short fällig 13.12. (Lauf 11./12.12. bauen).
 - Auswertung nächster Lauf: yt_diamonds23 (10.12. 19:00, Impressionen/CTR), ys_lufthansa (11.12. 19:00), ys_yen-Verlauf.
+
+## Lauf 2026-12-12 ~20:35–22:55 MEZ (Routine, Automatik, geplant 07:47 UTC, erst 19:34 UTC gestartet; Lauf 11.12. fand nicht statt)
+- Chrome erreichbar (zwischendurch ~15 Min. getrennt, kam von selbst zurück).
+- Shorts: ys_lufthansa YhmBFDZfjs8 nach ~26 h: 597 Aufrufe, nur 17,2 % bis zum Ende angesehen / 82,8 % weggewischt (SCHLECHTESTER c3-Wert; yen 46,1 %, toilet 37,4 %, dry 29,3 %), 6 Likes, 0 Abos, Shorts-Feed 586.
+  | ys_yen 1.595 | ys_toilet 1.503 | ys_dry 1.546 | ys_coin 1.548 | Ford 1.452 | Fyre 825.
+- Langform: yt_diamonds23 6U-YYFhNxck nach ~2 Tagen: 8 Aufrufe, 109 Impressionen, CTR 0,0 % (?), alle Aufrufe aus der YouTube-Suche, Ø 2:24 (38 %) = beste Bindung aller Langvideos. tunnels22 2 | ruined21 18 | found20 3 | treasure19 37.
+- Erkenntnis: Lufthansa-Hook (Nacht, blau-dunkles Bild, Mafia/"Gang verschwindet") wird sofort weggewischt -> dunkle Nacht-Hookbilder und Mord/Mafia-Winkel meiden; helle Szenen + Täuschung/Trick + Zahl (yen, coin, toilet) behalten.
+  Langvideos: Juwelen/Diamanten-Countdown findet über die Suche Zuschauer, die lange bleiben -> Countdown mit Wert-Objekt fortsetzen (Gold).
+- SHORT GEBAUT + GEPLANT: ys_hatton "A Gang of Pensioners Drilled Into a Vault and Stole £14 Million 💎" ID l0BRrMlEHjY, öffentlich 13.12.2026 19:00 (GMT+1), nicht für Kinder,
+  Beschreibung mit 3 Quellen (Wikipedia, NPR, BuzzFeed News) + #truecrime #heist #london #history #shorts. 34,1 s, Ø -20,1 dB / max -1,8 dB. Sechster c3-Short, bewusst HELL (day-Licht, auch Strasse).
+  Hook "Why you should never underestimate a grandpa." + Hook-Text "PENSIONERS STOLE UP TO / £14,000,000 / FROM A LONDON VAULT" (grinsender Rentner winkt neben rundem Bohrloch, dahinter Schliessfächer mit Gold).
+  Sets: ST (Hatton-Garden-Strasse, Gebäude "HATTON GARDEN SAFE DEPOSIT", weisser Van, weisser Mercedes mit schwarzem Dach), VA (Keller: Aufzugsschacht mit Seilen, 50-cm-Betonwand mit echtem runden Loch per ExtrudeGeometry + Bohrkern, roter Kernbohrer am Ständer,
+  Stahlschrank kippt nach hinten, Tresorraum mit 77 Schliessfächern – öffnen sich gelb/gold – + Mülltonnen mit Beute). Zähler 0->50 CM, 73 BOXES, £14,000,000, Altersschilder 75/67/60/76, CCTV-Rahmen mit REC, "BUGGED"-Funkringe, PRISON/NEVER FOUND, Ende YES/NO.
+  Fakten: Wikipedia (Ostern 2015, Aufzugsschacht, 50 cm Wand, bis £14 Mio., Reader 76), NPR (Alter, Schrank liess sich nicht bewegen, neue Ausrüstung, zweiter Versuch), BuzzFeed (weisser Mercedes, CCTV, verwanzt, 73 Fächer). NICHT verwendet: Alarm-Detail, "Basil".
+  Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Schild zu breit, Strasse golden = lila -> day; LIFT-Schild vor dem Schacht; Bohr-Kamera mit Riesen-Kopf; Rentner-Reihe angeschnitten; Mercedes von oben = Kasten) ->
+  Render v1 mg-chunks Run 49018311362 (39,9 s, zu lang) -> Kontaktblätter 2 B/s komplett angesehen: Stempel "OLDEST: 76" über den Altersschildern, Label "WE DID IT!" unter Pill -> Text gekürzt (109 -> 85 Wörter), korrigiert;
+  v2 Run 49020112517 (34,1 s) -> Kontaktblätter 2 B/s komplett angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 2100k = 9,6 MB.
+  Hinweis: mg-chunks musste ~25 Min. warten, weil ein Blender-Lauf (Erdkern-Serie) alle Runner belegte.
+- LANGVIDEO fällig 13.12.: NICHT fertig (Lauf erst abends gestartet). Recherche per Subagent fertig: mg/research_gold.md (6 Fälle mit Quellen + NOT-SAFE-Liste):
+  #6 Great Gold Robbery 1855 (Zug, Gold gegen Bleischrot getauscht) | #5 Blenheim-Goldklo 2019 | #4 Bode-Museum 100-kg-Münze 2017 | #3 Toronto Pearson 2023 (gefälschter Frachtbrief) | #2 São Paulo Guarulhos 2019 (falsche Polizeiautos; KEINE Urteile nennen) | #1 Brink's-Mat 1983 (3 t Gold statt £1 Mio. Bargeld).
+  Titelidee "They Came for £1 Million… and Found 3 Tonnes of Gold (6 Biggest Gold Heists)", Thumbnail "3 TONNES / NEVER FOUND". -> nächster Lauf: bauen (Vorlage mg/yt_diamonds23), wenn möglich noch 13.12. 19:00 planen, sonst 14.12. 19:00.
+- NÄCHSTE TERMINE: Langvideo überfällig 13.12. (s. o.). Short fällig 15.12. (im Lauf 13./14.12. bauen; helles Hookbild, Trick/Täuschung + Zahl).
+- Auswertung nächster Lauf: ys_hatton (13.12. 19:00), Lufthansa-Verlauf, diamonds23.
