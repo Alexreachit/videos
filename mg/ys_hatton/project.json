@@ -29,62 +29,62 @@
    }
   },
   {
-   "text": "Easter weekend, 2015. London's jewelry district, Hatton Garden.",
+   "text": "Easter 2015. London's jewelry district.",
    "spec": {
     "shot": "street"
    }
   },
   {
-   "text": "A gang climbs down an elevator shaft to a vault.",
+   "text": "A gang climbs down an elevator shaft.",
    "spec": {
     "shot": "shaft"
    }
   },
   {
-   "text": "With a giant drill, they bore through half a meter of concrete.",
+   "text": "Their drill bores through half a meter of concrete.",
    "spec": {
     "shot": "drill"
    }
   },
   {
-   "text": "But behind the wall stands a steel cabinet. They're stuck!",
+   "text": "But behind it: a steel cabinet. They're stuck!",
    "spec": {
     "shot": "cabinet"
    }
   },
   {
-   "text": "So they buy new tools, and come back the next night.",
+   "text": "So they come back the next night.",
    "spec": {
     "shot": "night2"
    }
   },
   {
-   "text": "They raid seventy-three boxes. Up to fourteen million pounds in jewels, gold and cash!",
+   "text": "Seventy-three boxes. Up to fourteen million pounds in jewels, gold and cash!",
    "spec": {
     "shot": "loot",
     "cut": true
    }
   },
   {
-   "text": "The gang were pensioners. The oldest was seventy-six!",
+   "text": "The gang? Pensioners. The oldest was seventy-six!",
    "spec": {
     "shot": "grandpas"
    }
   },
   {
-   "text": "Their mistake: a white Mercedes on camera. Police bugged it, and heard them brag.",
+   "text": "Their mistake: a white Mercedes on camera. Police bugged it.",
    "spec": {
     "shot": "car"
    }
   },
   {
-   "text": "Most went to prison. But millions were never found.",
+   "text": "Most went to prison. Millions were never found.",
    "spec": {
     "shot": "never"
    }
   },
   {
-   "text": "So, would you have caught them?",
+   "text": "Would you have caught them?",
    "spec": {
     "shot": "end",
     "choice": true

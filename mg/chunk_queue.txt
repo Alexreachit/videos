@@ -1,2 +1,2 @@
 ys_hatton
-# v1 2026-12-12 Hatton Garden (c3-Short)
+# v2 2026-12-12 kuerzer (39,9 -> ~31 s), Stempel/Labels verschoben (Sichtpruefung)
