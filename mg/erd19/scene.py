@@ -610,7 +610,7 @@ _bg = prim("cylinder", (0, 0, 0), (.165, .165, .07), m=BGOLD_, vertices=20)
 _bf = prim("cylinder", (0, 0, 0), (.018, .018, .09), m=BFUSE_, vertices=6)
 def boeller(par, x, y, z, tr=False):
     for base, dz in ((_bb, .62), (_bg, .95), (_bg, .3), (_bf, 1.33)):
-        o = base.copy(); link(o); o.location = (x, y, z + dz); (TR if tr else T)(o)
+        o = base.copy(); link(o); o.hide_render = False; o.hide_viewport = False; o.location = (x, y, z + dz); (TR if tr else T)(o)
 for _o in (_bb, _bg, _bf): _o.hide_render = True; _o.hide_viewport = True
 for ix in range(8):
     for iy in range(5): boeller(TRUCK, -2.6 + ix * .42, -.84 + iy * .42, 1.1)
@@ -644,8 +644,13 @@ for _k, _dx in ((0, 0.), (1, -4.95)):                  # Tag 17: Konstis 2 Anhae
     for o in TRAILER:
         if o.parent in _m2 and o not in _m2:
             c = o.copy(); link(c); c.parent = _m2[o.parent]; c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
-    if _k == 1:                                          # Deichsel des 2. Anhaengers greift ins Heck des 1.
-        pass
+_allt = [o for o in _desc(TRUCK) if o.type in ('MESH', 'FONT') and o not in _jlegs and not o.hide_render]
+for o in _allt:                                          # Sichtbarkeit fuer alles am Laster (auch Boeller + Konstis Anhaenger) neu setzen
+    if o.animation_data and o.animation_data.action: continue   # hat schon Sichtbarkeits-Keys (Original-Laster bzw. Kopie davon)
+    for f in range(0, SH.NF, 2):
+        o.hide_render = not SH.truck_vis(f / FPS); o.keyframe_insert("hide_render", frame=f)
+for we in WHEELS:
+    pass
 
 # ======================================================= Tag 17: RIESEN-BOELLER-BUENDEL ueber dem Loch (19 Boeller, Zuendschnur mit Funken)
 DYN = empty("bundle"); DYNP = []
@@ -654,8 +659,8 @@ DSPARK = pbr("dyn_spark", "#ffd060", .2, emis="#ffb020", es=60.)
 def BP(o): o.parent = DYN; DYNP.append(o); return o
 _hx = [(0, 0)] + [(math.cos(k * math.pi / 3) * .36, math.sin(k * math.pi / 3) * .36) for k in range(6)] + [(math.cos(k * math.pi / 6) * .7, math.sin(k * math.pi / 6) * .7) for k in range(12)]
 for hx, hy in _hx:
-    o = _bb.copy(); link(o); o.hide_render = False; o.hide_viewport = False; o.location = (hx, hy, -.1); o.scale = (1.1, 1.1, 1.15); BP(o)
-    o = _bg.copy(); link(o); o.hide_render = False; o.hide_viewport = False; o.location = (hx, hy, .45); o.scale = (1.1, 1.1, 1.); BP(o)
+    o = _bb.copy(); link(o); o.hide_render = False; o.hide_viewport = False; o.location = (hx, hy, -.1); o.scale = (.95, .95, 1.15); BP(o)
+    o = _bg.copy(); link(o); o.hide_render = False; o.hide_viewport = False; o.location = (hx, hy, .45); o.scale = (.97, .97, 1.); BP(o)
 for zz in (-.45, .25): BP(prim("cylinder", (0, 0, zz), (.9, .9, .05), m=BSTEEL, vertices=48))         # Spannbaender
 for sgn in (1, -1):
     bpy.ops.object.text_add(location=(0, sgn * .93, -.1), rotation=((math.pi / 2, 0, math.pi) if sgn > 0 else (math.pi / 2, 0, 0)))
@@ -684,7 +689,7 @@ def fire_mat(name, stops, nscale):
     return m, em.inputs["Strength"]
 FIRE1, _e1 = fire_mat("fire1", [(.18, "#1a0400"), (.38, "#7a1800"), (.55, "#d85400"), (.72, "#ff9000"), (.9, "#ffd040")], 2.2)
 FIRE2, _e2 = fire_mat("fire2", [(.15, "#4a0c00"), (.35, "#c04000"), (.55, "#f87800"), (.75, "#ffb020"), (.92, "#fff0a0")], 1.8)
-SMOKE = pbr("smoke", "#6e6862", .95)
+SMOKE = pbr("smoke", "#3a3532", .95)
 _ft = bpy.data.textures.new("firecl", "CLOUDS"); _ft.noise_scale = .32; _ft.noise_depth = 4
 def blob(m, sub=4, st=.55):
     o = prim("ico_sphere", (0, 0, 0), (1, 1, 1), m=m, subdivisions=sub); smooth(o); md = o.modifiers.new("d", "DISPLACE"); md.texture = _ft; md.strength = st; return o
@@ -694,9 +699,9 @@ for k in range(12):
     FB.append((blob(FIRE2 if k % 2 else FIRE1, 3), rnd.uniform(0, 6.283), rnd.uniform(.1, 1.6), rnd.uniform(1., 4.5), rnd.uniform(.9, 1.6), k * .09 + rnd.uniform(0, .05)))
 SM = []
 for k in range(8):
-    SM.append((blob(SMOKE, 3, .6), k / 8 * 6.283 + rnd.uniform(-.2, .2), rnd.uniform(.5, 1.6), rnd.uniform(1.5, 4.), rnd.uniform(1.2, 1.9), rnd.uniform(.3, .9)))
+    SM.append((blob(SMOKE, 3, .6), k / 8 * 6.283 + rnd.uniform(-.2, .2), rnd.uniform(.5, 1.6), rnd.uniform(1.5, 4.), rnd.uniform(.8, 1.3), rnd.uniform(.3, .9)))
 FWC = ["#ff2a3a", "#33ff66", "#3d7dff", "#ffd23a", "#ff4dd8", "#ffffff", "#ff8a1a"]
-FWM = [pbr("fw%d" % i, c, .3, emis=c, es=40.) for i, c in enumerate(FWC)]
+FWM = [pbr("fw%d" % i, c, .3, emis=c, es=7.) for i, c in enumerate(FWC)]
 BURST = []   # (b0, center, color, [(obj, dir, speed)])
 for k in range(9):
     b0 = .15 + k * .2 + rnd.uniform(0, .08); cen = (rnd.uniform(-3.5, 3.5), rnd.uniform(-3.5, 2.5), rnd.uniform(5.5, 10.5)); ci = k % len(FWM)
@@ -745,7 +750,7 @@ for f in range(SH.NF):
                 o.location = (cen[0] + d[0] * r, cen[1] + d[1] * r, cen[2] + d[2] * r - 2.2 * max(bb, 0) ** 2); sc = (.09 + .05 * fade) * fade + .0005
                 o.scale = (sc, sc, sc * (1 + 1.5 * fade)); o.hide_render = not v
                 o.keyframe_insert("location", frame=f); o.keyframe_insert("scale", frame=f); o.keyframe_insert("hide_render", frame=f)
-            li.energy = 2500. * fade * fade if v else 0.; li.keyframe_insert("energy", frame=f)
+            li.energy = 1200. * fade * fade if v else 0.; li.keyframe_insert("energy", frame=f)
     for o, vx, vy, vz, rr in CDEB:
         bb = max(b, 0); zz = -.6 + vz * bb - 4.9 * bb * bb; v = vis_x and zz > -1.4
         o.location = (SH.DYN_XY[0] + vx * bb, SH.DYN_XY[1] + vy * bb, zz); o.rotation_euler = (bb * rr[0], bb * rr[1], bb * rr[2])
