@@ -1,0 +1,94 @@
+{
+ "title": "Short: Hatton Garden heist 2015 (c3 look)",
+ "_sources": "Short: Hatton Garden safe deposit burglary – London, Easter weekend 2015 (c3 look).\nSources (checked 2026-12-12):\nWikipedia \"Hatton Garden safe deposit burglary\": began Thu 2 April 2015 (Easter weekend), Hatton Garden Safe Deposit Ltd, London;\n  entry reportedly via a lift shaft; Hilti DD350 industrial drill through a 50 cm concrete vault wall; alarm triggered 00:21 on 3 April,\n  police did not respond; second night 4/5 April (left 06:10); up to £14 million stolen, £4.3 million recovered;\n  Brian Reader 76 (oldest); sentences 2016: Collins/Jones/Perkins/Lincoln 7 years, Wood 6, Reader 6 y 3 m, Doyle suspended, Harbinson not guilty.\nNPR (14 Jan 2016) \"Seven British Men Guilty Of Massive Easter Gem Heist\": ages Reader 76, Collins 75, Perkins 67, Jones 60;\n  drilled through thick concrete wall, then hit a metal cabinet they couldn't move; bought other equipment and came back, second attempt worked.\nBuzzFeed News \"This Is How The Hatton Garden Jewel Thieves Were Caught\": ~150 CCTV cameras, distinctive white Mercedes (black roof) ->\n  congestion-charge database -> Kenny Collins; police bugged the Mercedes and Perkins' car and listened to the gang;\n  first attempt failed (jack/hydraulic ram), new equipment, returned next evening; 73 safe deposit boxes rifled; ~£14 million.\nNot used: alarm detail, \"Basil\", exact recovered amount on screen (only \"millions never found\").",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "suspense",
+  "bpm": 140,
+  "gain": 0.24,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why you should never underestimate a grandpa.",
+   "spec": {
+    "shot": "hero"
+   }
+  },
+  {
+   "text": "Easter weekend, 2015. London's jewelry district, Hatton Garden.",
+   "spec": {
+    "shot": "street"
+   }
+  },
+  {
+   "text": "A gang climbs down an elevator shaft to a vault.",
+   "spec": {
+    "shot": "shaft"
+   }
+  },
+  {
+   "text": "With a giant drill, they bore through half a meter of concrete.",
+   "spec": {
+    "shot": "drill"
+   }
+  },
+  {
+   "text": "But behind the wall stands a steel cabinet. They're stuck!",
+   "spec": {
+    "shot": "cabinet"
+   }
+  },
+  {
+   "text": "So they buy new tools, and come back the next night.",
+   "spec": {
+    "shot": "night2"
+   }
+  },
+  {
+   "text": "They raid seventy-three boxes. Up to fourteen million pounds in jewels, gold and cash!",
+   "spec": {
+    "shot": "loot",
+    "cut": true
+   }
+  },
+  {
+   "text": "The gang were pensioners. The oldest was seventy-six!",
+   "spec": {
+    "shot": "grandpas"
+   }
+  },
+  {
+   "text": "Their mistake: a white Mercedes on camera. Police bugged it, and heard them brag.",
+   "spec": {
+    "shot": "car"
+   }
+  },
+  {
+   "text": "Most went to prison. But millions were never found.",
+   "spec": {
+    "shot": "never"
+   }
+  },
+  {
+   "text": "So, would you have caught them?",
+   "spec": {
+    "shot": "end",
+    "choice": true
+   }
+  }
+ ]
+}
