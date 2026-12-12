@@ -597,7 +597,7 @@ for f in range(SH.NF):
     pose_worker(JO, t, 0., False, False, f, False)
     JO["spine"].rotation_euler = (0, .05, 0); JO["spine"].keyframe_insert("rotation_euler", frame=f)
 for o in truck_objs + [BEACON]:
-    for f in range(0, SH.NF, 2):
+    for f in range(0, SH.NF, 1):
         o.hide_render = not SH.truck_vis(f / FPS); o.keyframe_insert("hide_render", frame=f)
 for f in range(0, SH.NF, 2):
     _jl.energy = 18. if SH.truck_vis(f / FPS) else 0.; _jl.keyframe_insert("energy", frame=f)
@@ -647,7 +647,7 @@ for _k, _dx in ((0, 0.), (1, -4.95)):                  # Tag 17: Konstis 2 Anhae
 _allt = [o for o in _desc(TRUCK) if o.type in ('MESH', 'FONT') and o not in _jlegs and not o.hide_render]
 for o in _allt:                                          # Sichtbarkeit fuer alles am Laster (auch Boeller + Konstis Anhaenger) neu setzen
     if o.animation_data and o.animation_data.action: continue   # hat schon Sichtbarkeits-Keys (Original-Laster bzw. Kopie davon)
-    for f in range(0, SH.NF, 2):
+    for f in range(0, SH.NF, 1):
         o.hide_render = not SH.truck_vis(f / FPS); o.keyframe_insert("hide_render", frame=f)
 for we in WHEELS:
     pass
@@ -689,7 +689,7 @@ def fire_mat(name, stops, nscale):
     return m, em.inputs["Strength"]
 FIRE1, _e1 = fire_mat("fire1", [(.18, "#1a0400"), (.38, "#7a1800"), (.55, "#d85400"), (.72, "#ff9000"), (.9, "#ffd040")], 2.2)
 FIRE2, _e2 = fire_mat("fire2", [(.15, "#4a0c00"), (.35, "#c04000"), (.55, "#f87800"), (.75, "#ffb020"), (.92, "#fff0a0")], 1.8)
-SMOKE = pbr("smoke", "#3a3532", .95)
+SMOKE = pbr("smoke", "#57514c", .95)
 _ft = bpy.data.textures.new("firecl", "CLOUDS"); _ft.noise_scale = .32; _ft.noise_depth = 4
 def blob(m, sub=4, st=.55):
     o = prim("ico_sphere", (0, 0, 0), (1, 1, 1), m=m, subdivisions=sub); smooth(o); md = o.modifiers.new("d", "DISPLACE"); md.texture = _ft; md.strength = st; return o
@@ -699,9 +699,9 @@ for k in range(12):
     FB.append((blob(FIRE2 if k % 2 else FIRE1, 3), rnd.uniform(0, 6.283), rnd.uniform(.1, 1.6), rnd.uniform(1., 4.5), rnd.uniform(.9, 1.6), k * .09 + rnd.uniform(0, .05)))
 SM = []
 for k in range(8):
-    SM.append((blob(SMOKE, 3, .6), k / 8 * 6.283 + rnd.uniform(-.2, .2), rnd.uniform(.5, 1.6), rnd.uniform(1.5, 4.), rnd.uniform(.8, 1.3), rnd.uniform(.3, .9)))
+    SM.append((blob(SMOKE, 3, .9), k / 8 * 6.283 + rnd.uniform(-.2, .2), rnd.uniform(.5, 1.6), rnd.uniform(1.5, 4.), rnd.uniform(.8, 1.3), rnd.uniform(.3, .9)))
 FWC = ["#ff2a3a", "#33ff66", "#3d7dff", "#ffd23a", "#ff4dd8", "#ffffff", "#ff8a1a"]
-FWM = [pbr("fw%d" % i, c, .3, emis=c, es=7.) for i, c in enumerate(FWC)]
+FWM = [pbr("fw%d" % i, c, .3, emis=c, es=4.) for i, c in enumerate(FWC)]
 BURST = []   # (b0, center, color, [(obj, dir, speed)])
 for k in range(9):
     b0 = .15 + k * .2 + rnd.uniform(0, .08); cen = (rnd.uniform(-3.5, 3.5), rnd.uniform(-3.5, 2.5), rnd.uniform(5.5, 10.5)); ci = k % len(FWM)
