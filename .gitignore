@@ -6,3 +6,8 @@ __pycache__/
 productions/
 .env
 .pytest_cache/
+
+# Erdkern-Arbeitsdateien (Einzelbilder, Render-Abzuege, Sicherungen) – liegen auf dem renders-Branch bzw. werden neu erzeugt
+mg/erd*/bg/
+mg/erd*/tmpv/voice_backup/
+/renders/
