@@ -117,8 +117,8 @@ function hookUI(t) {
   const l = Lt(0); if (t > Lt(1).start) return '';
   let h = ''; const s = pop(t, wt(0, /^Riesen/i) - .3, .45) * fade(t, Lt(1).start - .25, Lt(1).start);
   const sj = pop(t, wt(0, /^Joels/i) - .2, .4) * fade(t, wt(0, /^Konsti/i) - .45, wt(0, /^Konsti/i) - .2), sk = pop(t, wt(0, /^Konsti/i) - .2, .4) * fade(t, wt(0, /^Riesen/i) - .45, wt(0, /^Riesen/i) - .25);
-  if (sj > .01) h += `<div class="glass" style="left:50%;top:330px;transform:translateX(-50%) scale(${sj});padding:14px 36px 18px;text-align:center"><div style="font-size:64px;white-space:nowrap">🚚 JOELS LKW IST ZURÜCK!</div></div>`;
-  if (sk > .01) h += `<div class="glass" style="left:50%;top:330px;transform:translateX(-50%) scale(${sk});padding:14px 36px 18px;text-align:center"><div style="font-size:64px;white-space:nowrap">🚚 KONSTI: <span style="color:${ORANGE}">2 ANHÄNGER</span></div></div>`;
+  if (sj > .01) h += `<div class="glass" style="left:50%;top:760px;transform:translateX(-50%) scale(${sj});padding:14px 36px 18px;text-align:center"><div style="font-size:64px;white-space:nowrap">🚚 JOELS LKW IST ZURÜCK!</div></div>`;
+  if (sk > .01) h += `<div class="glass" style="left:50%;top:760px;transform:translateX(-50%) scale(${sk});padding:14px 36px 18px;text-align:center"><div style="font-size:64px;white-space:nowrap">🚚 KONSTI: <span style="color:${ORANGE}">2 ANHÄNGER</span></div></div>`;
   if (s > .01) h += `<div class="glass" style="left:50%;top:980px;transform:translateX(-50%) scale(${s * (1 + .05 * Math.sin(t * 12))});padding:16px 40px 20px;text-align:center;border-color:#e0301e">
       <div style="font-size:50px;white-space:nowrap">HEUTE KNALLT'S:</div><div style="font-size:112px;line-height:1;color:#ff4a30;white-space:nowrap">RIESEN-BÖLLER 🧨</div></div>`;
   const b = pop(t, .35, .4) * fade(t, Lt(1).start - .25, Lt(1).start), p = anc('bomb', t);
