@@ -68,7 +68,7 @@ def truck_y(t):
     if t < T_ARRIVE: return Y_STOP - 22. * (1 - t / T_ARRIVE) ** 2
     if t < T_GO: return Y_STOP
     d = t - T_GO; return Y_STOP - 1.3 * d * d
-def truck_vis(t): return not (ST[3][0] <= t < ST[4][0] or ST[5][0] - .05 <= t < ST[6][0] - .05)   # genau die Kamera-Schnitte   # Tag 17: Laster im Bild, ausser in der Nahaufnahme der Neuen (Anhaenger staende vor der Kamera)
+def truck_vis(t): return not (ST[3][0] <= t < ST[4][0] or ST[5][0] - .05 <= t < ST[6][0] - .05 or t >= T_BACK)   # + Schluss: Kamera fuhr sonst durch den Boeller-Anhaenger   # genau die Kamera-Schnitte   # Tag 17: Laster im Bild, ausser in der Nahaufnahme der Neuen (Anhaenger staende vor der Kamera)
 def load(t): return 0.                      # Tag 17: keine Erde, Ladung = Riesen-Boeller
 JOEL_ANCH = lambda t: [TRUCK_X + .5, truck_y(t) - 2.05, 3.35]
 RMIN_ROOT = [DRILL[0] - 1.25, DRILL[1] - .42, .33]; RMIN_YAW = -.6   # steht auf dem vorderen Traeger am Steuerpult
