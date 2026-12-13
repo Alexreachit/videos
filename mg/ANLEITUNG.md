@@ -256,3 +256,7 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
 - c3-Praxis (ys_coin, 01.12.2026): gültige Mimik (fo.expr) nur neutral, stern, grin, laugh, whistle, nervous, shock, relief, dazed, pained, smile, lick (andere -> Absturz 'eye').
   9:16 ist schmal: Figuren nah an die Bildachse stellen (bei 5 m und fov 40 nur ±0,9 m), bewegte Objekte mit eigener Kamera-Funktion verfolgen (camFn). Leuchtende Objekte (Gold) als MeshBasicMaterial + HTML-Glow (mix-blend screen).
   Seitenfigur schiebt: bodySide mode 'push' pose 1; Hammer/Axt in der Hand: fo.prop = ['axe', 0..1] (0 = ausgeholt, 1 = Schlag). Vorlage: mg/ys_coin/scene.html.
+
+## KEINE BENACHRICHTIGUNGEN MEHR (Alex 13.12.2026, ersetzt Schritt F der Routine)
+- Alex wörtlich: "Ich brauche keine Updates mehr, ab jetzt nur noch hochladen, und das musst du auch nicht ansagen. Wenn ich Fragen habe, frage ich selber."
+- Ab sofort KEINE PushNotification mehr senden – weder bei Uploads/Planungen noch bei Analysen, Problemen oder nicht erreichbarem PC. Alles nur in mg/KANAL_STATUS.md festhalten.

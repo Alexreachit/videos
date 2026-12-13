@@ -350,7 +350,7 @@
 - Keine Korrekturen, nichts im Studio geändert, nichts hochgeladen (keine freigegebene Idee offen).
 - Offen bei Alex: Idee wählen (Louvre-Juwelenraub | Bitcoin-Pizza | Fyre Festival); Ponzi-Thumbnail v2 OK?; Entwurf "846c1dee…" löschen?
 
-## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
+## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen; ab 13.12.: KEINE Benachrichtigungen mehr, s. ANLEITUNG)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
 - Short-Termine (Stand 13.12.): … ys_yen 2WmyYD-AdsU 09.12. | ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. (geplant) -> nächster fällig 15.12.
 - Langvideo-Termine (Stand 13.12.): yt_diamonds23 6U-YYFhNxck 10.12. | yt_gold24 bF9RNOgqM-c 13.12. (geplant) -> nächstes fällig 16.12. Langvideo in Arbeit: keins.
