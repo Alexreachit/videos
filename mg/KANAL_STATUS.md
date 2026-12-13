@@ -879,3 +879,6 @@
   Upload 2,4 Mbit/s (119 MB) in 13 Teilen + DataTransfer (SHA-256 im Browser = lokal).
 - NÄCHSTE TERMINE: Short fällig 15.12. (im Lauf 14.12. bauen; helles Hookbild, Trick/Täuschung + Zahl; Ideen: Fyre-ähnlich? Ronaldo/Coca-Cola, Mt. Gox). Langvideo fällig 16.12. (Start 14./15.12.; Countdown mit Wert-Objekt + Summe, Vorlage mg/yt_gold24).
 - Auswertung nächster Lauf: ys_hatton + yt_gold24 (beide 13.12. 19:00), diamonds23.
+
+## 2026-12-13 ~13:00 Alex: Grafik/Animation zu billig + Themen ziehen nicht -> Neuausrichtung (Details in ANLEITUNG "NEUAUSRICHTUNG")
+- Nächster Short (15.12.) als Test im neuen Stil: Gemini-Ebenen-Illustrationen + Parallax/Puppet-Animation, Thema "Why X feared Y"-Geschichte. Keine Raub-/Geld-Themen, kein c3 mehr.

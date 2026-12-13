@@ -260,3 +260,14 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
 ## KEINE BENACHRICHTIGUNGEN MEHR (Alex 13.12.2026, ersetzt Schritt F der Routine)
 - Alex wörtlich: "Ich brauche keine Updates mehr, ab jetzt nur noch hochladen, und das musst du auch nicht ansagen. Wenn ich Fragen habe, frage ich selber."
 - Ab sofort KEINE PushNotification mehr senden – weder bei Uploads/Planungen noch bei Analysen, Problemen oder nicht erreichbarem PC. Alles nur in mg/KANAL_STATUS.md festhalten.
+
+## NEUAUSRICHTUNG (Alex 13.12.2026: "Grafik/Animation billig" + "Themen/Inhalt" ziehen nicht)
+- c3-Look (Low-Poly-3D in SwiftShader) und Raub-/Geld-Themen werden NICHT weitergeführt.
+- THEMEN neu: erzählte Geschichte statt Geld – "Why X feared Y" / kuriose, wahre Geschichts-Momente (Kriege, Erfindungen, Katastrophen, Entdecker, Antike),
+  Format wie Alex' Referenz R-mWVMM-LAs (Samurai/Flying Thunder, 59 s, ~21.000 Likes). Ein Held, ein Konflikt, eine Wendung; Fakten weiter 100 % belegt.
+- GRAFIK neu: hochwertige 2D-Illustrationen aus Gemini (Qualität wie die Thumbnails: dicke Konturen, satte Farben, Kinolicht) statt selbstgebauter Low-Poly-Welten.
+  Jede Einstellung in Ebenen: Hintergrund ohne Figuren + Figuren/Objekte auf Magenta (keyout.py) -> 2,5D-Parallax-Kamerafahrten, Figuren mit Puppet-Bewegung
+  (Atmen, Kopf, Arme, Gehen), Effekte (Rauch, Funken, Licht), harte Schnitte alle 2–3 s. Kein reiner Ken-Burns auf einem Standbild.
+  Figuren-Regel bleibt: runder cremefarbener Kopf, Punktaugen, keine Ohren/Brauen/Nase; alle Bilder eines Videos im selben Gemini-Chat.
+  Für einzelne 3D-Hero-Einstellungen optional Blender/Cycles-Pipeline (wie mg/erd18, blender-chunks.yml).
+- Vorgehen: erst EIN Test-Short im neuen Stil (fällig 15.12.), Sichtprüfung besonders streng; Langvideos erst danach im neuen Stil.
