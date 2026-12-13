@@ -1,0 +1,1356 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IB;src:url(fonts/Inter-Black.otf);font-weight:900}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+#stage{position:absolute;inset:0;overflow:hidden}
+#ov,#ui,#fx{position:absolute;inset:0}
+#ov{z-index:10}#fx{z-index:3000}#ui{z-index:5000}
+.pill{position:absolute;font-family:IB,Arial;font-weight:900;border:6px solid #241726;border-radius:20px;padding:6px 26px;box-shadow:0 8px 0 #2417264d;white-space:nowrap}
+</style></head><body><div id="stage"><div id="ov"></div><div id="fx"></div><div id="ui"></div></div>
+<script src="../lib/core.js"></script>
+<script src="../lib/c3/c3.js"></script>
+<script>
+// ===================== YT24 Gold Heists – Basis (c3-Look, 16:9) =====================
+const W = 1920, H = 1080;
+const {Engine, V, facadeHD, roofHD, cobbleHD, grassHD, stoneHD, planksHD, rep} = C3;
+const {cl, ez, ei, bo, lerp} = MG, PI = Math.PI, OL = '#241726';
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const E = new Engine(stage, {w: W, h: H});
+E.renderer.domElement.style.zIndex = 1;
+const shadowTxt = (c = OL, r = 5) => MG.outline(r).replace(/#000/g, c);
+const ss = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (x * 6 - 15) + 10);
+const L3 = (a, b, u) => a.map((v, k) => lerp(v, b[k], u));
+const G = (g, m, x, y, z, p) => E.add(g, m, x, y, z, p);
+const col = (k, c) => E.lam(k, {color: c});
+const basic = c => new THREE.MeshBasicMaterial({color: c, fog: false});
+function ctex(w, h, fn) { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+const SETS = {};
+function grp(name, x0 = 0) { const g = new THREE.Group(); E.root.add(g); SETS[name] = g; g.userData.x0 = x0; return g }
+function showSet(n) { for (const k in SETS) SETS[k].visible = (k == n) }
+const BOXT = (g, x0, y0, z0, x1, y1, z1, m, tile = 0) => E.box(x0, y0, z0, x1, y1, z1, m, tile, g);
+// gerahmtes Bild an der Wand (Canvas-Textur)
+function framed(g, x, y, z, w, h, tex, frame = '#c9a23c', ry = 0) {
+  const f = new THREE.Group(); f.position.set(x, y, z); f.rotation.y = ry; g.add(f);
+  G(new THREE.BoxGeometry(w + .16, h + .16, .06), col('frame' + frame, frame), 0, 0, 0, f);
+  const p = G(new THREE.PlaneGeometry(w, h), E.lam('pic' + tex.uuid, {map: tex}), 0, 0, .035, f);
+  f.pic = p; return f;
+}
+// Drehkoerper (Vase, Krug) aus Profil [[r,y],...]
+function lathe(pts, mat, seg = 40) { const g = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg); return new THREE.Mesh(g, mat) }
+
+// ---------- Figuren (c3 toon) ----------
+const SK = ['#ffe2c2', '#f6d2b0', '#e8c09a', '#d9a87e'];
+const LOOK = {
+  thief: {jacket: '#2b2b36', pants: '#24242e', boots: '#18181e', hat: 'cap', cap: '#1c1c24', skin: SK[0]},
+  thief2: {jacket: '#3a3a48', pants: '#24242e', boots: '#18181e', hat: 'cap', cap: '#30303c', skin: SK[1]},
+  thief3: {jacket: '#4a3a2e', pants: '#2a2420', boots: '#18181e', hat: 'cap', cap: '#3a2e24', skin: SK[2]},
+  digger: {jacket: '#c07a3a', pants: '#3a3f55', boots: '#2a2018', hat: 'cap', cap: '#ffd166', skin: SK[1]},
+  digger2: {jacket: '#7a8a4a', pants: '#3a3f55', boots: '#2a2018', hat: 'cap', cap: '#ffd166', skin: SK[3]},
+  cop: {jacket: '#2e3a5e', pants: '#22283a', boots: '#18181e', hat: 'cap', cap: '#1e2640', skin: SK[0], buttons: '#ffd166'},
+  cop2: {jacket: '#2e3a5e', pants: '#22283a', boots: '#18181e', hat: 'cap', cap: '#1e2640', skin: SK[2], buttons: '#ffd166'},
+  radio: {jacket: '#8a5a3a', pants: '#3b3f52', boots: '#2a2018', hat: 'hair', hair: '#4a3020', skin: SK[0]},
+  photog: {jacket: '#c2b48a', pants: '#3b3f52', boots: '#2a2018', hat: 'hair', hair: '#2a2020', skin: SK[1]},
+  judge: {jacket: '#1c1c24', pants: '#1c1c24', boots: '#1c1c24', hat: 'hair', hair: '#e8e8ee', skin: SK[1]},
+  clerk: {jacket: '#5a6478', pants: '#2f3442', boots: '#1d1d24', hat: 'hair', hair: '#4a3020', skin: SK[1]},
+  hostA: {jacket: '#c25a7a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#d6a24a', skin: SK[1], dress: '#c25a7a'},
+  hostB: {jacket: '#5d7a3a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#2a2020', skin: SK[2]},
+  hostC: {jacket: '#3f6fb5', pants: '#2f3442', boots: '#2a2018', hat: 'hair', hair: '#6a4a30', skin: SK[0]},
+  wife: {jacket: '#e0a040', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#4a3020', skin: SK[1], dress: '#e0a040'},
+  guard: {jacket: '#5a6478', pants: '#2f3442', boots: '#1d1d24', hat: 'cap', cap: '#2e3648', skin: SK[0], buttons: '#ffd166'},
+};
+const blink = (t, s) => { const x = ((t + s * 1.7) % 3.3); return x < .12 ? 1 : 0 };
+// Figur: P(look, x, z, fo, extra)
+const P = (o, x, z, fo = {}, ex = {}) => Object.assign({o: LOOK[o] || o, x, y: 0, z, fo: Object.assign({expr: 'neutral', mode: 'stand'}, fo), seed: ex.seed || (x * 7 + z * 3) | 0}, ex);
+
+// ---------- Timeline-Helfer ----------
+const Lt = i => MG.L(i), NL = () => MG.TL.lines.length, SPEC = i => MG.TL.lines[i].spec || {};
+function wt(i, re, end) { const l = Lt(i); if (l.words) for (const x of l.words) if (re.test(x[0])) return l.start + (end ? x[2] : x[1]); return l.start + (l.end - l.start) * .4 }
+const nextStart = i => i + 1 < NL() ? Lt(i + 1).start : MG.TL.dur + .5;
+function lineAt(t) { let k = 0; for (let i = 0; i < NL(); i++) if (t >= Lt(i).start - .001) k = i; return k }
+const pop = (t, t0, d = .35) => bo(cl(t, t0, t0 + d));
+const fade = (t, t0, t1) => 1 - ez(cl(t, t0, t1));
+function proj(p) { const v = new THREE.Vector3(...p).project(E.cam); return {x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H, vis: v.z < 1 && v.z > -1} }
+function stampAt(x, y, t, t0, txt, c, size = 100, rot = -8, t1 = 1e9) {
+  if (t < t0 || t > t1) return '';
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${lerp(2.4, 1, ez(cl(t, t0, t0 + .15))) * fade(t, t1 - .2, t1)});border:10px solid ${c};border-radius:22px;padding:2px 30px;color:${c};background:#ffffffe8;font:900 ${size}px/1.0 IB,Arial;white-space:nowrap;z-index:2000">${txt}</div>`;
+}
+const PILL = (txt, bg, c = '#fff', fs = 44) => `<div class="pill" style="position:relative;display:inline-block;font-size:${fs}px;color:${c};background:${bg};${c == '#fff' ? 'text-shadow:' + shadowTxt(OL, 3) : ''}">${txt}</div>`;
+function pillAt(x, y, t, t0, t1, txt, bg, c = '#fff', fs = 44) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${pop(t, t0) * fade(t, t1 - .2, t1)});z-index:2200">${PILL(txt, bg, c, fs)}</div>` }
+function labelAt(p, html, t, t0, t1) { if (t < t0 || t > t1) return ''; const q = proj(p); if (!q.vis) return ''; return `<div style="position:absolute;left:${q.x}px;top:${q.y}px;transform:translate(-50%,-100%) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});transform-origin:50% 100%;z-index:2100">${html}</div>` }
+function bigText(x, y, t, t0, t1, html, size = 120, c = '#fff', rot = 0) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});font:900 ${size}px/1.02 IB,Arial;color:${c};text-align:center;white-space:nowrap;text-shadow:${shadowTxt(OL, 7)},0 10px 22px #0007;z-index:2300">${html}</div>` }
+function counter(x, y, t, t0, t1, ta, tb, v0, v1, fmt, size = 120, c = '#ffd166') { if (t < t0 || t > t1) return ''; return bigText(x, y, t, t0, t1, fmt(lerp(v0, v1, ez(cl(t, ta, tb)))), size, c) }
+const fmt$ = v => '$' + Math.round(v).toLocaleString('en-US');
+function sparkles(p, t, n, R, a, seed = 1) { const q = proj(p); if (!q.vis || a <= 0) return ''; let h = '';
+  for (let k = 0; k < n; k++) { const r1 = MG.rnd(seed + k * 3.1), r2 = MG.rnd(seed + k * 5.7), tw = .5 + .5 * Math.sin(t * 6 + k * 2.3), s = (10 + 22 * r2) * tw * a;
+    const x = q.x + (r1 - .5) * 2 * R, y = q.y + (r2 - .5) * 2 * R;
+    h += `<svg style="position:absolute;left:${x - s}px;top:${y - s}px;width:${2 * s}px;height:${2 * s}px;z-index:1500" viewBox="-10 -10 20 20"><path d="M0,-10 Q1.5,-1.5 10,0 Q1.5,1.5 0,10 Q-1.5,1.5 -10,0 Q-1.5,-1.5 0,-10Z" fill="#fff3b0" stroke="#e0a020" stroke-width="1.2"/></svg>` } return h }
+// Comic-Einschlag (Sternform) an Bildschirmposition
+function burst(x, y, t, t0, txt, c = '#ffd166', size = 90, t1 = 1e9) { if (t < t0 || t > t1) return ''; const k = pop(t, t0, .25) * fade(t, t1 - .2, t1); let pts = '';
+  for (let a = 0; a < 16; a++) { const r = a % 2 ? 60 : 100, w = a / 16 * PI * 2; pts += `${(Math.cos(w) * r).toFixed(1)},${(Math.sin(w) * r * .75).toFixed(1)} ` }
+  return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${k}) rotate(-6deg);z-index:2250"><svg width="${size * 3.4}" height="${size * 2.6}" viewBox="-110 -80 220 160" style="position:absolute;left:${-size * 1.7}px;top:${-size * 1.3}px"><polygon points="${pts}" fill="${c}" stroke="${OL}" stroke-width="6" stroke-linejoin="round"/></svg><div style="position:relative;transform:translate(-50%,-50%);font:900 ${size}px/1 IB,Arial;color:#fff;white-space:nowrap;text-shadow:${shadowTxt(OL, 6)}">${txt}</div></div>` }
+
+// ---------- Kamera: Keyframes je Zeile {t0, a:{pos,look,fov,roll}, b:{...}, cut} ----------
+const SHOT = {};
+let CAMS = [];
+function camOf(i) { const s = SHOT[SPEC(i).shot]; if (!s) return [{t0: Lt(i).start, a: {pos: [0, 2, 8], look: [0, 1, 0]}, b: {pos: [0, 2, 8], look: [0, 1, 0]}}];
+  if (!s.cam) return [{t0: Lt(i).start, a: {pos: [0, 2, 8], look: [0, 1, 0]}, b: {pos: [0, 2, 8], look: [0, 1, 0]}}];
+  let c = s.cam(i); if (!Array.isArray(c)) c = [Object.assign({t0: Lt(i).start}, c)]; if (i == 0) c[0].t0 = 0; return c }
+function camAt(t) {
+  const i = lineAt(t), c = CAMS[i]; let k = 0; c.forEach((x, j) => { if (t >= x.t0 - .001) k = j });
+  const s = c[k], t1 = k + 1 < c.length ? c[k + 1].t0 : nextStart(i), u = (s.ease || ss)(cl(t, s.t0, t1));
+  return {pos: L3(s.a.pos, s.b.pos, u), look: L3(s.a.look, s.b.look, u), fov: lerp(s.a.fov || 40, s.b.fov || 40, u), roll: lerp(s.a.roll || 0, s.b.roll || 0, u)};
+}
+// harte Schnitte: Setwechsel zwischen Zeilen + markierte Keyframes (cut:true)
+function cutTimes() { const r = []; for (let i = 1; i < NL(); i++) { const a = SHOT[SPEC(i - 1).shot], b = SHOT[SPEC(i).shot]; if (!a || !b || a.set != b.set || typeof b.set == 'function' || b.hard) r.push(Lt(i).start) }
+  CAMS.forEach(c => c.slice(1).forEach(x => { if (x.cut) r.push(x.t0) })); return r }
+const cm = (pos, look, fov = 40, roll = 0) => ({pos, look, fov, roll});
+const mv = (a, b) => ({a, b});
+// Einstellung in zwei Teilen: Wechsel bei Wort re (glatte Fahrt, oder Schnitt mit cut=true)
+const two = (i, re, a1, b1, a2, b2, cut = false, dt = -.15) => [{t0: Lt(i).start, a: a1, b: b1}, {t0: wt(i, re) + dt, a: a2, b: b2, cut}];
+
+// ---------- Kapitel (#6 ... #1) ----------
+const CHAP = [   // line = spec.ui der Titelzeile
+  {line: 'n6', n: 6, title: 'Gold Swapped for Lead', place: 'England', year: '1855'},
+  {line: 'n5', n: 5, title: 'The Golden Toilet', place: 'Blenheim Palace', year: '2019'},
+  {line: 'n4', n: 4, title: 'The Giant Gold Coin', place: 'Berlin', year: '2017'},
+  {line: 'n3', n: 3, title: 'One Piece of Paper', place: 'Toronto', year: '2023'},
+  {line: 'n2', n: 2, title: 'Fake Police at the Airport', place: 'São Paulo', year: '2019'},
+  {line: 'n1', n: 1, title: '3 Tonnes of Gold', place: 'London', year: '1983'},
+];
+function chapterUI(t) {
+  let h = '', cur = null; CHAP.forEach(c => { if (c.i >= 0 && t >= Lt(c.i).start) cur = c });
+  if (!cur) return '';
+  const t0 = Lt(cur.i).start, big = t < t0 + 2.6;
+  if (big) {
+    const k = pop(t, t0 + .05, .45), o = fade(t, t0 + 2.3, t0 + 2.6);
+    h += `<div style="position:absolute;left:0;right:0;top:110px;text-align:center;opacity:${o};z-index:2400">
+      <div style="display:inline-block;transform:scale(${k}) rotate(-3deg);font:900 230px/1 IB,Arial;color:#ffd166;text-shadow:${shadowTxt(OL, 10)},0 16px 30px #0008">#${cur.n}</div>
+      <div style="margin-top:8px;transform:scale(${pop(t, t0 + .35, .4)});font:900 78px/1.05 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 7)}">${cur.title}</div></div>`;
+  } else {
+    const k = ez(cl(t, t0 + 2.4, t0 + 2.8));
+    h += `<div style="position:absolute;left:40px;top:34px;opacity:${k};z-index:2400;display:flex;gap:14px;align-items:center">
+      <div style="font:900 64px/1 IB,Arial;color:#ffd166;text-shadow:${shadowTxt(OL, 5)}">#${cur.n}</div>
+      ${PILL(cur.place + ' · ' + cur.year, '#241726cc', '#fff', 34)}</div>`;
+  }
+  return h;
+}
+const UI0 = i => Lt(i).start + (CHAP.some(c => c.i == i) ? 2.7 : .15);   // Labels erst nach der Kapitelkarte
+// Ueberwachungskamera-Rahmen (REC)
+function cctv(t, t0, t1, label = 'CAM 02') { if (t < t0 || t > t1) return ''; const on = Math.floor(t * 2) % 2 == 0;
+  return `<div style="position:absolute;inset:0;z-index:1900;pointer-events:none;box-shadow:inset 0 0 0 14px #ffffff55;background:repeating-linear-gradient(0deg,#ffffff08 0 2px,#0000 2px 6px)">
+   <div style="position:absolute;left:60px;top:150px;font:900 44px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${on ? '<span style="color:#ff3a3a">●</span>' : '&nbsp;&nbsp;'} REC</div>
+   <div style="position:absolute;right:60px;bottom:200px;font:900 36px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${label}</div></div>` }
+// ===================== Sets =====================
+// Textur-Helfer: Schild mit Text
+function signTex(txt, bg = '#241726', fg = '#ffd166', w = 640, h = 160, fs = 92) {
+  return ctex(w, h, (c) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.strokeStyle = fg; c.lineWidth = 10; c.strokeRect(10, 10, w - 20, h - 20);
+    c.fillStyle = fg; c.font = `900 ${fs}px IB,Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, w / 2, h / 2 + 4) });
+}
+const signMat = (txt, bg, fg, w, h, fs) => new THREE.MeshBasicMaterial({map: signTex(txt, bg, fg, w, h, fs), fog: false});
+// Erdschichten-Textur (Querschnitt)
+const SOILTEX = ctex(512, 512, (c, w, h) => {
+  const bands = ['#8a5a3a', '#7a4e32', '#6c442c', '#5e3a26', '#523222'];
+  bands.forEach((b, k) => { c.fillStyle = b; c.fillRect(0, k * h / 5, w, h / 5 + 1) });
+  for (let k = 0; k < 160; k++) { const x = MG.rnd(k * 1.7) * w, y = MG.rnd(k * 2.9) * h, r = 3 + 9 * MG.rnd(k * 4.1); c.fillStyle = k % 3 ? '#9a7a5a' : '#4a2e1e'; c.beginPath(); c.ellipse(x, y, r * 1.4, r, MG.rnd(k) * 3, 0, 7); c.fill() }
+});
+const TUNTEX = ctex(256, 256, (c, w, h) => { c.fillStyle = '#b08058'; c.fillRect(0, 0, w, h); for (let k = 0; k < 60; k++) { c.fillStyle = k % 2 ? '#c09068' : '#9a6c48'; c.beginPath(); c.arc(MG.rnd(k * 3.3) * w, MG.rnd(k * 5.1) * h, 4 + 10 * MG.rnd(k), 0, 7); c.fill() } });
+const BOXWALL = ctex(512, 512, (c, w, h) => { c.fillStyle = '#7a8088'; c.fillRect(0, 0, w, h);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 6; x++) { const X = x * 85 + 4, Y = y * 64 + 4; c.fillStyle = '#b8bec6'; c.fillRect(X, Y, 77, 56); c.strokeStyle = '#5a6068'; c.lineWidth = 3; c.strokeRect(X, Y, 77, 56);
+    c.fillStyle = '#3a3f46'; c.beginPath(); c.arc(X + 62, Y + 28, 6, 0, 7); c.fill(); c.fillStyle = '#d9a631'; c.fillRect(X + 10, Y + 22, 22, 12) } });
+const WOOD = () => E.lam('beam', {map: rep(planksHD(), 1, 1)});
+
+const CASHTEX = ctex(128, 128, (c, w) => { c.fillStyle = '#5fae5a'; c.fillRect(0, 0, w, w); c.fillStyle = '#3f8a42'; for (let y = 0; y < w; y += 12) c.fillRect(0, y, w, 3); c.fillStyle = '#f2e6b8'; c.fillRect(0, 52, w, 22) });
+const CASHMAT = new THREE.MeshBasicMaterial({map: CASHTEX, fog: false});
+// ---------- Tresorraum (generisch) ----------
+const VX = -1000, VAULT = grp('VAULT', VX);
+let VDOOR, VHOLE, VNOTE, VCASH = [], VDRAW = [];
+(function () {
+  const g = VAULT, bw = E.lam('boxwall', {map: rep(BOXWALL, 1, 1)});
+  E.box(VX - 8, -.2, -8, VX + 8, 0, 8, col('vfloor', '#8a8e96'), 0, g);
+  E.box(VX - 4, 0, -4.4, VX + 4, 3.6, -4, bw, 2.4, g);
+  E.box(VX - 4.4, 0, -4.4, VX - 4, 3.6, 4, bw, 2.4, g);
+  E.box(VX + 4, 0, -4.4, VX + 4.4, 3.6, 4, col('vside', '#6a7078'), 0, g);
+  // runde Tresortuer rechts
+  VDOOR = new THREE.Group(); VDOOR.position.set(VX + 3.95, 1.6, -1.2); g.add(VDOOR);
+  const d = G(new THREE.CylinderGeometry(1.25, 1.25, .25, 40), col('vdoor', '#b8bec6'), 0, 0, 0, VDOOR); d.rotation.z = PI / 2;
+  const hub = G(new THREE.CylinderGeometry(.25, .25, .3, 20), col('vhub', '#d9a631'), -.12, 0, 0, VDOOR); hub.rotation.z = PI / 2;
+  for (let k = 0; k < 3; k++) { const s = G(new THREE.BoxGeometry(.06, 1.1, .08), col('vspoke', '#d9a631'), -.2, 0, 0, VDOOR); s.rotation.x = k * PI / 3 }
+  // Loch im Boden
+  VHOLE = G(new THREE.CircleGeometry(.6, 24), basic('#1a1016'), VX - 1.2, .01, -1.2, g); VHOLE.rotation.x = -PI / 2;
+  VHOLE.rim = []; for (let k = 0; k < 9; k++) { const r = G(new THREE.BoxGeometry(.22, .1, .16), col('rubble', '#9a9aa4'), VX - 1.2 + .72 * Math.cos(k * .7), .05, -1.2 + .72 * Math.sin(k * .7), g); r.rotation.y = k; VHOLE.rim.push(r) }
+  // herausgezogene Schliessfaecher (sichtbar je nach Shot)
+  for (let k = 0; k < 14; k++) { const x = VX - 3.4 + (k % 7) * 1.0, y = .6 + Math.floor(k / 7) * 1.25;
+    const b = G(new THREE.BoxGeometry(.5, .3, .5), col('drawer', '#c8ced6'), x, y, -3.75, g); VDRAW.push(b) }
+  // Geldstapel (Fortaleza)
+  for (let k = 0; k < 24; k++) { const x = VX - 2.6 + (k % 6) * .55, z = -2.6 + Math.floor(k / 6) * .55; const h = .25 + .5 * MG.rnd(k * 3.1);
+    const c = G(new THREE.BoxGeometry(.42, h, .42), CASHMAT, x, h / 2, z, g); VCASH.push(c) }
+  // Botschaft an der Wand
+  VNOTE = G(new THREE.PlaneGeometry(4.4, 1.17), new THREE.MeshBasicMaterial({transparent: true, fog: false}), VX - 1.0, 2.6, -3.95, g); VNOTE.visible = false;
+  // Lampe
+  G(new THREE.SphereGeometry(.12, 12, 8), basic('#fff6d8'), VX, 3.5, -1, g);
+  E.box(VX - 4.4, 3.6, -4.4, VX + 4.4, 3.8, 4, col('vceil', '#5a6068'), 0, g);
+  g.traverse(m => { if (m.isMesh) m.castShadow = false });
+})();
+const NOTE_NI = ctex(1024, 270, (c, w, h) => { c.font = '900 78px IB,Arial'; c.fillStyle = '#e8303a'; c.textAlign = 'center'; c.fillText('SANS ARMES, NI HAINE,', w / 2, 110); c.fillText('NI VIOLENCE', w / 2, 220) });
+const NOTE_AC = ctex(1024, 270, (c, w, h) => { c.fillStyle = '#f4efe2'; c.fillRect(0, 0, w, h); c.font = '900 50px IB,Arial'; c.fillStyle = '#241726'; c.textAlign = 'center';
+  c.fillText('EN BARRIO DE RICACHONES,', w / 2, 80); c.fillText('SIN ARMAS NI RENCORES,', w / 2, 150); c.fillText('ES SOLO PLATA Y NO AMORES', w / 2, 220) });
+function vaultState(o = {}) {
+  VHOLE.visible = !!o.hole; VHOLE.rim.forEach(r => r.visible = !!o.hole);
+  VDRAW.forEach((b, k) => { b.visible = k < (o.drawers || 0); b.position.z = -3.75 + (o.out || .25) });
+  VCASH.forEach((c, k) => { c.visible = k < (o.cash || 0) });
+  VNOTE.visible = !!o.note; if (o.note) { VNOTE.material.map = o.note; VNOTE.material.needsUpdate = true }
+}
+
+// ---------- Strasse (generisch, Tag/Nacht) ----------
+const SX = -2000, STREET = grp('STREET', SX);
+let ST_SIGN, ST_BSIGN, POLICE = [], TRUCK, MOTO, STCAR;
+(function () {
+  const g = STREET;
+  E.box(SX - 60, -.06, -2, SX + 60, 0, 14, col('stroad', '#5a5e68'), 0, g);
+  E.box(SX - 60, 0, -4, SX + 60, .15, -2, col('stwalk', '#a8a8b0'), 0, g);
+  for (let x = -58; x < 60; x += 4) E.box(SX + x, .001, 5.9, SX + x + 2, .01, 6.1, basic('#e8e8e8'), 0, g);
+  const house = (a, b, h, wall, key) => { const w = b - a, fac = facadeHD(key, w, h, {wall, shutter: '#4a5a7a', door: false}), plain = col('sw' + wall, wall);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 10), [plain, plain, plain, plain, E.lam('sf' + key, {map: fac}), plain]); m.position.set(SX + (a + b) / 2, h / 2, -9); g.add(m) };
+  house(-30, -12, 9, '#e8c8a0', 'st1'); house(-12, -5, 8, '#d8b8a0', 'st2');      // Laden / Haus links (x -12..-5)
+  house(-5, 1, 7, '#c8d8e0', 'st3');                                               // Zwischenhaus
+  house(1, 11, 10, '#e6dcc4', 'st4'); house(11, 30, 8, '#e0b8b8', 'st5');           // Bank x 1..11
+  for (let k = 0; k < 5; k++) G(new THREE.CylinderGeometry(.3, .32, 5.5, 14), col('stcol', '#f2ead8'), SX + 2.2 + k * 1.9, 2.75, -3.6, g);
+  E.box(SX + 1.4, 5.5, -4.2, SX + 10.6, 6.1, -3.3, col('stent', '#d8ccb0'), 0, g);
+  ST_BSIGN = G(new THREE.PlaneGeometry(6, 1.1), signMat('BANK', '#f2ead8', '#241726', 900, 170, 96), SX + 6, 6.9, -3.95, g);
+  ST_SIGN = G(new THREE.PlaneGeometry(4.4, 1.0), signMat('SHOP', '#241726', '#ffd166'), SX - 8.5, 3.4, -3.95, g);
+  E.box(SX - 10.2, .15, -4.02, SX - 6.8, 2.6, -3.98, col('stdoor', '#3a2e3a'), 0, g);
+  for (const x of [-20, -2, 14, 26]) { G(new THREE.CylinderGeometry(.07, .09, 4.2, 10), col('stpost', '#2a2e3a'), SX + x, 2.1, -2.4, g); G(new THREE.SphereGeometry(.26, 14, 10), basic('#ffe2a0'), SX + x, 4.4, -2.4, g) }
+  // Polizeiautos
+  for (let k = 0; k < 3; k++) { const c = new THREE.Group(); c.position.set(SX + 1 + k * 5, 0, 3 + (k % 2) * 1.6); c.rotation.y = .3 - k * .3; g.add(c);
+    G(new THREE.BoxGeometry(4.2, .6, 1.8), col('pcar', '#f2f4f8'), 0, .62, 0, c); G(new THREE.BoxGeometry(2.0, .5, 1.6), col('pcar2', '#2e3a5e'), -.3, 1.15, 0, c);
+    for (const [x, z] of [[1.3, .9], [1.3, -.9], [-1.3, .9], [-1.3, -.9]]) G(new THREE.CylinderGeometry(.34, .34, .25, 16), col('tyre', '#1c1c22'), x, .34, z, c).rotation.x = PI / 2;
+    c.light = G(new THREE.BoxGeometry(.5, .14, .3), basic('#3a7aff'), -.3, 1.47, 0, c); POLICE.push(c) }
+  // Autotransporter mit Pickups
+  TRUCK = new THREE.Group(); g.add(TRUCK);
+  G(new THREE.BoxGeometry(2.4, 2.2, 2.4), col('cab', '#e05a3a'), 6.2, 1.5, 0, TRUCK); G(new THREE.BoxGeometry(.1, .9, 2.0), col('cabwin', '#4a6a9a'), 7.42, 2.0, 0, TRUCK);
+  E.box(-6, .7, -1.2, 5, .95, 1.2, col('trailer', '#5a5e68'), 0, TRUCK);
+  for (const x of [-4.6, -1.4, 3, 6.2]) for (const z of [-1.1, 1.1]) G(new THREE.CylinderGeometry(.45, .45, .3, 16), col('tyre', '#1c1c22'), x, .45, z, TRUCK).rotation.x = PI / 2;
+  TRUCK.picks = [];
+  for (const [x, c] of [[-3.6, '#3f6fb5'], [.2, '#e8e8ee'], [3.2, '#35a862']]) { const p = new THREE.Group(); p.position.set(x, .95, 0); TRUCK.add(p);
+    G(new THREE.BoxGeometry(3.0, .5, 1.5), col('pk' + c, c), 0, .45, 0, p); G(new THREE.BoxGeometry(1.2, .5, 1.4), col('pk' + c, c), .55, .95, 0, p);
+    for (const [xx, z] of [[1, .7], [1, -.7], [-1, .7], [-1, -.7]]) G(new THREE.CylinderGeometry(.28, .28, .2, 14), col('tyre', '#1c1c22'), xx, .25, z, p).rotation.x = PI / 2; TRUCK.picks.push(p) }
+  // geparktes Auto + Motorrad (Nice)
+  STCAR = new THREE.Group(); STCAR.position.set(SX - 8.5, 0, -.8); g.add(STCAR);
+  G(new THREE.BoxGeometry(4.0, .6, 1.8), col('stcar', '#c0303a'), 0, .62, 0, STCAR); G(new THREE.BoxGeometry(2.0, .55, 1.6), col('stcar', '#c0303a'), -.2, 1.2, 0, STCAR);
+  for (const [x, z] of [[1.3, .9], [1.3, -.9], [-1.3, .9], [-1.3, -.9]]) G(new THREE.CylinderGeometry(.34, .34, .25, 16), col('tyre', '#1c1c22'), x, .34, z, STCAR).rotation.x = PI / 2;
+  MOTO = new THREE.Group(); g.add(MOTO);
+  for (const x of [-.6, .6]) G(new THREE.TorusGeometry(.3, .07, 8, 20), col('tyre', '#1c1c22'), x, .37, 0, MOTO);
+  G(new THREE.BoxGeometry(1.1, .25, .3), col('moto', '#ffd166'), 0, .75, 0, MOTO);
+  G(new THREE.BoxGeometry(.08, .5, .5), col('motobar', '#2a2e3a'), .55, 1.0, 0, MOTO);
+})();
+const SIGNS = {};
+function streetState(o = {}) {
+  if (o.sign) { if (!SIGNS[o.sign]) SIGNS[o.sign] = signTex(o.sign, '#241726', '#ffd166', 640, 160, o.sign.length > 10 ? 64 : 88); ST_SIGN.material.map = SIGNS[o.sign]; ST_SIGN.material.needsUpdate = true }
+  if (o.bank) { const k = 'b' + o.bank; if (!SIGNS[k]) SIGNS[k] = signTex(o.bank, '#f2ead8', '#241726', 900, 170, o.bank.length > 14 ? 70 : 96); ST_BSIGN.material.map = SIGNS[k]; ST_BSIGN.material.needsUpdate = true }
+  POLICE.forEach(c => c.visible = !!o.police);
+  TRUCK.visible = !!o.truck; STCAR.visible = !!o.car; MOTO.visible = !!o.moto;
+}
+
+// ===================== Neue Sets YT23 (Diamanten) =====================
+// ---------- Materialien: Diamant + Gold (Matcap, glaenzt unabhaengig vom Licht) ----------
+const DIACAP = ctex(256, 256, (c, w) => { c.fillStyle = '#3a6ab0'; c.fillRect(0, 0, w, w);
+  const g = c.createRadialGradient(100, 86, 4, 128, 128, 128); g.addColorStop(0, '#ffffff'); g.addColorStop(.25, '#e8f6ff'); g.addColorStop(.55, '#9fd2f5'); g.addColorStop(.8, '#5c9ce0'); g.addColorStop(1, '#2f5aa0');
+  c.fillStyle = g; c.beginPath(); c.arc(128, 128, 128, 0, 7); c.fill();
+  c.fillStyle = '#ffffff'; for (const [x, y, r] of [[170, 70, 10], [80, 170, 7], [190, 170, 6]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill() } });
+const DIA = new THREE.MeshMatcapMaterial({matcap: DIACAP, flatShading: true, fog: false});
+const GOLDCAP = ctex(256, 256, (c, w) => { const g = c.createRadialGradient(95, 80, 6, 128, 128, 128); g.addColorStop(0, '#fffbe0'); g.addColorStop(.18, '#ffe07a'); g.addColorStop(.55, '#f5b82a'); g.addColorStop(.85, '#c98a14'); g.addColorStop(1, '#8a5a0a'); c.fillStyle = '#8a5a0a'; c.fillRect(0, 0, w, w); c.fillStyle = g; c.beginPath(); c.arc(128, 128, 128, 0, 7); c.fill() });
+const GOLDM = new THREE.MeshMatcapMaterial({matcap: GOLDCAP, fog: false});
+const GLASS = new THREE.MeshBasicMaterial({color: '#cfeaff', transparent: true, opacity: .2, depthWrite: false, fog: false});
+const VELVET = () => col('velvet', '#24306a');
+// Brillant (Krone + Pavillon), Ursprung = Rundiste
+function gem(parent, s = .1, x = 0, y = 0, z = 0) {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  G(new THREE.CylinderGeometry(s * .58, s, s * .38, 8), DIA, 0, s * .19, 0, g);
+  const p = G(new THREE.ConeGeometry(s, s * .9, 8), DIA, 0, -s * .45, 0, g); p.rotation.x = PI;
+  return g;
+}
+function ring(parent, x, y, z, s = .07) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  const r = G(new THREE.TorusGeometry(s, s * .22, 10, 24), GOLDM, 0, s, 0, g); gem(g, s * .55, 0, s * 2.05, 0); return g }
+function necklace(parent, x, y, z, R = .28, n = 11) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  for (let k = 0; k < n; k++) { const a = PI * (.08 + .84 * k / (n - 1)); const d = gem(g, k == (n >> 1) ? .07 : .04, Math.cos(a) * R, 0, Math.sin(a) * R * .8); d.rotation.x = -PI / 2 }
+  const ch = G(new THREE.TorusGeometry(R, .008, 6, 40, PI), GOLDM, 0, 0, 0, g); ch.rotation.x = -PI / 2; ch.scale.y = .8; return g }
+function watch(parent, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  const f = G(new THREE.CylinderGeometry(.07, .07, .03, 24), GOLDM, 0, .02, 0, g); G(new THREE.CylinderGeometry(.055, .055, .032, 24), basic('#f4f6fa'), 0, .025, 0, g);
+  G(new THREE.BoxGeometry(.06, .015, .26), GOLDM, 0, .008, 0, g); return g }
+// Juwelen-Auslage auf einer Flaeche (Breite w, Tiefe d) -> Liste der Gruppen
+function jewels(parent, x, y, z, w, d, seed = 1) { const r = [];
+  r.push(necklace(parent, x, y + .02, z - d * .1, Math.min(.3, w * .22)));
+  r.push(ring(parent, x - w * .32, y, z + d * .22)); r.push(ring(parent, x + w * .32, y, z + d * .2, .06));
+  r.push(watch(parent, x + w * .3, y, z - d * .25)); const gg = gem(parent, .09, x - w * .3, y + .1, z - d * .22); r.push(gg); return r }
+// Auto (Laenge x 4.2), Ursprung Boden-Mitte
+function car(parent, c, o = {}) { const g = new THREE.Group(); parent.add(g);
+  G(new THREE.BoxGeometry(4.2, .62, 1.8), col('car' + c, c), 0, .62, 0, g); G(new THREE.BoxGeometry(2.1, .52, 1.62), col('car' + c, c), -.25, 1.18, 0, g);
+  G(new THREE.BoxGeometry(2.0, .4, 1.64), col('carwin', '#4a6a9a'), -.25, 1.2, 0, g).scale.set(.98, .9, 1.002);
+  for (const [x, z] of [[1.35, .9], [1.35, -.9], [-1.35, .9], [-1.35, -.9]]) G(new THREE.CylinderGeometry(.35, .35, .26, 16), col('tyre', '#1c1c22'), x, .35, z, g).rotation.x = PI / 2;
+  if (o.blue) { g.blue = [G(new THREE.BoxGeometry(.22, .14, .5), basic('#3a7aff'), -.25, 1.5, -.35, g), G(new THREE.BoxGeometry(.22, .14, .5), basic('#3a7aff'), -.25, 1.5, .35, g)] }
+  if (o.taxi) G(new THREE.BoxGeometry(.6, .2, .3), basic('#ffd166'), -.25, 1.53, 0, g);
+  return g }
+function blueBlink(c, t) { if (c.blue) c.blue.forEach((b, k) => b.material = ((Math.floor(t * 4) + k) % 2) ? BLUE_ON : BLUE_OFF) }
+const BLUE_ON = basic('#5aa0ff'), BLUE_OFF = basic('#16306a');
+// Palme
+function palm(parent, x, z, h = 6, lean = .12) { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.z = lean; parent.add(g);
+  for (let k = 0; k < 6; k++) G(new THREE.CylinderGeometry(.17 - k * .01, .2 - k * .01, h / 6 + .02, 10), col('palmtr', k % 2 ? '#a07848' : '#8a6438'), 0, h / 6 * (k + .5), 0, g);
+  for (let k = 0; k < 8; k++) { const l = new THREE.Group(); l.position.set(0, h, 0); l.rotation.y = k * PI / 4; g.add(l);
+    const f = G(new THREE.SphereGeometry(1, 12, 6), col('palmlf', k % 2 ? '#3aa860' : '#2f9050'), 1.1, -.35, 0, l); f.scale.set(1.4, .12, .38); f.rotation.z = -.38 }
+  return g }
+function lampPost(parent, x, z, h = 4.4) { G(new THREE.CylinderGeometry(.07, .09, h, 10), col('lpost', '#2a2e3a'), x, h / 2, z, parent); return G(new THREE.SphereGeometry(.26, 14, 10), basic('#ffe2a0'), x, h + .2, z, parent) }
+
+// ---------- Flughafen-Vorfeld (Brussels) ----------
+const AX = -6000, APRON = grp('APRON', AX);
+let PLANE, ATRUCK, BCARS = [], PARCELS = [], FENCEGAP;
+(function () {
+  const g = APRON;
+  E.box(AX - 80, -.06, -60, AX + 80, 0, 40, col('tarmac', '#6c707a'), 0, g);
+  for (let x = -60; x < 60; x += 6) E.box(AX + x, .001, 7.9, AX + x + 3, .012, 8.1, basic('#e8c040'), 0, g);
+  // Terminal hinten
+  const tw = 70, th = 9, fac = facadeHD('term', tw, th, {wall: '#c8d4dc', shutter: '#4a6a9a', door: false}), pl = col('termw', '#c8d4dc');
+  const m = new THREE.Mesh(new THREE.BoxGeometry(tw, th, 10), [pl, pl, pl, pl, E.lam('termf', {map: fac}), pl]); m.position.set(AX - 5, th / 2, -34); g.add(m);
+  G(new THREE.BoxGeometry(6, 14, 6), col('tower', '#b8c4cc'), AX + 22, 7, -30, g); G(new THREE.CylinderGeometry(3.4, 3, 2.6, 16), col('towtop', '#4a6a9a'), AX + 22, 15, -30, g);
+  for (const x of [-30, -10, 10]) lampPost(g, AX + x, -18, 9);
+  // Flugzeug (Rumpf entlang x, Nase bei +x)
+  PLANE = new THREE.Group(); PLANE.position.set(AX, 0, -4); g.add(PLANE);
+  const white = col('plw', '#f4f6fa'), red = col('plr', '#d8303a');
+  const fus = G(new THREE.CylinderGeometry(1.3, 1.3, 22, 28), white, 0, 2.6, 0, PLANE); fus.rotation.z = PI / 2;
+  const nose = G(new THREE.SphereGeometry(1.3, 24, 16), white, 11, 2.6, 0, PLANE); nose.scale.set(1.6, 1, 1);
+  const tail = G(new THREE.ConeGeometry(1.3, 5, 24), white, -13.5, 2.9, 0, PLANE); tail.rotation.z = PI / 2;
+  E.box(-11, 2.2, -1.31, 11, 2.5, 1.31, red, 0, PLANE);
+  const fin = G(new THREE.BoxGeometry(3.2, 4.2, .25), red, -14, 5.6, 0, PLANE); fin.rotation.z = -.45;
+  G(new THREE.BoxGeometry(2.4, .18, 6), white, -15.2, 7.4, 0, PLANE);
+  G(new THREE.BoxGeometry(4, .22, 22), white, 1, 1.8, 0, PLANE);
+  for (const z of [-1.9, 1.9]) { const e = G(new THREE.CylinderGeometry(.55, .55, 3, 18), col('pleng', '#c8ccd4'), -9, 3.2, z, PLANE); e.rotation.z = PI / 2 }
+  for (let x = -8; x < 9; x += 1.1) for (const z of [-1.27, 1.27]) G(new THREE.BoxGeometry(.38, .42, .06), basic('#1e2a44'), x, 3.05, z, PLANE);
+  G(new THREE.BoxGeometry(1.4, .5, .06), basic('#1e2a44'), 11.6, 3.15, 1.0, PLANE).rotation.y = -.5;
+  for (const [x, z] of [[9, 0], [0, 1.6], [0, -1.6]]) { G(new THREE.CylinderGeometry(.06, .06, 1.2, 8), col('gear', '#3a3f46'), x, .9, z, PLANE); G(new THREE.CylinderGeometry(.35, .35, .3, 14), col('tyre', '#1c1c22'), x, .35, z, PLANE).rotation.x = PI / 2 }
+  E.box(5, 1.3, 1.3, 7, 2.6, 1.34, col('hold', '#2a2e36'), 0, PLANE);   // offene Frachtluke (Seite +z)
+  // Geldtransporter
+  ATRUCK = new THREE.Group(); ATRUCK.position.set(AX + 6, 0, 1.8); g.add(ATRUCK);
+  G(new THREE.BoxGeometry(4.2, 2.4, 2.2), col('atbox', '#5f6f64'), -.8, 1.6, 0, ATRUCK); G(new THREE.BoxGeometry(1.6, 1.8, 2.1), col('atcab', '#4e5c52'), 2.1, 1.3, 0, ATRUCK);
+  G(new THREE.BoxGeometry(.06, .7, 1.8), col('atwin', '#4a6a9a'), 2.92, 1.7, 0, ATRUCK);
+  const at = G(new THREE.PlaneGeometry(2.6, .55), signMat('ARMORED', '#4e5c52', '#ffd166', 640, 140, 92), -.8, 2.2, 1.11, ATRUCK);
+  for (const [x, z] of [[1.9, 1.05], [1.9, -1.05], [-2, 1.05], [-2, -1.05]]) G(new THREE.CylinderGeometry(.42, .42, .3, 16), col('tyre', '#1c1c22'), x, .42, z, ATRUCK).rotation.x = PI / 2;
+  // Pakete (Diamanten) zwischen Transporter und Luke
+  for (let k = 0; k < 8; k++) PARCELS.push(G(new THREE.BoxGeometry(.4, .3, .3), col('parcel', '#b08a5a'), AX + 6.5 + (k % 4) * .45, .15 + Math.floor(k / 4) * .3, 3.4, g));
+  // Zaun rechts (entlang z bei x=+26) mit Loch
+  for (let z = -30; z < 30; z += 3) { G(new THREE.CylinderGeometry(.06, .06, 2.6, 8), col('fpost', '#8a8e96'), AX + 26, 1.3, z, g) }
+  const mesh = ctex(128, 128, (c, w) => { c.strokeStyle = '#c8ccd4'; c.lineWidth = 3; for (let k = -w; k < 2 * w; k += 16) { c.beginPath(); c.moveTo(k, 0); c.lineTo(k + w, w); c.stroke(); c.beginPath(); c.moveTo(k + w, 0); c.lineTo(k, w); c.stroke() } });
+  const fm = new THREE.MeshBasicMaterial({map: rep(mesh, 10, 1), transparent: true, fog: false, side: THREE.DoubleSide});
+  const f1 = G(new THREE.PlaneGeometry(26, 2.5), fm, AX + 26, 1.3, -17, g); f1.rotation.y = PI / 2;
+  const f2 = G(new THREE.PlaneGeometry(26, 2.5), new THREE.MeshBasicMaterial({map: rep(mesh, 10, 1), transparent: true, fog: false, side: THREE.DoubleSide}), AX + 26, 1.3, 19, g); f2.rotation.y = PI / 2;
+  FENCEGAP = [AX + 26, 0, 4];
+  // zwei schwarze Autos mit Blaulicht
+  for (let k = 0; k < 2; k++) { const c = car(g, '#1c1e26', {blue: true}); BCARS.push(c) }
+  g.traverse(m => { if (m.isMesh) m.castShadow = false });
+  PLANE.traverse(m => { if (m.isMesh) m.castShadow = true }); ATRUCK.traverse(m => { if (m.isMesh) m.castShadow = true });
+  BCARS.forEach(c => c.traverse(m => { if (m.isMesh) m.castShadow = true }));
+})();
+function apronState(t, o = {}) {
+  ATRUCK.visible = o.truck !== false;
+  PARCELS.forEach((p, k) => p.visible = k < (o.parcels == null ? 8 : o.parcels));
+  BCARS.forEach((c, k) => { const p = o.cars ? o.cars[k] : null; c.visible = !!p; if (p) { c.position.set(AX + p[0], 0, p[1]); c.rotation.y = p[2] || 0; blueBlink(c, t + k * .13) } });
+}
+
+// ---------- Gerichtssaal ----------
+const KX = -12000, COURT = grp('COURT', KX);
+(function () {
+  const g = COURT, wood = col('cwood', '#7a5236'), dk = col('cwdk', '#5a3a26');
+  E.box(KX - 12, -.2, -12, KX + 12, 0, 12, E.lam('cfloor', {map: rep(planksHD(), 6, 6)}), 0, g);
+  E.box(KX - 12, 0, -6.4, KX + 12, 6, -6, col('cwall', '#d8c8a8'), 0, g);
+  E.box(KX - 12, 0, -6.0, KX + 12, 2.2, -5.9, wood, 0, g);
+  for (const x of [-9, -5, 5, 9]) E.box(KX + x - .4, 0, -5.9, KX + x + .4, 6, -5.6, dk, 0, g);
+  E.box(KX - 3, 0, -5.2, KX + 3, 1.6, -3.8, wood, 0, g);     // Richterbank
+  E.box(KX - 3.1, 1.6, -5.3, KX + 3.1, 1.72, -3.7, dk, 0, g);
+  E.box(KX - .6, 0, -5.9, KX + .6, 4.4, -5.85, col('ccrest', '#c9a23c'), 0, g);
+  const sc = G(new THREE.CircleGeometry(.55, 24), GOLDM, KX, 3.7, -5.83, g);
+  E.box(KX + 3.6, 0, -1.2, KX + 6.4, 1.1, -1.0, wood, 0, g);   // Anklagebank (Front)
+  E.box(KX + 3.6, 0, -2.6, KX + 3.8, 1.1, -1.0, wood, 0, g); E.box(KX + 6.2, 0, -2.6, KX + 6.4, 1.1, -1.0, wood, 0, g);
+  G(new THREE.CylinderGeometry(.06, .06, .5, 8), dk, KX + 1.6, 1.97, -4.4, g).rotation.z = PI / 2;   // Hammer
+  g.traverse(m => { if (m.isMesh) m.castShadow = false });
+})();
+const KXc = (x, y, z) => [KX + x, y, z];
+// ===================== portierte Sets (automatisch aus port.py) =====================
+function grp2(name, ox) { const g = new THREE.Group(); g.position.x = ox; E.root.add(g); SETS[name] = g; g.userData.x0 = ox; return g }
+const TL = (function () {
+  const OFFS = {PAL: -20000, EX: -21000, WS: -22000};
+  const grp = n => grp2('TL_' + n, OFFS[n]);
+  const col = (k, c) => E.lam('TL_' + k, {color: c});
+// ---------- Gold-Toilette (Gruppe, Ursprung = Boden unter der Schuessel) ----------
+const MATCAP = ctex(256, 256, (c, w) => { const g = c.createRadialGradient(95, 80, 6, 128, 128, 128); g.addColorStop(0, '#fffbe0'); g.addColorStop(.18, '#ffe07a'); g.addColorStop(.55, '#f5b82a'); g.addColorStop(.85, '#c98a14'); g.addColorStop(1, '#8a5a0a'); c.fillStyle = '#8a5a0a'; c.fillRect(0, 0, w, w); c.fillStyle = g; c.beginPath(); c.arc(128, 128, 128, 0, 7); c.fill() });
+const GOLD = new THREE.MeshMatcapMaterial({matcap: MATCAP, fog: false}), GOLDDK = new THREE.MeshMatcapMaterial({matcap: MATCAP, color: '#e8b040', fog: false});
+function toilet(parent) {
+  const g = new THREE.Group(); parent.add(g);
+  G(new THREE.CylinderGeometry(.13, .19, .3, 28), GOLD, 0, .15, .02, g);                       // Fuss
+  const bowl = G(new THREE.CylinderGeometry(.22, .15, .16, 32), GOLD, 0, .34, .04, g); bowl.scale.z = 1.3;  // Schuessel
+  const seat = G(new THREE.TorusGeometry(.18, .04, 14, 36), GOLDDK, 0, .44, .05, g); seat.rotation.x = PI / 2; seat.scale.y = 1.3;
+  const inner = G(new THREE.CircleGeometry(.15, 28), col('water', '#9fd6f0'), 0, .43, .05, g); inner.rotation.x = -PI / 2; inner.scale.y = 1.25;
+  const lid = G(new THREE.BoxGeometry(.4, .5, .03), GOLD, 0, .7, -.22, g); lid.rotation.x = -.12;     // offener Deckel
+  G(new THREE.BoxGeometry(.5, .44, .2), GOLD, 0, .74, -.36, g);                                   // Spuelkasten
+  G(new THREE.BoxGeometry(.54, .05, .24), GOLDDK, 0, .985, -.36, g);
+  G(new THREE.BoxGeometry(.08, .03, .04), GOLDDK, -.17, .9, -.25, g);                            // Spuelhebel
+  g.traverse(m => { if (m.isMesh) m.castShadow = true });
+  return g;
+}
+
+// ===================== Set PAL: Palastzimmer =====================
+const PAL = grp('PAL'), IX = 300;
+let TOI, PLINTH, PIPE, HOLE, WIN, WSHARDS = [];
+(function () {
+  const marble = ctex(512, 512, (c, w) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { c.fillStyle = (x + y) % 2 ? '#f3ede2' : '#2f3a4a'; c.fillRect(x * 128, y * 128, 128, 128) }
+    c.strokeStyle = '#ffffff22'; c.lineWidth = 3; for (let k = 0; k < 9; k++) { c.beginPath(); c.moveTo(MG.rnd(k) * w, 0); c.bezierCurveTo(MG.rnd(k + 1) * w, w * .3, MG.rnd(k + 2) * w, w * .6, MG.rnd(k + 3) * w, w); c.stroke() } });
+  E.box(IX - 14, -.2, -14, IX + 14, 0, 14, E.lam('TL_marble', {map: rep(marble, 7, 7)}), 0, PAL);
+  const damask = ctex(256, 256, (c, w) => { c.fillStyle = '#9c2a35'; c.fillRect(0, 0, w, w); c.fillStyle = '#b8424c';
+    for (const [x, y] of [[64, 64], [192, 192], [192, 64], [64, 192]]) { c.beginPath(); c.ellipse(x, y, 26, 44, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(x, y, 44, 14, 0, 0, 7); c.fill() } });
+  const wall = E.lam('TL_damask', {map: rep(damask, 8, 4)}), trim = col('trim', '#e9d9b0'), gtrim = col('gtrim', '#d6a636');
+  E.box(IX - 14, 0, -6.2, IX + 14, 7, -5.8, wall, 0, PAL);
+  E.box(IX - 4.6, 0, -14, IX - 4.2, 7, 14, wall, 0, PAL);
+  E.box(IX + 4.2, 0, -14, IX + 4.6, 7, 14, wall, 0, PAL);
+  E.box(IX - 14, 0, -5.85, IX + 14, .5, -5.6, trim, 0, PAL);                    // Sockelleiste
+  E.box(IX - 14, 6.4, -5.9, IX + 14, 7, -5.4, trim, 0, PAL);                    // Gesims
+  for (const x of [-3.4, 3.4]) { E.box(IX + x - .32, 0, -5.8, IX + x + .32, 7, -5.45, trim, 0, PAL); E.box(IX + x - .4, 5.9, -5.8, IX + x + .4, 6.2, -5.4, gtrim, 0, PAL) }
+  // Fenster (hinten links) mit Sprossen
+  WIN = new THREE.Group(); WIN.position.set(IX - 1.9, 2.6, -5.78); PAL.add(WIN);
+  G(new THREE.BoxGeometry(1.5, 2.4, .08), trim, 0, 0, -.02, WIN);
+  const pane = G(new THREE.PlaneGeometry(1.3, 2.2), basic('#3a5a9a'), 0, 0, .03, WIN); WIN.pane = pane;
+  const glass = G(new THREE.PlaneGeometry(1.3, 2.2), new THREE.MeshBasicMaterial({color: '#cfe8ff', transparent: true, opacity: .35, depthWrite: false, fog: false}), 0, 0, .06, WIN); glass.layers.set(C3.NOINK); WIN.glass = glass;
+  WIN.bars = [G(new THREE.BoxGeometry(.06, 2.2, .06), trim, 0, 0, .07, WIN), G(new THREE.BoxGeometry(1.3, .06, .06), trim, 0, .3, .07, WIN), G(new THREE.BoxGeometry(1.3, .06, .06), trim, 0, -.5, .07, WIN)];
+  for (let k = 0; k < 14; k++) { const r = MG.rnd(k * 5.1 + 2); const s = new THREE.Mesh(new THREE.PlaneGeometry(.14 + .12 * r, .1 + .1 * MG.rnd(k + 9)), new THREE.MeshBasicMaterial({color: '#dff2ff', transparent: true, opacity: .8, side: THREE.DoubleSide, fog: false}));
+    s.layers.set(C3.NOINK); s.userData = {x: (r - .5) * 1.1, y: (MG.rnd(k * 3.3) - .5) * 1.8, a: r * 9}; WIN.add(s); WSHARDS.push(s) }
+  // Gemaelde rechts
+  const pt = ctex(320, 400, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#7fa6d6'); g.addColorStop(1, '#f0d8a8'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#3a2a2a'; c.beginPath(); c.arc(w / 2, h * .42, 70, 0, 7); c.fill(); c.fillRect(w / 2 - 90, h * .55, 180, h * .45); c.fillStyle = '#f2d7b8'; c.beginPath(); c.arc(w / 2, h * .4, 52, 0, 7); c.fill();
+    c.strokeStyle = '#c9a23c'; c.lineWidth = 26; c.strokeRect(0, 0, w, h) });
+  G(new THREE.PlaneGeometry(1.3, 1.65), E.lam('TL_portrait', {map: pt}), IX + 1.9, 3.3, -5.76, PAL);
+  // Kronleuchter
+  G(new THREE.CylinderGeometry(.02, .02, 1.2, 6), gtrim, IX, 6.4, -2, PAL);
+  G(new THREE.TorusGeometry(.5, .05, 8, 24), gtrim, IX, 5.8, -2, PAL).rotation.x = PI / 2;
+  for (let k = 0; k < 6; k++) G(new THREE.SphereGeometry(.07, 10, 8), basic('#fff0c0'), IX + .5 * Math.cos(k), 5.9, -2 + .5 * Math.sin(k), PAL);
+  // Podest + Toilette
+  PLINTH = new THREE.Group(); PLINTH.position.set(IX, 0, -2); PAL.add(PLINTH);
+  G(new THREE.BoxGeometry(1.3, .18, 1.3), col('plinth', '#e8e0d0'), 0, .09, 0, PLINTH);
+  TOI = toilet(PLINTH); TOI.position.y = .18;
+  PIPE = G(new THREE.CylinderGeometry(.05, .05, .25, 12), col('pipe', '#8a8a92'), IX, .3, -2.35, PAL);
+  HOLE = G(new THREE.CircleGeometry(.55, 24), col('hole', '#3a3036'), IX, .185, -2, PAL); HOLE.rotation.x = -PI / 2;
+  // Absperrung
+})();
+
+// ===================== Set EX: Palast aussen + Tor (Nacht) =====================
+const EX = grp('EX');
+let GATEL, GATER;
+(function () {
+  E.box(-160, -.3, -160, 160, -.05, 160, E.lam('TL_grass', {map: rep(grassHD(), 50, 50)}), 0, EX);
+  E.box(-3, -.2, -60, 3, 0, 80, E.lam('TL_gravel', {map: rep(cobbleHD(), 3, 60)}), 0, EX);
+  // Palast: Mittelbau + Fluegel
+  const fac = facadeHD('blen', 40, 16, {wall: '#dcc89a', shutter: '#6a5a3a', door: false});
+  const plain = col('blenwall', '#d2bd8c');
+  const mb = new THREE.Mesh(new THREE.BoxGeometry(40, 16, 20), [plain, plain, plain, plain, E.lam('TL_blenfac', {map: fac}), plain]);
+  mb.position.set(0, 8, -48); mb.castShadow = mb.receiveShadow = true; EX.add(mb);
+  E.box(-21, 16, -59, 21, 17, -37.4, col('blencorn', '#bfa878'), 0, EX);
+  for (const x of [-30, 30]) { const w = new THREE.Mesh(new THREE.BoxGeometry(16, 12, 18), [plain, plain, plain, plain, E.lam('TL_blenfac2', {map: facadeHD('blen2', 16, 12, {wall: '#dcc89a', shutter: '#6a5a3a', door: false})}), plain]); w.position.set(x, 6, -44); EX.add(w) }
+  // Portikus mit Saeulen + Giebel
+  for (let k = 0; k < 6; k++) G(new THREE.CylinderGeometry(.55, .6, 12, 18), col('column', '#e6d6aa'), -6.25 + k * 2.5, 6, -37.2, EX);
+  const ped = new THREE.Shape(); ped.moveTo(-8, 0); ped.lineTo(8, 0); ped.lineTo(0, 4); ped.closePath();
+  G(new THREE.ExtrudeGeometry(ped, {depth: 1.2, bevelEnabled: false}), col('pediment', '#e0cc9c'), 0, 12, -38, EX);
+  G(new THREE.PlaneGeometry(1.6, 2.4), basic('#ffd88a'), 0, 1.2, -37.95, EX);   // erleuchtete Tuer
+  // Torpfeiler + Zaun bei z=10
+  const st = E.lam('TL_pier', {map: rep(stoneHD(), 1, 2)});
+  for (const x of [-3.6, 3.6]) { E.box(x - .6, 0, 9.4, x + .6, 3.6, 10.6, st, 0, EX); G(new THREE.SphereGeometry(.5, 16, 10), col('ball', '#cdbd9c'), x, 4.1, 10, EX) }
+  const fence = col('fence', '#2a2e3a');
+  for (const s of [-1, 1]) { E.box(s * 4.2, 1.7, 9.95, s * 60, 1.8, 10.05, fence, 0, EX); for (let x = 4.6; x < 60; x += .5) E.box(s * x - .03, 0, 9.97, s * x + .03, 1.9, 10.03, fence, 0, EX) }
+  // Torfluegel aus Holz (Scharnier an den Pfeilern)
+  const wood = E.lam('TL_gatewood', {map: rep(planksHD(), 1, 1)});
+  GATEL = new THREE.Group(); GATEL.position.set(-3, 0, 10); EX.add(GATEL);
+  GATER = new THREE.Group(); GATER.position.set(3, 0, 10); EX.add(GATER);
+  G(new THREE.BoxGeometry(3, 2.6, .14), wood, 1.5, 1.4, 0, GATEL);
+  G(new THREE.BoxGeometry(3, 2.6, .14), wood, -1.5, 1.4, 0, GATER);
+  for (const [g, s] of [[GATEL, 1], [GATER, -1]]) { G(new THREE.BoxGeometry(3, .16, .2), col('gatebar', '#5a3a24'), s * 1.5, 2.3, 0, g); G(new THREE.BoxGeometry(3, .16, .2), col('gatebar', '#5a3a24'), s * 1.5, .6, 0, g) }
+  // Baeume + Laternen
+  for (const [x, z] of [[-14, 20], [12, 24], [-22, -4], [20, -2], [-34, 14], [30, 16], [-10, -20], [12, -24]]) {
+    G(new THREE.CylinderGeometry(.3, .4, 3.2, 12), col('bark', '#6a4a34'), x, 1.6, z, EX);
+    for (const [dx, dy, r] of [[0, 4, 2], [1, 3.4, 1.4], [-1, 3.3, 1.4]]) G(new THREE.SphereGeometry(r, 24, 14), col('leaf', '#4f8f4a'), x + dx, dy, z, EX);
+  }
+  for (const x of [-3.6, 3.6]) G(new THREE.SphereGeometry(.25, 14, 10), basic('#ffe2a0'), x, 4.75, 10, EX);
+})();
+// Autos
+function car(color) {
+  const g = new THREE.Group(); EX.add(g);
+  const m = col('car' + color, color), dk = col('tyre', '#1c1c22');
+  G(new THREE.BoxGeometry(1.8, .55, 4.2), m, 0, .62, 0, g);
+  G(new THREE.BoxGeometry(1.6, .5, 2.0), m, 0, 1.13, .35, g);
+  G(new THREE.BoxGeometry(1.5, .38, 1.9), col('carglass', '#4a6a9a'), 0, 1.16, .35, g);
+  for (const [x, z] of [[-.9, 1.35], [.9, 1.35], [-.9, -1.35], [.9, -1.35]]) G(new THREE.CylinderGeometry(.34, .34, .25, 18), dk, x, .34, z, g).rotation.z = PI / 2;
+  for (const x of [-.6, .6]) G(new THREE.BoxGeometry(.32, .16, .05), basic('#fff6c8'), x, .72, -2.11, g);   // Scheinwerfer (vorne = -z)
+  for (const x of [-.65, .65]) G(new THREE.BoxGeometry(.3, .14, .05), basic('#ff3a3a'), x, .74, 2.11, g);
+  g.traverse(k => { if (k.isMesh) k.castShadow = true });
+  return g;
+}
+const CAR1 = car('#2f4f8f'), CAR2 = car('#e8e8ee');
+const CTOI = toilet(CAR2); CTOI.position.set(0, .9, 1.25); CTOI.rotation.set(-.5, PI, .3); CTOI.scale.setScalar(.9);  // Beute im Kofferraum
+
+// ===================== Set WS: Werkstatt (Gold zerhackt) =====================
+const WS = grp('WS'), WX = -300;
+const CHUNKS = [], CASH = [];
+(function () {
+  E.box(WX - 12, -.2, -12, WX + 12, 0, 12, E.lam('TL_wsfloor', {map: rep(planksHD(), 4, 4)}), 0, WS);
+  const brick = E.lam('TL_brick', {map: rep(stoneHD(), 3, 2)});
+  E.box(WX - 12, 0, -5.6, WX + 12, 5, -5, brick, 0, WS);
+  E.box(WX - 4.4, 0, -12, WX - 3.8, 5, 12, brick, 0, WS);
+  E.box(WX - 1.4, 0, -2.6, WX + 1.4, .9, -1.4, col('bench', '#6a4a34'), 0, WS);
+  E.box(WX - 1.5, .9, -2.7, WX + 1.5, 1.0, -1.3, col('benchtop', '#4a3426'), 0, WS);
+  G(new THREE.CylinderGeometry(.04, .04, 2.2, 6), col('lampcord', '#222'), WX, 3.9, -2, WS);
+  G(new THREE.ConeGeometry(.35, .3, 20, 1, true), col('lampshade', '#3f7a5a'), WX, 2.75, -2, WS);
+  G(new THREE.SphereGeometry(.12, 12, 8), basic('#fff0b0'), WX, 2.62, -2, WS);
+  for (let k = 0; k < 18; k++) { const r = MG.rnd(k * 2.7 + 4), q = MG.rnd(k * 4.1 + 1);
+    const c = G(new THREE.BoxGeometry(.1 + .08 * r, .06 + .05 * q, .09 + .06 * q), basic(k % 3 ? '#ffc93a' : '#ffdf6a'), WX - .7 + 1.0 * r, 1.04, -2.3 + .7 * q, WS); c.rotation.y = r * 6; c.userData.k = k; CHUNKS.push(c) }
+  const ct = ctex(256, 128, (c, w, h) => { c.fillStyle = '#5c9a5a'; c.fillRect(0, 0, w, h); c.strokeStyle = '#2f5a30'; c.lineWidth = 10; c.strokeRect(8, 8, w - 16, h - 16); c.fillStyle = '#2f5a30'; c.font = '900 70px IB,Arial'; c.textAlign = 'center'; c.fillText('£', w / 2, 92) });
+  for (let k = 0; k < 8; k++) { const b = G(new THREE.BoxGeometry(.34, .09, .18), E.lam('TL_cash', {map: ct}), WX + .95, 1.05 + k * .09, -1.9, WS); CASH.push(b) }
+})();
+
+  return {toilet, PAL, TOI, PLINTH, PIPE, HOLE, WIN, WSHARDS, EX, GATEL, GATER, CAR1, CAR2, CTOI, WS, CHUNKS, CASH};
+})();
+
+const CN = (function () {
+  const OFFS = {EX: -23000, IN: -24000, PO: -25000};
+  const grp = n => grp2('CN_' + n, OFFS[n]);
+  const col = (k, c) => E.lam('CN_' + k, {color: c});
+// ---------- Muenze (Textur: Ahornblatt + Schrift) ----------
+const leafPath = (c, s) => { c.beginPath(); const P = [[0,-1],[.13,-.62],[.32,-.72],[.28,-.38],[.62,-.52],[.55,-.28],[.82,-.2],[.5,.05],[.58,.2],[.18,.12],[.1,.35],[.04,.35],[.04,.62],[-.04,.62],[-.04,.35],[-.1,.35],[-.18,.12],[-.58,.2],[-.5,.05],[-.82,-.2],[-.55,-.28],[-.62,-.52],[-.28,-.38],[-.32,-.72],[-.13,-.62]];
+  P.forEach(([x, y], k) => k ? c.lineTo(x * s, y * s) : c.moveTo(x * s, y * s)); c.closePath() };
+const COINTEX = ctex(1024, 1024, (c, w) => {
+  const g = c.createRadialGradient(400, 380, 40, 512, 512, 520); g.addColorStop(0, '#fff3b0'); g.addColorStop(.45, '#f5c842'); g.addColorStop(1, '#c98f1c');
+  c.fillStyle = g; c.fillRect(0, 0, w, w);
+  c.strokeStyle = '#a8741a'; c.lineWidth = 26; c.beginPath(); c.arc(512, 512, 470, 0, 7); c.stroke();
+  c.lineWidth = 6; c.beginPath(); c.arc(512, 512, 420, 0, 7); c.stroke();
+  c.save(); c.translate(512, 470); c.fillStyle = '#e0a82a'; leafPath(c, 300); c.fill(); c.strokeStyle = '#9a6a14'; c.lineWidth = 12; c.stroke(); c.restore();
+  c.fillStyle = '#9a6a14'; c.font = '900 64px IB,Arial'; c.textAlign = 'center'; c.fillText('CANADA', 512, 200); c.fillText('1 000 000 $', 512, 880);
+  c.fillStyle = '#ffffff88'; c.beginPath(); c.ellipse(360, 300, 120, 50, -.6, 0, 7); c.fill();
+});
+const COINMAT = [new THREE.MeshBasicMaterial({color: '#d9a631', fog: false}), new THREE.MeshBasicMaterial({map: COINTEX, fog: false}), new THREE.MeshBasicMaterial({map: COINTEX, fog: false})];
+const COINGEO = new THREE.CylinderGeometry(.265, .265, .03, 64);
+function coin(parent) { const m = new THREE.Mesh(COINGEO, COINMAT); m.castShadow = true; parent.add(m); return m }
+
+// ===================== Set EX: Museum aussen + Hochbahn (Nacht) =====================
+const EX = grp('EX');
+(function () {
+  E.box(-120, -.3, -120, 120, -.05, 120, E.lam('CN_grass', {map: rep(grassHD(), 40, 40)}), 0, EX);
+  E.box(-60, -.2, -3, 60, 0, 14, E.lam('CN_cob', {map: rep(cobbleHD(), 30, 8)}), 0, EX);
+  // Museum (Stein, Fenster)
+  const fac = facadeHD('bode', 34, 15, {wall: '#d8c8a8', shutter: '#4a5a7a', door: false});
+  const plain = col('bodewall', '#cdbd9c');
+  const mb = new THREE.Mesh(new THREE.BoxGeometry(34, 15, 26), [plain, plain, plain, plain, E.lam('CN_bodefac', {map: fac}), plain]);
+  mb.position.set(-2, 7.5, -23); mb.castShadow = mb.receiveShadow = true; EX.add(mb);
+  E.box(-19.5, 15, -36.5, 15.5, 15.8, -9.6, col('cornice', '#b8a888'), 0, EX);
+  // Kuppel
+  G(new THREE.CylinderGeometry(4.6, 4.6, 3, 32), col('drum', '#cdbd9c'), -12, 17.3, -16, EX);
+  G(new THREE.SphereGeometry(4.6, 40, 20, 0, PI * 2, 0, PI / 2), col('dome', '#6fae9c'), -12, 18.8, -16, EX);
+  G(new THREE.CylinderGeometry(.5, .7, 1.6, 16), col('lantern', '#6fae9c'), -12, 24, -16, EX);
+  // Einstiegsfenster (warm, offen) bei x=0
+  G(new THREE.PlaneGeometry(1.6, 2.2), basic('#ffd88a'), 0, 9.1, -9.97, EX);
+  E.box(-1, 7.9, -10.1, 1, 8.05, -9.75, col('sill', '#9a8a70'), 0, EX);
+  E.box(-1, 10.2, -10.1, 1, 10.4, -9.8, col('sill', '#9a8a70'), 0, EX);
+  // Hochbahn-Viadukt (Deck y=6, z -9..-4.5)
+  const st = E.lam('CN_vstone', {map: rep(stoneHD(), 1, 1)});
+  E.box(-60, 5.2, -9, 60, 6, -4.5, st, 2, EX);
+  for (let x = -54; x <= 54; x += 7) E.box(x - .7, 0, -9, x + .7, 5.2, -4.5, st, 2, EX);
+  const rail = col('rail', '#7a8088'), slp = col('sleeper', '#6a4a34');
+  for (const z of [-7.4, -6.1]) E.box(-60, 6.1, z - .05, 60, 6.22, z + .05, rail, 0, EX);
+  for (let x = -58; x <= 58; x += .9) E.box(x - .12, 6, -7.9, x + .12, 6.1, -5.6, slp, 0, EX);
+  E.box(-60, 6, -4.7, 60, 6.3, -4.55, col('parapet', '#8a8a92'), 0, EX);
+  // Leiter vom Deck zum Fenster
+  const lad = new THREE.Group(); lad.position.set(0, 6.05, -8.6); lad.rotation.x = -Math.atan2(1.4, 2.1); EX.add(lad);
+  const wood = col('ladder', '#b07a44');
+  for (const x of [-.32, .32]) G(new THREE.BoxGeometry(.08, 2.6, .08), wood, x, 1.3, 0, lad);
+  for (let y = .25; y < 2.6; y += .32) G(new THREE.BoxGeometry(.64, .05, .06), wood, 0, y, 0, lad);
+  // Laternen
+  for (const x of [-14, 8, 26]) { G(new THREE.CylinderGeometry(.08, .1, 4.5, 10), col('post', '#2a2e3a'), x, 2.25, 4, EX); G(new THREE.SphereGeometry(.32, 16, 10), basic('#ffe2a0'), x, 4.7, 4, EX) }
+  // Park + Fluchtauto
+  for (const [x, z] of [[24, -18], [31, -14], [38, -20], [28, -26], [44, -12], [20, 18], [-30, 20]]) {
+    G(new THREE.CylinderGeometry(.3, .4, 3.2, 12), col('bark', '#6a4a34'), x, 1.6, z, EX);
+    for (const [dx, dy, r] of [[0, 4, 2], [1, 3.4, 1.4], [-1, 3.3, 1.4]]) G(new THREE.SphereGeometry(r, 24, 14), col('leaf', '#4f8f4a'), x + dx, dy, z, EX);
+  }
+})();
+// Schubkarre (Gruppe, Muenze liegt drin)
+const BAR = new THREE.Group(); EX.add(BAR);
+(function () {
+  const m = col('barrow', '#3f7fc0'), dk = col('barrowdk', '#2a2e3a');
+  G(new THREE.BoxGeometry(.95, .32, .62), m, 0, .55, 0, BAR);
+  G(new THREE.CylinderGeometry(.2, .2, .1, 20), dk, .55, .22, 0, BAR).rotation.x = PI / 2;
+  for (const z of [-.25, .25]) { const h = G(new THREE.BoxGeometry(1.5, .05, .05), col('handle', '#a0703a'), -.35, .5, z, BAR); h.rotation.z = .22 }
+  for (const z of [-.22, .22]) G(new THREE.BoxGeometry(.05, .4, .05), dk, -.25, .2, z, BAR);
+  const c = coin(BAR); c.position.set(0, .74, 0); c.rotation.z = .12;
+})();
+
+// ===================== Set IN: Museumssaal =====================
+const IN = grp('IN'), IX = 300;
+let CASE, GLASS, SHARDS = [], HCOIN;
+(function () {
+  E.box(IX - 14, -.2, -14, IX + 14, 0, 14, E.lam('CN_parq', {map: rep(planksHD(), 4, 4)}), 0, IN);
+  const wall = col('hallwall', '#b9a88e'), pil = E.lam('CN_pil', {map: rep(stoneHD(), 1, 2)});
+  E.box(IX - 14, 0, -8.6, IX + 14, 9, -8, wall, 0, IN);
+  E.box(IX - 7, 0, -14, IX - 6.4, 9, 14, wall, 0, IN);
+  E.box(IX + 6.4, 0, -14, IX + 7, 9, 14, wall, 0, IN);
+  for (const x of [-4.5, -1.5, 1.5, 4.5]) E.box(IX + x - .35, 0, -8.1, IX + x + .35, 9, -7.7, pil, 1, IN);
+  E.box(IX - 14, 8.4, -8.2, IX + 14, 9, -7.4, col('cornin', '#a8987e'), 0, IN);
+  // Gemaelde an den Waenden
+  const pt = (seed, a, b) => ctex(320, 240, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = '#3a5a3a'; c.beginPath(); c.moveTo(0, h * .7); c.quadraticCurveTo(w * .3, h * (.45 + seed * .05), w * .6, h * .65); c.quadraticCurveTo(w * .8, h * .55, w, h * .7); c.lineTo(w, h); c.lineTo(0, h); c.fill(); c.strokeStyle = '#c9a23c'; c.lineWidth = 22; c.strokeRect(0, 0, w, h) });
+  [[-3, '#7fa6d6', '#f0d8a8'], [3, '#d6906a', '#f6e0b0']].forEach(([x, a, b], k) => G(new THREE.PlaneGeometry(1.8, 1.35), E.lam('CN_ptg' + k, {map: pt(k, a, b)}), IX + x, 3.6, -7.66, IN));
+  // Vitrine
+  CASE = new THREE.Group(); CASE.position.set(IX, 0, -2); IN.add(CASE);
+  G(new THREE.BoxGeometry(1.0, 1.1, 1.0), col('plinth', '#3a3f55'), 0, .55, 0, CASE);
+  G(new THREE.BoxGeometry(1.06, .08, 1.06), col('plinthtop', '#c9a23c'), 0, 1.12, 0, CASE);
+  G(new THREE.BoxGeometry(.3, .12, .14), col('stand', '#2a2e3a'), 0, 1.2, 0, CASE);
+  HCOIN = coin(CASE); HCOIN.position.set(0, 1.53, 0); HCOIN.rotation.x = PI / 2;
+  GLASS = new THREE.Mesh(new THREE.BoxGeometry(.96, .9, .96), new THREE.MeshBasicMaterial({color: '#cfeaff', transparent: true, opacity: .16, depthWrite: false, fog: false}));
+  GLASS.position.set(0, 1.62, 0); GLASS.layers.set(C3.NOINK); CASE.add(GLASS);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(.96, .9, .96)), new THREE.LineBasicMaterial({color: '#e8f6ff'})); edge.position.copy(GLASS.position); CASE.add(edge); GLASS.edge = edge;
+  for (let k = 0; k < 14; k++) { const r = MG.rnd(k * 7.3 + 1); const s = new THREE.Mesh(new THREE.PlaneGeometry(.12 + .1 * r, .08 + .08 * MG.rnd(k + 3)), new THREE.MeshBasicMaterial({color: '#dff2ff', transparent: true, opacity: .7, side: THREE.DoubleSide, fog: false}));
+    s.layers.set(C3.NOINK); s.userData = {a: k / 14 * PI * 2, r: .3 + .25 * r, h: 1.3 + .5 * MG.rnd(k * 2.1)}; CASE.add(s); SHARDS.push(s) }
+  // Absperrung
+  for (const [x, z] of [[-1.2, 1.1], [1.2, 1.1]]) { G(new THREE.CylinderGeometry(.05, .05, 1, 10), col('brass', '#c9a23c'), IX + x, .5, -2 + z, IN); G(new THREE.CylinderGeometry(.16, .18, .06, 16), col('brass', '#c9a23c'), IX + x, .03, -2 + z, IN) }
+  E.box(IX - 1.2, .86, -.95, IX + 1.2, .92, -.85, col('rope', '#a02a3a'), 0, IN);
+})();
+
+// ===================== Set PO: Polizei / Labor =====================
+const PO = grp('PO'), PX = -300;
+(function () {
+  E.box(PX - 12, -.2, -12, PX + 12, 0, 12, col('pofloor', '#8a8e9a'), 0, PO);
+  E.box(PX - 12, 0, -6.6, PX + 12, 6, -6, col('powall', '#9fb6c8'), 0, PO);
+  E.box(PX - 5.6, 0, -12, PX - 5, 6, 12, col('powall', '#9fb6c8'), 0, PO);
+  // Tisch mit Jacke + Lampe
+  E.box(PX - 1.2, 0, -2.6, PX + 1.2, .9, -1.4, col('desk', '#6a5a4a'), 0, PO);
+  E.box(PX - 1.3, .9, -2.7, PX + 1.3, .98, -1.3, col('desktop', '#4a3a2e'), 0, PO);
+  const jt = ctex(512, 512, (c, w) => { c.fillStyle = '#2b2b36'; c.beginPath(); c.moveTo(90, 60); c.lineTo(200, 30); c.lineTo(312, 30); c.lineTo(422, 60); c.lineTo(500, 260); c.lineTo(430, 290); c.lineTo(400, 200); c.lineTo(400, 480); c.lineTo(112, 480); c.lineTo(112, 200); c.lineTo(82, 290); c.lineTo(12, 260); c.closePath(); c.fill(); c.strokeStyle = '#11111a'; c.lineWidth = 10; c.stroke(); c.strokeStyle = '#555'; c.lineWidth = 6; c.beginPath(); c.moveTo(256, 40); c.lineTo(256, 480); c.stroke() });
+  const jk = G(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshLambertMaterial({map: jt, transparent: true, alphaTest: .5}), PX, .995, -2.0, PO); jk.rotation.x = -PI / 2;
+  E.box(PX - 4.6, 0, -5.8, PX - 3.0, 2.2, -4.8, col('cab', '#6a7488'), 0, PO);
+  // Tafel "EVIDENCE"
+  G(new THREE.PlaneGeometry(3.2, 1.6), E.lam('CN_board', {map: ctex(640, 320, (c, w, h) => { c.fillStyle = '#f4efe2'; c.fillRect(0, 0, w, h); c.strokeStyle = OL; c.lineWidth = 14; c.strokeRect(7, 7, w - 14, h - 14); c.fillStyle = OL; c.font = '900 70px IB,Arial'; c.textAlign = 'center'; c.fillText('EVIDENCE', w / 2, 100); c.fillStyle = '#c0303a'; [[140, 210], [320, 230], [500, 200]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 18, 0, 7); c.fill() }); c.strokeStyle = '#c0303a'; c.lineWidth = 5; c.beginPath(); c.moveTo(140, 210); c.lineTo(320, 230); c.lineTo(500, 200); c.stroke() })}), PX + 1.5, 3.2, -5.95, PO);
+})();
+
+  return {coin, EX, BAR, IN, CASE, GLASS, SHARDS, HCOIN, PO};
+})();
+
+const CG = (function () {
+  const OFFS = {AP: -26000, IN: -27000};
+  const grp = n => grp2('CG_' + n, OFFS[n]);
+  const col = (k, c) => E.lam('CG_' + k, {color: c});
+// ===================== Set AP: Frachtgebaeude 261 am Flughafen (Nacht) =====================
+const AP = grp('AP'); let SIGN, JET;
+(function () {
+  const asph = ctex(256, 256, (c, w, h) => { c.fillStyle = '#5a5e6c'; c.fillRect(0, 0, w, h); for (let k = 0; k < 500; k++) { c.fillStyle = MG.rnd(k) > .5 ? '#646878' : '#525664'; c.fillRect(MG.rnd(k * 3.1) * w, MG.rnd(k * 7.7) * h, 3, 3) } });
+  E.box(-200, -.2, -200, 200, 0, 60, E.lam('CG_apasph', {map: rep(asph, 60, 40)}), 0, AP);
+  // gelbe Fahrbahnlinien
+  for (let k = 0; k < 14; k++) E.box(-60 + k * 9, 0, 1.6, -56 + k * 9, .02, 1.8, basic('#f2c94c'), 0, AP);
+  // Frachthalle: Front bei z=-10
+  const corr = ctex(256, 256, (c, w, h) => { c.fillStyle = '#e2d8c4'; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { c.fillStyle = '#cdc2ac'; c.fillRect(x, 0, 6, h) } });
+  E.box(-22, 0, -34, 22, 9, -10, E.lam('CG_hall', {map: rep(corr, 18, 3)}), 0, AP);
+  E.box(-22.3, 9, -34, 22.3, 9.6, -9.7, col('hallroof', '#8a6a52'), 0, AP);
+  // Rolltore (eins beleuchtet offen)
+  for (const x of [-12, -6, 6, 12]) { E.box(x - 2, 0, -10.05, x + 2, 4.2, -9.95, col('door', '#d9dee8'), 0, AP); for (let y = .4; y < 4.2; y += .45) E.box(x - 2, y, -9.96, x + 2, y + .05, -9.94, col('doorl', '#b8c0cf'), 0, AP) }
+  const lit = G(new THREE.PlaneGeometry(4, 4.2), basic('#ffd98a'), 0, 2.1, -9.94, AP);
+  // Schild (austauschbar)
+  SIGN = G(new THREE.PlaneGeometry(12, 2.25), new THREE.MeshBasicMaterial({map: signTex('CARGO', '#1f3a6e', '#fff', 1024, 192, 104), fog: false}), 0, 6.6, -9.93, AP);
+  // Lampen ueber den Toren
+  for (const x of [-12, -6, 0, 6, 12]) G(new THREE.BoxGeometry(.8, .2, .5), basic('#fff3c4'), x, 4.8, -9.8, AP);
+  // Flutlichtmasten
+  for (const [x, z] of [[-16, -2], [16, -2]]) { G(new THREE.CylinderGeometry(.12, .16, 10, 10), col('mast', '#6a7080'), x, 5, z, AP); E.box(x - .8, 10, z - .3, x + .8, 10.6, z + .3, basic('#fff6d0'), 0, AP) }
+  // Flugzeug links vor der Halle (Rumpf entlang x)
+  const jet = new THREE.Group(); AP.add(jet); JET = jet; jet.position.set(-30, 0, -2);
+  const wh = col('jetw', '#f2f4f8'), bl = col('jetb', '#2f5fb5');
+  G(new THREE.CylinderGeometry(2.0, 2.0, 26, 28), wh, 0, 3.2, 0, jet).rotation.z = PI / 2;
+  G(new THREE.SphereGeometry(2.0, 28, 16), wh, 13, 3.2, 0, jet).scale.set(1.6, 1, 1);
+  G(new THREE.BoxGeometry(26.2, .5, 4.1), bl, 0, 2.6, 0, jet);
+  G(new THREE.BoxGeometry(6, .3, 24), wh, -1, 2.4, 0, jet);
+  G(new THREE.BoxGeometry(4, 6, .4), wh, -12, 6.5, 0, jet);
+  G(new THREE.BoxGeometry(3.6, .25, 9), wh, -12, 4, 0, jet);
+  for (const z of [-5, 5]) G(new THREE.CylinderGeometry(.9, .9, 3, 20), col('eng', '#c9ced8'), 0, 1.4, z, jet).rotation.z = PI / 2;
+  for (let k = 0; k < 10; k++) for (const s of [-1, 1]) G(new THREE.CylinderGeometry(.22, .22, .05, 14), col('win', '#26324a'), 9 - k * 2, 3.7, s * 1.99, jet).rotation.x = PI / 2;
+  for (const [x, z] of [[9, 0], [-2, -2], [-2, 2]]) G(new THREE.CylinderGeometry(.5, .5, .5, 16), col('tyre', '#1c1c22'), x, .5, z, jet).rotation.x = PI / 2;
+  jet.traverse(k => { if (k.isMesh) k.castShadow = true });
+})();
+// ---------- schwarzer Lieferwagen (vorne = -x) ----------
+function van(parent) {
+  const g = new THREE.Group(); parent.add(g);
+  const m = col('van', '#3a3c4a'), dk = col('tyre', '#16161a'), gl = col('vanglass', '#7f9cc4');
+  G(new THREE.BoxGeometry(4.8, 1.9, 2.0), m, 0, 1.35, 0, g);
+  G(new THREE.BoxGeometry(1.2, 1.0, 1.9), m, -2.9, .95, 0, g);
+  G(new THREE.BoxGeometry(.06, .7, 1.7), gl, -2.42, 1.85, 0, g).rotation.z = -.25;
+  for (const z of [-1.01, 1.01]) G(new THREE.BoxGeometry(.9, .6, .04), gl, -1.9, 1.75, z, g);
+  for (const [x, z] of [[-2.3, -1], [-2.3, 1], [1.6, -1], [1.6, 1]]) G(new THREE.CylinderGeometry(.42, .42, .3, 18), dk, x, .42, z, g).rotation.x = PI / 2;
+  for (const z of [-.65, .65]) G(new THREE.CylinderGeometry(.14, .14, .05, 14), basic('#fff6c8'), -3.51, .95, z, g).rotation.z = PI / 2;
+  for (const z of [-.75, .75]) G(new THREE.BoxGeometry(.05, .3, .2), basic('#ff3a3a'), 2.41, 1.1, z, g);
+  g.traverse(k => { if (k.isMesh) k.castShadow = true });
+  return g;
+}
+const VAN = van(AP);
+function vanAt(x = 0, z = -5.2) { VAN.visible = true; VAN.position.set(x, 0, z); VAN.rotation.y = 0 }
+
+// ===================== Set IN: Frachthalle innen (Pausenraum + Tresor) =====================
+const IN = grp('IN'), IX = 400;
+const MONEY = [], JEWEL = [];
+let VDOOR;
+(function () {
+  const conc = ctex(256, 256, (c, w, h) => { c.fillStyle = '#b9bcc4'; c.fillRect(0, 0, w, h); for (let k = 0; k < 300; k++) { c.fillStyle = MG.rnd(k) > .5 ? '#c3c6cd' : '#aeb1ba'; c.fillRect(MG.rnd(k * 3.1) * w, MG.rnd(k * 7.7) * h, 4, 4) } });
+  E.box(IX - 16, -.2, -16, IX + 16, 0, 16, E.lam('CG_infloor', {map: rep(conc, 8, 8)}), 0, IN);
+  const wallM = col('inwall', '#e6dcc6');
+  // Rueckwand z=-6 mit Tresoroeffnung x IX+2.6..IX+4.8
+  E.box(IX - 16, 0, -6.3, IX + 2.6, 6, -6, wallM, 0, IN);
+  E.box(IX + 4.8, 0, -6.3, IX + 16, 6, -6, wallM, 0, IN);
+  E.box(IX + 2.6, 2.7, -6.3, IX + 4.8, 6, -6, wallM, 0, IN);
+  E.box(IX - 16, 0, -6.3, IX + 16, .5, -5.98, col('inbase', '#7b6f62'), 0, IN);   // Sockel
+  E.box(IX - 9, 0, -16, IX - 8.6, 6, 16, col('inwall2', '#d8ccb2'), 0, IN);
+  // Tresor-Rahmen (Stahl)
+  const steel = col('steel', '#8d96a6');
+  E.box(IX + 2.4, 0, -6.4, IX + 2.6, 2.9, -5.9, steel, 0, IN); E.box(IX + 4.8, 0, -6.4, IX + 5.0, 2.9, -5.9, steel, 0, IN); E.box(IX + 2.4, 2.7, -6.4, IX + 5.0, 2.9, -5.9, steel, 0, IN);
+  // Tresorraum dahinter
+  E.box(IX + 1.4, 0, -10.5, IX + 6, 3, -10.2, col('vwall', '#9aa3b2'), 0, IN);
+  E.box(IX + 1.4, 0, -10.5, IX + 1.6, 3, -6.3, col('vwall', '#9aa3b2'), 0, IN);
+  E.box(IX + 5.8, 0, -10.5, IX + 6, 3, -6.3, col('vwall', '#9aa3b2'), 0, IN);
+  G(new THREE.BoxGeometry(.8, .1, .8), basic('#fff6d0'), IX + 3.7, 2.95, -8.3, IN);
+  // Geldkisten (gruen, MeshBasic) + Schmuckkaesten
+  const cash = ctex(128, 96, (c, w, h) => { c.fillStyle = '#4caf6a'; c.fillRect(0, 0, w, h); for (let y = 6; y < h; y += 16) { c.fillStyle = '#3d9258'; c.fillRect(0, y, w, 8) } c.fillStyle = '#e8f5d6'; c.fillRect(w / 2 - 10, 0, 20, h) });
+  const cm = new THREE.MeshBasicMaterial({map: cash, fog: false});
+  for (let k = 0; k < 18; k++) { const r = Math.floor(k / 6), cI = k % 6, x = IX + 2.0 + (cI % 3) * 1.25 + (cI > 2 ? .6 : 0), z = -9.6 + (cI > 2 ? 1.1 : 0), y = .3 + r * .6;
+    const b = G(new THREE.BoxGeometry(1.0, .55, .8), cm, x, y, z, IN); MONEY.push(b) }
+  const jm = new THREE.MeshBasicMaterial({color: '#7a2a3a', fog: false});
+  for (let k = 0; k < 3; k++) { const b = G(new THREE.BoxGeometry(.5, .3, .4), jm, IX + 2.3 + k * 1.4, .15, -7.0, IN); JEWEL.push(b) }
+  // Tresortuer: Pivot am linken Rahmen
+  VDOOR = new THREE.Group(); IN.add(VDOOR); VDOOR.position.set(IX + 2.6, 0, -6.0);
+  G(new THREE.BoxGeometry(2.2, 2.7, .35), col('vdoor', '#a7b0c0'), 1.1, 1.35, .1, VDOOR);
+  const wheel = G(new THREE.TorusGeometry(.38, .06, 10, 28), col('vwheel', '#e0c060'), 1.1, 1.4, .32, VDOOR);
+  for (let k = 0; k < 3; k++) { const s = G(new THREE.BoxGeometry(.9, .06, .06), col('vwheel', '#e0c060'), 1.1, 1.4, .32, VDOOR); s.rotation.z = k * PI / 3 }
+  // Pausenraum: Tisch + Kaffeemaschine + Uhr
+  E.box(IX - 3.2, 0, -3.1, IX - .2, .78, -2.1, col('table', '#c79a5c'), 0, IN);
+  G(new THREE.CylinderGeometry(.08, .08, .14, 12), col('cup', '#fff'), IX - 2.4, .85, -2.5, IN); G(new THREE.CylinderGeometry(.08, .08, .14, 12), col('cup', '#fff'), IX - 1.0, .85, -2.4, IN);
+  const clock = ctex(128, 128, (c, w, h) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(64, 64, 60, 0, 7); c.fill(); c.strokeStyle = '#241726'; c.lineWidth = 8; c.stroke();
+    c.lineWidth = 7; c.beginPath(); c.moveTo(64, 64); c.lineTo(64 + 30, 64); c.stroke(); c.lineWidth = 5; c.beginPath(); c.moveTo(64, 64); c.lineTo(64, 18); c.stroke() });   // 3:00
+  G(new THREE.PlaneGeometry(.9, .9), new THREE.MeshBasicMaterial({map: clock, fog: false}), IX + 1.0, 3.3, -5.97, IN);
+  // Kisten links
+  for (let k = 0; k < 6; k++) E.box(IX - 8.4 + (k % 3) * 1.3, Math.floor(k / 3) * 1.1, -5.8, IX - 7.3 + (k % 3) * 1.3, 1.0 + Math.floor(k / 3) * 1.1, -4.7, col('crate', '#b5874e'), 0, IN);
+  // Wuerfeltisch (Insider)
+  E.box(IX - 6.6, 0, -1.6, IX - 5.0, .74, -.6, col('table2', '#3e7a4e'), 0, IN);
+  for (const [x, r] of [[-5.95, .3], [-5.6, -.5]]) { const d = G(new THREE.BoxGeometry(.16, .16, .16), col('dice', '#fff'), IX + x, .82, -1.05, IN); d.rotation.y = r }
+  IN.traverse(k => { if (k.isMesh) k.castShadow = false });
+})();
+function vaultDoor(a) { VDOOR.rotation.y = -1.75 * a }
+  return {AP, SIGN, JET, van, VAN, IN, MONEY, JEWEL, VDOOR, vaultDoor};
+})();
+// ===================== Neue Sets YT24 (Gold) =====================
+// Goldbarren (Matcap), Ursprung Boden-Mitte
+const BARGEO = new THREE.BoxGeometry(.26, .08, .12);
+function goldBar(parent, x, y, z, ry = 0) { const m = G(BARGEO, GOLDM, x, y + .04, z, parent); m.rotation.y = ry; return m }
+// Barrenpyramide (Breite nx, Tiefe nz, Hoehe ny) -> Liste
+function barPile(parent, x0, z0, nx, nz, ny, sx = .3, sz = .15) { const r = [];
+  for (let y = 0; y < ny; y++) for (let a = 0; a < nx - y; a++) for (let b = 0; b < nz - y; b++) r.push(goldBar(parent, x0 + (a + y * .5 - (nx - 1) / 2) * sx, y * .085, z0 + (b + y * .5 - (nz - 1) / 2) * sz));
+  return r }
+const LEADM = new THREE.MeshBasicMaterial({map: ctex(128, 128, (c, w) => { c.fillStyle = '#5a5e66'; c.fillRect(0, 0, w, w);
+  for (let k = 0; k < 220; k++) { const x = MG.rnd(k * 1.3) * w, y = MG.rnd(k * 2.7) * w; c.fillStyle = k % 3 ? '#8a8e96' : '#3a3e46'; c.beginPath(); c.arc(x, y, 4 + 3 * MG.rnd(k), 0, 7); c.fill(); c.fillStyle = '#c8ccd4'; c.fillRect(x - 1, y - 2, 2, 2) } }), fog: false});
+
+// ---------- Zug 1855 aussen (Abend, Gleis entlang x) ----------
+const TX = -28000, TRAINX = grp('TRAINX', TX);
+let TRAIN;
+(function () {
+  const g = TRAINX;
+  E.box(TX - 200, -.3, -120, TX + 200, -.05, 120, E.lam('tgrass', {map: rep(grassHD(), 60, 40)}), 0, g);
+  E.box(TX - 200, -.06, -1.6, TX + 200, .12, 1.6, col('tballast', '#8a7a6a'), 0, g);
+  const slp = col('tsleep', '#6a4a34'), rail = col('trail', '#7a8088');
+  for (let x = -200; x < 200; x += .8) E.box(TX + x - .12, .12, -1.1, TX + x + .12, .2, 1.1, slp, 0, g);
+  for (const z of [-.72, .72]) E.box(TX - 200, .2, z - .05, TX + 200, .3, z + .05, rail, 0, g);
+  // Telegrafenmasten + Huegel + Baeume
+  for (let x = -180; x < 180; x += 12) { G(new THREE.CylinderGeometry(.08, .1, 5, 8), col('tpole', '#6a4a34'), TX + x, 2.5, -4, g); E.box(TX + x - .6, 4.6, -4.05, TX + x + .6, 4.7, -3.95, col('tpole', '#6a4a34'), 0, g) }
+  for (let k = 0; k < 14; k++) { const x = -180 + k * 27, h = G(new THREE.SphereGeometry(18 + 8 * MG.rnd(k), 24, 12), col('thill', k % 2 ? '#6fa060' : '#5f9058'), TX + x, -8, -60 - 15 * MG.rnd(k * 3)); h.scale.y = .5 }
+  for (const [x, z] of [[-40, -10], [-22, 9], [-6, -12], [14, 10], [30, -9], [52, 12], [70, -11], [-60, 10]]) {
+    G(new THREE.CylinderGeometry(.3, .4, 3, 12), col('bark', '#6a4a34'), TX + x, 1.5, z, g);
+    for (const [dx, dy, r] of [[0, 3.8, 1.8], [.9, 3.2, 1.3], [-.9, 3.1, 1.3]]) G(new THREE.SphereGeometry(r, 20, 12), col('leaf', '#4f8f4a'), TX + x + dx, dy, z, g) }
+  // Zug (Gruppe, faehrt entlang +x; Lok vorne bei +x)
+  TRAIN = new THREE.Group(); g.add(TRAIN);
+  const blk = col('tloco', '#2a2e36'), red = col('tred', '#a8323a'), brass = col('tbrass', '#d6a636');
+  const boil = G(new THREE.CylinderGeometry(.75, .75, 4.2, 24), col('tboil', '#2f5a3a'), 1.2, 1.85, 0, TRAIN); boil.rotation.z = PI / 2;
+  for (const x of [-.4, .8, 2.0, 3.0]) { const b = G(new THREE.CylinderGeometry(.78, .78, .1, 24), brass, x, 1.85, 0, TRAIN); b.rotation.z = PI / 2 }
+  G(new THREE.CylinderGeometry(.22, .3, 1.3, 14), blk, 2.7, 3.0, 0, TRAIN);
+  G(new THREE.CylinderGeometry(.42, .26, .35, 14), blk, 2.7, 3.75, 0, TRAIN);
+  G(new THREE.SphereGeometry(.32, 14, 10), brass, 1.4, 2.65, 0, TRAIN);
+  E.box(-1.9, 1.0, -1.05, -.4, 3.1, 1.05, col('tcab', '#2f5a3a'), 0, TRAIN);
+  E.box(-2.0, 3.1, -1.15, -.3, 3.25, 1.15, blk, 0, TRAIN);
+  G(new THREE.BoxGeometry(.06, .6, .7), basic('#ffd88a'), -.38, 2.35, 0, TRAIN);
+  E.box(-2.1, .7, -1.1, 3.6, 1.0, 1.1, red, 0, TRAIN);
+  for (const x of [-1.2, .6, 2.4]) for (const z of [-.95, .95]) { const w = G(new THREE.CylinderGeometry(x == .6 ? .7 : .45, x == .6 ? .7 : .45, .12, 22), red, x, x == .6 ? .7 : .45, z, TRAIN); w.rotation.x = PI / 2 }
+  G(new THREE.SphereGeometry(.2, 12, 8), basic('#fff3c4'), 3.4, 1.9, 0, TRAIN);
+  // Wagen: 2 Personenwagen + Gepaeckwagen (guard's van) hinten
+  const car = (x0, len, c, guard) => { const w = new THREE.Group(); w.position.x = x0; TRAIN.add(w);
+    E.box(-len / 2, .9, -1.1, len / 2, 2.9, 1.1, col('twag' + c, c), 0, w); E.box(-len / 2 - .1, 2.9, -1.2, len / 2 + .1, 3.1, 1.2, col('troof', '#3a3a44'), 0, w);
+    E.box(-len / 2, .6, -1.0, len / 2, .9, 1.0, blk, 0, w);
+    for (const x of [-len / 2 + .8, len / 2 - .8]) for (const z of [-.95, .95]) G(new THREE.CylinderGeometry(.42, .42, .12, 20), blk, x, .45, z, w).rotation.x = PI / 2;
+    if (!guard) for (let x = -len / 2 + .7; x < len / 2 - .4; x += 1.1) for (const z of [-1.11, 1.11]) G(new THREE.PlaneGeometry(.6, .7), basic('#ffe2a0'), x, 2.0, z, w).rotation.y = z > 0 ? 0 : PI;
+    if (guard) { for (const z of [-1.11, 1.11]) G(new THREE.PlaneGeometry(.9, 1.6), col('tvdoor', '#5a3a24'), 0, 1.8, z, w).rotation.y = z > 0 ? 0 : PI;
+      G(new THREE.PlaneGeometry(.4, .4), basic('#ffd88a'), -len / 2 + .6, 2.3, 1.115, w); G(new THREE.PlaneGeometry(.4, .4), basic('#ffd88a'), len / 2 - .6, 2.3, 1.115, w) }
+    return w };
+  car(-5.6, 6, '#7a3a2e'); car(-12.0, 6, '#7a3a2e'); TRAIN.van = car(-18.2, 5.6, '#4a5a7a', true);
+  TRAIN.traverse(m => { if (m.isMesh) m.castShadow = true });
+})();
+// Dampfwolken (HTML) ueber dem Schornstein
+function steam(t, p, a = 1) { const q = proj(p); if (!q.vis) return ''; let h = '';
+  for (let k = 0; k < 8; k++) { const ph = ((t * .7 + k / 8) % 1), r = 30 + 90 * ph; h += `<div style="position:absolute;left:${q.x - r - 260 * ph}px;top:${q.y - r - 160 * ph}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,#ffffffcc 0%,#ffffff66 45%,#fff0 70%);opacity:${a * (1 - ph)};z-index:30"></div>` } return h }
+
+// ---------- Gepaeckwagen innen (guard's van) ----------
+const GX = -29000, GVAN = grp('GVAN', GX);
+let SAFES = [], BAGS = [];
+(function () {
+  const g = GVAN, wood = E.lam('gvwood', {map: rep(planksHD(), 1, 1)});
+  E.box(GX - 6, -.2, -6, GX + 6, 0, 6, wood, 1.5, g);
+  E.box(GX - 6, 0, -2.4, GX + 6, 3.2, -2.2, wood, 1.5, g);        // Rueckwand
+  E.box(GX - 3.4, 0, -2.4, GX - 3.2, 3.2, 4, wood, 1.5, g);        // linke Wand
+  E.box(GX + 3.2, 0, -2.4, GX + 3.4, 3.2, 4, wood, 1.5, g);        // rechte Wand
+  for (const x of [-1.6, 1.6]) { G(new THREE.PlaneGeometry(.9, .6), basic('#3a4a7a'), GX + x, 2.1, -2.18, g); E.box(GX + x - .5, 1.75, -2.2, GX + x + .5, 1.8, -2.1, col('gvsill', '#5a3a24'), 0, g) }
+  for (const x of [-1.6, 1.6]) for (let k = 0; k < 4; k++) G(new THREE.SphereGeometry(.03, 6, 4), basic('#ffffff'), GX + x - .35 + .23 * k, 2.2 + .1 * Math.sin(k * 2), -2.17, g);
+  // Laterne
+  G(new THREE.CylinderGeometry(.01, .01, .5, 6), col('gvcord', '#222'), GX, 2.95, -.6, g);
+  E.box(GX - .12, 2.4, -.72, GX + .12, 2.7, -.48, col('gvlamp', '#3a3a44'), 0, g);
+  G(new THREE.SphereGeometry(.09, 10, 8), basic('#fff0b0'), GX, 2.55, -.6, g);
+  // Zwei eiserne Tresore (Deckel klappt nach hinten auf; Inhalt Gold oder Blei)
+  for (const x of [-1.1, 1.1]) { const s = new THREE.Group(); s.position.set(GX + x, 0, -1.3); g.add(s);
+    E.box(-.55, 0, -.38, .55, .7, .38, col('gviron', '#3c4048'), 0, s);
+    E.box(-.6, 0, -.42, .6, .08, .42, col('gviron2', '#2a2e36'), 0, s);
+    for (const bx of [-.3, .3]) G(new THREE.BoxGeometry(.08, .12, .02), basic('#d6a636'), bx, .5, .385, s);
+    s.lid = new THREE.Group(); s.lid.position.set(0, .7, -.38); s.add(s.lid);
+    G(new THREE.BoxGeometry(1.1, .1, .76), col('gviron', '#3c4048'), 0, .05, .38, s.lid);
+    s.gold = []; for (let k = 0; k < 8; k++) s.gold.push(goldBar(s, -.36 + (k % 4) * .24, .62, -.12 + Math.floor(k / 4) * .2));
+    s.lead = G(new THREE.BoxGeometry(.98, .04, .62), LEADM, 0, .66, 0, s); SAFES.push(s) }
+  // Reisetaschen (carpetbags) mit Bleischrot
+  for (const [x, z] of [[-2.4, .6], [2.3, .7]]) { const b = new THREE.Group(); b.position.set(GX + x, 0, z); g.add(b);
+    const m = G(new THREE.SphereGeometry(.4, 18, 12), col('gvbag', '#8a3a4a'), 0, .32, 0, b); m.scale.set(1.2, .8, .7);
+    G(new THREE.TorusGeometry(.18, .03, 8, 16, PI), col('gvhandle', '#3a2418'), 0, .62, 0, b); BAGS.push(b) }
+  // Waage (Boulogne)
+  const sc = new THREE.Group(); sc.position.set(GX - 2.4, 0, -1.2); g.add(sc); GVAN.scale_ = sc;
+  E.box(-.4, 0, -.3, .4, .25, .3, col('gvscale', '#5a6a5a'), 0, sc); G(new THREE.CylinderGeometry(.04, .04, 1.1, 8), col('gvscale', '#5a6a5a'), 0, .8, -.25, sc);
+  G(new THREE.CylinderGeometry(.22, .22, .05, 20), basic('#f4f0e0'), 0, 1.3, -.22, sc).rotation.x = PI / 2;
+  sc.needle = G(new THREE.BoxGeometry(.02, .18, .02), basic('#c0303a'), 0, 1.38, -.19, sc);
+  g.traverse(m => { if (m.isMesh) m.castShadow = false });
+})();
+function gvanState(o = {}) {
+  SAFES.forEach((s, k) => { const op = (o.open || [0, 0])[k]; s.lid.rotation.x = -1.9 * op; const gold = o.gold == null ? 8 : o.gold; s.gold.forEach((b, j) => b.visible = j < gold); s.lead.visible = !!o.lead });
+  BAGS.forEach(b => b.visible = o.bags !== false); GVAN.scale_.visible = !!o.scale; if (o.scale) GVAN.scale_.needle.rotation.z = o.needle || 0;
+}
+
+// ---------- Zusatzobjekte an der Frachthalle (CG.AP, lokale Koordinaten) ----------
+function boxTruck(parent, c = '#e8e8ee') { const g = new THREE.Group(); parent.add(g);   // vorne = +x
+  G(new THREE.BoxGeometry(4.6, 2.5, 2.3), col('bt' + c, c), -.6, 1.75, 0, g); G(new THREE.BoxGeometry(1.7, 1.9, 2.2), col('btcab', '#3f6fb5'), 2.55, 1.35, 0, g);
+  G(new THREE.BoxGeometry(.06, .8, 1.9), col('btwin', '#7f9cc4'), 3.42, 1.85, 0, g);
+  for (const [x, z] of [[2.5, 1.1], [2.5, -1.1], [-1.8, 1.1], [-1.8, -1.1], [-.6, 1.1], [-.6, -1.1]]) G(new THREE.CylinderGeometry(.44, .44, .3, 16), col('tyre', '#1c1c22'), x, .44, z, g).rotation.x = PI / 2;
+  for (const z of [-.7, .7]) G(new THREE.BoxGeometry(.05, .2, .3), basic('#fff6c8'), 3.42, .9, z, g);
+  g.traverse(m => { if (m.isMesh) m.castShadow = true }); return g }
+function forklift(parent) { const g = new THREE.Group(); parent.add(g);            // Gabel = +x
+  G(new THREE.BoxGeometry(1.6, .9, 1.1), col('fork', '#f2c94c'), 0, .75, 0, g);
+  for (const z of [-.45, .45]) G(new THREE.BoxGeometry(.06, 1.6, .06), col('forkdk', '#2a2e36'), -.5, 1.9, z, g);
+  E.box(-.53, 2.65, -.5, .3, 2.72, .5, col('forkdk', '#2a2e36'), 0, g);
+  E.box(.85, 0, -.55, .95, 2.2, .55, col('forkdk', '#2a2e36'), 0, g);
+  g.fork = new THREE.Group(); g.add(g.fork); for (const z of [-.3, .3]) E.box(.95, 0, z - .06, 2.0, .06, z + .06, col('forkdk', '#2a2e36'), 0, g.fork);
+  for (const [x, z] of [[.5, .58], [.5, -.58], [-.5, .58], [-.5, -.58]]) G(new THREE.CylinderGeometry(.3, .3, .2, 14), col('tyre', '#1c1c22'), x, .3, z, g).rotation.x = PI / 2;
+  g.traverse(m => { if (m.isMesh) m.castShadow = true }); return g }
+function container(parent) { const g = new THREE.Group(); parent.add(g);
+  E.box(-.8, 0, -.7, .8, 1.5, .7, col('cont', '#a8b0bc'), 0, g); E.box(-.82, 1.3, -.72, .82, 1.5, .72, col('contdk', '#7a8290'), 0, g);
+  G(new THREE.PlaneGeometry(1.1, .3), signMat('SECURE', '#241726', '#ffd166', 480, 130, 80), 0, .9, .705, g);
+  g.traverse(m => { if (m.isMesh) m.castShadow = true }); return g }
+function pickup(parent, c = '#2a2e36') { const g = new THREE.Group(); parent.add(g);   // vorne = +x
+  G(new THREE.BoxGeometry(4.4, .6, 1.9), col('pu' + c, c), 0, .7, 0, g); G(new THREE.BoxGeometry(1.8, .7, 1.8), col('pu' + c, c), .8, 1.35, 0, g);
+  G(new THREE.BoxGeometry(1.7, .5, 1.82), col('puwin', '#7f9cc4'), .8, 1.4, 0, g).scale.set(.95, .9, 1.002);
+  E.box(-2.2, .95, -.95, -.2, 1.35, -.85, col('pu' + c, c), 0, g); E.box(-2.2, .95, .85, -.2, 1.35, .95, col('pu' + c, c), 0, g); E.box(-2.25, .95, -.95, -2.15, 1.35, .95, col('pu' + c, c), 0, g);
+  for (const [x, z] of [[1.4, .95], [1.4, -.95], [-1.4, .95], [-1.4, -.95]]) G(new THREE.CylinderGeometry(.38, .38, .26, 16), col('tyre', '#1c1c22'), x, .38, z, g).rotation.x = PI / 2;
+  g.load = []; for (let k = 0; k < 6; k++) g.load.push(G(new THREE.BoxGeometry(.5, .32, .45), col('goldbox', '#8a6a4a'), -1.8 + (k % 3) * .6, 1.16, -.3 + Math.floor(k / 3) * .6, g));
+  g.traverse(m => { if (m.isMesh) m.castShadow = true }); return g }
+const BTRUCK = boxTruck(CG.AP), FORK = forklift(CG.AP), CONT = container(CG.AP), PICK = pickup(CG.AP, '#3a4a5a');
+const FCARS = [car(CG.AP, '#2a2e3a', {blue: true}), car(CG.AP, '#2a2e3a', {blue: true})];
+const GBOXES = []; for (let k = 0; k < 8; k++) GBOXES.push(G(new THREE.BoxGeometry(.5, .32, .45), col('goldbox', '#8a6a4a'), 2.2 + (k % 4) * .55, .16 + Math.floor(k / 4) * .33, -7.5, CG.AP));
+FCARS.forEach(c => { c.traverse(m => { if (m.isMesh) m.castShadow = true }); const tx = G(new THREE.PlaneGeometry(2.0, .32), signMat('POLÍCIA FEDERAL', '#2a2e3a', '#fff', 900, 140, 74), -.25, .7, .905, c) });
+const CSIGNS = {};
+function cargoState(t, o = {}) {
+  if (o.sign) { if (!CSIGNS[o.sign]) CSIGNS[o.sign] = signTex(o.sign, '#1f3a6e', '#fff', 1024, 192, o.sign.length > 14 ? 76 : 104); CG.SIGN.material.map = CSIGNS[o.sign]; CG.SIGN.material.needsUpdate = true }
+  const put = (obj, p) => { obj.visible = !!p; if (p) { obj.position.set(p[0], p[3] || 0, p[1]); obj.rotation.y = p[2] || 0 } };
+  put(BTRUCK, o.truck); put(FORK, o.fork); put(CONT, o.cont); put(PICK, o.pick); CG.JET.visible = o.jet !== false;
+  if (o.forkUp != null) FORK.fork.position.y = o.forkUp;
+  FCARS.forEach((c, k) => { put(c, o.cars ? o.cars[k] : null); blueBlink(c, t + k * .13) });
+  PICK.load.forEach((b, k) => b.visible = k < (o.pload || 0)); GBOXES.forEach((b, k) => b.visible = k < (o.gboxes || 0));
+  CG.VAN.visible = !!o.van; if (o.van) { CG.VAN.position.set(o.van[0], 0, o.van[1]); CG.VAN.rotation.y = o.van[2] || 0 }
+}
+// ---------- Brink's-Mat Tresor: Goldbarren statt Geldkisten (CG.IN, lokal um IX 400) ----------
+const BMBARS = []; [[3.0, -9.3], [4.4, -9.3], [3.0, -8.2], [4.4, -8.2]].forEach(([x, z]) => BMBARS.push(...barPile(CG.IN, 400 + x, z, 5, 4, 4)));
+CG.IN.traverse(m => { if (m.isMesh) m.castShadow = false });
+function bmState(o = {}) { CG.MONEY.forEach(b => b.visible = false); CG.JEWEL.forEach(b => b.visible = !!o.jewel); CG.vaultDoor(o.door || 0);
+  const n = o.bars == null ? BMBARS.length : Math.round(o.bars * BMBARS.length); BMBARS.forEach((b, k) => b.visible = k < n) }
+// ---------- Schmelztiegel in der Werkstatt (TL.WS, lokal um WX -300) ----------
+const CRUC = new THREE.Group(); CRUC.position.set(-300 - 2.4, 0, -2.2); TL.WS.add(CRUC);
+G(new THREE.CylinderGeometry(.55, .65, .9, 20), col('furn', '#4a4a52'), 0, .45, 0, CRUC);
+G(new THREE.CylinderGeometry(.34, .26, .45, 20), col('cruc', '#2a2a30'), 0, 1.1, 0, CRUC);
+CRUC.melt = G(new THREE.CircleGeometry(.3, 20), basic('#ffb020'), 0, 1.32, 0, CRUC); CRUC.melt.rotation.x = -PI / 2;
+const COPPER = []; for (let k = 0; k < 5; k++) COPPER.push(G(new THREE.CylinderGeometry(.07, .07, .02, 16), basic('#c87a3a'), -300 + 1.0 - k * .17, 1.02, -1.6, TL.WS));
+const NEWBARS = []; for (let k = 0; k < 6; k++) NEWBARS.push(goldBar(TL.WS, -300 - .7 + (k % 3) * .3, .98, -1.75 + Math.floor(k / 3) * .17));
+function wsState(o = {}) { TL.CHUNKS.forEach(c => c.visible = !!o.chunks); TL.CASH.forEach(c => c.visible = !!o.cash); CRUC.visible = o.cruc !== false; COPPER.forEach(c => c.visible = !!o.copper); NEWBARS.forEach((b, k) => b.visible = k < (o.newbars || 0)) }
+// ===================== Shots YT23 =====================
+function glow(p, r, a, c = '#ffd96a') { const q = proj(p); if (!q.vis || a <= 0) return ''; return `<div style="position:absolute;left:${q.x - r}px;top:${q.y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,${c}cc 0%,${c}55 35%,${c}00 70%);opacity:${a};mix-blend-mode:screen;z-index:20"></div>` }
+function fire(x, y, t, a = 1, s = 1) { if (a <= 0) return ''; let h = '';
+  for (let k = 0; k < 10; k++) { const ph = ((t * 1.6 + k / 10) % 1), r = (40 + 50 * (1 - ph)) * s, xx = x + (MG.rnd(k * 3.3) - .5) * 80 * s + 14 * Math.sin(t * 9 + k), yy = y - 170 * ph * s;
+    h += `<div style="position:absolute;left:${xx - r}px;top:${yy - r}px;width:${2 * r}px;height:${2 * r * 1.3}px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 60%,#fff3a0 0%,#ffb030 35%,#ff5020aa 60%,#ff502000 75%);opacity:${a * (1 - ph * .8)};mix-blend-mode:screen;z-index:1450"></div>` }
+  for (let k = 0; k < 5; k++) { const ph = ((t * .4 + k / 5) % 1), r = (60 + 120 * ph) * s; h += `<div style="position:absolute;left:${x - r + 40 * Math.sin(k)}px;top:${y - 200 * s - 300 * ph * s - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle,#3a3a44aa 0%,#3a3a4400 70%);opacity:${a * (1 - ph) * .8};z-index:1440"></div>` }
+  return h }
+function quoteCard(t, t0, t1, txt, who) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:260px;right:260px;top:150px;transform:scale(${pop(t, t0, .4) * fade(t, t1 - .2, t1)});background:#fff;border:8px solid ${OL};border-radius:34px;box-shadow:0 14px 0 #2417264d;padding:34px 46px;z-index:2300">
+  <div style="font:900 62px/1.15 IB,Arial;color:${OL}">“${txt}”</div><div style="margin-top:18px;font:900 36px IB,Arial;color:#3f6fb5">— ${who}</div></div>` }
+// Icon-Karte (Emoji gross in weisser Karte)
+function iconCard(x, y, t, t0, t1, e, lab, rot = -4, s = 230) { if (t < t0 || t > t1) return ''; return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${pop(t, t0) * fade(t, t1 - .2, t1)}) rotate(${rot}deg);z-index:2200;text-align:center"><div style="width:${s}px;height:${s}px;border-radius:40px;background:#fff;border:8px solid ${OL};box-shadow:0 12px 0 #2417264d;display:flex;align-items:center;justify-content:center;font-size:${s * .6}px">${e}</div>${lab ? `<div style="margin-top:12px">${PILL(lab, '#241726', '#ffd166', 40)}</div>` : ''}</div>` }
+const NUMF = (pre = '', suf = '') => v => pre + Math.round(v).toLocaleString('en-US') + suf;
+const sparkAt = (p, t, a = 1, n = 9, R = 90, seed = 3) => sparkles(p, t, n, R, a, seed);
+
+// ---------- weitere Figuren ----------
+Object.assign(LOOK, {
+  pilot: {jacket: '#1e2a44', pants: '#1e2a44', boots: '#111118', hat: 'cap', cap: '#1e2a44', skin: SK[1], buttons: '#ffd166'},
+  fakecop: {jacket: '#1e2230', pants: '#1a1d28', boots: '#111118', hat: 'cap', cap: '#14161e', skin: SK[0], buttons: '#8a8e96'},
+  fakecop2: {jacket: '#1e2230', pants: '#1a1d28', boots: '#111118', hat: 'cap', cap: '#14161e', skin: SK[2], buttons: '#8a8e96'},
+  suit: {jacket: '#2a2e3a', pants: '#2a2e3a', boots: '#18181e', hat: 'hair', hair: '#3a2a20', skin: '#f2cfa8'},
+  suit2: {jacket: '#3a3448', pants: '#2a2e3a', boots: '#18181e', hat: 'hair', hair: '#c8a060', skin: '#f2cfa8'},
+  sales: {jacket: '#1c1c24', pants: '#1c1c24', boots: '#1c1c24', hat: 'hair', hair: '#6a4a30', skin: SK[1], dress: '#1c1c24'},
+  sales2: {jacket: '#5a6478', pants: '#2f3442', boots: '#1d1d24', hat: 'hair', hair: '#d6a24a', skin: SK[0], dress: '#5a6478'},
+  heels1: {jacket: '#c25a7a', pants: '#3b3f52', boots: '#c0303a', hat: 'hair', hair: '#f0d060', skin: SK[2], dress: '#c25a7a'},
+  heels2: {jacket: '#3f6fb5', pants: '#3b3f52', boots: '#c0303a', hat: 'hair', hair: '#2a2020', skin: SK[1], dress: '#3f6fb5'},
+  makeup: {jacket: '#e0a040', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#c0303a', skin: SK[0], dress: '#e0a040'},
+  trader: {jacket: '#3a3f55', pants: '#2a2e3a', boots: '#18181e', hat: 'hair', hair: '#2a2020', skin: SK[1]},
+  trader2: {jacket: '#5a4a3a', pants: '#2a2e3a', boots: '#18181e', hat: 'hair', hair: '#8a8a90', skin: SK[0]},
+  capman: {jacket: '#3a3f46', pants: '#2a2e36', boots: '#18181e', hat: 'cap', cap: '#e8e8ee', skin: SK[0]},
+  visitor: {jacket: '#e8e2d6', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#2a2020', skin: SK[2]},
+});
+const F = (o, x, z, t, ex = {}, fo = {}) => P(o, x, z, Object.assign({expr: 'neutral', blink: blink(t, (x * 3 + z) | 0)}, fo), ex);
+
+// ---------- Shot-Fabriken ----------
+const camW = X => (a, b) => mv(cm([X + a[0], a[1], a[2]], [X + a[3], a[4], a[5]], a[6] || 40), cm([X + b[0], b[1], b[2]], [X + b[3], b[4], b[5]], b[6] || 40));
+const camC = X => a => cm([X + a[0], a[1], a[2]], [X + a[3], a[4], a[5]], a[6] || 40);
+function FAC(set, light, state) { return o => ({set, light: o.light || light, dof: o.dof || 0, cam: o.cam, camFn: o.camFn, focus: o.focus,
+  upd: (t, i) => { state(t, typeof o.st == 'function' ? o.st(t, i) : (o.st || {})); if (o.upd) o.upd(t, i) },
+  people: o.people, ui: o.ui, sfx: o.sfx || (i => []), shake: o.shake, ov: o.ov, clouds: o.clouds, hard: o.hard}) }
+const APS = FAC('APRON', 'day', apronState), CTS = FAC('COURT', 'day', () => 0), VTS = FAC('VAULT', 'day', (t, o) => vaultState(o)), STR = FAC('STREET', 'day', (t, o) => { streetState(o); street2(t, o) });
+
+
+const AW = camW(AX), KW = camW(KX), VW = camW(VX), SW = camW(SX);
+// zwei Einstellungen (auch Setwechsel) in einer Zeile: Wechsel bei Wort re
+function SPLIT(a, b, re, dt = -.15) { const sp = i => wt(i, re) + dt, pick = (t, i) => t < sp(i) ? a : b;
+  return {set: (t, i) => pick(t, i).set, light: (t, i) => pick(t, i).light, dof: a.dof || b.dof || 0,
+    cam: i => { const ca = a.cam(i), cb = b.cam(i); return [{t0: Lt(i).start, a: ca.a, b: ca.b}, {t0: sp(i), a: cb.a, b: cb.b, cut: true}] },
+    upd: (t, i) => { const s = pick(t, i); if (s.upd) s.upd(t, i) }, people: (t, i, u) => { const s = pick(t, i); return s.people ? s.people(t, i, u) : [] },
+    ui: (t, i) => { const s = pick(t, i); return s.ui ? s.ui(t, i) : '' }, ov: (t, i) => { const s = pick(t, i); return s.ov ? s.ov(t, i) : '' },
+    sfx: i => a.sfx(i).concat(b.sfx(i)), shake: b.shake || a.shake} }
+// Strasse: Zusatz-Autos (Taxi, Fluchtautos)
+const TAXI = car(STREET, '#1c1c22', {taxi: true}), GCAR1 = car(STREET, '#3f6fb5'), GCAR2 = car(STREET, '#c8ccd4');
+[TAXI, GCAR1, GCAR2].forEach(c => c.traverse(m => { if (m.isMesh) m.castShadow = true }));
+function street2(t, o) { [['taxi', TAXI], ['g1', GCAR1], ['g2', GCAR2]].forEach(([k, c]) => { const p = o[k]; c.visible = !!p; if (p) { c.position.set(SX + p[0], 0, p[1]); c.rotation.y = p[2] || 0 } }) }
+const u01 = (t, i, a = 0, b = 1) => { const s = Lt(i).start, d = nextStart(i) - s; return cl((t - s - a * d) / ((b - a) * d), 0, 1) };
+
+// ===================== Shots YT24 (Gold) =====================
+// Welt-Mitten der portierten Sets
+const PC = -19700, PEX = -21000, WSC = -22300, CEX = -23000, CIN = -23700, CPO = -25300, CAP = -26000, CVI = -26600;
+const PW = camW(PC), PEW = camW(PEX), WW = camW(WSC), CEW = camW(CEX), CIW = camW(CIN), CPW = camW(CPO), CAW = camW(CAP), CVW = camW(CVI), TW = camW(TX), GW = camW(GX);
+Object.assign(LOOK, {
+  pierce: {jacket: '#3a2e3a', pants: '#2a2430', boots: '#18181e', hat: 'tophat', skin: SK[0]},
+  agar: {jacket: '#2a3a4a', pants: '#24242e', boots: '#18181e', hat: 'tophat', skin: SK[1]},
+  insider: {jacket: '#4a5a3a', pants: '#2a2e3a', boots: '#18181e', hat: 'cap', cap: '#2a3020', skin: SK[2]},
+  railguard: {jacket: '#2e3a5e', pants: '#22283a', boots: '#18181e', hat: 'cap', cap: '#1e2640', skin: SK[1], buttons: '#ffd166'},
+  fanny: {jacket: '#5a8fc2', pants: '#3b3f52', boots: '#4a3426', hat: 'bonnet', skin: SK[0], dress: '#5a8fc2'},
+  governor: {jacket: '#1c1c24', pants: '#1c1c24', boots: '#1c1c24', hat: 'tophat', skin: SK[1]},
+  official: {jacket: '#5a6478', pants: '#2f3442', boots: '#1d1d24', hat: 'tophat', skin: SK[2]},
+  worker: {jacket: '#f2a33a', pants: '#3a3f55', boots: '#2a2018', hat: 'cap', cap: '#f2c94c', skin: SK[1]},
+  worker2: {jacket: '#f2a33a', pants: '#3a3f55', boots: '#2a2018', hat: 'cap', cap: '#f2c94c', skin: SK[3]},
+  driver: {jacket: '#6a7a8a', pants: '#2a2e3a', boots: '#18181e', hat: 'cap', cap: '#3a4a5a', skin: SK[2]},
+  vis1: {jacket: '#3f6fb5', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#4a3020', skin: SK[0]},
+  vis2: {jacket: '#c25a7a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#d6a24a', skin: SK[1], dress: '#c25a7a'},
+  vis3: {jacket: '#5d7a3a', pants: '#3b3f52', boots: '#4a3426', hat: 'hair', hair: '#2a2020', skin: SK[2]},
+  mask: {jacket: '#2b2b36', pants: '#24242e', boots: '#18181e', hat: 'cap', cap: '#111118', skin: SK[0]},
+  mask2: {jacket: '#33333f', pants: '#24242e', boots: '#18181e', hat: 'cap', cap: '#111118', skin: SK[2]},
+});
+// ---------- Set-Zustaende ----------
+const FLOOD = G(new THREE.PlaneGeometry(8.6, 10), new THREE.MeshBasicMaterial({color: '#6fb6e8', transparent: true, opacity: .55, depthWrite: false, fog: false}), 300, .02, -1, TL.PAL);
+FLOOD.rotation.x = -PI / 2; FLOOD.layers.set(C3.NOINK);
+function palState(t, o = {}) { // mode full|smash|empty, winT, hamT, flood (0..1)
+  const mode = o.mode || 'full', broken = mode == 'empty' || (mode == 'smash' && t >= o.winT);
+  TL.WIN.glass.visible = !broken; TL.WIN.bars[1].visible = TL.WIN.bars[2].visible = !broken;
+  const f = mode == 'smash' ? cl(t, o.winT, o.winT + .8) : 1;
+  TL.WSHARDS.forEach(s => { s.visible = mode == 'smash' && broken && f < 1; const d = s.userData; s.position.set(d.x * (1 + .8 * f), d.y - 2.3 * f * f, .1 + 1.6 * ez(f)); s.rotation.set(d.a + f * 5, d.a, f * 3) });
+  const gone = mode == 'empty' || (o.ripT && t > o.ripT);
+  TL.PLINTH.visible = !gone; TL.PIPE.visible = gone; TL.HOLE.visible = gone;
+  let tilt = 0; if (o.hamT && t > o.hamT && !gone) tilt = .14 * ez(cl(t, o.hamT, o.hamT + .2)) + .03 * Math.sin((t - o.hamT) * 30) * fade(t, o.hamT, o.hamT + .4);
+  TL.TOI.rotation.set(0, 0, tilt);
+  FLOOD.visible = (o.flood || 0) > 0; FLOOD.position.y = .02 + .08 * (o.flood || 0); FLOOD.material.opacity = .55 * Math.min(1, (o.flood || 0) * 2);
+}
+function palExState(t, o = {}) { // c1/c2 = [x,z,ry] lokal, gate 0..1, loot
+  [[TL.CAR1, o.c1], [TL.CAR2, o.c2]].forEach(([c, p]) => { c.visible = !!p; if (p) { c.position.set(p[0], 0, p[1]); c.rotation.y = p[2] || 0 } });
+  TL.CTOI.visible = !!o.loot; TL.GATEL.rotation.y = 1.5 * (o.gate || 0); TL.GATER.rotation.y = -1.5 * (o.gate || 0);
+}
+const FCOIN = CN.coin(CN.EX); FCOIN.visible = false;
+function coinExState(t, o = {}) { CN.BAR.visible = !!o.bar; if (o.bar) { CN.BAR.position.set(o.bar[0], o.bar[1], o.bar[2]); CN.BAR.rotation.z = o.bar[3] || 0; CN.BAR.children[CN.BAR.children.length - 1].visible = o.barCoin !== false }
+  FCOIN.visible = !!o.fcoin; if (o.fcoin) { FCOIN.position.set(o.fcoin[0], o.fcoin[1], o.fcoin[2]); FCOIN.rotation.set(o.fcoin[3] || 0, 0, o.fcoin[4] || 0) } }
+function coinInState(t, o = {}) { const sm = o.smashT == null ? -1 : o.smashT, broken = o.broken || (o.smashT != null && t >= sm);
+  CN.GLASS.visible = CN.GLASS.edge.visible = !broken; const fly = o.broken ? 1 : cl(t, sm, sm + .9);
+  CN.SHARDS.forEach(s => { s.visible = broken; const d = s.userData, f = ez(fly); s.position.set(Math.cos(d.a) * (d.r + 1.4 * f), lerp(d.h, .03, Math.min(1, fly * fly * 1.2)), Math.sin(d.a) * (d.r + 1.4 * f)); s.rotation.set(d.a * 3 + fly * 6, d.a, fly * 4) });
+  CN.HCOIN.visible = o.coin !== false }
+function trainState(t, o = {}) { TRAIN.position.x = TX + (o.x || 0) }
+const PALS = FAC('TL_PAL', 'day', palState), PEXS = FAC('TL_EX', 'night', palExState), WSS = FAC('TL_WS', 'day', (t, o) => wsState(o)),
+  CEXS = FAC('CN_EX', 'night', coinExState), CINS = FAC('CN_IN', 'day', coinInState), CPOS = FAC('CN_PO', 'day', () => 0),
+  CAPS = FAC('CG_AP', 'day', cargoState), CVIS = FAC('CG_IN', 'day', (t, o) => bmState(o)), TRS = FAC('TRAINX', 'golden', trainState), GVS = FAC('GVAN', 'day', (t, o) => gvanState(o));
+const tp = (t, i, a, b, x0, x1, e = ss) => lerp(x0, x1, e(u01(t, i, a, b)));
+const W0 = (lk, x, z, t, e = 'neutral', ex = {}, fo = {}) => F(lk, x, z, t, ex, Object.assign({expr: e}, fo));
+function paper(t, t0, t1, fake) { if (t < t0 || t > t1) return ''; const k = pop(t, t0, .4) * fade(t, t1 - .2, t1), row = (a, b) => `<div style="display:flex;justify-content:space-between;border-bottom:4px dashed #c8c0a8;padding:10px 0;font:900 38px IB,Arial;color:${OL}"><span style="color:#8a8070">${a}</span><span>${b}</span></div>`;
+  return `<div style="position:absolute;left:960px;top:430px;transform:translate(-50%,-50%) rotate(-3deg) scale(${k});width:640px;background:#fbf7ea;border:8px solid ${OL};border-radius:18px;box-shadow:0 16px 0 #2417264d;padding:26px 40px;z-index:1990">
+   <div style="font:900 58px IB,Arial;color:${OL};text-align:center;margin-bottom:10px">AIR WAYBILL</div>${row('FROM', 'ZURICH')}${row('TO', 'TORONTO')}${row('CONTENTS', fake ? '🦞 SEAFOOD?' : '📦 CARGO')}${row('RELEASE TO', 'BEARER')}</div>` }
+// Uhr-Pill
+const clockPill = (x, y, t, t0, t1, txt) => pillAt(x, y, t, t0, t1, txt, '#3a4a8a', '#fff', 44);
+
+// ===================== Hook: Brink's-Mat =====================
+const HOOK_HTML = `<div style="display:inline-block;font:900 92px/1.02 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 8)},0 12px 24px #0007">THEY CAME FOR £1M IN CASH…<br><span style="color:#ffd166;font-size:112px">…AND FOUND 3 TONNES OF GOLD</span></div>`;
+const MASKED = (t, x0, z0, u, e = 'stern', walk = true) => [0, 1, 2, 3, 4, 5].map(k => F(k % 2 ? 'mask2' : 'mask', x0 + (k % 3) * 1.0 - 1, z0 + Math.floor(k / 3) * 1.1 - k * u * 0, t, {seed: 200 + k}, {expr: e, mode: walk ? 'march' : 'stand', phase: t * 1.4 + k * .3}));
+SHOT.h_hook = CAPS({st: (t, i) => ({sign: 'UNIT 7', jet: false, van: [tp(t, i, 0, .35, -16, -9.5, ez), -6.8, 0]}),
+  cam: i => CAW([-1.6, 1.9, 2.2, -1.2, 1.6, -6, 44], [-.8, 1.9, 1.4, -1.0, 1.6, -7, 42]),
+  people: (t, i) => { const u = u01(t, i, .3, 1); return MASKED(t, CAP + lerp(-2.2, -.2, u), lerp(-4.6, -7.6, u), u, 'stern', u < 1) },
+  ui: (t, i) => counter(960, 520, t, wt(i, /million/i) - .6, nextStart(i), wt(i, /about/i), wt(i, /cash/i), 0, 1000000, v => '£' + Math.round(v).toLocaleString('en-US') + ' 💵', 120) +
+    clockPill(1600, 360, t, .3, nextStart(i), '🕡 6:40 A.M.'),
+  sfx: i => [{k: 'whoosh', t: .1, d: .9}, {k: 'pop', t: .3}, {k: 'cash', t: wt(i, /cash/i)}]});
+SHOT.h_gold = CVIS({st: (t, i) => ({door: ez(u01(t, i, 0, .3))}), dof: 0,
+  cam: i => two(i, /never/i, cm([CVI + .2, 1.8, -1.0], [CVI + 3.7, 1.0, -8.3], 44), cm([CVI + 3.4, 1.7, -3.4], [CVI + 3.7, .6, -8.6], 42), cm([CVI + 4.2, 1.9, -4.4], [CVI + 3.7, .5, -8.6], 40), cm([CVI + 4.4, 2.3, -3.6], [CVI + 3.7, .5, -8.6], 44)),
+  people: (t, i) => [F('mask', CVI + 2.3, -5.4, t, {seed: 200}, {expr: 'shock'}), F('mask2', CVI + 5.2, -5.0, t, {seed: 201}, {expr: 'shock', wave: 1})],
+  ui: (t, i) => bigText(960, 330, t, wt(i, /three/i) - .1, wt(i, /never/i) - .2, '3 TONNES OF GOLD', 120, '#ffd166', -3) + sparkAt([CVI + 3.7, .5, -8.7], t, cl((t - wt(i, /gold/i)) * 3, 0, 1), 16, 220) + glow([CVI + 3.7, .4, -8.7], 300, .5) +
+    stampAt(960, 330, t, wt(i, /never/i) - .05, 'NEVER FOUND', '#c0303a', 120, -7),
+  sfx: i => [{k: 'whoosh', t: Lt(i).start, d: .6}, {k: 'ding', t: wt(i, /gold/i)}, {k: 'impact', t: wt(i, /never/i)}]});
+SHOT.h_list = CVIS({st: {door: 1}, cam: i => CVW([4.0, 1.8, -3.8, 3.7, .7, -8.6, 42], [4.6, 2.4, -2.4, 3.7, .7, -8.6, 46]),
+  people: (t, i) => [F('mask', CVI + 2.1, -7.4, t, {seed: 200}, {expr: 'grin'}), F('mask2', CVI + 5.4, -7.6, t, {seed: 201}, {expr: 'laugh'})],
+  ui: (t, i) => stampAt(960, 300, t, wt(i, /one/i) - .05, '#1', '#c0303a', 150, -8, wt(i, /five/i) - .1) + bigText(960, 300, t, wt(i, /five/i) - .05, nextStart(i), '5 MORE BEFORE THAT…', 96, '#ffd166', -3),
+  sfx: i => [{k: 'impact', t: wt(i, /one/i)}, {k: 'pop', t: wt(i, /five/i)}]});
+const TEASE = [['🚂', /train/i], ['🚽', /toilet/i], ['💰', /coin/i], ['📄', /paper/i], ['🚓', /police/i]];
+SHOT.h_teaser = TRS({st: (t, i) => ({x: tp(t, i, 0, 1, -10, 12, x => x)}), cam: i => TW([-34, 4, 22, -14, 2, 0, 42], [-6, 4, 22, 8, 2, 0, 42]),
+  ui: (t, i) => { let h = steam(t, [TRAIN.position.x + 2.7, 4, 0]); TEASE.forEach(([e, re], k) => { const t0 = wt(i, re) - .1; h += iconCard(300 + k * 330, 360, t, t0, 1e9, e, '#' + (6 - k), k % 2 ? 4 : -4, 220) }); return h },
+  sfx: i => TEASE.map(([e, re]) => ({k: 'pop', t: wt(i, re)}))});
+
+// ===================== #6 Great Gold Robbery 1855 =====================
+SHOT.gt_title = TRS({st: (t, i) => ({x: tp(t, i, 0, 1, -30, -8, x => x)}), cam: i => TW([-6, 6, 30, -20, 2, 0, 40], [2, 5, 26, -12, 2, 0, 40]),
+  ui: (t, i) => steam(t, [TRAIN.position.x + 2.7, 4, 0])});
+SHOT.gt_safe = SPLIT(
+  TRS({st: (t, i) => ({x: tp(t, i, 0, .6, -6, 4, x => x)}), cam: i => TW([10, 2.6, 13, -4, 2, 0, 42], [12, 2.4, 11, 2, 2, 0, 40]),
+    ui: (t, i) => steam(t, [TRAIN.position.x + 2.7, 4, 0]) + pillAt(960, 210, t, UI0(i), nextStart(i), '📍 LONDON → PARIS', '#3f6fb5', '#fff', 50) +
+      labelAt([TRAIN.position.x - 18.2, 3.6, 1.1], PILL('🥇 GOLD ON BOARD', '#241726', '#ffd166', 40), t, wt(i, /gold/i) - .1, nextStart(i)),
+    sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /gold/i)}]}),
+  GVS({st: {}, cam: i => GW([0, 1.8, 3.2, 0, .6, -1.3, 42], [0, 1.6, 2.4, 0, .6, -1.3, 40]),
+    ui: (t, i) => labelAt([GX - 1.1, 1.1, -1.3], PILL('🔒🔒 2 LOCKS', '#3c4048', '#fff', 38), t, wt(i, /locks/i) - .2, nextStart(i) + 2) + labelAt([GX + 1.1, 1.1, -1.3], PILL('🔒🔒 2 LOCKS', '#3c4048', '#fff', 38), t, wt(i, /locks/i), nextStart(i) + 2) +
+      pillAt(960, 210, t, wt(i, /iron/i) - .1, nextStart(i), 'IRON SAFES', '#241726', '#ffd166', 50),
+    sfx: i => [{k: 'thud', t: wt(i, /iron/i)}, {k: 'tick', t: wt(i, /locks/i), f: 1}]}), /iron/i);
+SHOT.gt_keys = GVS({st: {}, cam: i => GW([-1.6, 1.7, 2.6, 0, .7, -1.3, 44], [1.6, 1.7, 2.6, 0, .7, -1.3, 44]),
+  ui: (t, i) => [['🗝️', 'LONDON', /split/i], ['🗝️', 'FOLKESTONE', /different/i], ['⚓', 'SHIP CAPTAIN', /route/i]].map(([e, l, re], k) => iconCard(560 + k * 400, 380, t, wt(i, re) - .1, nextStart(i), e, l, k % 2 ? 4 : -4, 190)).join(''),
+  sfx: i => [{k: 'pop', t: wt(i, /split/i)}, {k: 'pop', t: wt(i, /different/i)}, {k: 'pop', t: wt(i, /route/i)}]});
+SHOT.gt_gang = WSS({st: {cruc: false}, dof: 0, cam: i => WW([0, 2.0, 5.0, 0, 1.3, -2.4, 46], [0, 2.1, 4.2, 0, 1.3, -2.4, 44]),
+  people: (t, i) => [W0('pierce', WSC - 2.0, -2.6, t, t > wt(i, /teams/i) ? 'grin' : 'stern', {seed: 1}), W0('agar', WSC - .7, -3.0, t, 'smile', {seed: 2}, {look: -.4}), W0('railguard', WSC + .7, -3.0, t, 'nervous', {seed: 3}), W0('insider', WSC + 2.0, -2.6, t, 'whistle', {seed: 4})],
+  ui: (t, i) => labelAt([WSC - 2.0, 2.7, -2.6], PILL('PIERCE · SACKED', '#c0303a', '#fff', 34), t, wt(i, /pierce/i) - .2, nextStart(i)) + labelAt([WSC - .7, 2.7, -3.0], PILL('AGAR · CRIMINAL', '#241726', '#ffd166', 34), t, wt(i, /agar/i) - .2, nextStart(i)) +
+    labelAt([WSC + 1.35, 2.7, -2.8], PILL('2 RAILWAY INSIDERS', '#3f6fb5', '#fff', 34), t, wt(i, /insiders/i) - .3, nextStart(i)),
+  sfx: i => [{k: 'pop', t: wt(i, /pierce/i)}, {k: 'pop', t: wt(i, /agar/i)}, {k: 'pop', t: wt(i, /insiders/i)}]});
+SHOT.gt_copy = WSS({st: {cruc: false}, dof: 9, cam: i => WW([-1.6, 2.0, 2.6, 0, 1.3, -2.4, 42], [-1.2, 1.9, 2.0, 0, 1.3, -2.4, 40]),
+  people: (t, i) => [W0('agar', WSC - .1, -3.0, t, 'grin', {seed: 2}, {look: .2})],
+  ui: (t, i) => iconCard(640, 380, t, wt(i, /copies/i) - .3, nextStart(i), '🗝️', 'KEY 1', -5, 180) + iconCard(1280, 380, t, wt(i, /both/i) - .1, nextStart(i), '🗝️', 'KEY 2', 5, 180) +
+    bigText(960, 200, t, wt(i, /keys/i), nextStart(i), 'COPIED ✓', 90, '#35e08a', -3) + pillAt(960, 200, t, UI0(i), wt(i, /keys/i) - .1, '📅 MANY WEEKS', '#3a4a8a', '#fff', 46),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /copies/i)}, {k: 'pop', t: wt(i, /both/i)}, {k: 'ding', t: wt(i, /keys/i)}]});
+SHOT.gt_night = TRS({light: 'night', st: (t, i) => ({x: tp(t, i, .35, 1, 14, 20, x => x * x)}), cam: i => TW([-6, 2.0, 7, 0, 1.4, 0, 44], [-4, 2.0, 6.5, 2, 1.4, 0, 44]),
+  people: (t, i) => { const vx = TRAIN.position.x - 18.2, u = u01(t, i, 0, .4); return [W0('agar', lerp(vx - 4, vx, ez(u)), lerp(3.2, 1.6, ez(u)), t, 'grin', {seed: 2, side: u < 1}, {mode: u < 1 ? 'march' : 'stand', phase: t * 1.5}), W0('railguard', vx + 1.4, 1.8, t, 'whistle', {seed: 3})].filter((p, k) => k == 1 || t < wt(i, /pulls/i) + .4) },
+  ui: (t, i) => { const vx = TRAIN.position.x - 18.2; return steam(t, [TRAIN.position.x + 2.7, 4, 0]) + labelAt([vx, 3.5, 1.1], PILL("GUARD'S VAN", '#4a5a7a', '#fff', 36), t, wt(i, /guard/i) - .1, wt(i, /pulls/i)) +
+    labelAt([vx + 1.4, 2.7, 1.8], PILL('🤫 IN ON IT', '#c0303a', '#fff', 36), t, wt(i, /guard/i, 1) > wt(i, /on/i) ? wt(i, /on/i) : wt(i, /it/i) - .4, nextStart(i)) },
+  sfx: i => [{k: 'whoosh', t: wt(i, /slips/i), d: .5}, {k: 'pop', t: wt(i, /guard/i)}, {k: 'pop', t: wt(i, /it/i) - .4}]});
+SHOT.gt_night.ui = (t, i) => { const vx = TRAIN.position.x - 18.2, t2 = Lt(i).end - .9; return steam(t, [TRAIN.position.x + 2.7, 4, 0]) + labelAt([vx, 3.5, 1.1], PILL("GUARD'S VAN", '#4a5a7a', '#fff', 36), t, wt(i, /guard/i) - .1, t2 - .1) +
+  labelAt([vx + 1.4, 2.7, 1.8], PILL('🤫 GUARD IN ON IT', '#c0303a', '#fff', 36), t, t2, nextStart(i)) };
+const SWAP = (t, i) => ({open: [1, 1], gold: Math.round(8 * (1 - u01(t, i, .25, .7))), lead: t > wt(i, /lead/i) - .2});
+SHOT.gt_swap = GVS({st: SWAP, cam: i => GW([-2.4, 2.6, 2.8, 0, .5, -1.3, 44], [-1.8, 2.6, 2.2, 0, .5, -1.3, 42]),
+  people: (t, i) => [W0('agar', GX + .1, -.2, t, t > wt(i, /lead/i) ? 'grin' : 'stern', {seed: 2}, {wave: .5 + .5 * Math.sin(t * 6)})],
+  ui: (t, i) => labelAt([GX - 1.1, 1.3, -1.3], PILL('🥇 GOLD OUT', '#e0a020', '#fff', 38), t, wt(i, /gold/i) - .1, nextStart(i)) + labelAt([GX + 1.1, 1.3, -1.3], PILL('⚫ LEAD SHOT IN', '#5a5e66', '#fff', 38), t, wt(i, /lead/i) - .1, nextStart(i)) +
+    pillAt(960, 210, t, wt(i, /same/i) - .1, nextStart(i), '⚖️ SAME WEIGHT', '#241726', '#ffd166', 48) + sparkAt([GX - 1.1, .7, -1.3], t, cl((wt(i, /lead/i) - t) * 2, 0, 1), 8, 70),
+  sfx: i => [{k: 'whoosh', t: wt(i, /opens/i), d: .4}, {k: 'pop', t: wt(i, /gold/i)}, {k: 'pop', t: wt(i, /lead/i)}, {k: 'ding', t: wt(i, /same/i)}]});
+SHOT.gt_lock = GVS({st: (t, i) => ({open: [1 - ez(u01(t, i, 0, .25)), 1 - ez(u01(t, i, .05, .3))], gold: 0, lead: true}), cam: i => GW([0, 1.5, 3.0, 0, .7, -1.3, 40], [0, 1.9, 4.0, 0, .9, -1.3, 44]),
+  people: (t, i) => [W0('agar', GX + 2.4, -.8, t, 'whistle', {seed: 2})],
+  ui: (t, i) => counter(960, 300, t, wt(i, /hundred/i) - .5, nextStart(i), wt(i, /more/i), wt(i, /kilograms/i), 0, 100, v => Math.round(v) + '+ KG OF GOLD', 110) + stampAt(960, 450, t, wt(i, /gone/i) - .05, 'GONE', '#c0303a', 110, -7),
+  sfx: i => [{k: 'thud', t: Lt(i).start + .3}, {k: 'thud', t: Lt(i).start + .5}, {k: 'ding', t: wt(i, /kilograms/i)}, {k: 'impact', t: wt(i, /gone/i)}]});
+SHOT.gt_found = GVS({st: (t, i) => ({open: [0, t > wt(i, /opened/i) - .1 ? ez(cl((t - wt(i, /opened/i)) * 2, 0, 1)) : 0], gold: 0, lead: true, bags: false, scale: t < wt(i, /paris/i) - .15, needle: lerp(0, .9, ez(u01(t, i, .1, .3)))}),
+  cam: i => two(i, /paris/i, cm([GX - 1.4, 1.7, 1.4], [GX - 2.4, 1.1, -1.2], 40), cm([GX - 1.6, 1.6, 1.0], [GX - 2.4, 1.2, -1.2], 38), cm([GX + 1.1, 2.4, 3.4], [GX + 1.1, .8, -1.3], 50), cm([GX + 1.1, 2.3, 2.8], [GX + 1.1, .7, -1.3], 48), true),
+  people: (t, i) => t < wt(i, /paris/i) - .15 ? [W0('official', GX - 3.1, -1.6, t, 'nervous', {seed: 7})] : [W0('official', GX - .4, -1.2, t, t > wt(i, /lead/i) ? 'shock' : 'neutral', {seed: 7}), W0('railguard', GX + 2.6, -1.2, t, 'shock', {seed: 8})],
+  ui: (t, i) => pillAt(960, 210, t, Lt(i).start + .1, wt(i, /paris/i) - .2, '📍 BOULOGNE', '#3f6fb5', '#fff', 50) + bigText(960, 340, t, wt(i, /less/i) - .1, wt(i, /paris/i) - .2, '⚖️ TOO LIGHT!', 100, '#ff5d5d', -3) +
+    pillAt(960, 210, t, wt(i, /paris/i) - .1, nextStart(i), '📍 PARIS', '#3f6fb5', '#fff', 50) + stampAt(1500, 330, t, wt(i, /lead/i) - .05, 'LEAD!', '#5a5e66', 130, -7) + labelAt([GX + 1.1, 1.5, -1.3], PILL('⚫ LEAD SHOT', '#5a5e66', '#fff', 40), t, wt(i, /opened/i) + .3, nextStart(i)),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'tick', t: wt(i, /weighs/i), f: 1}, {k: 'impact', t: wt(i, /less/i)}, {k: 'pop', t: wt(i, /paris/i)}, {k: 'impact', t: wt(i, /lead/i)}]});
+SHOT.gt_year = CTS({cam: i => KW([3.2, 1.9, 2.6, 5, 1.5, -1.9, 40], [3.8, 1.8, 1.8, 5, 1.5, -1.9, 38]),
+  people: (t, i) => [F('judge', KX, -4.6, t, {seed: 5, y: .7}, {expr: 'stern'}), W0('agar', KX + 5, -1.9, t, t > wt(i, /prison/i) ? 'pained' : 'whistle', {seed: 2})],
+  ui: (t, i) => counter(960, 210, t, Lt(i).start + .1, wt(i, /until/i) - .1, Lt(i).start + .2, wt(i, /year/i), 1855, 1856, v => '📅 ' + Math.round(v), 100) + bigText(960, 210, t, wt(i, /until/i), wt(i, /prison/i) - .1, '❓ WHO DID IT?', 90, '#fff', -2) +
+    stampAt(960, 330, t, wt(i, /prison/i) - .05, 'PRISON', '#c0303a', 110, -6) + pillAt(960, 470, t, wt(i, /different/i) - .1, nextStart(i), 'FOR FORGERY', '#241726', '#ffd166', 46),
+  sfx: i => [{k: 'tick', t: Lt(i).start + .2, f: 1}, {k: 'pop', t: wt(i, /until/i)}, {k: 'impact', t: wt(i, /prison/i)}, {k: 'pop', t: wt(i, /different/i)}]});
+SHOT.gt_tell = SPLIT(
+  WSS({st: {cruc: false, cash: true}, dof: 9, cam: i => WW([-1.4, 1.8, 1.6, .6, 1.2, -2.0, 40], [-1.0, 1.8, 1.2, .7, 1.2, -2.0, 38]),
+    people: (t, i) => [W0('pierce', WSC + .3, -3.0, t, 'laugh', {seed: 1}, {look: .3})],
+    ui: (t, i) => labelAt([WSC + .95, 1.9, -1.9], PILL("💷 AGAR'S MONEY", '#35a862', '#fff', 38), t, wt(i, /money/i) - .1, nextStart(i)) + labelAt([WSC + .3, 2.75, -3.0], PILL('PIERCE KEEPS IT', '#c0303a', '#fff', 36), t, wt(i, /keeps/i) - .1, nextStart(i)),
+    sfx: i => [{k: 'cash', t: wt(i, /money/i)}, {k: 'pop', t: wt(i, /keeps/i)}]}),
+  CPOS({light: 'day', cam: i => CPW([-1.6, 1.8, 3.4, 0, 1.4, -2.4, 42], [-.8, 1.8, 2.8, 0, 1.4, -2.4, 40]),
+    people: (t, i) => [W0('fanny', CPO - 1.0, -2.8, t, 'stern', {seed: 9}), W0('governor', CPO + 1.1, -3.0, t, t > wt(i, /everything/i) ? 'shock' : 'neutral', {seed: 10})],
+    ui: (t, i) => labelAt([CPO + 1.1, 2.8, -3.0], PILL('PRISON GOVERNOR', '#241726', '#ffd166', 34), t, wt(i, /governor/i) - .2, nextStart(i)) + bigText(960, 230, t, wt(i, /tells/i) - .1, nextStart(i), '🗣️ AGAR TELLS ALL', 96, '#fff', -3),
+    sfx: i => [{k: 'pop', t: wt(i, /governor/i)}, {k: 'impact', t: wt(i, /tells/i)}]}), /so/i);
+SHOT.gt_end = CTS({cam: i => KW([3, 2.0, 3.4, 4.6, 1.4, -1.9, 42], [3.6, 1.9, 2.6, 5, 1.4, -1.9, 40]),
+  people: (t, i) => [F('judge', KX, -4.6, t, {seed: 5, y: .7}, {expr: 'stern'}), W0('pierce', KX + 5, -1.9, t, t > wt(i, /two/i) ? 'grin' : 'nervous', {seed: 1})],
+  ui: (t, i) => stampAt(960, 230, t, wt(i, /two/i) - .05, 'ONLY 2 YEARS', '#3f6fb5', 96, -6, wt(i, /record/i) - .2) + stampAt(960, 230, t, wt(i, /recovered/i) - .3, 'GOLD: NEVER RECOVERED', '#c0303a', 84, -6) + labelAt([KX + 5, 2.7, -1.9], PILL('THE PLANNER', '#241726', '#ffd166', 36), t, wt(i, /planner/i) - .1, wt(i, /record/i)),
+  sfx: i => [{k: 'pop', t: wt(i, /planner/i)}, {k: 'impact', t: wt(i, /two/i)}, {k: 'impact', t: wt(i, /recovered/i) - .3}]});
+
+// ===================== #5 Goldene Toilette =====================
+SHOT.tl_title = PEXS({light: 'day', st: {gate: 0}, cam: i => PEW([-14, 5, 34, 0, 8, -40, 42], [-6, 4, 28, 0, 8, -40, 42])});
+const VISITORS = (t, i, e = 'smile') => [W0('vis1', PC - 1.0, -1.0, t, e, {seed: 11}, {look: -.4}), W0('vis2', PC + .9, -.8, t, 'laugh', {seed: 12}, {look: .4}), W0('vis3', PC + 2.6, -3.4, t, 'smile', {seed: 13})];
+SHOT.tl_room = PALS({dof: 8, st: {}, cam: i => PW([-1.4, 1.7, 3.6, 0, 1.0, -2, 42], [1.2, 1.6, 2.8, 0, 1.0, -2, 40]),
+  people: (t, i) => VISITORS(t, i, t > wt(i, /gold/i) ? 'shock' : 'smile'),
+  ui: (t, i) => labelAt([PC, 1.65, -2], PILL('🚽 IT WORKS!', '#35a862', '#fff', 40), t, wt(i, /working/i) - .1, nextStart(i)) + bigText(960, 230, t, wt(i, /eighteen/i) - .1, nextStart(i), '18-CARAT SOLID GOLD', 100, '#ffd166', -3) + glow([PC, .8, -2], 260, .5) +
+    pillAt(960, 230, t, UI0(i), wt(i, /eighteen/i) - .2, "🏰 CHURCHILL'S BIRTHPLACE", '#3f6fb5', '#fff', 46) + sparkAt([PC, .9, -2], t, cl((t - wt(i, /gold/i)) * 3, 0, 1), 12, 130),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'pop', t: wt(i, /working/i)}, {k: 'ding', t: wt(i, /gold/i)}]});
+SHOT.tl_use = PALS({dof: 0, st: {}, cam: i => PW([-2.4, 1.9, 3.6, .6, 1.0, -2, 42], [-1.8, 1.8, 3.0, .6, 1.0, -2, 40]),
+  people: (t, i) => [0, 1, 2, 3].map(k => W0(['vis1', 'vis2', 'vis3', 'visitor'][k], PC + 1.9 + k * .15, -1.2 + k * 1.0, t, ['smile', 'laugh', 'whistle', 'smile'][k], {seed: 20 + k})),
+  ui: (t, i) => pillAt(960, 230, t, Lt(i).start + .1, wt(i, /weighs/i) - .2, '🎟️ BOOK A TIME SLOT', '#3f6fb5', '#fff', 50) + bigText(960, 230, t, wt(i, /hundred/i) - .2, nextStart(i), '≈ 100 KG', 130, '#ffd166', -3) + glow([PC, .8, -2], 260, .5),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'ding', t: wt(i, /hundred/i)}]});
+SHOT.tl_gate = PEXS({light: 'night', st: (t, i) => { const hit = wt(i, /smash/i) + .1, s = Lt(i).start, z1 = lerp(46, 12.4, cl((t - s) / (hit - s), 0, 1)) - 8 * Math.max(0, t - hit); return {c1: [-.6, z1, 0], c2: [.7, z1 + 6.5, 0], gate: ez(cl(t, hit, hit + .35))} },
+  cam: i => two(i, /smash/i, cm([PEX + 6, 2.2, 15], [PEX - 1, 1.2, 30], 44), cm([PEX + 5.5, 2.2, 15.5], [PEX - 1, 1.2, 26], 42), cm([PEX + 7, 2.2, 2.5], [PEX - .5, 1.3, 13], 46), cm([PEX + 6.2, 2.4, 1.0], [PEX - 1, 1.0, 5], 50), true, -.45),
+  shake: i => wt(i, /smash/i) + .1,
+  ui: (t, i) => pillAt(960, 230, t, Lt(i).start + .1, nextStart(i), '📅 2 DAYS LATER · 🕔 ~5 A.M.', '#3a4a8a', '#fff', 44) + labelAt([PEX, 2.6, TL.CAR1.position.z], PILL('🚗 STOLEN VEHICLES', '#c0303a', '#fff', 40), t, wt(i, /stolen/i) - .1, wt(i, /smash/i) - .2) +
+    bigText(960, 420, t, wt(i, /smash/i) + .1, nextStart(i), 'CRASH!', 170, '#fff', -6),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'whoosh', t: wt(i, /stolen/i) - .2, d: .8}, {k: 'impact', t: wt(i, /smash/i) + .1}]});
+const WIN_T = i => wt(i, /window/i) + .05, RIP_T = i => wt(i, /floor/i) - .1;
+SHOT.tl_rip = PALS({light: 'night', dof: 0, st: (t, i) => ({mode: 'smash', winT: WIN_T(i), hamT: wt(i, /rip/i), ripT: RIP_T(i), flood: u01(t, i, .65, 1)}),
+  cam: i => two(i, /rip/i, cm([PC + 1.4, 1.8, 1.6], [PC - 1.9, 2.4, -5.7], 44), cm([PC + 1.0, 1.8, 1.2], [PC - 1.8, 2.4, -5.7], 42), cm([PC + 1.6, 2.2, 2.6], [PC, .6, -2], 42), cm([PC + 1.2, 2.6, 3.4], [PC, .3, -2], 46, .04)),
+  people: (t, i) => { const r = RIP_T(i), gone = t > r; return [W0('mask', PC - .8, gone ? -.4 : -1.6, t, gone ? 'grin' : 'stern', {seed: 3}, {prop: ['axe', t < wt(i, /rip/i) ? .3 : .5 + .5 * Math.sin(t * 9)]}), W0('mask2', PC + .9, gone ? -.2 : -2.7, t, t > RIP_T(i) ? 'shock' : 'nervous', {seed: 7})] },
+  shake: i => wt(i, /rip/i),
+  ui: (t, i) => labelAt([PC - 1.9, 4.2, -5.7], PILL('🪟 WINDOW', '#3f6fb5', '#fff', 40), t, wt(i, /window/i) - .1, wt(i, /rip/i) - .2) + bigText(960, 300, t, wt(i, /floods/i) - .2, nextStart(i), '💦 FLOOD!', 150, '#9fd2f5', -5) +
+    labelAt([PC, 1.2, -2.35], PILL('🔧 PLUMBED IN', '#5a6478', '#fff', 38), t, wt(i, /plumbed/i) - .1, wt(i, /floods/i) - .2),
+  sfx: i => [{k: 'impact', t: WIN_T(i)}, {k: 'impact', t: wt(i, /rip/i)}, {k: 'thud', t: RIP_T(i)}, {k: 'whoosh', t: wt(i, /floods/i), d: 1.0}]});
+SHOT.tl_time = PEXS({light: 'night', st: (t, i) => { const z2 = lerp(4, 30, ei(u01(t, i, 0, 1))); return {c1: [-.6, z2 - 7, PI], c2: [.7, z2, PI], gate: 1, loot: true} },
+  camFn: (t, i) => { const u = ss(u01(t, i)); return {pos: L3([PEX + 4.6, 1.9, 30], [PEX + 4.2, 1.6, 31], u), look: L3([PEX, 1.2, 10], [PEX - .2, 1.0, 25], u), fov: 46, roll: 0} },
+  ui: (t, i) => { const s = Lt(i).start, m = wt(i, /minutes/i), mm = Math.min(5, 5 * ez(cl(t, s + .1, m)));
+    return pillAt(960, 210, t, s + .1, wt(i, /toilet/i) - .2, '⏱ ' + Math.floor(mm) + ':' + String(Math.floor((mm % 1) * 60)).padStart(2, '0') + ' MIN', '#c0303a', '#fff', 58) +
+      counter(960, 230, t, wt(i, /toilet/i) - .1, nextStart(i), wt(i, /four/i) - .2, wt(i, /pounds/i), 0, 4800000, v => '£' + Math.round(v).toLocaleString('en-US'), 120) + pillAt(960, 360, t, wt(i, /insured/i) - .1, nextStart(i), '🛡️ INSURED', '#3f6fb5', '#fff', 46) +
+      glow([PEX + .7, 1.4, TL.CAR2.position.z + 1.25], 150, .7) },
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .1, d: .9}, {k: 'pop', t: wt(i, /insured/i)}, {k: 'cash', t: wt(i, /pounds/i)}]});
+const EVID = (t, i, list) => list.map(([e, l, re], k) => iconCard(460 + k * (1000 / Math.max(1, list.length - 1)), 360, t, wt(i, re) - .1, nextStart(i), e, l, k % 2 ? 4 : -4, 190)).join('');
+SHOT.tl_caught = CPOS({cam: i => CPW([-2.4, 1.9, 3.6, .4, 1.6, -4, 44], [-1.6, 1.9, 3.0, .6, 1.6, -4, 42]),
+  people: (t, i) => [F('cop', CPO + 2.0, -2.8, t, {seed: 21}, {expr: 'stern'})],
+  ui: (t, i) => EVID(t, i, [['📹', 'CCTV', /cctv/i], ['📱', 'PHONE DATA', /phone/i], ['🧬', 'DNA', /dna/i], ['🔨', 'SLEDGEHAMMER', /sledgehammer/i]]),
+  sfx: i => [{k: 'pop', t: wt(i, /cctv/i)}, {k: 'pop', t: wt(i, /phone/i)}, {k: 'pop', t: wt(i, /dna/i)}, {k: 'pop', t: wt(i, /sledgehammer/i)}]});
+SHOT.tl_end = SPLIT(
+  CTS({cam: i => KW([2, 2.2, 6, 4.5, 1.4, -1.8, 42], [3, 2.1, 5, 4.8, 1.4, -1.8, 40]),
+    people: (t, i) => [F('judge', KX, -4.6, t, {seed: 5, y: .7}, {expr: 'stern'}), W0('mask', KX + 4.4, -1.9, t, 'pained', {seed: 3}), W0('mask2', KX + 5.6, -1.9, t, 'nervous', {seed: 7})],
+    ui: (t, i) => stampAt(960, 260, t, wt(i, /prison/i) - .1, '2 MEN JAILED', '#3f6fb5', 100, -6), sfx: i => [{k: 'impact', t: wt(i, /prison/i)}]}),
+  PALS({light: 'day', st: {mode: 'empty'}, cam: i => PW([1.4, 1.8, 2.8, 0, .4, -2, 42], [.4, 2.2, 4.0, 0, .5, -2, 46]),
+    people: (t, i) => [W0('vis2', PC - 1.4, -.8, t, 'pained', {seed: 12}, {look: .5})],
+    ui: (t, i) => stampAt(960, 260, t, wt(i, /seen/i) - .1, 'NEVER SEEN AGAIN', '#c0303a', 104, -7) + pillAt(960, 400, t, wt(i, /broken/i) - .1, nextStart(i), '🔨 BROKEN UP WITHIN DAYS', '#241726', '#ffd166', 46),
+    sfx: i => [{k: 'impact', t: wt(i, /seen/i)}, {k: 'pop', t: wt(i, /broken/i)}]}), /toilet/i);
+
+// ===================== #4 Big Maple Leaf =====================
+SHOT.cn_title = CEXS({st: {}, cam: i => CEW([-24, 7, 22, -4, 7, -16, 42], [-16, 6, 18, -2, 7, -16, 42])});
+SHOT.cn_coin = CINS({dof: 8, st: {}, cam: i => CIW([-3.2, 1.9, 4.0, 0, 1.4, -2, 44], [2.4, 1.8, 3.6, 0, 1.45, -2, 42]),
+  people: (t, i) => [W0('vis1', CIN - 1.2, -.3, t, 'shock', {seed: 11}, {look: -.5}), W0('vis2', CIN + 1.3, -.5, t, 'smile', {seed: 12}, {look: .5}), W0('guard', CIN + 4.4, -5.6, t, 'neutral', {seed: 13})],
+  ui: (t, i) => bigText(960, 230, t, wt(i, /hundred/i) - .1, wt(i, /face/i) - .2, '100 KG · PURE GOLD', 110, '#ffd166', -3) + bigText(960, 230, t, wt(i, /face/i) - .1, nextStart(i), 'C$1,000,000', 130, '#ffd166', -3) +
+    pillAt(960, 360, t, wt(i, /face/i), nextStart(i), 'FACE VALUE', '#241726', '#fff', 44) + glow([CIN, 1.53, -2], 200, .55) + sparkAt([CIN, 1.53, -2], t, .7, 8, 80) + pillAt(960, 230, t, UI0(i), wt(i, /hundred/i) - .2, '🏛️ BODE MUSEUM', '#3f6fb5', '#fff', 48),
+  sfx: i => [{k: 'pop', t: UI0(i)}, {k: 'ding', t: wt(i, /hundred/i)}, {k: 'cash', t: wt(i, /dollars/i)}]});
+SHOT.cn_tracks = CEXS({st: {}, cam: i => CEW([-9, 7.6, 1.5, -2, 6.6, -6.6, 42], [-6, 7.4, .5, 0, 6.6, -6.8, 40]),
+  people: (t, i) => { const u = u01(t, i, 0, 1); return [0, 1, 2].map(k => ({o: LOOK[k % 2 ? 'mask2' : 'mask'], x: CEX - 7 + 4.5 * u - k * 1.1, y: 6.05, z: -6.8 + (k % 2) * .5, fo: {expr: ['grin', 'whistle', 'nervous'][k], mode: 'march', phase: t * 1.4 + k * .4, blink: blink(t, k)}, seed: 3 + k, side: true, scale: .95})) },
+  ui: (t, i) => clockPill(960, 210, t, Lt(i).start + .1, nextStart(i), '🕒 ~3:00 A.M.') + labelAt([CEX - 1, 6.6, -4.6], PILL('🚆 RAILWAY TRACKS', '#6a7488', '#fff', 38), t, wt(i, /railway/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'pop', t: wt(i, /railway/i)}]});
+const SMASH_T = i => wt(i, /smash/i) + .25;
+SHOT.cn_axe = SPLIT(
+  CEXS({st: {}, cam: i => CEW([-5.5, 5.0, 4.6, -.4, 7.4, -8.2, 46], [-3.6, 6.4, 2.2, -.2, 8.0, -8.8, 44]),
+    people: (t, i) => { const u = u01(t, i, 0, .45), a = [0, 6.0, -6.2], b = [0, 6.0, -8.3], top = [0, 7.9, -9.6], p1 = u < .4 ? L3(a, b, u / .4) : L3(b, top, (u - .4) / .6);
+      return [{o: LOOK.mask, x: CEX + p1[0] + .1, y: p1[1], z: p1[2], fo: {expr: 'grin', mode: 'march', phase: t * 1.4, blink: blink(t, 1)}, seed: 3, scale: .9}, {o: LOOK.mask2, x: CEX - 1.3, y: 6, z: -6.6, fo: {expr: 'whistle', mode: 'stand', blink: blink(t, 2)}, seed: 7, scale: .9}] },
+    ui: (t, i) => labelAt([CEX, 9.6, -9.9], PILL('🪜 LADDER', '#b07a44', '#fff', 40), t, wt(i, /ladder/i) - .1, nextStart(i)), sfx: i => [{k: 'pop', t: wt(i, /ladder/i)}]}),
+  CINS({light: 'night', dof: 0, st: (t, i) => ({smashT: SMASH_T(i)}), cam: i => CIW([.4, 1.8, 2.6, -.4, 1.45, -1.8, 42], [.4, 1.8, 3.0, -.3, 1.45, -1.8, 44]),
+    people: (t, i) => { const m = SMASH_T(i), k = t < m - .3 ? .35 : t < m ? Math.pow(cl((t - (m - .3)) / .3, 0, 1), 2) : 1 - .25 * ez(cl(t, m, m + .5));
+      return [W0('mask', CIN - .95, -1.55, t, t > m ? 'grin' : 'stern', {seed: 3}, {prop: ['axe', k]}), W0('mask2', CIN + 1.0, -3.0, t, t > m ? 'shock' : 'nervous', {seed: 7}, {look: -.6})] },
+    shake: i => SMASH_T(i),
+    ui: (t, i) => labelAt([CIN, 2.2, -2], PILL('BULLETPROOF', '#3f6fb5', '#fff', 40), t, wt(i, /bulletproof/i) - .1, SMASH_T(i)) + bigText(960, 300, t, SMASH_T(i), nextStart(i), 'SMASH!', 170, '#fff', -6) + glow([CIN, 1.53, -2], 200, .5),
+    sfx: i => [{k: 'swish', t: SMASH_T(i) - .35, d: .3}, {k: 'impact', t: SMASH_T(i)}, {k: 'pop', t: wt(i, /bulletproof/i)}]}), /smash/i);
+SHOT.cn_roll = SPLIT(
+  CINS({light: 'night', st: {broken: true, coin: false}, cam: i => CIW([3, 1.6, 3, -2, 1, -2, 42], [1, 1.6, 3.4, -4, 1, -2, 42]),
+    people: (t, i) => { const x = CIN + tp(t, i, 0, .4, 1.5, -3.5); return [W0('mask', x, -1.0, t, 'grin', {seed: 3, side: true, mirror: true}, {mode: 'push', pose: 1}), W0('mask2', x - 1.2, -1.6, t, 'nervous', {seed: 7, side: true, mirror: true}, {mode: 'march', phase: t * 1.5})] },
+    ov: (t, i) => { const x = CIN + tp(t, i, 0, .4, 1.5, -3.5) - .6, q = proj([x, .3, -1.0]); return '' },
+    ui: (t, i) => { const x = CIN + tp(t, i, 0, .4, 1.5, -3.5) - .7; return glow([x, .35, -1.0], 120, .7) + labelAt([x, .9, -1.0], PILL('💰 ROLLED', '#e0a020', '#fff', 36), t, wt(i, /roll/i), nextStart(i)) },
+    sfx: i => [{k: 'whoosh', t: wt(i, /roll/i), d: .8}]}),
+  CEXS({st: (t, i) => ({bar: [tp(t, i, .35, 1, -2.2, 6.8, x => x), 6.05, -6.8]}),
+    cam: i => CEW([-3.0, 8.5, .2, -2.6, 6.9, -6.8, 44], [6.0, 8.5, .2, 6.4, 6.9, -6.8, 44]),
+    people: (t, i) => { const x = CEX + CN.BAR.position.x; return [{o: LOOK.mask, x: x - 1.2, y: 6.05, z: -6.8, side: true, fo: {expr: 'grin', mode: 'push', pose: 1, blink: blink(t, 1)}, seed: 3, scale: .95},
+      {o: LOOK.mask2, x: x - 2.1, y: 6.05, z: -6.0, fo: {expr: 'grin', mode: 'march', phase: t * 1.5, blink: blink(t, 2)}, seed: 7, scale: .95}] },
+    ui: (t, i) => { const x = CEX + CN.BAR.position.x; return labelAt([x, 7.3, -6.8], PILL('🛒 WHEELBARROW', '#3f7fc0', '#fff', 38), t, wt(i, /wheelbarrow/i) - .15, nextStart(i)) + glow([x, 6.8, -6.8], 110, .6) },
+    sfx: i => [{k: 'pop', t: wt(i, /wheelbarrow/i)}, {k: 'whoosh', t: wt(i, /push/i), d: .6}]}), /lower/i);
+SHOT.cn_park = CEXS({st: (t, i) => { const d = wt(i, /drop/i), f = cl((t - d) / .8, 0, 1); return {bar: [6.8, 6.05, -6.8, t > d ? .5 : 0], barCoin: t < d, fcoin: t > d ? [6.8, lerp(6.6, .2, f * f), lerp(-6.8, -3.2, f), PI / 2 * (1 - f) + f * 4, 0] : null} },
+  cam: i => CEW([16, 3.5, 9, 6.8, 4.5, -5.5, 50], [15, 3.2, 8.5, 6.8, 4, -5.5, 50]),
+  people: (t, i) => [{o: LOOK.mask, x: CEX + 5.6, y: 6.05, z: -6.8, fo: {expr: 'grin', mode: 'stand', blink: blink(t, 1)}, seed: 3, scale: .95}],
+  ui: (t, i) => { const d = wt(i, /drop/i) + .8; return labelAt([CEX + 9, 1.6, -2], PILL('🌳 PARK', '#35a862', '#fff', 40), t, wt(i, /park/i) - .1, nextStart(i)) + bigText(960, 260, t, d, wt(i, /drive/i) - .1, 'THUD!', 140, '#fff', -6) +
+    pillAt(960, 260, t, wt(i, /drive/i) - .1, nextStart(i), '🚗 GETAWAY · 3:52 A.M.', '#3a4a8a', '#fff', 48) },
+  sfx: i => [{k: 'whoosh', t: wt(i, /drop/i), d: .6}, {k: 'thud', t: wt(i, /drop/i) + .8}, {k: 'pop', t: wt(i, /drive/i)}]});
+SHOT.cn_inside = CINS({light: 'night', dof: 10, st: {broken: true, coin: false}, cam: i => CIW([4.6, 1.75, 1.6, 4.4, 1.5, -3.6, 40], [4.4, 1.7, .4, 4.3, 1.55, -3.6, 36]),
+  people: (t, i) => [W0('guard', CIN + 4.3, -3.6, t, t > wt(i, /guard/i) ? 'whistle' : 'neutral', {seed: 13}, {wave: t > wt(i, /inside/i) ? .5 + .5 * Math.sin(t * 8) : undefined})],
+  ui: (t, i) => labelAt([CIN + 4.3, 2.6, -3.6], PILL('🤫 INSIDE MAN', '#c0303a', '#fff', 40), t, wt(i, /inside/i) - .1, nextStart(i)) + pillAt(960, 230, t, wt(i, /guard/i) - .1, nextStart(i), 'NEW SECURITY GUARD', '#5a6478', '#fff', 48),
+  sfx: i => [{k: 'pop', t: wt(i, /inside/i)}, {k: 'pop', t: wt(i, /guard/i)}]});
+SHOT.cn_caught = CPOS({cam: i => two(i, /gold/i, cm([CPO - 2.6, 1.8, 2.6], [CPO - .2, 1.2, -2], 44), cm([CPO - 1.8, 1.9, 1.6], [CPO, 1.1, -2], 42), cm([CPO - 1.0, 2.3, .2], [CPO, .99, -2.0], 40), cm([CPO - .4, 2.4, -.4], [CPO, .99, -2.0], 38)),
+  people: (t, i) => [F('cop', CPO + 1.0, -3.6, t, {seed: 21}, {expr: t > wt(i, /convicted/i) ? 'whistle' : 'shock', look: -.7})],
+  ui: (t, i) => sparkAt([CPO, 1.0, -2.0], t, ez(cl(t, wt(i, /dust/i) - .1, wt(i, /dust/i) + .3)), 16, 140, 5) + labelAt([CPO, 1.35, -2.0], PILL('✨ GOLD DUST', '#e0a020', '#fff', 50), t, wt(i, /dust/i), nextStart(i)) +
+    stampAt(960, 260, t, wt(i, /convicted/i) - .1, '3 CONVICTED', '#3f6fb5', 110, -7),
+  sfx: i => [{k: 'ding', t: wt(i, /dust/i)}, {k: 'impact', t: wt(i, /convicted/i)}]});
+SHOT.cn_end = CINS({dof: 8, st: {broken: true, coin: false}, cam: i => CIW([1.6, 1.8, 2.4, 0, 1.3, -2, 40], [-.4, 2.1, 3.6, 0, 1.3, -2, 44]),
+  people: (t, i) => [W0('vis3', CIN - 1.3, -.6, t, 'pained', {seed: 31}, {look: .5})],
+  ui: (t, i) => counter(960, 230, t, wt(i, /worth/i) - .1, wt(i, /never/i) - .2, wt(i, /four/i) - .3, wt(i, /dollars/i), 0, 4000000, v => fmt$(v) + '+', 120) + stampAt(960, 260, t, wt(i, /never/i) - .05, 'NEVER FOUND', '#c0303a', 120, -7) +
+    pillAt(960, 420, t, wt(i, /melted/i) - .3, nextStart(i), '🔥 CUT UP & MELTED?', '#e05a20', '#fff', 50),
+  sfx: i => [{k: 'cash', t: wt(i, /dollars/i)}, {k: 'impact', t: wt(i, /never/i)}, {k: 'pop', t: wt(i, /melted/i) - .3}]});
+
+// ===================== #3 Toronto Pearson =====================
+const AIRCARGO = 'AIRLINE CARGO';
+SHOT.pe_title = APS({st: {parcels: 0}, cam: i => AW([-30, 6, 34, 0, 3, -4, 40], [-18, 5, 28, 4, 3, -4, 40])});
+SHOT.pe_plane = APS({st: (t, i) => ({parcels: 8}), cam: i => two(i, /board/i, cm([AX + 16, 2.8, 12], [AX + 4, 3, -4], 42), cm([AX + 13, 2.6, 10], [AX + 4, 3, -4], 40), cm([AX + 9.2, 1.6, 7.6], [AX + 7.2, .4, 3.4], 40), cm([AX + 8.6, 1.5, 6.6], [AX + 7.2, .4, 3.4], 38)),
+  people: (t, i) => [F('worker', AX + 5.4, 3.8, t, {seed: 41}, {expr: 'whistle'}), F('worker2', AX + 9.2, 3.6, t, {seed: 42}, {expr: 'neutral'})],
+  ui: (t, i) => labelAt([AX + 2, 5, -4], PILL('✈️ FROM ZURICH', '#3f6fb5'), t, UI0(i), wt(i, /board/i) - .2) + bigText(960, 230, t, wt(i, /four/i) - .1, nextStart(i), '≈ 400 KG OF GOLD', 110, '#ffd166', -3) + sparkAt([AX + 7.2, .5, 3.4], t, cl((t - wt(i, /gold/i)) * 3, 0, 1), 14, 160),
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .2, d: 1.2}, {k: 'pop', t: UI0(i)}, {k: 'ding', t: wt(i, /gold/i)}]});
+SHOT.pe_store = CAPS({st: (t, i) => { const x = tp(t, i, .1, .9, 8, 1.2); return {sign: AIRCARGO, fork: [x - 2.4, -5, PI], cont: [x - 4.2, -5, 0, .25], forkUp: .25} },
+  cam: i => CAW([10, 3.2, 10, 0, 2.2, -8, 44], [6, 2.8, 8, 0, 2.2, -8, 42]),
+  people: (t, i) => [F('worker', CAP - 3.6, -6.6, t, {seed: 51}, {expr: 'neutral', wave: .6})],
+  ui: (t, i) => labelAt([CAP, 7.9, -9.9], PILL('📦 CARGO BUILDING', '#241726', '#ffd166', 40), t, wt(i, /cargo/i) - .1, nextStart(i)) + labelAt([CAP + FORK.position.x - 1.8, 2.3, -5], PILL('🥇 GOLD CONTAINER', '#e0a020', '#fff', 36), t, Lt(i).start + .2, wt(i, /cargo/i) - .2),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .2}, {k: 'whoosh', t: Lt(i).start + .4, d: 1}, {k: 'pop', t: wt(i, /cargo/i)}]});
+SHOT.pe_truck = CAPS({st: (t, i) => ({sign: AIRCARGO, cont: [0, -7.2, 0], fork: [2.2, -7.2, PI], truck: [lerp(-29, -9, ez(u01(t, i, 0, .45))), -4.2, 0]}),
+  cam: i => two(i, /driver/i, cm([CAP - 2, 2.4, 9], [CAP - 8, 1.6, -4], 44), cm([CAP - 1, 2.4, 8], [CAP - 6, 1.6, -4], 44), cm([CAP - 2.6, 1.8, -.4], [CAP - 2.6, 1.5, -6.0], 40), cm([CAP - 2.6, 1.75, -1.0], [CAP - 2.6, 1.5, -6.0], 36)),
+  people: (t, i) => t < wt(i, /driver/i) - .15 ? [] : [W0('driver', CAP - 3.4, -5.6, t, 'smile', {seed: 61}, {wave: 1}), W0('worker', CAP - 1.8, -6.2, t, 'neutral', {seed: 51})],
+  ui: (t, i) => clockPill(960, 210, t, Lt(i).start + .1, wt(i, /driver/i) - .2, '🕡 6:32 P.M.') + iconCard(1400, 400, t, wt(i, /paper/i) - .2, nextStart(i), '📄', '1 PIECE OF PAPER', 5, 190),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'whoosh', t: Lt(i).start + .3, d: 1.4}, {k: 'pop', t: wt(i, /paper/i)}]});
+SHOT.pe_paper = CAPS({dof: 10, st: {sign: AIRCARGO, cont: [0, -7.2, 0], fork: [2.2, -7.2, PI], truck: [-9, -4.2, 0]},
+  cam: i => CAW([-2.6, 1.75, -1.0, -2.6, 1.5, -6, 36], [-2.6, 1.75, -1.4, -2.6, 1.5, -6, 32]),
+  people: (t, i) => [W0('driver', CAP - 3.4, -5.6, t, 'grin', {seed: 61}), W0('worker', CAP - 1.8, -6.2, t, 'neutral', {seed: 51})],
+  ui: (t, i) => paper(t, Lt(i).start, nextStart(i), t > wt(i, /seafood/i) - .1) + stampAt(1240, 330, t, wt(i, /fake/i), 'FAKE', '#c0303a', 120, -12) + pillAt(960, 790, t, wt(i, /copy/i) - .1, nextStart(i), '📋 COPIED FROM A REAL ONE', '#241726', '#ffd166', 42),
+  sfx: i => [{k: 'whoosh', t: Lt(i).start, d: .4}, {k: 'impact', t: wt(i, /fake/i)}, {k: 'pop', t: wt(i, /copy/i)}, {k: 'pop', t: wt(i, /seafood/i)}]});
+SHOT.pe_load = CAPS({st: (t, i) => { const l = u01(t, i, .05, .45), d = u01(t, i, .6, 1); const cx = lerp(0, -8.6, ez(l)), tx = -9 - 26 * d * d;
+    return {sign: AIRCARGO, jet: false, fork: [cx + 2.2, -7.2 + 1.2 * ez(l), PI], forkUp: lerp(.25, 1.0, ez(l)), cont: d > 0 ? null : [cx, -7.2 + 1.2 * ez(l), 0, lerp(.25, 1.0, ez(l))], truck: [tx, -4.2, 0]} },
+  cam: i => CAW([0, 3.0, 7, -8, 1.5, -5, 44], [-4, 3.0, 8, -14, 1.5, -5, 44]),
+  people: (t, i) => [W0('worker', CAP + .6, -7.6, t, 'whistle', {seed: 51})],
+  ui: (t, i) => labelAt([CAP + FORK.position.x, 3.2, FORK.position.z], PILL('🚜 FORKLIFT', '#e0a020', '#fff', 38), t, wt(i, /forklift/i) - .1, wt(i, /simply/i)) + bigText(960, 230, t, wt(i, /drives/i) - .1, nextStart(i), '👋 BYE!', 130, '#fff', -5),
+  sfx: i => [{k: 'pop', t: wt(i, /forklift/i)}, {k: 'thud', t: Lt(i).start + 1.2}, {k: 'whoosh', t: wt(i, /drives/i), d: 1.0}]});
+SHOT.pe_value = CAPS({st: {sign: AIRCARGO, jet: false, fork: [2.2, -7.2, PI]}, cam: i => CAW([0, 3, 12, 0, 3, -8, 44], [0, 3.6, 15, 0, 3.4, -8, 48]),
+  people: (t, i) => [W0('worker', CAP + 1.2, -6.4, t, 'shock', {seed: 51})],
+  ui: (t, i) => counter(960, 230, t, Lt(i).start, nextStart(i), Lt(i).start + .1, wt(i, /dollars/i), 0, 20000000, v => 'C$' + Math.round(v).toLocaleString('en-US') + '+', 120) + stampAt(960, 400, t, wt(i, /largest/i) - .1, '🏆 BIGGEST IN CANADA', '#c0303a', 84, -6),
+  sfx: i => [{k: 'cash', t: wt(i, /dollars/i)}, {k: 'impact', t: wt(i, /largest/i)}]});
+SHOT.pe_caught = CPOS({cam: i => CPW([-2.6, 2.0, 4.4, .6, 2.6, -6, 44], [-1.6, 2.2, 3.4, 1.0, 2.8, -6, 42]),
+  people: (t, i) => [F('cop', CPO - 1.2, -3.8, t, {seed: 21}, {expr: 'stern'}), F('cop2', CPO + 3.2, -3.6, t, {seed: 22}, {expr: 'whistle'})],
+  ui: (t, i) => counter(960, 230, t, wt(i, /nine/i) - .4, nextStart(i), wt(i, /nine/i) - .4, wt(i, /people/i), 0, 9, v => Math.round(v) + ' CHARGED', 120) + pillAt(960, 360, t, wt(i, /airline/i) - .1, nextStart(i), '✈️ FORMER AIRLINE STAFF', '#3f6fb5', '#fff', 46),
+  sfx: i => [{k: 'ding', t: wt(i, /people/i)}, {k: 'pop', t: wt(i, /airline/i)}]});
+SHOT.pe_end = WSS({st: {cruc: true}, dof: 0, cam: i => WW([-3.2, 2.9, 1.4, -2.4, 1.1, -2.2, 42], [-2.9, 2.7, .7, -2.4, 1.2, -2.2, 38]),
+  ui: (t, i) => (q => fire(q.x, q.y, t, 1, .7))(proj([WSC - 2.4, 1.35, -2.2])) + glow([WSC - 2.4, 1.35, -2.2], 260, 1, '#ffb020') + stampAt(960, 260, t, wt(i, /none/i) - .1, 'ALMOST NOTHING RECOVERED', '#c0303a', 80, -6, wt(i, /melted/i) - .2) + bigText(960, 260, t, wt(i, /melted/i) - .1, nextStart(i), '🔥 MELTED DOWN', 120, '#ffd166', -4),
+  sfx: i => [{k: 'impact', t: wt(i, /none/i)}, {k: 'whoosh', t: wt(i, /melted/i), d: .8}]});
+
+// ===================== #2 Sao Paulo Guarulhos =====================
+const GUS = 'CARGO TERMINAL';
+const FC_AT = [[-3.2, -3.4, .2], [1.6, -2.6, -.1]];
+SHOT.gu_title = CAPS({light: 'day', st: {sign: GUS, gboxes: 8}, cam: i => CAW([-18, 6, 22, 0, 4, -10, 42], [-10, 5, 18, 0, 4, -10, 42])});
+SHOT.gu_cars = CAPS({light: 'day', st: (t, i) => { const u = ez(u01(t, i, .1, .8)); return {sign: GUS, gboxes: 8, cars: [[lerp(-30, FC_AT[0][0], u), FC_AT[0][1], FC_AT[0][2]], [lerp(-24, FC_AT[1][0], u), FC_AT[1][1], FC_AT[1][2]]]} },
+  cam: i => CAW([8, 2.6, 9, -6, 1.2, -3, 44], [6, 2.4, 8, -2, 1.2, -3, 42]),
+  ui: (t, i) => pillAt(960, 210, t, Lt(i).start + .1, nextStart(i), '☀️ BROAD DAYLIGHT', '#e0a020', '#fff', 50) + labelAt([CAP + FCARS[1].position.x, 2.6, FCARS[1].position.z], PILL('🚓 FAKE POLICE CARS', '#c0303a', '#fff', 38), t, wt(i, /federal/i) - .2, nextStart(i)),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'whoosh', t: Lt(i).start + .4, d: 1.4}, {k: 'pop', t: wt(i, /federal/i)}]});
+SHOT.gu_men = CAPS({light: 'day', st: {sign: GUS, gboxes: 8, cars: FC_AT}, cam: i => CAW([0, 2.0, 7, -.5, 1.4, -4, 44], [.4, 2.1, 6, -.5, 1.4, -4, 42]),
+  people: (t, i) => [0, 1, 2, 3].map(k => { const p = F(k % 2 ? 'fakecop2' : 'fakecop', CAP - 2 + k * 1.1, -1.2 - (k % 2) * .6, t, {seed: 100 + k}, {expr: 'stern', wave: k % 2 ? .7 : undefined}); p.x += (1 - ez(cl((t - Lt(i).start - k * .12) * 2, 0, 1))) * 1.2; return p }),
+  ui: (t, i) => pillAt(960, 210, t, wt(i, /outfits/i) - .2, wt(i, /not/i) - .1, '👮 POLICE OUTFITS', '#2e3a5e', '#fff', 48) + stampAt(960, 300, t, wt(i, /shot/i) - .05, '0 SHOTS FIRED', '#35a862', 100, -6),
+  sfx: i => [{k: 'thud', t: Lt(i).start + .3}, {k: 'pop', t: wt(i, /outfits/i)}, {k: 'impact', t: wt(i, /shot/i)}]});
+SHOT.gu_load = CAPS({light: 'day', st: (t, i) => { const n = Math.round(6 * u01(t, i, .2, .9)); return {sign: GUS, gboxes: 8 - n, pload: n, cars: FC_AT, pick: [3.5, -6.0, PI]} },
+  cam: i => CAW([8, 3.2, 3.5, 3.5, .9, -6.5, 44], [7, 3.0, 2.6, 3.5, .9, -6.6, 42]),
+  people: (t, i) => [W0('worker', CAP + 2.8, -7.0, t, 'nervous', {seed: 51}, {wave: .5 + .5 * Math.sin(t * 6)}), W0('worker2', CAP + 4.6, -7.1, t, 'nervous', {seed: 52}), W0('fakecop', CAP + 6.4, -5.0, t, 'stern', {seed: 100}, {wave: 1})],
+  ui: (t, i) => labelAt([CAP + 3.5, 2.3, -6], PILL('🛻 PICKUP', '#3a4a5a', '#fff', 38), t, wt(i, /pickup/i) - .1, nextStart(i)) + sparkAt([CAP + 3.5, 1.3, -6], t, .7, 8, 90),
+  sfx: i => [0, 1, 2, 3, 4, 5].map(k => ({k: 'thud', t: Lt(i).start + (nextStart(i) - Lt(i).start) * (.2 + .7 * k / 6)}))});
+SHOT.gu_loot = CAPS({light: 'day', st: (t, i) => { const d = u01(t, i, .1, 1); return {sign: GUS, pload: 6, pick: [3.5 - 34 * d * d, -6.0 + 3 * d, PI], cars: FC_AT.map(([x, z, r]) => [x - 30 * Math.max(0, d - .2) ** 2, z, r])} },
+  cam: i => CAW([0, 4, 14, -4, 1, -4, 44], [-4, 4, 14, -10, 1, -4, 44]),
+  ui: (t, i) => counter(960, 210, t, Lt(i).start, wt(i, /worth/i) - .1, Lt(i).start + .1, wt(i, /kilograms/i), 0, 700, v => Math.round(v) + '+ KG', 120) + counter(960, 210, t, wt(i, /worth/i), wt(i, /gone/i) - .1, wt(i, /thirty/i) - .3, wt(i, /dollars/i), 0, 30000000, v => '≈ ' + fmt$(v), 120) +
+    stampAt(960, 300, t, wt(i, /gone/i) - .05, 'GONE IN MINUTES', '#c0303a', 100, -6),
+  sfx: i => [{k: 'whoosh', t: Lt(i).start + .3, d: 1.2}, {k: 'ding', t: wt(i, /kilograms/i)}, {k: 'cash', t: wt(i, /dollars/i)}, {k: 'impact', t: wt(i, /gone/i)}]});
+SHOT.gu_hostage = STR({st: {sign: 'HOME', bank: 'SÃO PAULO'}, cam: i => SW([-12, 2.6, 10, -8.5, 2.0, -3, 42], [-9, 2.4, 8, -8.5, 2.0, -3, 40]),
+  ui: (t, i) => pillAt(960, 210, t, Lt(i).start + .1, nextStart(i), '📅 THE DAY BEFORE', '#3a4a8a', '#fff', 50) + iconCard(700, 420, t, wt(i, /hostage/i) - .2, nextStart(i), '🏠', 'FAMILY HELD HOSTAGE', -4, 190) +
+    iconCard(1220, 420, t, wt(i, /arrive/i) - .5, nextStart(i), '📅', 'WHEN DOES THE GOLD ARRIVE?', 4, 190),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'impact', t: wt(i, /hostage/i)}, {k: 'pop', t: wt(i, /arrive/i) - .3}]});
+SHOT.gu_twist = CPOS({dof: 9, cam: i => CPW([-1.0, 1.8, 2.4, .2, 1.5, -2.6, 38], [-.6, 1.75, 1.8, .2, 1.5, -2.6, 34]),
+  people: (t, i) => [W0('worker', CPO + .2, -2.6, t, t > wt(i, /confessed/i) ? 'nervous' : 'pained', {seed: 51}), F('cop', CPO + 2.0, -3.4, t, {seed: 21}, {expr: 'stern'})],
+  ui: (t, i) => counter(960, 210, t, Lt(i).start + .1, wt(i, /one/i) - .1, Lt(i).start + .1, wt(i, /employees/i), 0, 3, v => '🚔 ARRESTS', 70) + labelAt([CPO + .2, 2.7, -2.6], PILL('😢 "I WAS A HOSTAGE"', '#3f6fb5', '#fff', 40), t, wt(i, /hostage/i) - .2, wt(i, /confessed/i) - .2) +
+    stampAt(960, 300, t, wt(i, /confessed/i) - .05, 'PART OF THE GANG', '#c0303a', 100, -6),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'pop', t: wt(i, /hostage/i)}, {k: 'impact', t: wt(i, /confessed/i)}]});
+SHOT.gu_end = CAPS({light: 'day', st: {sign: GUS}, cam: i => CAW([2, 2.2, 8, 3, 1, -7, 42], [1, 2.6, 10, 3, 1, -7, 46]),
+  people: (t, i) => [W0('worker', CAP + 2.4, -6.8, t, 'pained', {seed: 51})],
+  ui: (t, i) => stampAt(960, 260, t, wt(i, /never/i) - .05, 'NEVER RECOVERED', '#c0303a', 120, -7), sfx: i => [{k: 'impact', t: wt(i, /never/i)}]});
+
+// ===================== #1 Brink's-Mat =====================
+SHOT.bm_title = CAPS({st: {sign: 'UNIT 7', jet: false}, cam: i => CAW([-14, 6, 24, 0, 4, -10, 42], [-8, 5, 20, 0, 4, -10, 42])});
+SHOT.bm_enter = CAPS({st: {sign: 'UNIT 7', jet: false, van: [-9.5, -6.8, 0]}, cam: i => two(i, /security/i, cm([CAP - 3, 2.2, 6], [CAP - 1.5, 1.6, -8], 44), cm([CAP - 2.4, 2.1, 4.5], [CAP - 1, 1.6, -9], 42), cm([CAP + 2.4, 1.8, -5.6], [CAP + .9, 1.6, -9], 38), cm([CAP + 2.2, 1.8, -6.2], [CAP + .9, 1.6, -9], 34)),
+  people: (t, i) => { const u = u01(t, i, 0, .55); return t < wt(i, /security/i) - .15 ? MASKED(t, CAP + lerp(-3.2, -.6, u), lerp(-3.6, -7.4, u), u, 'stern', u < 1) : [W0('guard', CAP + .9, -9.4, t, 'grin', {seed: 13}, {wave: .5 + .5 * Math.sin(t * 7)})] },
+  ui: (t, i) => clockPill(960, 210, t, Lt(i).start + .1, wt(i, /security/i) - .2, '🕡 ~6:40 A.M.') + pillAt(960, 330, t, wt(i, /six/i) - .1, wt(i, /security/i) - .2, '6 MASKED MEN', '#241726', '#fff', 48) +
+    labelAt([CAP + .9, 2.7, -9.4], PILL('🤫 INSIDE MAN', '#c0303a', '#fff', 40), t, wt(i, /inside/i) - .1, nextStart(i)),
+  sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'pop', t: wt(i, /six/i)}, {k: 'pop', t: wt(i, /inside/i)}]});
+SHOT.bm_petrol = CVIS({st: {door: 0}, dof: 0, cam: i => CVW([-1.6, 2.0, 3.4, -1.0, 1.1, -2.6, 44], [-1.0, 2.0, 2.6, -.6, 1.1, -2.6, 40]),
+  people: (t, i) => [W0('guard', CVI - 2.4, -3.6, t, 'shock', {seed: 13}), W0('clerk', CVI - 1.2, -3.8, t, 'nervous', {seed: 14}), W0('mask', CVI + .6, -1.6, t, 'stern', {seed: 200}, {wave: 1}), W0('mask2', CVI - 3.6, -1.4, t, 'stern', {seed: 201})],
+  ui: (t, i) => [['🪢', 'TIED UP', /tie/i], ['⛽', 'PETROL', /petrol/i], ['🔥', 'A MATCH', /match/i]].map(([e, l, re], k) => iconCard(560 + k * 400, 300, t, wt(i, re) - .1, wt(i, /until/i) - .1, e, l, k % 2 ? 4 : -4, 170)).join('') +
+    bigText(960, 300, t, wt(i, /codes/i) - .3, nextStart(i), '🔢 VAULT CODES', 110, '#ffd166', -3),
+  sfx: i => [{k: 'pop', t: wt(i, /tie/i)}, {k: 'pop', t: wt(i, /petrol/i)}, {k: 'pop', t: wt(i, /match/i)}, {k: 'ding', t: wt(i, /codes/i)}]});
+SHOT.bm_gold = CVIS({st: (t, i) => ({door: ez(cl((t - wt(i, /instead/i) + .2) * 1.5, 0, 1))}), dof: 0,
+  cam: i => two(i, /instead/i, cm([CVI + 1.0, 1.7, -2.4], [CVI + 3.7, 1.4, -6.0], 42), cm([CVI + 1.2, 1.7, -2.8], [CVI + 3.7, 1.4, -6.0], 40), cm([CVI + 3.9, 1.8, -3.4], [CVI + 3.7, .5, -8.6], 42), cm([CVI + 3.8, 1.5, -4.6], [CVI + 3.7, .4, -8.7], 40)),
+  people: (t, i) => [F('mask', CVI + 2.3, -5.0, t, {seed: 200}, {expr: t > wt(i, /instead/i) ? 'shock' : 'grin'})],
+  ui: (t, i) => pillAt(960, 210, t, wt(i, /expected/i) - .1, wt(i, /instead/i) - .1, 'EXPECTED: £1M IN CASH 💵', '#35a862', '#fff', 50) +
+    counter(960, 230, t, wt(i, /seven/i) - .3, nextStart(i), wt(i, /almost/i), wt(i, /bars/i), 0, 7000, v => '≈ ' + Math.round(v).toLocaleString('en-US') + ' GOLD BARS', 110) + sparkAt([CVI + 3.7, .5, -8.7], t, cl((t - wt(i, /instead/i)) * 2, 0, 1), 16, 220) + glow([CVI + 3.7, .4, -8.7], 300, cl((t - wt(i, /instead/i)) * 2, 0, .5)),
+  sfx: i => [{k: 'pop', t: wt(i, /expected/i)}, {k: 'whoosh', t: wt(i, /instead/i), d: .6}, {k: 'ding', t: wt(i, /bars/i)}]});
+SHOT.bm_value = CVIS({st: {door: 1, jewel: true}, cam: i => CVW([3.7, 1.3, -5.8, 3.7, .5, -8.7, 40], [4.4, 1.9, -4.8, 3.7, .5, -8.7, 44]),
+  ui: (t, i) => bigText(960, 210, t, Lt(i).start + .1, wt(i, /twenty/i) - .2, '3 TONNES + 💎', 120, '#ffd166', -3) +
+    counter(960, 210, t, wt(i, /twenty/i) - .2, wt(i, /about/i) - .1, wt(i, /twenty/i) - .2, wt(i, /pounds/i), 0, 26000000, v => '£' + Math.round(v).toLocaleString('en-US'), 120) + pillAt(960, 330, t, wt(i, /back/i) - .1, wt(i, /about/i) - .1, 'IN 1983', '#241726', '#fff', 46) +
+    counter(960, 210, t, wt(i, /about/i), nextStart(i), wt(i, /about/i), wt(i, /today/i), 26000000, 290000000, v => '≈ £' + Math.round(v).toLocaleString('en-US'), 130, '#ff5d5d') + pillAt(960, 330, t, wt(i, /today/i) - .1, nextStart(i), "IN TODAY'S MONEY", '#c0303a', '#fff', 46) + sparkAt([CVI + 3.7, .5, -8.7], t, 1, 16, 260),
+  sfx: i => [{k: 'ding', t: Lt(i).start + .1}, {k: 'cash', t: wt(i, /pounds/i)}, {k: 'impact', t: wt(i, /today/i)}]});
+SHOT.bm_caught = CPOS({cam: i => CPW([-2.6, 2.0, 4.4, .6, 2.6, -6, 44], [-1.6, 2.2, 3.4, 1.0, 2.8, -6, 42]),
+  people: (t, i) => [W0('guard', CPO - 1.0, -3.2, t, 'nervous', {seed: 13}), F('cop', CPO + 1.4, -3.4, t, {seed: 21}, {expr: 'stern'})],
+  ui: (t, i) => labelAt([CPO - 1.0, 2.7, -3.2], PILL('INSIDE MAN: DISCOVERED', '#c0303a', '#fff', 36), t, wt(i, /discovered/i) - .2, nextStart(i)) +
+    counter(960, 210, t, wt(i, /ten/i) - .4, nextStart(i), wt(i, /within/i), wt(i, /days/i), 0, 10, v => '📅 ' + Math.round(v) + ' DAYS', 110) + stampAt(960, 330, t, wt(i, /arrested/i) - .05, '2 ARRESTED', '#3f6fb5', 100, -6),
+  sfx: i => [{k: 'pop', t: wt(i, /discovered/i)}, {k: 'tick', t: wt(i, /within/i), f: 1}, {k: 'impact', t: wt(i, /arrested/i)}]});
+SHOT.bm_court = CTS({cam: i => KW([3, 2.0, 3.4, 4.8, 1.4, -1.9, 42], [3.6, 1.9, 2.6, 5, 1.4, -1.9, 40]),
+  people: (t, i) => [F('judge', KX, -4.6, t, {seed: 5, y: .7}, {expr: 'stern'}), W0('mask', KX + 4.4, -1.9, t, 'pained', {seed: 200}), W0('mask2', KX + 5.6, -1.9, t, 'shock', {seed: 201})],
+  ui: (t, i) => stampAt(960, 260, t, wt(i, /twenty/i) - .05, '25 YEARS EACH', '#3f6fb5', 110, -6), sfx: i => [{k: 'impact', t: wt(i, /twenty/i)}]});
+SHOT.bm_melt = WSS({st: (t, i) => ({cruc: true, copper: t > wt(i, /copper/i) - .2 && t < wt(i, /sold/i), newbars: t > wt(i, /sold/i) - .5 ? 6 : 0}), dof: 0,
+  cam: i => two(i, /sold/i, cm([WSC - 3.4, 2.9, 1.8], [WSC - 1.6, 1.1, -2.0], 44), cm([WSC - 3.0, 2.7, 1.2], [WSC - 1.2, 1.1, -2.0], 42), cm([WSC - .4, 2.0, 1.0], [WSC - .4, 1.0, -1.8], 40), cm([WSC - .2, 1.8, .5], [WSC - .4, 1.0, -1.8], 36)),
+  people: (t, i) => [W0('mask', WSC + .9, -3.0, t, t > wt(i, /sold/i) ? 'laugh' : 'stern', {seed: 200})],
+  ui: (t, i) => (t < wt(i, /sold/i) - .15 ? (q => fire(q.x, q.y, t, 1, .7))(proj([WSC - 2.4, 1.35, -2.2])) : '') + glow([WSC - 2.4, 1.35, -2.2], 240, 1, '#ffb020') + labelAt([WSC - 2.4, 1.9, -2.2], PILL('🔥 MELTED', '#e05a20', '#fff', 38), t, wt(i, /melted/i) - .1, wt(i, /sold/i) - .2) +
+    labelAt([WSC + .7, 1.5, -1.6], PILL('+ COPPER', '#c87a3a', '#fff', 38), t, wt(i, /copper/i) - .1, wt(i, /sold/i) - .2) + bigText(960, 230, t, wt(i, /trace/i) - .1, wt(i, /sold/i) - .2, '🚫 UNTRACEABLE', 100, '#fff', -3) +
+    pillAt(960, 230, t, wt(i, /legal/i) - .2, nextStart(i), '💷 BACK ON THE LEGAL MARKET', '#35a862', '#fff', 48) + sparkAt([WSC - .4, 1.0, -1.7], t, cl((t - wt(i, /sold/i)) * 2, 0, 1), 10, 110),
+  sfx: i => [{k: 'whoosh', t: wt(i, /melted/i), d: .8}, {k: 'pop', t: wt(i, /copper/i)}, {k: 'pop', t: wt(i, /trace/i)}, {k: 'cash', t: wt(i, /legal/i)}]});
+SHOT.bm_end = CVIS({st: (t, i) => ({door: 1, bars: t < wt(i, /most/i) - .2 ? 1 : 1 - .85 * ez(cl((t - wt(i, /most/i)) * 1.2, 0, 1))}), cam: i => CVW([3.7, 1.6, -4.2, 3.7, .6, -8.6, 42], [3.6, 2.4, -2.0, 3.7, .6, -8.6, 46]),
+  ui: (t, i) => pillAt(960, 210, t, wt(i, /money/i) - .1, wt(i, /most/i) - .2, '⚖️ SOME MONEY WON BACK IN COURT', '#3f6fb5', '#fff', 46) + stampAt(960, 280, t, wt(i, /never/i) - .05, 'MOST NEVER FOUND', '#c0303a', 110, -7),
+  sfx: i => [{k: 'pop', t: wt(i, /money/i)}, {k: 'impact', t: wt(i, /never/i)}]});
+
+// ===================== Outro =====================
+SHOT.outro = TRS({light: 'golden', st: (t, i) => ({x: tp(t, i, 0, 1, -20, 20, x => x)}), cam: i => TW([-30, 4, 24, -10, 3, 0, 46], [10, 4, 24, 10, 3, 0, 46]),
+  ui: (t, i) => { const a = Lt(i).start + .2, b = wt(i, /subscribe/i) - .1;
+    const card = (e, l) => `<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:150px;height:150px;border-radius:30px;background:#fff;border:7px solid ${OL};display:flex;align-items:center;justify-content:center;font-size:92px">${e}</div><div style="font:900 30px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)}">${l}</div></div>`;
+    let h = t < a ? '' : `<div style="position:absolute;left:0;right:0;top:110px;text-align:center;transform:scale(${pop(t, a)});z-index:2300"><div style="font:900 72px/1.1 IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 7)}">Which heist was the most clever? 👇</div>
+      <div style="display:flex;justify-content:center;gap:34px;margin-top:26px">${card('🚂', '#6')}${card('🚽', '#5')}${card('💰', '#4')}${card('📄', '#3')}${card('🚓', '#2')}${card('🥇', '#1')}</div></div>`;
+    if (t > b) h += `<div style="position:absolute;left:960px;top:640px;transform:translate(-50%,-50%) scale(${pop(t, b)});background:#e0303a;border:7px solid ${OL};border-radius:24px;padding:12px 40px;font:900 60px IB,Arial;color:#fff;text-shadow:${shadowTxt(OL, 3)};z-index:2300">🔔 SUBSCRIBE</div>`;
+    return h + steam(t, [TRAIN.position.x + 2.7, 4, 0]) },
+  sfx: i => [{k: 'pop', t: Lt(i).start + .2}, {k: 'pop', t: wt(i, /subscribe/i)}]});
+// ===================== Vertrag / Draw =====================
+window.setTimeline = tl => {
+  MG.TL = tl; CAMS = []; for (let i = 0; i < NL(); i++) CAMS.push(camOf(i));
+  CHAP.forEach(c => { c.i = MG.TL.lines.findIndex(l => (l.spec || {}).ui == c.line) });
+};
+window.ready = false;
+document.fonts.load('900 40px IB').then(() => window.ready = true).catch(() => window.ready = true);
+window.draw = function (t) {
+  const i = lineAt(t), sh = SHOT[SPEC(i).shot] || {set: 'OFF', light: 'day'}, s = Lt(i).start, u = cl((t - s) / (nextStart(i) - s), 0, 1);
+  showSet(typeof sh.set == 'function' ? sh.set(t, i) : sh.set);
+  if (sh.upd) sh.upd(t, i);
+  const c = sh.camFn ? sh.camFn(t, i) : camAt(t);
+  if (sh.shake) { const m = sh.shake(i), f = (t - m) * 30; if (f >= 0 && f < 7) { const a = (1 - f / 7) * .05; c.pos = [c.pos[0] + a * Math.sin(f * 2.7), c.pos[1] + a * Math.cos(f * 3.3), c.pos[2]] } }
+  const people = sh.people ? sh.people(t, i, u) : [];
+  const focus = sh.focus ? sh.focus(t, i) : people.length && sh.dof ? [people[0].x, people[0].y + 1.6, people[0].z] : c.look;
+  let fl = 0; cutTimes().forEach(x => { const f = (t - x) * 30; if (f >= -1 && f < 6) fl = Math.max(fl, .6 * (1 - Math.max(0, f) / 6)) });
+  if (sh.shake) { const f = (t - sh.shake(i)) * 30; if (f >= 0 && f < 4) fl = Math.max(fl, .5 * (1 - f / 4)) }
+  E.render(t, {light: typeof sh.light == 'function' ? sh.light(t, i) : sh.light, cam: c, dof: {cInf: sh.dof || 0, focus}, people, fx: sh.fx ? sh.fx(t, i) : [], flash: fl, shadowR: sh.shadowR || 30, clouds: sh.clouds, moon: sh.moon});
+  $('ov').innerHTML = sh.ov ? sh.ov(t, i) : '';
+  $('fx').innerHTML = '';
+  let ui = chapterUI(t) + (sh.ui ? sh.ui(t, i) : '') + hookTitle(t);
+  ui += MG.captions(t, {y: 905, size: 80, maxWords: 2, hl: '#ffd166', stageW: W}).replace(/'Arial Black',Arial/, 'IB,Arial');
+  $('ui').innerHTML = ui;
+};
+function hookTitle(t) { const t1 = Lt(1).start + .1; if (t > t1) return ''; const o = fade(t, t1 - .25, t1); return `<div style="position:absolute;left:0;right:0;top:40px;text-align:center;opacity:${o};z-index:2350">${HOOK_HTML}</div>` }
+window.sfxEvents = function () {
+  const ev = [{k: 'whoosh', t: .05, d: .8}];
+  cutTimes().forEach(x => ev.push({k: 'whoosh', t: x - .12, d: .45}));
+  CHAP.forEach(c => { if (c.i >= 0) ev.push({k: 'impact', t: Lt(c.i).start + .1, g: .6}) });
+  for (let i = 0; i < NL(); i++) { const s = SHOT[SPEC(i).shot]; if (s && s.sfx) s.sfx(i).forEach(e => { if (isFinite(e.t)) ev.push(e) }) }
+  return ev;
+};
+</script></body></html>

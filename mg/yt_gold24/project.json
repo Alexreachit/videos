@@ -1,0 +1,470 @@
+{
+ "title": "YouTube 24: 6 Biggest Gold Heists",
+ "_sources": "see mg/research_gold.md and description.txt",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+4%",
+ "lead": 0.3,
+ "gap": 0.42,
+ "tail": 3.0,
+ "crf": 21,
+ "music": {
+  "style": "suspense",
+  "bpm": 96,
+  "gain": 0.13,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.42,
+ "lines": [
+  {
+   "text": "Six masked men broke into a warehouse near Heathrow Airport, expecting about one million pounds in cash.",
+   "spec": {
+    "shot": "h_hook",
+    "ui": "hook"
+   }
+  },
+  {
+   "text": "Instead, they found three tonnes of gold. And most of it has never been found.",
+   "spec": {
+    "shot": "h_gold",
+    "ui": "hook2"
+   }
+  },
+  {
+   "text": "That's number one on this list. But first, five other gold heists that sound like movies.",
+   "spec": {
+    "shot": "h_list",
+    "ui": "list"
+   }
+  },
+  {
+   "text": "Gold swapped for lead on a moving train. A golden toilet. A giant coin in a wheelbarrow. A heist done with one piece of paper. And fake police at an airport.",
+   "spec": {
+    "shot": "h_teaser",
+    "ui": "teaser"
+   }
+  },
+  {
+   "text": "Number six. England, May 1855.",
+   "spec": {
+    "shot": "gt_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n6"
+   }
+  },
+  {
+   "text": "A train from London is carrying gold to Paris. The gold travels in iron safes, each with two locks.",
+   "spec": {
+    "shot": "gt_safe",
+    "ui": "safe"
+   }
+  },
+  {
+   "text": "And the keys are split between different people along the route.",
+   "spec": {
+    "shot": "gt_keys",
+    "ui": "keys"
+   }
+  },
+  {
+   "text": "But a sacked railway worker, William Pierce, teams up with a professional criminal, Edward Agar, and two railway insiders.",
+   "spec": {
+    "shot": "gt_gang",
+    "ui": "gang"
+   }
+  },
+  {
+   "text": "Over many weeks, they secretly make copies of both keys.",
+   "spec": {
+    "shot": "gt_copy",
+    "mood": "tense",
+    "ui": "copy"
+   }
+  },
+  {
+   "text": "On the night, Agar slips into the guard's van just as the train pulls out. The guard is in on it.",
+   "spec": {
+    "shot": "gt_night",
+    "ui": "night"
+   }
+  },
+  {
+   "text": "On the moving train, he opens the safes, takes out the gold, and puts in the same weight of lead shot.",
+   "spec": {
+    "shot": "gt_swap",
+    "ui": "swap"
+   }
+  },
+  {
+   "text": "Then he locks the safes again. More than a hundred kilograms of gold, gone.",
+   "spec": {
+    "shot": "gt_lock",
+    "ui": "kg100"
+   }
+  },
+  {
+   "text": "At Boulogne, one box weighs less than it should. In Paris, the boxes are opened. They're full of lead.",
+   "spec": {
+    "shot": "gt_found",
+    "ui": "lead"
+   }
+  },
+  {
+   "text": "For more than a year, nobody knows who did it. Until Agar goes to prison, for a different crime.",
+   "spec": {
+    "shot": "gt_year",
+    "mood": "calm",
+    "ui": "prison"
+   }
+  },
+  {
+   "text": "Pierce keeps the money that was meant for Agar's partner. So she goes to the prison governor, and Agar tells everything.",
+   "spec": {
+    "shot": "gt_tell",
+    "ui": "tell"
+   }
+  },
+  {
+   "text": "The planner, Pierce, got just two years. And there is no record the gold was ever recovered.",
+   "spec": {
+    "shot": "gt_end",
+    "ui": "yrs2"
+   }
+  },
+  {
+   "text": "Number five. Blenheim Palace, England, September 2019.",
+   "spec": {
+    "shot": "tl_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n5"
+   }
+  },
+  {
+   "text": "In the palace where Winston Churchill was born, there's a new artwork: a fully working toilet, made of solid eighteen-carat gold.",
+   "spec": {
+    "shot": "tl_room",
+    "ui": "art"
+   }
+  },
+  {
+   "text": "Visitors can book a time slot to actually use it. It weighs about one hundred kilograms.",
+   "spec": {
+    "shot": "tl_use",
+    "ui": "kg"
+   }
+  },
+  {
+   "text": "Just two days after it goes on display, shortly before five in the morning, two stolen vehicles smash through the palace gates.",
+   "spec": {
+    "shot": "tl_gate",
+    "mood": "tense",
+    "ui": "gate"
+   }
+  },
+  {
+   "text": "The thieves break a window, and rip the toilet out of the floor. Because it's plumbed in, the palace floods.",
+   "spec": {
+    "shot": "tl_rip",
+    "ui": "rip"
+   }
+  },
+  {
+   "text": "They're gone in under five minutes. The toilet was insured for four point eight million pounds.",
+   "spec": {
+    "shot": "tl_time",
+    "ui": "min5"
+   }
+  },
+  {
+   "text": "Police caught the gang with CCTV, phone data, and DNA on a sledgehammer they left behind.",
+   "spec": {
+    "shot": "tl_caught",
+    "mood": "calm",
+    "ui": "dna"
+   }
+  },
+  {
+   "text": "Two men went to prison. But the toilet has never been seen again. The court heard it was broken up within days.",
+   "spec": {
+    "shot": "tl_end",
+    "ui": "never"
+   }
+  },
+  {
+   "text": "Number four. Berlin, March 2017.",
+   "spec": {
+    "shot": "cn_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n4"
+   }
+  },
+  {
+   "text": "The Bode Museum displays one of the biggest gold coins ever made. One hundred kilograms of pure gold, with a face value of one million Canadian dollars.",
+   "spec": {
+    "shot": "cn_coin",
+    "ui": "coin"
+   }
+  },
+  {
+   "text": "At around three in the morning, three men walk along the elevated railway tracks behind the museum.",
+   "spec": {
+    "shot": "cn_tracks",
+    "mood": "tense",
+    "ui": "tracks"
+   }
+  },
+  {
+   "text": "They climb a ladder to a window, and smash the bulletproof case with an axe.",
+   "spec": {
+    "shot": "cn_axe",
+    "ui": "axe"
+   }
+  },
+  {
+   "text": "They roll the coin through the halls, lower it out of the window, and push it along the tracks in a wheelbarrow.",
+   "spec": {
+    "shot": "cn_roll",
+    "ui": "roll"
+   }
+  },
+  {
+   "text": "Then they drop it into a park below, and drive away.",
+   "spec": {
+    "shot": "cn_park",
+    "ui": "park"
+   }
+  },
+  {
+   "text": "Their inside man had just started working at the museum, as a security guard.",
+   "spec": {
+    "shot": "cn_inside",
+    "mood": "calm",
+    "ui": "guard"
+   }
+  },
+  {
+   "text": "Police found gold dust on their clothes, and three men were convicted.",
+   "spec": {
+    "shot": "cn_caught",
+    "ui": "dust"
+   }
+  },
+  {
+   "text": "But the coin, worth more than four million dollars, was never found. It was most likely cut up and melted.",
+   "spec": {
+    "shot": "cn_end",
+    "ui": "never"
+   }
+  },
+  {
+   "text": "Number three. Toronto, Canada, April 2023.",
+   "spec": {
+    "shot": "pe_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n3"
+   }
+  },
+  {
+   "text": "A plane from Zurich lands at Toronto Pearson Airport. On board: about four hundred kilograms of pure gold.",
+   "spec": {
+    "shot": "pe_plane",
+    "ui": "plane"
+   }
+  },
+  {
+   "text": "The container is taken to an airline cargo building.",
+   "spec": {
+    "shot": "pe_store",
+    "ui": "store"
+   }
+  },
+  {
+   "text": "That evening, a truck pulls up. And the driver hands over one piece of paper.",
+   "spec": {
+    "shot": "pe_truck",
+    "mood": "tense",
+    "ui": "truck"
+   }
+  },
+  {
+   "text": "It's a fake air waybill. A copy of a real one... from a seafood shipment the day before.",
+   "spec": {
+    "shot": "pe_paper",
+    "ui": "paper"
+   }
+  },
+  {
+   "text": "Staff load the gold onto his truck with a forklift. And he simply drives away.",
+   "spec": {
+    "shot": "pe_load",
+    "ui": "load"
+   }
+  },
+  {
+   "text": "More than twenty million Canadian dollars in gold. Police called it the largest gold theft in Canadian history.",
+   "spec": {
+    "shot": "pe_value",
+    "ui": "cad20m"
+   }
+  },
+  {
+   "text": "A year later, police charged nine people, including former airline employees.",
+   "spec": {
+    "shot": "pe_caught",
+    "mood": "calm",
+    "ui": "nine"
+   }
+  },
+  {
+   "text": "But almost none of the gold was recovered. Investigators believe it was melted down.",
+   "spec": {
+    "shot": "pe_end",
+    "ui": "melted"
+   }
+  },
+  {
+   "text": "Number two. São Paulo, Brazil, July 2019.",
+   "spec": {
+    "shot": "gu_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n2"
+   }
+  },
+  {
+   "text": "In broad daylight, vehicles disguised as Federal Police cars drive into the cargo terminal of São Paulo's main airport.",
+   "spec": {
+    "shot": "gu_cars",
+    "mood": "tense",
+    "ui": "cars"
+   }
+  },
+  {
+   "text": "The men inside wear police outfits. Not a single shot is fired.",
+   "spec": {
+    "shot": "gu_men",
+    "ui": "men"
+   }
+  },
+  {
+   "text": "They make airport workers load the gold into their pickup truck.",
+   "spec": {
+    "shot": "gu_load",
+    "ui": "load"
+   }
+  },
+  {
+   "text": "More than seven hundred kilograms of gold, worth around thirty million dollars. Gone in just a few minutes.",
+   "spec": {
+    "shot": "gu_loot",
+    "ui": "kg700"
+   }
+  },
+  {
+   "text": "The day before, the gang had taken a cargo supervisor's family hostage, to find out when the gold would arrive.",
+   "spec": {
+    "shot": "gu_hostage",
+    "ui": "hostage"
+   }
+  },
+  {
+   "text": "Within days, police arrested airport employees. One of them first said he had been a hostage, and then confessed he was part of the gang.",
+   "spec": {
+    "shot": "gu_twist",
+    "mood": "calm",
+    "ui": "twist"
+   }
+  },
+  {
+   "text": "As far as anyone knows, the gold was never recovered.",
+   "spec": {
+    "shot": "gu_end",
+    "ui": "never"
+   }
+  },
+  {
+   "text": "And number one. London, November 1983.",
+   "spec": {
+    "shot": "bm_title",
+    "cut": true,
+    "mood": "calm",
+    "ui": "n1"
+   }
+  },
+  {
+   "text": "At about six forty in the morning, six masked men enter the Brink's-Mat warehouse near Heathrow. A security guard on the inside lets them in.",
+   "spec": {
+    "shot": "bm_enter",
+    "mood": "tense",
+    "ui": "enter"
+   }
+  },
+  {
+   "text": "They tie up the guards, pour petrol over them, and threaten them with a match, until they give up the vault codes.",
+   "spec": {
+    "shot": "bm_petrol",
+    "ui": "petrol"
+   }
+  },
+  {
+   "text": "They expected about one million pounds in cash. Instead, the vault holds almost seven thousand bars of gold.",
+   "spec": {
+    "shot": "bm_gold",
+    "ui": "bars"
+   }
+  },
+  {
+   "text": "Three tonnes of gold, plus diamonds. Worth twenty-six million pounds back then. About two hundred and ninety million today.",
+   "spec": {
+    "shot": "bm_value",
+    "ui": "gbp26m"
+   }
+  },
+  {
+   "text": "But the inside man was quickly discovered. And within about ten days, two of the robbers were arrested.",
+   "spec": {
+    "shot": "bm_caught",
+    "mood": "calm",
+    "ui": "caught"
+   }
+  },
+  {
+   "text": "They got twenty-five years each.",
+   "spec": {
+    "shot": "bm_court",
+    "ui": "yrs25"
+   }
+  },
+  {
+   "text": "The gold, though, was melted down and mixed with copper, so no one could trace it. Then much of it was sold back into the legal gold market.",
+   "spec": {
+    "shot": "bm_melt",
+    "ui": "melt"
+   }
+  },
+  {
+   "text": "Some of the money was won back in court. But most of the gold has never been found.",
+   "spec": {
+    "shot": "bm_end",
+    "ui": "never"
+   }
+  },
+  {
+   "text": "Which heist was the most clever? Tell me in the comments. And subscribe to Roundhead Stories for more true money stories.",
+   "spec": {
+    "shot": "outro",
+    "ui": "end"
+   }
+  }
+ ]
+}

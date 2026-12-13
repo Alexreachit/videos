@@ -1,0 +1,1 @@
+cd "$(dirname "$0")" && python3 port.py >/dev/null && { cat p0_shell.html p1_base.js p2_sets.js p2b_sets.js p2c_ports.js p2d_sets.js p3a_helpers.js p3_shots.js p9_draw.js; echo "</script></body></html>"; } > scene.html

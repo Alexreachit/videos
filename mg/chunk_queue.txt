@@ -1,2 +1,2 @@
-ys_hatton
-# v2 2026-12-12 kuerzer (39,9 -> ~31 s), Stempel/Labels verschoben (Sichtpruefung)
+yt_gold24
+# v1 2026-12-13 Langvideo Gold-Heists (c3, 16:9)
