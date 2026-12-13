@@ -241,7 +241,7 @@ SHOT.cn_inside = CINS({light: 'night', dof: 10, st: {broken: true, coin: false},
   sfx: i => [{k: 'pop', t: wt(i, /inside/i)}, {k: 'pop', t: wt(i, /guard/i)}]});
 SHOT.cn_caught = CPOS({cam: i => two(i, /gold/i, cm([CPO - 2.6, 1.8, 2.6], [CPO - .2, 1.2, -2], 44), cm([CPO - 1.8, 1.9, 1.6], [CPO, 1.1, -2], 42), cm([CPO - 1.0, 2.3, .2], [CPO, .99, -2.0], 40), cm([CPO - .4, 2.4, -.4], [CPO, .99, -2.0], 38)),
   people: (t, i) => [F('cop', CPO + 1.0, -3.6, t, {seed: 21}, {expr: t > wt(i, /convicted/i) ? 'whistle' : 'shock', look: -.7})],
-  ui: (t, i) => sparkAt([CPO, 1.0, -2.0], t, ez(cl(t, wt(i, /dust/i) - .1, wt(i, /dust/i) + .3)), 16, 140, 5) + labelAt([CPO, 1.35, -2.0], PILL('✨ GOLD DUST', '#e0a020', '#fff', 50), t, wt(i, /dust/i), nextStart(i)) +
+  ui: (t, i) => sparkAt([CPO, 1.0, -2.0], t, ez(cl(t, wt(i, /dust/i) - .1, wt(i, /dust/i) + .3)), 16, 140, 5) + labelAt([CPO, 1.35, -2.0], PILL('✨ GOLD DUST', '#e0a020', '#fff', 50), t, wt(i, /dust/i), wt(i, /convicted/i) - .1) +
     stampAt(960, 260, t, wt(i, /convicted/i) - .1, '3 CONVICTED', '#3f6fb5', 110, -7),
   sfx: i => [{k: 'ding', t: wt(i, /dust/i)}, {k: 'impact', t: wt(i, /convicted/i)}]});
 SHOT.cn_end = CINS({dof: 8, st: {broken: true, coin: false}, cam: i => CIW([1.6, 1.8, 2.4, 0, 1.3, -2, 40], [-.4, 2.1, 3.6, 0, 1.3, -2, 44]),
@@ -330,7 +330,7 @@ SHOT.bm_title = CAPS({st: {sign: 'UNIT 7', jet: false}, cam: i => CAW([-14, 6, 2
 SHOT.bm_enter = CAPS({st: {sign: 'UNIT 7', jet: false, van: [-9.5, -6.8, 0]}, cam: i => two(i, /security/i, cm([CAP - 3, 2.2, 6], [CAP - 1.5, 1.6, -8], 44), cm([CAP - 2.4, 2.1, 4.5], [CAP - 1, 1.6, -9], 42), cm([CAP + 2.4, 1.8, -5.6], [CAP + .9, 1.6, -9], 38), cm([CAP + 2.2, 1.8, -6.2], [CAP + .9, 1.6, -9], 34)),
   people: (t, i) => { const u = u01(t, i, 0, .55); return t < wt(i, /security/i) - .15 ? MASKED(t, CAP + lerp(-3.2, -.6, u), lerp(-3.6, -7.4, u), u, 'stern', u < 1) : [W0('guard', CAP + .9, -9.4, t, 'grin', {seed: 13}, {wave: .5 + .5 * Math.sin(t * 7)})] },
   ui: (t, i) => clockPill(960, 210, t, Lt(i).start + .1, wt(i, /security/i) - .2, '🕡 ~6:40 A.M.') + pillAt(960, 330, t, wt(i, /six/i) - .1, wt(i, /security/i) - .2, '6 MASKED MEN', '#241726', '#fff', 48) +
-    labelAt([CAP + .9, 2.7, -9.4], PILL('🤫 INSIDE MAN', '#c0303a', '#fff', 40), t, wt(i, /inside/i) - .1, nextStart(i)),
+    pillAt(960, 230, t, wt(i, /inside/i) - .1, nextStart(i), '🤫 INSIDE MAN', '#c0303a', '#fff', 54),
   sfx: i => [{k: 'pop', t: Lt(i).start + .1}, {k: 'pop', t: wt(i, /six/i)}, {k: 'pop', t: wt(i, /inside/i)}]});
 SHOT.bm_petrol = CVIS({st: {door: 0}, dof: 0, cam: i => CVW([-1.6, 2.0, 3.4, -1.0, 1.1, -2.6, 44], [-1.0, 2.0, 2.6, -.6, 1.1, -2.6, 40]),
   people: (t, i) => [W0('guard', CVI - 2.4, -3.6, t, 'shock', {seed: 13}), W0('clerk', CVI - 1.2, -3.8, t, 'nervous', {seed: 14}), W0('mask', CVI + .6, -1.6, t, 'stern', {seed: 200}, {wave: 1}), W0('mask2', CVI - 3.6, -1.4, t, 'stern', {seed: 201})],
