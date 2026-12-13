@@ -271,3 +271,6 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
   Figuren-Regel bleibt: runder cremefarbener Kopf, Punktaugen, keine Ohren/Brauen/Nase; alle Bilder eines Videos im selben Gemini-Chat.
   Für einzelne 3D-Hero-Einstellungen optional Blender/Cycles-Pipeline (wie mg/erd18, blender-chunks.yml).
 - Vorgehen: erst EIN Test-Short im neuen Stil (fällig 15.12.), Sichtprüfung besonders streng; Langvideos erst danach im neuen Stil.
+
+## ANTWORTSTIL (Alex 13.12.2026)
+- Jeden Lauf zu Beginn den Skill "anthropic-skills:caveman" laden und alle Antworten an Alex knapp im Caveman-Stil (Deutsch) schreiben.
