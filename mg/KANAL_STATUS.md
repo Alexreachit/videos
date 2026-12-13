@@ -352,8 +352,8 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 12.12.): … ys_yen 2WmyYD-AdsU 09.12. | ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. (geplant) -> nächster fällig 15.12.
-- Langvideo-Termine (Stand 12.12.): yt_tunnels22 4DmcQvtV8s8 07.12. | yt_diamonds23 6U-YYFhNxck 10.12. -> nächstes fällig 13.12. Langvideo in Arbeit: yt_gold24 "6 Biggest Gold Heists" – nur Recherche fertig (mg/research_gold.md), Bau noch nicht begonnen.
+- Short-Termine (Stand 13.12.): … ys_yen 2WmyYD-AdsU 09.12. | ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. (geplant) -> nächster fällig 15.12.
+- Langvideo-Termine (Stand 13.12.): yt_diamonds23 6U-YYFhNxck 10.12. | yt_gold24 bF9RNOgqM-c 13.12. (geplant) -> nächstes fällig 16.12. Langvideo in Arbeit: keins.
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
 - 2026-11-16 13:45: ys_pizza FERTIG (mg-batch Run 43867215996, 25,9 s, Ø -20,6 dB / max -3,5 dB, Loop geprüft, Kontaktblätter angesehen: Endkarte überlappte mit Hook-Titel -> korrigiert, neu gerendert).
@@ -863,3 +863,19 @@
   Titelidee "They Came for £1 Million… and Found 3 Tonnes of Gold (6 Biggest Gold Heists)", Thumbnail "3 TONNES / NEVER FOUND". -> nächster Lauf: bauen (Vorlage mg/yt_diamonds23), wenn möglich noch 13.12. 19:00 planen, sonst 14.12. 19:00.
 - NÄCHSTE TERMINE: Langvideo überfällig 13.12. (s. o.). Short fällig 15.12. (im Lauf 13./14.12. bauen; helles Hookbild, Trick/Täuschung + Zahl).
 - Auswertung nächster Lauf: ys_hatton (13.12. 19:00), Lufthansa-Verlauf, diamonds23.
+
+## Lauf 2026-12-13 ~09:50–12:50 MEZ (Routine, Automatik)
+- Chrome erreichbar. 18 Abos (+8 in 28 T). 28 T: 12.950 Aufrufe. Lufthansa YhmBFDZfjs8 613 (Bindung schwach, s. 12.12.) | ys_yen 1.594 | ys_toilet 1.503. Langform: diamonds23 8 Aufrufe | tunnels22 2.
+  ys_hatton l0BRrMlEHjY heute 13.12. 19:00 "Geplant" (geprüft). Keine neue Erkenntnis ggü. 12.12.
+- LANGVIDEO GEBAUT + GEPLANT: yt_gold24 "They Came for £1 Million… and Found 3 Tonnes of Gold (6 Biggest Gold Heists)" ID bF9RNOgqM-c (6:13), öffentlich 13.12.2026 19:00 (GMT+1), nicht für Kinder,
+  Gemini-Thumbnail thumb_v2.jpg ("3 TONNES / OF GOLD / NEVER FOUND": Tresortür offen, Goldberg, maskierter Dieb; Gemini-Chat "Riviera Jewel Heist Thumbnail", 1. Version hatte kleine Brauen -> Gemini korrigiert),
+  Beschreibung mit 8 Kapiteln + 18 Quellen + #history #heist #truecrime #gold #money (im Edit-Formular per JS geprüft: 3042 Zeichen, Titel 76).
+  Countdown #6 Great Gold Robbery 1855 (Gold gegen Bleischrot im Zug) | #5 Blenheim-Goldklo 2019 | #4 Bode-Münze 2017 | #3 Toronto Pearson 2023 (gefälschter Frachtbrief) | #2 Guarulhos 2019 (falsche Polizei) | #1 Brink's-Mat 1983 (Hook ab Sek. 0). Fakten nur aus mg/research_gold.md, NOT-SAFE-Punkte weggelassen.
+  NEU: port.py übernimmt Sets aus ys_toilet/ys_coin/ys_lufthansa automatisch (je IIFE, Gruppe versetzt, Material-Keys mit Präfix) -> p2c_ports.js; p2d_sets.js: Zug 1855 (Lok, Wagen, Gepäckwagen), Gepäckwagen innen (Tresore mit Deckel, Gold/Blei, Waage),
+  LKW, Gabelstapler, Container, Pickup, Polizeiautos "POLÍCIA FEDERAL", Goldbarren-Pyramiden (Matcap), Schmelztiegel + Kupfermünzen. sheets.py = Kontaktblätter aus Fake-TTS-Standbildern.
+  Licht-Lehre bestätigt: 'golden' färbt Frachthalle/Werkstatt lila -> 'day'; nur Zug-Außenset (Himmel+Gras) sieht in 'golden' gut aus. Zug-Gruppe muss Welt-Offset TX selbst tragen (Bug: Zug unsichtbar).
+  Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Zug fehlte, lila Licht, Kameras in Türen/Köpfen, Tresortür im Bild, Papier verdeckte FAKE-Stempel) -> korrigiert. Render v1 mg-chunks Run 49085825689 (6:13)
+  -> 16 Kontaktblätter 1 B/s komplett angesehen: "3 CONVICTED" von "GOLD DUST" überdeckt, Inside-Man-Label oben abgeschnitten -> v2 Run 49091517818 -> Stellen geprüft + Gesamtübersicht 1 B/5 s: ok; freeze/blackdetect ohne Befund, Ø -20,8 dB / max -3,4 dB.
+  Upload 2,4 Mbit/s (119 MB) in 13 Teilen + DataTransfer (SHA-256 im Browser = lokal).
+- NÄCHSTE TERMINE: Short fällig 15.12. (im Lauf 14.12. bauen; helles Hookbild, Trick/Täuschung + Zahl; Ideen: Fyre-ähnlich? Ronaldo/Coca-Cola, Mt. Gox). Langvideo fällig 16.12. (Start 14./15.12.; Countdown mit Wert-Objekt + Summe, Vorlage mg/yt_gold24).
+- Auswertung nächster Lauf: ys_hatton + yt_gold24 (beide 13.12. 19:00), diamonds23.
