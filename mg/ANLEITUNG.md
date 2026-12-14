@@ -274,3 +274,16 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
 
 ## ANTWORTSTIL (Alex 13.12.2026)
 - Jeden Lauf zu Beginn den Skill "anthropic-skills:caveman" laden und alle Antworten an Alex knapp im Caveman-Stil (Deutsch) schreiben.
+
+## Neuer Stil umgesetzt: ys_rope (14.12.2026) = VORLAGE für Gemini-Ebenen-Videos
+- mg/ys_rope/scene.html: layer(d,cam,html) = Parallax-Ebene (Hintergrund d≈.3–.5, Figuren d≈1–1.25), camLerp/shake, bg() (Cover 1188x2112),
+  fig() = Puppet aus EINEM freigestellten Bild: Kopf per clip-path-Polygon (FIG.neck/h0/h1/hx) abgetrennt -> Kopf kippt/wackelt, Körper atmet (scaleY), Zittern, Lehnen, Spiegeln.
+  waterFG() = Kopie des Hintergrunds unterhalb der Wasserlinie über Schiffe legen (Schiff "im" gemalten Wasser statt Wellenbalken). clawArm() = Balken dreht, Kette hängt senkrecht.
+  WT(k,'wort') = Zeit eines Worts aus der Timeline (Aktionen auf das Wort legen). Effekte: drops, sweat, dust, bubble, giant (SVG).
+- ys_rope/cut.py: Freistellen wie keyout.py, aber auf Bounding-Box zuschneiden (nicht quadratisch), Hintergründe 756x1344 -> 1188x2112.
+- Gemini: alle Bilder im selben Chat; 9:16-Hintergründe "BACKGROUND with NO people", Figuren/Objekte auf Magenta. Qualität sehr gut, Figuren-Regel hält.
+- DOWNLOAD-FALLE: Chrome erlaubt pro Tab nur EINEN automatischen Download (weitere werden still blockiert, auch per Gemini-Button).
+  Lösung: erst alle Bilder erzeugen, dann NEUEN Tab mit dem Chat öffnen, nach oben scrollen (Bilder laden lazy), alle Bilder per JS in EIN Atlas-PNG
+  (je 1400 px Zelle nebeneinander) zeichnen und einmal herunterladen -> device_stage_files -> zerlegen.
+- JS-Aufrufe im Gemini-Tab max. ~40 s (sonst CDP-Timeout): senden und warten getrennt aufrufen. Senden-Button erst klicken, wenn er aktiv ist (sonst bleibt der Text stehen).
+- Render: mg-batch (DOM, kein WebGL) ~13 Min. für 36 s.

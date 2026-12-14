@@ -352,8 +352,8 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen; ab 13.12.: KEINE Benachrichtigungen mehr, s. ANLEITUNG)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 13.12.): … ys_yen 2WmyYD-AdsU 09.12. | ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. (geplant) -> nächster fällig 15.12.
-- Langvideo-Termine (Stand 13.12.): yt_diamonds23 6U-YYFhNxck 10.12. | yt_gold24 bF9RNOgqM-c 13.12. (geplant) -> nächstes fällig 16.12. Langvideo in Arbeit: keins.
+- Short-Termine (Stand 14.12.): … ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. | ys_rope J7eUjJnlT4g 15.12. (geplant, NEUER STIL) -> nächster fällig 17.12.
+- Langvideo-Termine (Stand 14.12.): yt_diamonds23 6U-YYFhNxck 10.12. | yt_gold24 bF9RNOgqM-c 13.12. -> nächstes fällig 16.12. (laut Neuausrichtung erst nach Auswertung des Test-Shorts ys_rope im neuen Stil). Langvideo in Arbeit: keins.
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
 - 2026-11-16 13:45: ys_pizza FERTIG (mg-batch Run 43867215996, 25,9 s, Ø -20,6 dB / max -3,5 dB, Loop geprüft, Kontaktblätter angesehen: Endkarte überlappte mit Hook-Titel -> korrigiert, neu gerendert).
@@ -882,3 +882,21 @@
 
 ## 2026-12-13 ~13:00 Alex: Grafik/Animation zu billig + Themen ziehen nicht -> Neuausrichtung (Details in ANLEITUNG "NEUAUSRICHTUNG")
 - Nächster Short (15.12.) als Test im neuen Stil: Gemini-Ebenen-Illustrationen + Parallax/Puppet-Animation, Thema "Why X feared Y"-Geschichte. Keine Raub-/Geld-Themen, kein c3 mehr.
+
+## Lauf 2026-12-14 ~12:05–14:15 MEZ (Routine, Automatik)
+- Chrome erreichbar. Shorts: ys_hatton l0BRrMlEHjY nach ~17 h: 221 Aufrufe, nur 12,8 % bis zum Ende angesehen / 87,2 % weggewischt, 0 Abos (noch schlechter als Lufthansa 17,2 %)
+  -> bestätigt Alex' Neuausrichtung (c3-Look + Raub/Geld zieht nicht). Lufthansa 620 | ys_yen 1.599 | toilet 1.505 | dry 1.548 | coin 1.549.
+  Langform: yt_gold24 bF9RNOgqM-c 3 Aufrufe (seit 13.12. 19:00) | diamonds23 8 | tunnels22 3 | ruined21 18 | found20 3 | treasure19 37.
+- TEST-SHORT IM NEUEN STIL GEBAUT + GEPLANT: ys_rope "Why Roman Soldiers Were Terrified of a Rope 🪢" ID J7eUjJnlT4g, öffentlich 15.12.2026 19:00 (GMT+1), nicht für Kinder,
+  Beschreibung mit 3 Quellen (Plutarch/Marcellus via math.nyu.edu, Wikipedia Siege of Syracuse, MacTutor St Andrews) + #history #ancientrome #archimedes #shorts. 36,1 s, Ø -19,9 dB / max -3,3 dB.
+  Thema "Why X feared Y" (Archimedes' Klaue, Belagerung Syrakus 213 v. Chr.): Hook "Why Roman soldiers were terrified of a rope." + Hook-Text "ROME'S ARMY / vs. A ROPE" (zitternder Legionär, Seil hängt von der Mauer).
+  Grafik: 11 Gemini-Bilder im Chat "Archimedes Character Creation" (4 Hintergründe 9:16: Mauer, Hafen/Stadt, Werkstatt, Römerlager; Figuren Archimedes, Legionär, Legionär rennend, Marcellus; Galeere, Kran+Klaue, Seil+Spritzer),
+  Engine neu in mg/ys_rope/scene.html (Parallax-Ebenen, Puppet mit abgetrenntem Kopf, Wasser-Vordergrund, Kran mit hängender Kette, 100-Arm-Riese als SVG). Musik cinematic, cut auf "drops them".
+  Fakten nur Plutarch/Wikipedia/MacTutor; NICHT verwendet: Brennspiegel (Legende), "Störe meine Kreise nicht", Truppenzahlen, Tod des Archimedes.
+  Sichtprüfung: Fake-TTS-Standbilder 2 Runden (blaue Wellenbalken billig -> Wasser-Vordergrund aus dem Bild; Klaue zu groß/falsch -> auf Mauerkrone; Soldaten zu groß) ->
+  Render v1 mg-batch Run 49275979012 -> Kontaktblätter 1 B/s komplett angesehen: Schiffsrumpf unter Wasser, Balken senkrecht, Soldaten rennen zu früh/schnell -> v2 Run 49277971392
+  -> Kontaktblätter 1 B/s komplett + Einzelbilder voll (Puppet-Nähte unsichtbar): ok; freeze/blackdetect ohne Befund. Upload 2-Pass 2000k = 9,7 MB.
+  Technik-Lehren in ANLEITUNG ("Neuer Stil umgesetzt: ys_rope"), u. a. Chrome-Download-Sperre -> Atlas-Download in neuem Tab.
+- NÄCHSTE TERMINE: Short fällig 17.12. (neuer Stil, nächstes "Why X feared Y"-Thema; Ideen: Hannibals Elefanten bei den Römern, Wikinger-Berserker, Griechisches Feuer bei Konstantinopel, Gänse vom Kapitol).
+  Langvideo fällig 16.12.: erst ys_rope-Zahlen (15.12. 19:00) abwarten; wenn Bindung deutlich besser als hatton/lufthansa -> Langvideo im neuen Stil (Vorlage ys_rope, 16:9, ~8–10 Bilder je Kapitel).
+- Auswertung nächster Lauf: ys_rope (bis zum Ende angesehen % vs. hatton 12,8 % / yen 46,1 %), yt_gold24.
