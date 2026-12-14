@@ -272,6 +272,10 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
   Für einzelne 3D-Hero-Einstellungen optional Blender/Cycles-Pipeline (wie mg/erd18, blender-chunks.yml).
 - Vorgehen: erst EIN Test-Short im neuen Stil (fällig 15.12.), Sichtprüfung besonders streng; Langvideos erst danach im neuen Stil.
 
+## KEINE KANAL-BENACHRICHTIGUNGEN / BERICHTE (Alex 14.12.2026: "Stop keine Kanal Benachrichtigungen mehr")
+- Weder PushNotification noch Lauf-Bericht an Alex. Lauf-Ende: nur KANAL_STATUS.md aktualisieren + pushen; Schlussantwort höchstens ein Wort ("Erledigt.").
+- Gilt auch bei Fehlern/PC aus. Nur antworten, wenn Alex selbst etwas fragt.
+
 ## ANTWORTSTIL (Alex 13.12.2026)
 - Jeden Lauf zu Beginn den Skill "anthropic-skills:caveman" laden und alle Antworten an Alex knapp im Caveman-Stil (Deutsch) schreiben.
 
