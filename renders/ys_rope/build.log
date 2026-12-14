@@ -9,13 +9,13 @@ Zeile 7: 22.81-26.77  Soon, just a rope or a beam on the wall makes his soldiers
 Zeile 8: 26.87-30.83  They cry that Archimedes is aiming a machine at them, and run!
 Zeile 9: 30.93-33.78  Rome gives up storming the walls and waits instead.
 Zeile 10: 33.88-35.75  Would you have climbed that wall?
-  Worker 271: 100/271 Frames, 21s
-  Worker 542: 100/271 Frames, 22s
+  Worker 271: 100/271 Frames, 22s
+  Worker 542: 100/271 Frames, 23s
   Worker 0: 100/271 Frames, 24s
-  Worker 813: 100/271 Frames, 25s
-  Worker 271: 200/271 Frames, 38s
-  Worker 0: 200/271 Frames, 42s
-  Worker 813: 200/271 Frames, 43s
-  Worker 542: 200/271 Frames, 44s
-1084 Frames in 58s
+  Worker 813: 100/271 Frames, 26s
+  Worker 271: 200/271 Frames, 40s
+  Worker 0: 200/271 Frames, 43s
+  Worker 542: 200/271 Frames, 45s
+  Worker 813: 200/271 Frames, 45s
+1084 Frames in 60s
 FERTIG output/ys_rope_final.mp4 36.15s
