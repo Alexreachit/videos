@@ -1,2 +1,2 @@
 ys_rope
-# v1 2026-12-14 neuer Stil (Gemini-Ebenen)
+# v2 2026-12-14 Sichtpruefung: Schiff hoeher, Klaue, Lauf langsamer

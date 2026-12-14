@@ -110,21 +110,21 @@ const SH={
  claw(t,k){const a=S(k),d=DU(k);const q=sg(t,a-.2,E(k)+.2);const cam=camLerp(C3(-40,-200,1.25),C3(0,-140,1.35),q);
   let w=layer(.5,cam,bg('bg_wall'));
   const sw=ez(cl(t,a+.1,a+d*.6));const rot=lerp(-48,0,sw)+Math.sin(t*2.2)*1.5*sw;
-  w+=layer(.5,cam,clawArm(150,860,820,lerp(-70,-8,sw)+Math.sin(t*2.2)*1.5*sw,{drop:lerp(0,160,ez(cl(t,a+d*.5,E(k))))+Math.sin(t*3)*6}));
+  w+=layer(.5,cam,clawArm(150,860,820,lerp(-38,-8,sw)+Math.sin(t*2.2)*1.5*sw,{drop:lerp(0,160,ez(cl(t,a+d*.5,E(k))))+Math.sin(t*3)*6}));
   const u=pill(540,250,'IRON CLAW',{p:cl(t,WT(k,'iron')-.05,WT(k,'iron')+.25),size:62,bg:'#ffd166'});
   return {w,u}},
  lift(t,k){const a=S(k),d=DU(k);const cam0=camLerp(C3(0,60,1.12),C3(0,-80,1.1),sg(t,a-.2,E(k)+.4));
   const grab=WT(k,'grab'),lf=WT(k,'lift');const up=sg(t,lf-.1,E(k)+.25);
   let w=layer(.45,cam0,bg('bg_wall',{y:-120}));
-  const sw=820,px=1010,py=1250-up*520+Math.sin(t*2)*6*(1-up),rot=up*50,qq=rot*Math.PI/180;
+  const sw=820,px=1010,py=1090-up*470+Math.sin(t*2)*6*(1-up),rot=up*50,qq=rot*Math.PI/180;
   const bx=-(.9-.06)*sw,by=-.05*sw*.555;const bowX=px+bx*Math.cos(qq)-by*Math.sin(qq),bowY=py+bx*Math.sin(qq)+by*Math.cos(qq);
   const down=ez(cl(t,a,grab+.05));const hookY=lerp(-300,bowY,down);
-  w+=layer(1.0,cam0,ob('ship',px,py,sw,{ox:.9,oy:.5,rot})+clawArm(-260,820,1050,0,{hookAt:[lerp(bowX+60,bowX,down),hookY],hs:1.5})+(up>0?drops(bowX+300,py,t,lf,26,520,{s:22}):''));w+=layer(.45,cam0,waterFG('bg_wall',{y:-120},1420,t));
+  w+=layer(1.0,cam0,ob('ship',px,py,sw,{ox:.9,oy:.5,rot})+clawArm(-260,820,1050,0,{hookAt:[lerp(bowX+60,bowX,down),hookY],hs:1.5})+(up>0?drops(bowX+330,py+170,t,lf,26,520,{s:22}):''));w+=layer(.45,cam0,waterFG('bg_wall',{y:-120},1420,t));
   const u=up>.3?TX(540,260,'⬆ UP!',{size:96,p:cl(t,lf+.2,lf+.45),col:'#ffd166'}):'';
   return {w,u}},
  drop(t,k){const a=S(k),d=DU(k),hit=a+d*.45;const fq=cl(t,a-.1,hit);let cam=C3(0,-80,1.1,lerp(0,4,fq));cam=shake(cam,t,hit,40,.45);
   let w=layer(.45,cam,bg('bg_wall',{y:-120}));
-  const sw=820,px=1010,py=lerp(770,1800,fq*fq),rot=lerp(50,75,fq);
+  const sw=820,px=1010,py=lerp(620,1800,fq*fq),rot=lerp(50,75,fq);
   let o=clawArm(-260,820,1050,0,{hookAt:[lerp(300,330,fq),lerp(600,520,fq)],hs:1.5,hrot:Math.sin(t*9)*6*(1-cl(t,hit,hit+1))});
   if(t<hit+.05)o=ob('ship',px,py,sw,{ox:.9,oy:.5,rot})+o;
   const sp=ez(cl(t,hit,hit+.35));w+=layer(1.0,cam,o);w+=layer(.45,cam,waterFG('bg_wall',{y:-120},1420,t));
@@ -145,10 +145,10 @@ const SH={
   w+=layer(1.2,cam,f+(fear>0?sweat(540,1380,t,1.3)+sweat(230,1340,t,1.1):''));
   const u=TX(540,300,'PANIC!',{size:130,p:cl(t,tp-.05,tp+.25),col:'#ff5d5d',rot:-5});
   return {w,u}},
- run(t,k){const a=S(k),d=DU(k),tr=WT(k,'them');const cam=shake(C3(0,0,1.08,lerp(0,-3,cl(t,tr,tr+.4))),t,tr,14,.3);
+ run(t,k){const a=S(k),d=DU(k),tr=WT(k,'and')-.1;const cam=shake(C3(0,0,1.08,lerp(0,-3,cl(t,tr,tr+.4))),t,tr,14,.3);
   let w=layer(.35,cam,bg('bg_wall',{y:40}));
   w+=layer(.6,cam,ropeAt(t,300,260,1050,1));
-  let f='';[[200,1900,640,0,.0],[560,1950,700,1,.1],[880,2030,780,2,.2]].forEach(([x,y,h,i,dl])=>{const rq=ei(cl(t,tr+dl,tr+dl+.75));const hop=Math.abs(Math.sin((t-tr)*14+i))*40*(rq>0&&rq<1?1:0);
+  let f='';[[200,1900,640,0,.0],[560,1950,700,1,.1],[880,2030,780,2,.2]].forEach(([x,y,h,i,dl])=>{const rq=cl(t,tr+dl,tr+dl+1.25);const hop=Math.abs(Math.sin((t-tr)*14+i))*40*(rq>0&&rq<1?1:0);
    const px=lerp(x,x-1300,rq),py=y-hop;if(rq<=0)f+=fig('sold',x,y,h,{t,shake:7,tilt:-10,ph:i});else f+=fig('sold_run',px,py,h,{t,lean:-8,ph:i,flip:true})+dust(px+150,y,t,tr+dl,6)});
   w+=layer(1.2,cam,f);
   const tb=WT(k,'arch');const u=bubble(600,1060,'ARCHIMEDES!!',cl(t,tb-.1,tb+.15)*(1-cl(t,tr+.5,tr+.7)),{size:66});
@@ -184,7 +184,7 @@ window.sfxEvents=()=>{const ev=[],add=(k,t,o={})=>ev.push(Object.assign({k,t:+t.
   if(sp.shot==='drop'){add('kaboom',a+d*.45);add('splash',a+d*.45)}
   if(sp.shot==='general'){add('pop',WT(k,'hundred'));add('impact',WT(k,'giant'))}
   if(sp.shot==='panic'){add('pop',WT(k,'rope'));add('swish',WT(k,'beam'),{d:.3});add('heartbeat',WT(k,'panic')-.3,{n:2})}
-  if(sp.shot==='run'){add('pop',WT(k,'arch'));add('whoosh',WT(k,'them'),{d:.5});add('thud',WT(k,'them')+.1)}
+  if(sp.shot==='run'){add('pop',WT(k,'arch'));add('whoosh',WT(k,'and')-.1,{d:.6});add('thud',WT(k,'and'))}
   if(sp.shot==='camp'){add('pop',a+.15);add('ding',WT(k,'wait'))}
   if(sp.shot==='end'){add('pop',a+d*.32);add('pop',a+d*.52)}}
  ev.sort((a,b)=>a.t-b.t);const out=[];for(const e of ev){if(e.t<0)e.t=0;if(!out.find(o=>o.k==e.k&&Math.abs(o.t-e.t)<.12))out.push(e)}return out};
