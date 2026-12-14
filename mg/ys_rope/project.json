@@ -1,0 +1,94 @@
+{
+ "title": "Short: Archimedes - Roman soldiers afraid of a rope (Gemini 2.5D layers)",
+ "_sources": "YouTube Short: Why Roman soldiers were terrified of a rope (Archimedes, siege of Syracuse 213-212 BC)\nNeuer Stil (Alex 13.12.2026): Gemini-2D-Illustrationen in Ebenen + Parallax/Puppet-Animation, erzaehlte Geschichte.\nSources (checked 2026-12-14):\nPlutarch, Life of Marcellus 14-17 (Loeb transl., via math.nyu.edu/Archimedes/Siege/Plutarch.html): Romans attacked Syracuse by land and sea;\n  Archimedes' engines hurled stones; ships \"lifted up into the air by an iron hand or beak like a crane's beak\", set on end and plunged to the bottom;\n  Marcellus jested: must we give up fighting \"this geometrical Briareus\" (hundred-handed giant of myth) who plays pitch-and-toss with our ships;\n  Romans became so fearful that \"if they did but see a little rope or a piece of wood from the wall\" they cried out that Archimedes was\n  training some engine upon them and fled; Marcellus \"desisted from conflicts and assaults, putting all his hope in a long siege\".\nWikipedia \"Siege of Syracuse (213-212 BC)\": siege spring 213 - autumn 212 BC, Marcus Claudius Marcellus; Claw of Archimedes = crane with hook that\n  lifted ships out of the sea and dropped them (burning mirrors = legend -> NOT used).\nMacTutor (St Andrews) \"Archimedes of Syracuse\": 287-212 BC, war machines against Marcellus, ships lifted by an iron hand.\nNot used: burning mirrors, \"don't disturb my circles\", exact troop/ship numbers, Archimedes' death.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.22,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why Roman soldiers were terrified of a rope.",
+   "spec": {
+    "shot": "hook",
+    "mood": "tense"
+   }
+  },
+  {
+   "text": "213 BC. Rome's fleet attacks the city of Syracuse.",
+   "spec": {
+    "shot": "fleet"
+   }
+  },
+  {
+   "text": "But behind its walls lives one old genius: Archimedes.",
+   "spec": {
+    "shot": "arch"
+   }
+  },
+  {
+   "text": "He builds giant cranes with an iron claw.",
+   "spec": {
+    "shot": "claw"
+   }
+  },
+  {
+   "text": "The claw grabs Roman ships and lifts them out of the sea...",
+   "spec": {
+    "shot": "lift"
+   }
+  },
+  {
+   "text": "...and drops them!",
+   "spec": {
+    "shot": "drop",
+    "cut": true
+   }
+  },
+  {
+   "text": "The Roman general says he's fighting a hundred-handed giant.",
+   "spec": {
+    "shot": "general"
+   }
+  },
+  {
+   "text": "Soon, just a rope or a beam on the wall makes his soldiers panic.",
+   "spec": {
+    "shot": "panic"
+   }
+  },
+  {
+   "text": "They cry that Archimedes is aiming a machine at them, and run!",
+   "spec": {
+    "shot": "run"
+   }
+  },
+  {
+   "text": "Rome gives up storming the walls and waits instead.",
+   "spec": {
+    "shot": "camp"
+   }
+  },
+  {
+   "text": "Would you have climbed that wall?",
+   "spec": {
+    "shot": "end"
+   }
+  }
+ ]
+}
