@@ -111,7 +111,7 @@ function dynUI(t) {
   const l = Lt(6); if (t < l.start - .1 || t > TT.d0) return '';
   let h = '';
   const s = pop(t, wt(6, /^Achtung/) - .1, .4) * fade(t, TT.boom - .1, TT.boom);
-  if (s > .01) h += `<div class="glass" style="left:50%;top:200px;transform:translateX(-50%) scale(${s});transform-origin:50% 0;padding:14px 40px 18px;text-align:center;border-color:#e0301e"><div style="font-size:84px;white-space:nowrap;color:#ff4a30;letter-spacing:3px">🧨 30.000 SPRENGSÄTZE</div></div>`;
+  if (s > .01) h += `<div class="glass" style="left:50%;top:200px;transform:translateX(-50%) scale(${s});transform-origin:50% 0;padding:14px 40px 18px;text-align:center;border-color:#e0301e"><div style="font-size:66px;white-space:nowrap;color:#ff4a30;letter-spacing:2px">🧨 30.000 SPRENGSÄTZE</div></div>`;
   [[/^Drei/, '3'], [/^zwei/, '2'], [/^eins/, '1']].forEach(([re, n], i) => {
     const t0 = wt(6, re) - .05, t1 = i < 2 ? wt(6, [/^zwei/, /^eins/][i]) - .05 : TT.boom; if (t < t0 || t > t1) return;
     const u = (t - t0) / Math.max(.1, t1 - t0), sc = 1.5 - .5 * ez(Math.min(1, u * 3));
