@@ -900,3 +900,15 @@
 - NÄCHSTE TERMINE: Short fällig 17.12. (neuer Stil, nächstes "Why X feared Y"-Thema; Ideen: Hannibals Elefanten bei den Römern, Wikinger-Berserker, Griechisches Feuer bei Konstantinopel, Gänse vom Kapitol).
   Langvideo fällig 16.12.: erst ys_rope-Zahlen (15.12. 19:00) abwarten; wenn Bindung deutlich besser als hatton/lufthansa -> Langvideo im neuen Stil (Vorlage ys_rope, 16:9, ~8–10 Bilder je Kapitel).
 - Auswertung nächster Lauf: ys_rope (bis zum Ende angesehen % vs. hatton 12,8 % / yen 46,1 %), yt_gold24.
+
+
+## Lauf 2026-12-15 ~08:51 MEZ (Routine, Automatik)
+- Chrome erreichbar. 18 Abos (+7 in 28 T). 28 T: 12.730 Aufrufe (Shorts 12.530, Videos 201), 40,7 h. 48 h: 261.
+- Shorts: ys_hatton 219 nach ~38 h, 12,8 % bis zum Ende angesehen / 87,2 % weggewischt, 0 Likes, 98 % Shorts-Feed (endgültig Flop) | Lufthansa 618 | ys_yen 1.602 | toilet 1.505 | dry 1.549 | coin 1.550 | Ford 1.452.
+  ys_rope J7eUjJnlT4g heute 15.12. 19:00 "Geplant" (Liste geprüft).
+- Langform: yt_gold24 bF9RNOgqM-c nach ~38 h: 7 Aufrufe, 2 einzelne Zuschauer, 163 Impressionen, CTR 1,8 %, Ø 0:47 (Suche 43 %) -> Flop | diamonds23 8 | tunnels22 4 | ruined21 18 | treasure19 37.
+- Erkenntnis: nichts Neues; Raub-Countdowns holen weder Impressionen noch Klicks. Neuer Stil erst nach ys_rope bewertbar.
+- Takt: nichts fällig (Short für heute geplant). Nichts gebaut, hochgeladen oder geändert. Langvideo 16.12. wartet laut NEUAUSRICHTUNG auf die ys_rope-Zahlen.
+- Vorbereitet: Thema + Quellen für den Short 17.12.: mg/research_pigs.md ("Why War Elephants Were Terrified of Pigs"; Quellenlage "half true" -> nur als Erzählung antiker Autoren formulieren).
+- NÄCHSTE TERMINE: Short fällig 17.12. (im Lauf 16.12. bauen, Vorlage mg/ys_rope). Langvideo fällig 16.12.: im Lauf 16.12. nach den ys_rope-Zahlen entscheiden.
+- Auswertung nächster Lauf: ys_rope (bis zum Ende angesehen % vs. hatton 12,8 % / yen 46,1 %).
