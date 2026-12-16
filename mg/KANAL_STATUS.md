@@ -352,7 +352,7 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen; ab 13.12.: KEINE Benachrichtigungen mehr, s. ANLEITUNG)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 14.12.): … ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. | ys_rope J7eUjJnlT4g 15.12. (geplant, NEUER STIL) -> nächster fällig 17.12.
+- Short-Termine (Stand 14.12.): … ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. | ys_rope J7eUjJnlT4g 15.12. (NEUER STIL) | ys_pigs qrLm9YYxeO4 17.12. (geplant) -> nächster fällig 19.12.
 - Langvideo-Termine (Stand 14.12.): yt_diamonds23 6U-YYFhNxck 10.12. | yt_gold24 bF9RNOgqM-c 13.12. -> nächstes fällig 16.12. (laut Neuausrichtung erst nach Auswertung des Test-Shorts ys_rope im neuen Stil). Langvideo in Arbeit: keins.
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
@@ -912,3 +912,19 @@
 - Vorbereitet: Thema + Quellen für den Short 17.12.: mg/research_pigs.md ("Why War Elephants Were Terrified of Pigs"; Quellenlage "half true" -> nur als Erzählung antiker Autoren formulieren).
 - NÄCHSTE TERMINE: Short fällig 17.12. (im Lauf 16.12. bauen, Vorlage mg/ys_rope). Langvideo fällig 16.12.: im Lauf 16.12. nach den ys_rope-Zahlen entscheiden.
 - Auswertung nächster Lauf: ys_rope (bis zum Ende angesehen % vs. hatton 12,8 % / yen 46,1 %).
+
+## Lauf 2026-12-16 ~08:51–10:40 MEZ (Routine, Automatik)
+- Chrome erreichbar. 18 Abos (+7 in 28 T). 28 T: 12.734 Aufrufe, 41,0 h.
+- Shorts: ys_rope J7eUjJnlT4g nach ~14 h nur 2 Aufrufe (typisch wären ~668), Shorts-Feed spielt es noch gar nicht aus. Geprüft: öffentlich, nicht für Kinder, keine Ansprüche, keine Hinweise.
+  Ursache unbekannt; 2 Aufrufe sagen NICHTS über den neuen Stil aus. | hatton 216 | Lufthansa 618 | yen 1.603 | toilet 1.505 | dry 1.549 | coin 1.550.
+- Langform: yt_gold24 8 Aufrufe, 170 Impressionen, CTR 1,8 %.
+- SHORT GEBAUT + GEPLANT: ys_pigs "Why War Elephants Were Terrified of Pigs 🐘🐷" ID qrLm9YYxeO4, öffentlich 17.12.2026 19:00 (GMT+1, in der Liste geprüft), nicht für Kinder, 36,2 s, Ø -20,1 dB / max -3,5 dB.
+  Belagerung von Megara ~266 v. Chr.: Hook "WAR ELEPHANT vs. A PIG" -> König Antigonus -> Elefanten -> Schweine mit Pech -> Panik -> Seneca -> Elefanten mit Schweinen aufziehen -> "Pick a side".
+  Fakten: Polyaenus 4.6.3, Bad Ancient (Urteil "half true"); im Video "Ancient writers say", in der Beschreibung Hinweis auf späte Quellen. Kein Römer-/Beneventum-Bezug, keine Zahlen.
+  Technik NEU (mg/ys_pigs/scene.html): animal() = Tier-Puppe aus ~26 senkrechten Streifen (Kopf/Rüssel nickt, Galopp-Welle ohne Nähte), smoke(), shadow(), weicher Staub, Pech-Überzug; neue SFX in produce.py: oink, trumpet (nur per Pegel geprüft, nicht angehört).
+  Bilder: 12 Gemini-Bilder im Chat "Archimedes Character Creation", Atlas-Download; Tageslimit nach 12 neuen Bildern erreicht (Baby-Elefant fehlte -> Schlussszene aus Elefant + Schweinen zusammengesetzt).
+  Sichtprüfung: Fake-TTS-Standbilder 2 Runden (schwarzer Rand unten, eckiger Pech-Überzug, harte Staubkreise, Lichtstrahlen -> korrigiert); Render v1 mg-batch Run 49751187726 -> Kontaktblätter 2 B/s komplett angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 1950k = 9,5 MB.
+  Beim Planen lief die YouTube-Vorabprüfung noch; 5 Min. später keine Hinweise in der Liste -> im nächsten Lauf nochmal ansehen.
+- LANGVIDEO (fällig 16.12.): NICHT gebaut – laut NEUAUSRICHTUNG erst nach Auswertung des neuen Stils, und ys_rope hat noch keine auswertbaren Zahlen. Neu entscheiden, sobald ys_rope oder ys_pigs einige hundert Aufrufe hat.
+- NÄCHSTE TERMINE: Short fällig 19.12. (Ideen: Gänse vom Kapitol, Griechisches Feuer, Wikinger-Berserker). Gemini-Limit: höchstens ~12 Bilder je Video einplanen.
+- Auswertung nächster Lauf: ys_rope (kommt die Ausspielung noch?), ys_pigs (17.12. 19:00). Bleibt auch ys_pigs bei fast 0 Aufrufen, Ursache am Kanal/Upload suchen.
