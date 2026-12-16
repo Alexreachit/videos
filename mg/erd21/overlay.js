@@ -162,7 +162,7 @@ function commentCard(t) {
   const txt = 'Schreib es in die Kommentare', n = Math.floor(cl((t - wt(9, /schreib/i) + .1) / 1.2, 0, 1) * txt.length);
   return `<div class="glass" style="left:50%;top:1110px;width:880px;transform:translateX(-50%) scale(${s});padding:20px 26px;display:flex;align-items:center;gap:22px">
     <div style="width:96px;height:96px;flex:none;border-radius:50%;background:rgba(255,255,255,.12);font:900 56px/96px IB,Arial;text-align:center">⛏️</div>
-    <div><div class="sub">Was sprengen wir als Nächstes? 💥</div><div style="font:800 44px P,Arial">${txt.slice(0, n)}<span style="opacity:${Math.sin(t * 10) > 0 ? 1 : 0}">|</span></div></div></div>`;
+    <div><div class="sub">Was bauen wir als Nächstes? 💎</div><div style="font:800 44px P,Arial">${txt.slice(0, n)}<span style="opacity:${Math.sin(t * 10) > 0 ? 1 : 0}">|</span></div></div></div>`;
 }
 function flash(t) {
   let a = Math.max(1 - Math.abs(t - TT.back) / .18, 1 - Math.abs(t - TT.up) / .18, 1 - Math.abs(t - TT.d0) / .18);
