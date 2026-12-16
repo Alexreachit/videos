@@ -1,0 +1,94 @@
+{
+ "title": "Short: War elephants afraid of pigs (Gemini 2.5D layers)",
+ "_sources": "YouTube Short: Why war elephants were terrified of pigs (siege of Megara, c. 266 BC)\nStil: Gemini-2D-Illustrationen in Ebenen + Parallax/Puppet-Animation (Vorlage ys_rope)\nSources (checked 2026-12-16):\nPolyaenus, Stratagems 4.6.3 (attalus.org/translate/polyaenus4B.html): at the siege of Megara Antigonus brought his elephants into the attack; the Megarians\n  coated pigs in pitch, set fire to it and released them; the pigs shrieked and charged, elephants broke ranks and fled in different directions;\n  afterwards Antigonus ordered the Indian handlers to raise pigs alongside the elephants to accustom them to sight and noise. (page dates 265 BC)\nBad Ancient \"Were pigs set on fire to fight elephants?\" (badancient.com/claims/incendiary-pigs): 266 BC; Aelian 16.36 repeats the story; Seneca, Of Anger 2.11.5\n  \"the elephant fears the sound of pigs\"; verdict \"half true\", sources written centuries later -> wording \"ancient writers say\" in video + note in description.\nNot used: Romans/Beneventum with fire, numbers of elephants or pigs.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.22,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why war elephants were terrified of pigs.",
+   "spec": {
+    "shot": "hook",
+    "mood": "tense"
+   }
+  },
+  {
+   "text": "Around 266 BC, King Antigonus attacks the Greek city of Megara.",
+   "spec": {
+    "shot": "king"
+   }
+  },
+  {
+   "text": "And he brings the tanks of the ancient world: elephants.",
+   "spec": {
+    "shot": "tanks"
+   }
+  },
+  {
+   "text": "The defenders need a miracle. So they fetch their pigs.",
+   "spec": {
+    "shot": "megar"
+   }
+  },
+  {
+   "text": "Ancient writers say they covered the pigs in pitch, lit it...",
+   "spec": {
+    "shot": "pitch"
+   }
+  },
+  {
+   "text": "...and let them loose!",
+   "spec": {
+    "shot": "loose",
+    "cut": true
+   }
+  },
+  {
+   "text": "The pigs charge, squealing like crazy.",
+   "spec": {
+    "shot": "charge"
+   }
+  },
+  {
+   "text": "And the giants break ranks and run in every direction!",
+   "spec": {
+    "shot": "run"
+   }
+  },
+  {
+   "text": "Even the Roman thinker Seneca wrote that elephants fear the sound of pigs.",
+   "spec": {
+    "shot": "seneca"
+   }
+  },
+  {
+   "text": "So the king gave a new order: raise the elephants together with pigs.",
+   "spec": {
+    "shot": "stable"
+   }
+  },
+  {
+   "text": "Would you pick the elephant, or the pig?",
+   "spec": {
+    "shot": "end"
+   }
+  }
+ ]
+}

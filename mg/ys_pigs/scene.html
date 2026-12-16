@@ -1,0 +1,189 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:P;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P,Arial,sans-serif;background:#1d2a3a}
+#world,#ui,#cap,#fx{position:absolute;inset:0}
+#cap{z-index:60}#ui{z-index:50}#fx{z-index:70;pointer-events:none}
+.L{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+img{position:absolute;left:0;top:0;display:block}
+</style>
+<div id=stage><div id=world></div><div id=ui></div><div id=cap></div><div id=fx></div></div>
+<script src="../lib/core.js"></script>
+<script>
+// Short "Why war elephants were terrified of pigs" – 2.5D-Ebenen aus Gemini-Illustrationen (Vorlage ys_rope)
+// Kamera {x,y,z,r}: Ebenen mit Tiefe d bewegen sich mit Faktor d (Hintergrund d<1, Vordergrund d>1) -> Parallax.
+const {cl,ez,ei,bo,el,lerp}=MG,$=MG.$,W=1080,H=1920;
+let TL=null,fontsOk=false;
+const S=i=>TL.lines[i].start,E=i=>TL.lines[i].end,DU=i=>E(i)-S(i),SP=i=>TL.lines[i].spec,N=()=>TL.lines.length;
+const sg=(t,a,b)=>ei(cl(t,a,b)),R=MG.rnd;
+// Wortzeit: Start des n-ten Worts (0-basiert) der Zeile k, das mit 'w' beginnt
+function WT(k,w){const l=TL.lines[k];const ws=l.words||[];for(const x of ws){if(x[0].toLowerCase().replace(/[^a-z0-9]/g,'').startsWith(w))return l.start+x[1]}return l.start+DU(k)*.5}
+// ---------- Bilder (Groesse nach Laden bekannt)
+const IMGS=['bg_field','bg_gate','bg_stable','bg_study','ele_war','ele_scared','ele_run','pig','pig_run','king','megar','seneca'];
+const NAT={};
+// Puppet-Daten: neck = Halslinie (Anteil der Bildhoehe von oben), feet = Fussboden (Anteil), cx = Kopfmitte x (Anteil)
+const FIG={king:{neck:.365,feet:.97,cx:.53,hx:.5,h0:.17,h1:.74},megar:{neck:.425,feet:.97,cx:.36,hx:.32,h0:-.02,h1:.64},seneca:{neck:.375,feet:.97,cx:.48,hx:.45,h0:.135,h1:.75}};
+const src=k=>`img/${k}.${k.startsWith('bg_')?'jpg':'png'}`;
+// ---------- Ebenen
+function layer(d,cam,inner,o={}){const z=1+(cam.z-1)*d;
+ return `<div class=L style="transform:translate(${(-cam.x*d).toFixed(1)}px,${(-cam.y*d).toFixed(1)}px) scale(${z.toFixed(4)}) rotate(${(cam.r||0).toFixed(2)}deg);${o.blur?`filter:blur(${o.blur.toFixed(1)}px);`:''}${o.op!=null?`opacity:${o.op.toFixed(3)};`:''}">${inner}</div>`}
+function bg(k,o={}){const n=NAT[k]||[1080,1920];const sc=Math.max(1188/n[0],2112/n[1])*(o.s||1);const w=n[0]*sc,h=n[1]*sc;
+ const x=540-w/2+(o.x||0),y=960-h/2+(o.y||0);return `<img src="${src(k)}" style="width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)${o.flip?' scaleX(-1)':''};${o.f?`filter:${o.f};`:''}">`}
+// freies Objekt: Mitte (x,y), Breite w
+function ob(k,x,y,w,o={}){if(w<2||(o.op??1)<=0.001)return'';const n=NAT[k]||[1,1],h=w*n[1]/n[0];const ox=(o.ox??.5)*w,oy=(o.oy??.5)*h;
+ return `<img src="${src(k)}" style="width:${w.toFixed(1)}px;transform-origin:${ox.toFixed(1)}px ${oy.toFixed(1)}px;transform:translate(${(x-ox).toFixed(1)}px,${(y-oy).toFixed(1)}px) rotate(${(o.rot||0).toFixed(2)}deg) scale(${o.flip?-1:1},${(o.sy||1).toFixed(3)});opacity:${(o.op??1).toFixed(3)};${o.sh===0?'':'filter:drop-shadow(0 18px 22px #0006);'}">`}
+// Puppet-Figur: Fusspunkt (x,y), Hoehe h. o: t, tilt (Kopf), lean (Koerper), bob, breathe, shake, flip, squash, look
+function fig(k,x,y,h,o={}){if(h<2||(o.op??1)<=0.001)return'';const f=FIG[k],n=NAT[k]||[1,1],t=o.t||0;
+ const ih=h/(f.feet),iw=ih*n[0]/n[1];const left=x-iw*f.cx,top=y-ih*f.feet;
+ const br=(o.breathe??1)*Math.sin(t*2.6+(o.ph||0))*.012,sq=o.squash||0;
+ const sy=1+br-sq,sx=1-br*.5+sq*.6;const sk=o.shake?Math.sin(t*55+(o.ph||0))*o.shake:0;
+ const bob=(o.bob??1)*Math.sin(t*2.6+(o.ph||0)+.6)*h*.004;
+ const neckY=ih*f.neck,lean=o.lean||0,tilt=(o.tilt||0)+Math.sin(t*1.7+(o.ph||0))*1.2*(o.idle??1);
+ const fl=o.flip?-1:1;
+ // Koerper (unterhalb Hals) skaliert ab Fusspunkt; Kopf sitzt auf der skalierten Halslinie
+ const headDy=(ih*f.feet-neckY)*(1-sy)+bob;
+ const im=`<img src="${src(k)}" style="width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;position:absolute;left:0;top:0">`;
+ const X0=(iw*f.h0).toFixed(1),X1=(iw*f.h1).toFixed(1),NY=(neckY-2).toFixed(1);
+ const body=`<div style="position:absolute;left:0;top:0;width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;clip-path:polygon(-60px -60px,${X0}px -60px,${X0}px ${NY}px,${X1}px ${NY}px,${X1}px -60px,${(iw+60).toFixed(0)}px -60px,${(iw+60).toFixed(0)}px ${(ih+60).toFixed(0)}px,-60px ${(ih+60).toFixed(0)}px);transform-origin:${(iw*f.cx).toFixed(1)}px ${(ih*f.feet).toFixed(1)}px;transform:scale(${sx.toFixed(4)},${sy.toFixed(4)})">${im}</div>`;
+ const head=`<div style="position:absolute;left:0;top:0;width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;clip-path:polygon(${X0}px -60px,${X1}px -60px,${X1}px ${(neckY+6).toFixed(1)}px,${X0}px ${(neckY+6).toFixed(1)}px);transform-origin:${(iw*f.hx).toFixed(1)}px ${neckY.toFixed(1)}px;transform:translateY(${headDy.toFixed(1)}px) rotate(${tilt.toFixed(2)}deg)">${im}</div>`;
+ return `<div style="position:absolute;left:0;top:0;width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;transform-origin:${(iw*f.cx).toFixed(1)}px ${(ih*f.feet).toFixed(1)}px;transform:translate(${(left+sk).toFixed(1)}px,${top.toFixed(1)}px) rotate(${lean.toFixed(2)}deg) scaleX(${fl});opacity:${(o.op??1).toFixed(3)};filter:drop-shadow(0 20px 26px #0007)">${body}${head}</div>`}
+// Text / UI
+function TX(x,y,txt,o={}){const p=o.p??1;if(p<=0)return'';const sz=o.size||90,s=(o.s??1)*lerp(.6,1,bo(Math.min(1,p)));
+ return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${s.toFixed(3)}) rotate(${o.rot||0}deg);opacity:${Math.min(1,p*2).toFixed(3)};font:700 ${sz}px/1.02 P,Arial;color:${o.col||'#fff'};white-space:nowrap;text-align:center;text-shadow:${MG.outline(Math.max(4,Math.round(sz/11)))},0 ${sz/8}px ${sz/3}px #000a">${txt}</div>`}
+function pill(x,y,txt,o={}){const p=o.p??1;if(p<=0)return'';const sz=o.size||44,s=bo(Math.min(1,p));
+ return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(${s.toFixed(3)}) rotate(${o.rot||0}deg);opacity:${Math.min(1,p*2).toFixed(3)};padding:${sz*.3}px ${sz*.7}px;border-radius:${sz}px;background:${o.bg||'#fff6e6'};color:${o.fg||'#2a1a10'};font:700 ${sz}px/1.1 P,Arial;white-space:nowrap;border:5px solid #2a1a10;box-shadow:0 10px 0 #2a1a10aa">${txt}</div>`}
+function bubble(x,y,txt,p,o={}){if(p<=0)return'';const sz=o.size||54,s=bo(Math.min(1,p));
+ return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-100%) scale(${s.toFixed(3)}) rotate(${o.rot||-4}deg);transform-origin:30% 100%;opacity:${Math.min(1,p*2.5).toFixed(3)}"><div style="padding:${sz*.35}px ${sz*.6}px;border-radius:${sz*.7}px;background:#fff;border:6px solid #1a1010;font:700 ${sz}px/1 P;color:#c0281e;white-space:nowrap">${txt}</div><div style="position:absolute;left:22%;bottom:-${sz*.5}px;width:0;height:0;border-left:${sz*.3}px solid transparent;border-right:${sz*.3}px solid transparent;border-top:${sz*.55}px solid #1a1010"></div></div>`}
+// Effekte
+function drops(x,y,t,t0,n,spread,o={}){let h='';for(let i=0;i<n;i++){const age=t-t0-R(i)*.5;if(age<0||age>1.1)continue;const vx=(R(i+9)-.5)*spread,vy=-(200+R(i+3)*500)*(o.up??1);
+ const px=x+vx*age,py=y+vy*age+900*age*age,s=(o.s||18)*(1-age*.6)*(.6+R(i+5));h+=`<div style="position:absolute;left:${px.toFixed(0)}px;top:${py.toFixed(0)}px;width:${s.toFixed(0)}px;height:${(s*1.25).toFixed(0)}px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:${o.col||'#e8f6ff'};border:3px solid ${o.bc||'#2b6fa8'};opacity:${(1-age).toFixed(2)}"></div>`}return h}
+function sweat(x,y,t,k=1){let h='';for(let i=0;i<3;i++){const ph=(t*1.6+i/3)%1;const px=x+(i-1)*40*k+ph*30*(i-1),py=y-20+ph*90;h+=`<div style="position:absolute;left:${px.toFixed(0)}px;top:${py.toFixed(0)}px;width:${16*k}px;height:${24*k}px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#bfe8ff;border:3px solid #23577f;opacity:${(1-ph).toFixed(2)}"></div>`}return h}
+function dust(x,y,t,t0,n=8){let h='';for(let i=0;i<n;i++){const age=t-t0-i*.07;if(age<0||age>.9)continue;const s=60+age*160;h+=`<div style="position:absolute;left:${(x+(R(i)-.5)*120-age*80-s/2).toFixed(0)}px;top:${(y-age*60-s/2).toFixed(0)}px;width:${s.toFixed(0)}px;height:${(s*.7).toFixed(0)}px;border-radius:50%;background:radial-gradient(#ecd9b0 20%,#d9bf8bcc 50%,#d9bf8b00 70%);opacity:${(.85*(1-age/.9)).toFixed(2)}"></div>`}return h}
+function waves(y,t,col='#3d8fd0',op=.9){let w='';for(let x=-160;x<1300;x+=160){const off=(t*60)%160;w+=`<path d="M${(x-off).toFixed(0)} ${y} q40 -26 80 0 t80 0 L${(x-off+160).toFixed(0)} 2000 L${(x-off).toFixed(0)} 2000 Z" fill="${col}" />`}
+ return `<svg style="position:absolute;left:0;top:0;opacity:${op}" width=1080 height=1920>${w}<path d="M-200 ${y+30} L1300 ${y+30}" stroke="#ffffff55" stroke-width=0 /></svg>`}
+// Tier-Puppe: Bild in N senkrechte Streifen, jeder weich vertikal versetzt -> Kopf/Ruessel nickt, Galopp-Welle laeuft durch den Koerper (keine Naehte)
+// Fusspunkt (x,y), Breite w. o: t, nod (px), gal (px), gf (Frequenz), flip, rot, shake, sq, face 'L'|'R', pitch 0..1 (schwarzer Ueberzug laeuft herunter)
+const FACE={ele_war:'L',ele_scared:'L',ele_run:'R',pig:'R',pig_run:'R',calf:'L'};
+function animal(k,x,y,w,o={}){if(w<3||(o.op??1)<=0.001)return'';const n=NAT[k]||[1,1],h=w*n[1]/n[0],t=o.t||0,ph=o.ph||0,M=o.n||26,sw=w/M;
+ const nod=o.nod??w*.012,gal=o.gal||0,gf=o.gf||15;let h1='';
+ const im=`<img src="${src(k)}" style="width:${w.toFixed(1)}px;height:${h.toFixed(1)}px">`;
+ for(let i=0;i<M;i++){const u=(i+.5)/M,hu=FACE[k]==='L'?1-u:u;const hd=Math.pow(Math.max(0,(hu-.55)/.45),1.6);
+  const dy=nod*hd*Math.sin(t*2.7+ph)+gal*Math.sin(t*gf+ph+hu*2.6);
+  h1+=`<div style="position:absolute;left:0;top:0;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;clip-path:polygon(${(i*sw-.8).toFixed(1)}px -40px,${((i+1)*sw+.8).toFixed(1)}px -40px,${((i+1)*sw+.8).toFixed(1)}px ${(h+40).toFixed(0)}px,${(i*sw-.8).toFixed(1)}px ${(h+40).toFixed(0)}px);transform:translateY(${dy.toFixed(2)}px)">${im}</div>`}
+ if(o.pitch>0){let pts='';const U=.5,LB=5;for(let i=0;i<=100;i++){const v=i/100,u=v*U,j=Math.min(LB-1,Math.floor(v*LB)),f=v*LB-j;const lobe=Math.pow(Math.sin(Math.PI*f),.35),len=[.13,.27,.17,.3,.1][j];
+   const env=.2*Math.sqrt(Math.max(0,1-Math.pow(v*1.02,4)));const yy=h*(.1+o.pitch*(env+len*o.pitch*lobe*(v>.9?(1-v)/.1:1)));pts+=`${i?',':''}${(u*w).toFixed(1)}px ${yy.toFixed(1)}px`}
+  h1+=`<div style="position:absolute;left:0;top:0;width:${w}px;height:${h.toFixed(0)}px;clip-path:polygon(0px -10px,${pts},${(U*w).toFixed(0)}px -10px);filter:grayscale(1) brightness(.2) contrast(1.3)">${im}</div>`}
+ const br=Math.sin(t*2.2+ph)*.008,sk=o.shake?Math.sin(t*57+ph)*o.shake:0,sq=o.sq||0;
+ return `<div style="position:absolute;left:0;top:0;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;transform-origin:50% 100%;transform:translate(${(x-w/2+sk).toFixed(1)}px,${(y-h).toFixed(1)}px) rotate(${(o.rot||0).toFixed(2)}deg) scale(${((o.flip?-1:1)*(1+sq*.6)).toFixed(4)},${(1+br-sq).toFixed(4)});opacity:${(o.op??1).toFixed(3)};filter:drop-shadow(0 16px 20px #0006)">${h1}</div>`}
+function shadow(x,y,w,op=.35){return `<div style="position:absolute;left:${(x-w/2).toFixed(0)}px;top:${(y-w*.06).toFixed(0)}px;width:${w.toFixed(0)}px;height:${(w*.12).toFixed(0)}px;border-radius:50%;background:radial-gradient(#1a1008 0,#1a100800 70%);opacity:${op}"></div>`}
+// Rauchfahne + Funken hinter einem laufenden Schwein (nach links wegziehend)
+function smoke(x,y,t,s=1,dir=-1,n=9){let h='';for(let i=0;i<n;i++){const ph=(t*1.5+i/n)%1,sz=(40+150*ph)*s;h+=`<div style="position:absolute;left:${(x+dir*ph*300*s+(R(i)-.5)*30*s-sz/2).toFixed(0)}px;top:${(y-ph*170*s-R(i+4)*30*s-sz/2).toFixed(0)}px;width:${sz.toFixed(0)}px;height:${(sz*.85).toFixed(0)}px;border-radius:50%;background:radial-gradient(#6b6660dd,#8a857d88 60%,#8a857d00 72%);opacity:${(.75*(1-ph)).toFixed(2)}"></div>`}
+ for(let i=0;i<n*2;i++){const ph=(t*2.1+R(i+20))%1,sz=(14*(1-ph)+4)*s;h+=`<div style="position:absolute;left:${(x+dir*ph*340*s).toFixed(0)}px;top:${(y-ph*(60+R(i)*200)*s+R(i+7)*60*s).toFixed(0)}px;width:${sz.toFixed(0)}px;height:${sz.toFixed(0)}px;border-radius:50%;background:#ffd166;box-shadow:0 0 ${(16*s).toFixed(0)}px #ff8c1a;opacity:${(1-ph).toFixed(2)}"></div>`}return h}
+function steps(x,y,t,every,n=5){const k=Math.floor(t/every);return dust(x,y,t,k*every,n)}
+function rays(x,y,t,col,p){if(p<=0)return'';let a='';for(let i=0;i<14;i++){const q=i/14*Math.PI*2+t*.35;a+=`<path d="M${x} ${y} L${(x+Math.cos(q-.1)*1800).toFixed(0)} ${(y+Math.sin(q-.1)*1800).toFixed(0)} L${(x+Math.cos(q+.1)*1800).toFixed(0)} ${(y+Math.sin(q+.1)*1800).toFixed(0)}Z" fill="${col}"/>`}return `<svg style="position:absolute;left:0;top:0;opacity:${p.toFixed(3)}" width=1080 height=1920>${a}</svg>`}
+// ---------- Kamera-Helfer
+const C3=(x,y,z,r=0)=>({x,y,z,r});
+function camLerp(a,b,q){return {x:lerp(a.x,b.x,q),y:lerp(a.y,b.y,q),z:Math.exp(lerp(Math.log(a.z),Math.log(b.z),q)),r:lerp(a.r||0,b.r||0,q)}}
+function shake(cam,t,t0,amp=26,dur=.25){const q=cl(t,t0,t0+dur);if(q<=0||q>=1)return cam;const a=amp*(1-q);return {x:cam.x+Math.sin(t*90)*a,y:cam.y+Math.cos(t*77)*a,z:cam.z,r:(cam.r||0)+Math.sin(t*60)*a*.05}}
+// ---------- Einstellungen (pro Zeile). Jede gibt {w: Welt-HTML, u: UI-HTML}
+// Mauer-Set: Rope haengt von der Mauerkrone
+const HK=`${TX(540,190,'WAR ELEPHANT',{size:112})}${TX(540,325,'vs. A PIG',{size:150,col:'#ffd166',rot:-3})}`;
+const SH={
+ hook(t,k){const a=k===0?0:S(k),e=k===0?E(0)+.3:TL.dur;const q=sg(t,a,e);const cam=camLerp(C3(0,40,1.0),C3(-20,-30,1.1,1.2),q);
+  let w=layer(.35,cam,bg('bg_field',{y:40}));
+  const hop=Math.abs(Math.sin(t*5.2)),fear=.5+.5*hop;
+  w+=layer(1.0,cam,shadow(660,1640,860)+animal('ele_scared',650-fear*14,1640,1000,{t,shake:5,rot:1.5+fear*2.2,nod:22,ph:1})+sweat(330,700,t,2));
+  w+=layer(1.3,cam,shadow(230,1830,330,.45)+animal('pig',235,1830-hop*46,400,{t,nod:10,rot:-hop*5,sq:(1-hop)*.05}));
+  let u='';const hk=k===0?1-cl(t,E(0)-.25,E(0)+.05):0;
+  if(hk>0)u+=`<div style="opacity:${hk.toFixed(3)}">${HK}</div>`;
+  if(k>0){const d=DU(k);const te=WT(k,'elephant'),tp=WT(k,'pig');u+=TX(540,215,'PICK A SIDE',{size:100,p:cl(t,a+.05,a+.35)})+pill(290,390,'🐘 ELEPHANT',{p:cl(t,te-.08,te+.2),size:58})+pill(800,390,'🐷 PIG',{p:cl(t,tp-.08,tp+.2),size:58,bg:'#ffd166'});
+   const out=1-cl(t,TL.dur-.5,TL.dur-.25);u=`<div style="opacity:${out.toFixed(3)}">${u}</div>`;const tin=cl(t,TL.dur-.4,TL.dur-.06);if(tin>0)u+=`<div style="opacity:${tin.toFixed(3)}">${HK}</div>`}
+  return {w,u}},
+ end(t,k){return SH.hook(t,k)},
+ king(t,k){const a=S(k),q=sg(t,a-.2,E(k)+.2),tm=WT(k,'megara');const cam=camLerp(C3(60,-40,1.06),C3(-30,30,1.16),q);
+  let w=layer(.35,cam,bg('bg_field'));
+  const inn=el(cl(t,a-.1,a+.6));
+  w+=layer(1.1,cam,shadow(lerp(-400,430,inn),1890,560)+fig('king',lerp(-400,430,inn),1890,1020,{t,tilt:Math.sin(t*3)*3,ph:2,lean:Math.sin(t*2)*1.2}));
+  const u=pill(540,215,'~266 BC',{p:cl(t,a+.05,a+.3),size:66})+pill(540,345,'KING ANTIGONUS',{p:cl(t,WT(k,'king')-.05,WT(k,'king')+.25),size:52,bg:'#ffd166'})+pill(700,620,'📍 MEGARA',{p:cl(t,WT(k,'city')-.1,WT(k,'city')+.2),size:50,bg:'#c0281e',fg:'#fff'});
+  return {w,u}},
+ tanks(t,k){const a=S(k),q=sg(t,a-.2,E(k)+.2),st=.46;const beat=(t-a)%st;const b=Math.exp(-beat*12)*9;const cam=camLerp(C3(0,30,1.02),C3(0,-30,1.12),q);cam.y+=b;
+  let w=layer(.35,cam,bg('bg_field',{flip:true}));const mv=t-a;
+  const E1=(x,y,sz,i,v)=>{const xx=x-mv*v,g=Math.sin((t+i*.17)/st*Math.PI);return shadow(xx,y,sz*.85)+animal('ele_war',xx,y-Math.abs(g)*sz*.012,sz,{t,nod:sz*.03,ph:i*1.4,rot:g*1.3,gal:sz*.006,gf:6.8})+steps(xx+sz*.2,y,t+i*.15,st,5)};
+  w+=layer(.6,cam,E1(960,1230,430,0,60)+E1(560,1270,470,1,66));
+  w+=layer(1.0,cam,E1(820,1720,960,2,95));
+  const te=WT(k,'tanks');const u=TX(540,240,'ANCIENT TANKS',{size:112,p:cl(t,te-.1,te+.2),col:'#ffd166',rot:-3});
+  return {w,u}},
+ megar(t,k){const a=S(k),tc=WT(k,'so')-.08;let w,u='';
+  if(t<tc){const q=sg(t,a-.2,tc);const cam=camLerp(C3(0,20,1.05),C3(0,-60,1.22,-2),q);w=layer(.4,cam,bg('bg_gate'));
+   w+=layer(1.1,cam,shadow(540,1890,560)+fig('megar',540,1890,1060,{t,shake:4,tilt:Math.sin(t*5)*5,ph:1})+sweat(700,900,t,1.5));
+   u=bubble(560,560,'HELP!!',cl(t,a+.1,a+.35),{size:96})}
+  else{const q=sg(t,tc,E(k)+.2);const cam=camLerp(C3(0,-20,1.0),C3(0,30,1.1),q);w=layer(.4,cam,bg('bg_gate'));
+   let p='';[[300,1500,250,0],[760,1540,280,1],[520,1680,360,2],[210,1840,440,3],[830,1860,470,4]].forEach(([x,y,sz,i])=>{const r=cl(t,tc+i*.1,tc+i*.1+.75),e=ez(r);const hp=Math.abs(Math.sin(t*9+i*1.3));const xx=lerp(540,x,e),yy=lerp(1330,y,e)-hp*sz*.09;if(r>0)p+=shadow(xx,lerp(1330,y,e),sz*.85*lerp(.35,1,e))+animal('pig',xx,yy,sz*lerp(.3,1,e),{t,ph:i,nod:sz*.03,rot:(hp-.5)*6,flip:i%2===1,n:18})});
+   w+=layer(1.0,cam,p);const tp=WT(k,'pigs');u=TX(540,260,'PIGS?!',{size:170,p:cl(t,tp-.1,tp+.18),col:'#ffd166',rot:-5})}
+  return {w,u,cut:tc}},
+ pitch(t,k){const a=S(k),tp=WT(k,'covered'),tl=WT(k,'lit');const q=sg(t,a-.2,E(k)+.2);const cam=camLerp(C3(0,-20,1.0),C3(60,40,1.16,1.5),q);
+  let w=layer(.4,cam,bg('bg_gate',{y:-90,s:1.14}));const pc=ez(cl(t,tp,tp+.8)),gl=cl(t,tl-.15,tl+.1);
+  w+=layer(.9,cam,fig('megar',210,1640,880,{t,tilt:4+Math.sin(t*3)*3,lean:lerp(0,9,ez(cl(t,tl-.5,tl))),ph:1}));
+  w+=layer(1.15,cam,shadow(650,1830,760,.45)+(t<tl+.08?animal('pig',650,1830,800,{t,nod:16,pitch:pc,ph:2,rot:Math.sin(t*6)*1.2}):animal('pig_run',640,1800-Math.abs(Math.sin((t-tl)*11))*60,940,{t,gal:12,rot:-6*ez(cl(t,tl,tl+.2))}))+(pc>0?drops(620,1250,t,tp,22,700,{s:30,up:.4,col:'#17120e',bc:'#000'}):''));
+  if(gl>0)w+=layer(1.15,cam,`<div style="position:absolute;left:150px;top:850px;width:1000px;height:800px;border-radius:50%;background:radial-gradient(#ffb02ecc,#ff7a1a66 45%,#ff7a1a00 70%);mix-blend-mode:screen;opacity:${(gl*(.8+.2*Math.sin(t*31))).toFixed(3)}"></div>`+smoke(560,1330,t,1.1,-1,8));
+  const u=pill(540,210,'📜 “ANCIENT WRITERS SAY…”',{p:cl(t,a+.05,a+.35),size:48})+TX(540,350,'STICKY PITCH',{size:100,p:cl(t,WT(k,'pitch')-.1,WT(k,'pitch')+.2),col:'#ffd166',rot:-3});
+  return {w,u}},
+ loose(t,k){const a=S(k),q=cl(t,a-.1,E(k)+.1);const cam=shake(camLerp(C3(0,0,1.0),C3(0,40,1.15),q),t,a,34,.5);
+  let w=layer(.4,cam,bg('bg_gate'));let p='';
+  [[180,1500,420,0,.0],[900,1560,470,1,.12],[420,1960,900,2,.22]].forEach(([x,y,sz,i,dl])=>{const r=cl(t,a-.05+dl,a+dl+.75),e=r*r*(3-2*r);if(r<=0)return;const xx=lerp(540,x,e),yy=lerp(1310,y,e),s=lerp(.16,1,e)*sz;p+=animal('pig_run',xx,yy-Math.abs(Math.sin(t*13+i))*s*.1,s,{t,ph:i*2,gal:s*.02,rot:Math.sin(t*13+i)*5,flip:i===0,n:20})+dust(xx,yy,t,a+dl+.1,8)});
+  w+=layer(1.0,cam,p);const u=TX(540,300,'LOOSE!',{size:190,p:cl(t,a,a+.2),col:'#ff5d5d',rot:-6});return {w,u}},
+ charge(t,k){const a=S(k),mv=t-a,ts=WT(k,'squealing');const cam=C3(lerp(-190,190,cl(t,a-.2,E(k)+.2)),30+Math.sin(t*13)*6,1.28,-2);
+  let w=layer(.42,cam,bg('bg_field',{s:1.12}));let p='';
+  [[-60,1360,300,0,150],[330,1420,330,1,170],[60,1610,480,2,200],[640,1700,560,3,190],[120,1930,700,4,230]].forEach(([x,y,sz,i,v])=>{const xx=x+mv*v+Math.sin(t*2+i)*20,hp=Math.abs(Math.sin(t*12+i*1.1));p+=shadow(xx,y,sz*.8)+smoke(xx-sz*.2,y-sz*.55,t+i*.3,sz/620,-1,6)+animal('pig_run',xx,y-hp*sz*.12,sz,{t,ph:i*1.1,gal:sz*.022,gf:12*2,rot:Math.sin(t*12+i)*4,n:18})+steps(xx-sz*.3,y,t+i*.09,.28,4)});
+  w+=layer(.9,cam,p);const u=bubble(400,560,'SQUEEE!',cl(t,ts-.1,ts+.12),{size:120,rot:-7})+bubble(770,760,'REEEE!',cl(t,ts+.3,ts+.5),{size:84,rot:6});return {w,u}},
+ run(t,k){const a=S(k),tb=WT(k,'break'),tc=tb-.08;
+  if(t<tc){const q=sg(t,a-.2,tc);const cam=camLerp(C3(0,0,1.15),C3(0,-60,1.4,3),q);let w=layer(.4,cam,bg('bg_field',{flip:true}));
+   w+=layer(1.0,cam,animal('ele_scared',560,1640,1040,{t,shake:9,rot:lerp(0,7,q),nod:30})+sweat(260,760,t,2.2));return {w,u:TX(540,260,'OH NO.',{size:170,p:cl(t,a+.05,a+.25),rot:-4}),cut:tc}}
+  const mv=t-tc;const cam=C3(0,20+Math.sin(t*17)*8,1.12+mv*.03,Math.sin(t*9)*.8);let w=layer(.35,cam,bg('bg_field',{flip:true}));let p='';
+  [[300,1240,400,0,190,1],[700,1290,440,1,170,0],[820,1500,620,2,300,1],[60,1620,760,3,330,0],[640,1900,980,4,420,1]].forEach(([x,y,sz,i,v,fl])=>{const r=Math.max(0,mv-i*.06),xx=x+(fl?-1:1)*(r*v-(i>2?120:40)),hp=Math.abs(Math.sin(t*9+i*1.2));p+=shadow(xx,y,sz*.8)+dust(xx+(fl?1:-1)*sz*.45,y,t,tc+((i*.13)%.3)+Math.floor(mv/.6)*.6,9)+animal('ele_run',xx,y-hp*sz*.05,sz,{t,ph:i*1.3,gal:sz*.014,gf:18,rot:Math.sin(t*9+i)*3,flip:!!fl,n:20})});
+  w+=layer(.9,cam,p);const td=WT(k,'run');return {w,u:TX(540,260,'RUN!!!',{size:190,p:cl(t,td-.08,td+.15),col:'#ff5d5d',rot:-5}),cut:tc}},
+ seneca(t,k){const a=S(k),q=sg(t,a-.2,E(k)+.2),te=WT(k,'elephants'),ts=WT(k,'sound');const cam=camLerp(C3(0,30,1.0),C3(0,-30,1.13),q);
+  let w=layer(.35,cam,bg('bg_study'));w+=layer(1.1,cam,shadow(400,1890,560)+fig('seneca',400,1890,980,{t,tilt:Math.sin(t*2.8)*4,ph:2,lean:Math.sin(t*1.7)*1.2}));
+  const p=bo(cl(t,te-.15,te+.2));let u=pill(540,200,'SENECA, “ON ANGER”',{p:cl(t,a+.25,a+.5),size:54,bg:'#ffd166'});
+  if(p>0)u+=`<div style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:560px 900px;transform:scale(${p.toFixed(3)})"><div style="position:absolute;left:640px;top:830px;width:56px;height:46px;border-radius:50%;background:#fff;border:6px solid #1a1010"></div><div style="position:absolute;left:330px;top:280px;width:680px;height:530px;border-radius:50%;background:#fff;border:8px solid #1a1010;overflow:hidden"><div style="position:absolute;left:0;top:0">${animal('ele_scared',400,480,400,{t,shake:t>ts?5:1.5,rot:3,nod:8,n:14})}${animal('pig',150,470-Math.abs(Math.sin(t*6))*18,170,{t,nod:4,n:12})}</div></div></div>`;
+  return {w,u}},
+ stable(t,k){const a=S(k),tc=WT(k,'raise')-.08;
+  if(t<tc){const q=sg(t,a-.2,tc);const cam=camLerp(C3(0,30,1.05),C3(0,-40,1.2),q);let w=layer(.35,cam,bg('bg_stable'));w+=layer(1.1,cam,shadow(540,1890,560)+fig('king',540,1890,1040,{t,tilt:-5+Math.sin(t*4)*4,ph:1}));return {w,u:pill(540,240,'👑 NEW ORDER',{p:cl(t,a+.1,a+.4),size:76,bg:'#ffd166'}),cut:tc}}
+  const q=sg(t,tc,E(k)+.3);const cam=camLerp(C3(0,-20,1.0),C3(0,20,1.12),q);let w=layer(.35,cam,bg('bg_stable',{flip:true}));
+  const pin=el(cl(t,tc,tc+.6)),H=i=>Math.abs(Math.sin(t*5+i*1.4));
+  w+=layer(1.0,cam,shadow(590,1660,760)+animal('pig',690,1660-760*pin-H(0)*30,250,{t,nod:8,flip:true,rot:H(0)*5,n:16})+animal('ele_war',600,1660,lerp(500,900,pin),{t,nod:30,rot:Math.sin(t*2.6)*1.4})+shadow(250,1800,300)+animal('pig',250,1800-H(1)*34,360,{t,ph:1,nod:9,rot:(H(1)-.5)*6,n:18})+shadow(800,1860,360)+animal('pig',800,1860-H(2)*30,420,{t,ph:2,nod:9,rot:(H(2)-.5)*6,flip:true,n:18}));
+  let h='';for(let i=0;i<9;i++){const ph=((t-tc)*.55+i/9)%1;if(t-tc<ph*1.2-.2)continue;h+=`<div style="position:absolute;left:${(150+R(i)*780+Math.sin(t*2+i)*24).toFixed(0)}px;top:${(1100-ph*700).toFixed(0)}px;font-size:${(50+R(i+3)*50).toFixed(0)}px;opacity:${Math.sin(ph*Math.PI).toFixed(2)}">❤️</div>`}
+  w+=layer(1.2,cam,h);const tt=WT(k,'together');return {w,u:TX(540,260,'BEST FRIENDS',{size:118,p:cl(t,tt-.08,tt+.22),col:'#ffd166',rot:-3}),cut:tc}}
+};
+// ---------- Zeichnen
+function shotAt(t){let k=0;for(let i=0;i<N();i++)if(t>=S(i)-.12)k=i;return k}
+function draw(t){if(!TL)return;const k=shotAt(t),sp=SP(k);const r=SH[sp.shot](t,k);
+ const wh=r.w;if(wh!==$('world')._h){$('world').innerHTML=wh;$('world')._h=wh}
+ const uh=r.u||'';if(uh!==$('ui')._h){$('ui').innerHTML=uh;$('ui')._h=uh}
+ // Weissblitz bei harten Schnitten (6 Frames)
+ const cuts=[];for(let i=1;i<N();i++)cuts.push(S(i)-.12);if(r.cut)cuts.push(r.cut);let fo=0;for(const c of cuts){const q=cl(t,c,c+.2);if(q>0&&q<1)fo=Math.max(fo,(1-q)*.55)}
+ const fx=fo>0?`<div style="position:absolute;inset:0;background:#fff;opacity:${fo.toFixed(3)}"></div>`:'';if(fx!==$('fx')._h){$('fx').innerHTML=fx;$('fx')._h=fx}
+ const c=t>=TL.lines[N()-1].end-.02?'':MG.captions(t,{y:1300,size:92,maxWords:2,stageW:1080,w:1000,upper:true,hl:'#ffffff'});if(c!==$('cap')._h){$('cap').innerHTML=c;$('cap')._h=c}
+ MG.grainTick(t)}
+let imgReady=false;
+function loadAll(){let n=IMGS.length;imgReady=false;IMGS.forEach(k=>{const i=new Image();i.onload=()=>{NAT[k]=[i.naturalWidth,i.naturalHeight];if(--n==0)imgReady=true};i.onerror=()=>{NAT[k]=[1080,1920];if(--n==0)imgReady=true};i.src=src(k)})}
+window.setTimeline=tl=>{MG.TL=TL=tl;loadAll();document.fonts.load('700 50px P').then(()=>{fontsOk=true},()=>{fontsOk=true})};
+Object.defineProperty(window,'ready',{configurable:true,get(){return imgReady&&fontsOk},set(v){imgReady=v}});
+window.sfxEvents=()=>{const ev=[],add=(k,t,o={})=>ev.push(Object.assign({k,t:+t.toFixed(3)},o));
+ for(let i=1;i<N();i++)add(i%2?'whoosh':'swish',S(i)-.2,{d:.4});
+ for(let k=0;k<N();k++){const sp=SP(k),a=S(k),d=DU(k);
+  if(sp.shot==='hook'){add('impact',.05);add('trumpet',.25,{g:.8});add('oink',1.3,{n:2})}
+  if(sp.shot==='king'){add('pop',a+.08);add('ding',WT(k,'king'));add('pop',WT(k,'city'))}
+  if(sp.shot==='tanks'){for(let j=0;j<6&&a+j*.46<E(k);j++)add('thud',a+j*.46);add('impact',WT(k,'tanks'));add('trumpet',WT(k,'elephants'),{g:.9})}
+  if(sp.shot==='megar'){add('pop',a+.15);add('whoosh',WT(k,'so')-.1,{d:.3});add('oink',WT(k,'pigs')-.1,{n:3})}
+  if(sp.shot==='pitch'){add('paper',a+.1);add('splash',WT(k,'covered'));add('pop',WT(k,'pitch'));add('whoosh',WT(k,'lit')-.1,{d:.5})}
+  if(sp.shot==='loose'){add('kaboom',a);add('oink',a+.2,{n:3})}
+  if(sp.shot==='charge'){add('oink',a+.1,{n:2});add('oink',WT(k,'squealing'),{n:5,g:1.2})}
+  if(sp.shot==='run'){add('trumpet',a+.05);add('whoosh',WT(k,'break')-.1,{d:.6});for(let j=0;j<7;j++)add('thud',WT(k,'break')+j*.3);add('trumpet',WT(k,'run'),{g:1.1,pan:-.3})}
+  if(sp.shot==='seneca'){add('ding',a+.3);add('pop',WT(k,'elephants'));add('oink',WT(k,'sound')+.2,{n:2,g:.6})}
+  if(sp.shot==='stable'){add('pop',a+.15);add('whoosh',WT(k,'raise')-.1,{d:.3});add('chime',WT(k,'together'))}
+  if(sp.shot==='end'){add('pop',WT(k,'elephant'));add('pop',WT(k,'pig'));add('oink',WT(k,'pig')+.3,{n:1,g:.8})}}
+ ev.sort((a,b)=>a.t-b.t);const out=[];for(const e of ev){if(e.t<0)e.t=0;if(!out.find(o=>o.k==e.k&&Math.abs(o.t-e.t)<.12))out.push(e)}return out};
+window.draw=draw;
+MG.finish($('stage'),1080,1920,.035,'#0a0a1a33',62);
+</script>

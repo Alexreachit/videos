@@ -843,6 +843,19 @@ def synth(events, dur, music=True):
             sig = (lp(nz, 3) - lp(nz, 25)) * np.exp(-ta * 6) * np.minimum(ta / .01, 1)
             for j in range(5): sig[int((.05 + .08 * j) * SR):int((.05 + .08 * j) * SR) + 900] += np.sin(2 * np.pi * (900 + 300 * j) * np.arange(900) / SR) * np.exp(-np.arange(900) / 200) * .3
             base_add(sig * .5 * e.get("g", 1.0), t, -.3); base_add(np.roll(sig, 300) * .5 * e.get("g", 1.0), t, .3)
+        elif k == "oink":  # Schweine-Quieken: kurzer, hoher, rauer Schrei (n = Anzahl)
+            for j in range(int(e.get("n", 1))):
+                l = .26 + .06 * (j % 2); ta = np.arange(int(l * SR)) / SR
+                f = (780 + 90 * (j % 3)) + 520 * np.sin(np.pi * ta / l) + 60 * np.sin(2 * np.pi * 38 * ta)
+                ph = 2 * np.pi * np.cumsum(f) / SR; am = np.sin(np.pi * ta / l) ** .5 * (.7 + .3 * np.sin(2 * np.pi * 70 * ta))
+                sig = (np.sin(ph) + .6 * np.sin(2 * ph) + .4 * np.sin(3 * ph) + .2 * np.sin(4 * ph)) * am
+                base_add(sig * .07 * e.get("g", 1.0), t + j * .3, e.get("pan", -.3) * (1 if j % 2 else -1))
+        elif k == "trumpet":  # Elefanten-Trompeten: rauer, ansteigender Blechton
+            l = e.get("d", .95); ta = np.arange(int(l * SR)) / SR
+            f = 330 + 260 * np.minimum(ta / (.35 * l), 1) - 120 * np.clip((ta / l - .7) / .3, 0, 1) + 14 * np.sin(2 * np.pi * 24 * ta)
+            ph = 2 * np.pi * np.cumsum(f) / SR; am = np.minimum(ta / .05, 1) * np.minimum((l - ta) / .2, 1) * (.75 + .25 * np.sin(2 * np.pi * 48 * ta))
+            sig = np.tanh(sum(np.sin(h * ph) / h ** .7 for h in range(1, 8)) * .8) * am
+            base_add(sig * .13 * e.get("g", 1.0), t, e.get("pan", .2))
         elif k == "hammer":  # Holzklopfen (Steg wird gebaut)
             add(tone(320, .12, .55, .001, .05, (1, 2.3)), t); add(np.diff(lp(rng.normal(0, 1, int(.02*SR)), 3), prepend=0) * .8, t)
     return L, R, music_arr
