@@ -1,0 +1,39 @@
+{
+  "besichtigung": [
+    "Feuchtigkeit/Schimmel in Ecken, Bad, Keller prüfen",
+    "Fenster: Alter, Dichtungen, Verglasung",
+    "Heizung: Typ, Baujahr, Wartungsprotokoll",
+    "Elektrik: Sicherungskasten, FI-Schalter, Steckdosen",
+    "Bad/Küche: Zustand, Wasserdruck, Abflüsse",
+    "Gemeinschaftseigentum: Treppenhaus, Dach, Fassade, Keller",
+    "Lärm (Straße, Nachbarn) zu verschiedenen Tageszeiten",
+    "Mikrolage: Einkauf, ÖPNV, Parken, Umfeld",
+    "Mieter befragen (falls vermietet): Zufriedenheit, Mängel",
+    "Fotos und Notizen zu allen Mängeln"
+  ],
+  "unterlagen": [
+    "Grundbuchauszug (aktuell, Abt. II und III)",
+    "Teilungserklärung inkl. Nachträge und Aufteilungsplan",
+    "Protokolle der Eigentümerversammlungen der letzten 3 Jahre",
+    "Wirtschaftsplan und Jahresabrechnung (Hausgeld, Rücklage)",
+    "Höhe der Erhaltungsrücklage und Beschlüsse zu Sonderumlagen",
+    "Energieausweis",
+    "Mietvertrag, Nachträge, Mieterhöhungen, Kaution, Zahlungsverhalten",
+    "Wohnflächenberechnung",
+    "Baulastenverzeichnis, Altlastenauskunft",
+    "Hochwasser-/Starkregenkarte für die Adresse",
+    "Mietspiegel / Vergleichsmieten",
+    "Finanzierungsangebot(e) mit Zinsbindung und Sondertilgung"
+  ],
+  "notar": [
+    "Kaufvertragsentwurf mind. 14 Tage vor Termin erhalten (§ 17 Abs. 2a BeurkG)",
+    "Kaufpreis, Fälligkeit, Übergabedatum prüfen",
+    "Mitverkaufte Gegenstände (Küche) separat ausweisen",
+    "Übergang Mietvertrag, Kaution, Hausgeld-Abgrenzung",
+    "Beschlüsse und Sonderumlagen: wer trägt was?",
+    "Gewährleistungsausschluss / bekannte Mängel",
+    "Finanzierungsbestätigung der Bank liegt vor",
+    "Ausweis mitbringen, Steuer-ID bereithalten",
+    "Grunderwerbsteuer-Bescheid und Notarrechnung einplanen"
+  ]
+}

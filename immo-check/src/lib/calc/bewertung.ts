@@ -2,6 +2,7 @@ import { d, Decimal, lin, div } from "./decimal";
 import { basisBerechnen } from "./kennzahlen";
 import { maxKaufpreise, mitZielMietausfall, type Ziele, type MaxPreise } from "./ziele";
 import { stresstest, SZENARIEN } from "./stress";
+import { prognose } from "./prognose";
 import type { AnalyseInput, DatenStatus } from "./types";
 import { fmtEuro, fmtPct, fmtNum } from "../format";
 
@@ -75,7 +76,15 @@ export function bewerten(bi: BewertungInput): Bewertung {
   const heute = bi.heute ?? new Date();
   const b = basisBerechnen(input);
   const bz = basisBerechnen(mitZielMietausfall(input, ziele));
-  const cfMonatZiel = bz.cashflowVorSteuern.div(12);
+  // Bei tilgungsfreien Anlaufzeiten zählt das schwächste der ersten 3 Jahre (ohne Miet-/Kostensteigerung)
+  let cfJahrZiel = bz.cashflowVorSteuern;
+  const tilgungsfrei = input.darlehen.some((x) => (x.tilgungsfreiMonate ?? 0) > 0);
+  if (tilgungsfrei) {
+    const zi = mitZielMietausfall(input, ziele);
+    const pr = prognose({ ...zi, prognose: { ...zi.prognose, mietsteigerung: 0, kostensteigerung: 0 } }, 3);
+    for (const j of pr) if (j.cashflowVorSteuern.lt(cfJahrZiel)) cfJahrZiel = j.cashflowVorSteuern;
+  }
+  const cfMonatZiel = cfJahrZiel.div(12);
   const nettoRendite = div(b.noi, b.gesamtkosten);
   const dscrZiel = div(bz.noi, bz.kapitaldienst);
   const ltv = div(b.darlehenSumme, b.kaufpreis);
@@ -138,7 +147,7 @@ export function bewerten(bi: BewertungInput): Bewertung {
   // --- Ziele
   const zielDetails: Bewertung["zielDetails"] = [];
   if (ziele.cashflowMonat !== null && ziele.cashflowMonat !== undefined) {
-    zielDetails.push({ label: `Cashflow vor Steuern/Monat bei ${fmtPct(d(mitZielMietausfall(input, ziele).mietausfallQuote), 0)} Leerstand`,
+    zielDetails.push({ label: `Cashflow vor Steuern/Monat bei ${fmtPct(d(mitZielMietausfall(input, ziele).mietausfallQuote), 0)} Leerstand${tilgungsfrei ? " (schwächstes Jahr 1–3)" : ""}`,
       ist: fmtEuro(cfMonatZiel), ziel: `≥ ${fmtEuro(ziele.cashflowMonat)}`, ok: cfMonatZiel.gte(d(ziele.cashflowMonat)) });
   }
   if (ziele.nettomietrendite !== null && ziele.nettomietrendite !== undefined) {
@@ -185,7 +194,7 @@ export function bewerten(bi: BewertungInput): Bewertung {
       ampel = "gelb";
       if (!zieleErfuellt && zielpreis) begruendung.push(`Ziele nur mit Preisverhandlung erreichbar: Zielpreis ${fmtEuro(zielpreis, 0)} (−${fmtPct(d(1).minus(zielpreis.div(b.kaufpreis)), 1)}).`);
       if (fehlend.length) begruendung.push(`Pflichtdaten fehlen (${fehlend.length}) – Grün ist erst mit vollständigen Daten möglich.`);
-      if (!stressTragbar) begruendung.push("Pessimistischer Stresstest nicht sicher tragbar.");
+      if (!stressTragbar) begruendung.push(`Pessimistischer Stresstest nicht sicher tragbar (${pess.reserveReichtNicht ? "Reserve reicht nicht für die Einmalbelastung" : `DSCR ${fmtNum(pess.dscr)}, Ziel ≥ ${fmtNum(config.gruen.stressDscrMin)}; Reserve ${pess.reserveMonate === null ? "dauerhaft" : `${fmtNum(pess.reserveMonate, 0)} Monate`}, Ziel ≥ ${config.gruen.stressReserveMonateMin}`}).`);
       if (zieleErfuellt && score < config.gruen.minScore) begruendung.push(`Score ${score} unter ${config.gruen.minScore}.`);
     } else {
       ampel = "rot";

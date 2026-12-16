@@ -1,7 +1,7 @@
 import Decimal from "decimal.js";
 
-type V = Decimal | number | string | null | undefined;
-const toNum = (v: V) => (v === null || v === undefined || v === "" ? null : new Decimal(v));
+type V = Decimal.Value | null | undefined;
+const toNum = (v: V) => (v === null || v === undefined || v === "" ? null : new Decimal(v as Decimal.Value));
 
 const grp = (s: string) => s.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 

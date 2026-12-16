@@ -183,8 +183,8 @@ export function kennzahlen(input: AnalyseInput): { basis: Basis; k: Record<Kennz
     [w("NOI", b.noi), w("Kapitaldienst", b.kapitaldienst)], div(b.noi, b.kapitaldienst), "x");
   add("cashflowVorSteuern", "Cashflow vor Steuern (Jahr)", "NOI − Zinsen − Tilgung",
     [w("NOI", b.noi), w("Zinsen", b.zinsen), w("Tilgung", b.tilgung)], b.cashflowVorSteuern, "€");
-  add("cashflowVorSteuernMonat", "Cashflow vor Steuern (Monat)", "Cashflow vor Steuern / 12",
-    [w("Cashflow vor Steuern (Jahr)", b.cashflowVorSteuern)], b.cashflowVorSteuern.div(12), "€");
+  add("cashflowVorSteuernMonat", "Cashflow vor Steuern (Monat)", "(NOI − Zinsen − Tilgung) / 12",
+    [w("NOI (Jahr)", b.noi), w("Zinsen (Jahr)", b.zinsen), w("Tilgung (Jahr)", b.tilgung), w("Cashflow vor Steuern (Jahr)", b.cashflowVorSteuern)], b.cashflowVorSteuern.div(12), "€");
   add("afa", "AfA (1. Jahr)", "Gebäude-Bemessungsgrundlage × AfA-Satz + Möbel-AfA + Sonder-AfA",
     [w("Bemessungsgrundlage Gebäude", b.afaBasisGebaeude), w("AfA-Satz", d(input.steuer.afaSatz), "%"), w("Gebäude-AfA", b.afaGebaeude), w("Möbel-AfA", b.afaMoebel), w("Sonder-AfA", b.afaSonder)], b.afa, "€");
   add("steuerlichesErgebnis", "Steuerliches Ergebnis", "Mieteinnahmen − abzugsfähige Werbungskosten − Zinsen − AfA",
@@ -192,8 +192,8 @@ export function kennzahlen(input: AnalyseInput): { basis: Basis; k: Record<Kennz
      w("davon nicht abziehbar: Rücklagenzuführung", d(input.kosten.ruecklageZufuehrungJahr))], b.steuerlichesErgebnis, "€");
   add("cashflowNachSteuern", "Cashflow nach Steuern (Jahr)", "Cashflow vor Steuern − steuerliches Ergebnis × Grenzsteuersatz (Verlust = Ersparnis)",
     [w("Cashflow vor Steuern", b.cashflowVorSteuern), w("steuerliches Ergebnis", b.steuerlichesErgebnis), w("Grenzsteuersatz", d(input.steuer.grenzsteuersatz), "%"), w("Steuer (− = Ersparnis)", b.steuer)], b.cashflowNachSteuern, "€");
-  add("cashflowNachSteuernMonat", "Cashflow nach Steuern (Monat)", "Cashflow nach Steuern / 12",
-    [w("Cashflow nach Steuern (Jahr)", b.cashflowNachSteuern)], b.cashflowNachSteuern.div(12), "€");
+  add("cashflowNachSteuernMonat", "Cashflow nach Steuern (Monat)", "(Cashflow vor Steuern − steuerliches Ergebnis × Grenzsteuersatz) / 12",
+    [w("Cashflow vor Steuern (Jahr)", b.cashflowVorSteuern), w("steuerliches Ergebnis", b.steuerlichesErgebnis), w("Grenzsteuersatz", d(input.steuer.grenzsteuersatz), "%"), w("Cashflow nach Steuern (Jahr)", b.cashflowNachSteuern)], b.cashflowNachSteuern.div(12), "€");
   add("ekRendite", "Eigenkapitalrendite 1. Jahr", "(Cashflow nach Steuern + Tilgung) / Eigenkapital – ohne Wertsteigerung",
     [w("Cashflow nach Steuern", b.cashflowNachSteuern), w("Tilgung", b.tilgung), w("Eigenkapital", b.eigenkapital)],
     b.eigenkapital.gt(0) ? b.cashflowNachSteuern.plus(b.tilgung).div(b.eigenkapital) : null, "%");

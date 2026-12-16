@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Investorprofil (genau ein Datensatz, id = 1). felder: JSON { key: { value, quelle, datum, status } }
+model Profile {
+  id        Int      @id @default(1)
+  felder    String
+  gewichte  String
+  updatedAt DateTime @updatedAt
+}
+
+model Property {
+  id         String          @id @default(cuid())
+  name       String
+  status     String          @default("gefunden")
+  isDemo     Boolean         @default(false)
+  notiz      String          @default("")
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  dataPoints DataPoint[]
+  loans      Loan[]
+  scenarios  Scenario[]
+  checklist  ChecklistItem[]
+  documents  Document[]
+  actuals    Actual[]
+}
+
+/// Ein Eingabewert mit Herkunft. value als String (Dezimalzahl, Text, "true"/"false", Datum).
+model DataPoint {
+  id         String   @id @default(cuid())
+  propertyId String
+  key        String
+  value      String?
+  quelle     String   @default("")
+  datum      String   @default("")
+  status     String   @default("fehlt")
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([propertyId, key])
+}
+
+/// Darlehen. Geldbeträge in Cent (Int), Zinssätze als Dezimal-String ("0.04").
+model Loan {
+  id                 String   @id @default(cuid())
+  propertyId         String
+  position           Int      @default(0)
+  name               String
+  typ                String   @default("bank")
+  rest               Boolean  @default(false)
+  betragCent         Int?
+  sollzins           String
+  tilgung            String
+  zinsbindungJahre   Int
+  anschlusszins      String?
+  sondertilgungCent  Int?
+  tilgungsfreiMonate Int      @default(0)
+  quelle             String   @default("")
+  status             String   @default("geschätzt")
+  property           Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model Scenario {
+  id         String   @id @default(cuid())
+  propertyId String
+  name       String
+  params     String
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model ChecklistItem {
+  id         String   @id @default(cuid())
+  propertyId String
+  typ        String
+  position   Int      @default(0)
+  text       String
+  erledigt   Boolean  @default(false)
+  notiz      String   @default("")
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model Document {
+  id         String    @id @default(cuid())
+  propertyId String?
+  art        String
+  dateiname  String    @default("")
+  text       String
+  extrahiert String    @default("{}")
+  createdAt  DateTime  @default(now())
+  property   Property? @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+/// Ist-Werte nach dem Kauf, je Monat (YYYY-MM)
+model Actual {
+  id         String   @id @default(cuid())
+  propertyId String
+  monat      String
+  mieteCent  Int      @default(0)
+  kostenCent Int      @default(0)
+  notiz      String   @default("")
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([propertyId, monat])
+}
