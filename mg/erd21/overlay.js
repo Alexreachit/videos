@@ -155,7 +155,7 @@ function earthUI(t) {
 }
 function restCard(t) {
   const s = pop(t, wt(8, /über/i) - .2, .4) * fade(t, TT.back - .15, TT.back); if (s <= .01 || !inSpace(t)) return '';
-  return `<div class="glass" style="left:50%;top:190px;transform:translateX(-50%) scale(${s});padding:14px 44px 18px;text-align:center"><div class="sub">es fehlen noch über</div><div style="font-size:120px;line-height:1;color:${ORANGE};white-space:nowrap">4.922 km</div></div>`;
+  return `<div class="glass" style="left:50%;top:190px;transform:translateX(-50%) scale(${s});padding:14px 44px 18px;text-align:center"><div class="sub">es fehlen noch über</div><div style="font-size:120px;line-height:1;color:${ORANGE};white-space:nowrap">4.921 km</div></div>`;
 }
 function commentCard(t) {
   const t0 = Lt(9).start - .05, s = pop(t, t0, .45); if (t < t0) return '';
@@ -169,7 +169,7 @@ function flash(t) {
   if (t > TT.space - .45 && t < TT.space) a = Math.max(a, ez((t - TT.space + .45) / .45)); if (t >= TT.space) a = Math.max(a, 1 - (t - TT.space) / .22);
   const ab = t >= TT.boom - .03 ? Math.max(0, 1 - Math.abs(t - TT.boom - .03) / .32) : 0;
   let h = a > 0 ? `<div style="position:absolute;inset:0;background:#fff;opacity:${Math.min(1, Math.max(0, a)) * .92}"></div>` : '';
-  if (ab > 0) h += `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff3c0 0%,#ff9a20 45%,rgba(255,80,0,0) 85%);opacity:${ab * .75}"></div>`;
+  if (ab > 0) h += `<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#ffffff 0%,#7fe3ff 45%,rgba(40,170,255,0) 85%);opacity:${ab * .75}"></div>`;
   return h;
 }
 window.setTimeline = tl => { MG.TL = tl };
