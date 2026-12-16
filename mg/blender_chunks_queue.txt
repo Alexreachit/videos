@@ -1,1 +1,1 @@
-erd21/scene.py erd21b 600 300 samples=20 hrot=90
+erd21/scene.py erd21c 900 600 samples=20 hrot=90
