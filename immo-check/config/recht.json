@@ -1,0 +1,102 @@
+{
+  "_hinweis": "Alle Sätze mit Quelle und Stand. 'pruefung' sagt, wie belastbar der Eintrag ist: 'online-belegt' = in dieser Recherche über amtliche oder Fach-Quelle bestätigt; 'sekundaer' = nur über Ratgeber-/Fachseiten bestätigt; 'ungeprueft' = aus Gesetzeskenntnis übernommen, online nicht gegengeprüft. Vor einer Kaufentscheidung prüfen. Ersetzt keine Steuer-, Rechts- oder Finanzberatung.",
+  "stand": "2026-12-16",
+  "grunderwerbsteuer": {
+    "_quelle": "Landesgesetze nach Art. 105 Abs. 2a GG; Übersichten: pwc.de/de/steuern/die-grunderwerbsteuersaetze-in-deutschland-im-ueberblick.html, finanz.de, smart-rechner.de",
+    "laender": {
+      "BW": { "name": "Baden-Württemberg", "satz": "0.05", "pruefung": "sekundaer", "seit": "2011-11-05" },
+      "BY": { "name": "Bayern", "satz": "0.035", "pruefung": "sekundaer", "seit": "1997-01-01" },
+      "BE": { "name": "Berlin", "satz": "0.06", "pruefung": "ungeprueft", "seit": "2014-01-01" },
+      "BB": { "name": "Brandenburg", "satz": "0.065", "pruefung": "sekundaer", "seit": "2015-07-01" },
+      "HB": { "name": "Bremen", "satz": "0.055", "pruefung": "ungeprueft", "seit": "2019-07-01" },
+      "HH": { "name": "Hamburg", "satz": "0.055", "pruefung": "ungeprueft", "seit": "2023-01-01" },
+      "HE": { "name": "Hessen", "satz": "0.06", "pruefung": "ungeprueft", "seit": "2014-08-01" },
+      "MV": { "name": "Mecklenburg-Vorpommern", "satz": "0.06", "pruefung": "ungeprueft", "seit": "2019-07-01" },
+      "NI": { "name": "Niedersachsen", "satz": "0.05", "pruefung": "sekundaer", "seit": "2014-01-01" },
+      "NW": { "name": "Nordrhein-Westfalen", "satz": "0.065", "pruefung": "sekundaer", "seit": "2015-01-01" },
+      "RP": { "name": "Rheinland-Pfalz", "satz": "0.05", "pruefung": "sekundaer", "seit": "2012-03-01" },
+      "SL": { "name": "Saarland", "satz": "0.065", "pruefung": "sekundaer", "seit": "2015-01-01" },
+      "SN": { "name": "Sachsen", "satz": "0.055", "pruefung": "online-belegt", "seit": "2023-01-01", "url": "https://revosax.sachsen.de/vorschrift_gesamt/19800/44528.pdf" },
+      "ST": { "name": "Sachsen-Anhalt", "satz": "0.05", "pruefung": "sekundaer", "seit": "2012-03-01", "url": "https://www.finanz.de/steuern/grunderwerbsteuer/sachsen-anhalt/" },
+      "SH": { "name": "Schleswig-Holstein", "satz": "0.065", "pruefung": "sekundaer", "seit": "2014-01-01" },
+      "TH": { "name": "Thüringen", "satz": "0.05", "pruefung": "sekundaer", "seit": "2024-01-01", "url": "https://taxfoundation.org/de/data/all/eu-de/grunderwerbsteuersaetze-in-den-deutschen-bundeslaendern/" }
+    }
+  },
+  "kaufnebenkosten_schaetzwerte": {
+    "_hinweis": "Schätzwerte, keine Rechtssätze. Immer durch Angebot/Exposé ersetzen.",
+    "notar": { "satz": "0.015", "quelle": "GNotKG, übliche Größenordnung 1,0–1,5 % (Schätzung)", "pruefung": "ungeprueft" },
+    "grundbuch": { "satz": "0.005", "quelle": "GNotKG, übliche Größenordnung 0,5 % (Schätzung)", "pruefung": "ungeprueft" },
+    "makler": { "satz": "0.0357", "quelle": "Marktüblicher Käuferanteil 3,57 % inkl. USt (Schätzung); bei Wohnung/EFH an Verbraucher max. Hälfte, § 656c/§ 656d BGB", "pruefung": "ungeprueft" }
+  },
+  "afa": {
+    "_quelle": "§ 7 Abs. 4 Satz 1 Nr. 2 EStG i. d. F. JStG 2022; haufe.de, smartsteuer.de, datenbank.nwb.de",
+    "linear": [
+      { "fertigBis": "1924-12-31", "satz": "0.025", "norm": "§ 7 Abs. 4 S. 1 Nr. 2 Buchst. c EStG", "pruefung": "sekundaer" },
+      { "fertigVon": "1925-01-01", "fertigBis": "2022-12-31", "satz": "0.02", "norm": "§ 7 Abs. 4 S. 1 Nr. 2 Buchst. b EStG", "pruefung": "sekundaer" },
+      { "fertigVon": "2023-01-01", "satz": "0.03", "norm": "§ 7 Abs. 4 S. 1 Nr. 2 Buchst. a EStG", "pruefung": "sekundaer" }
+    ],
+    "kuerzereNutzungsdauer": { "norm": "§ 7 Abs. 4 S. 2 EStG", "hinweis": "Höherer Satz nur mit Nutzungsdauer-Gutachten möglich.", "pruefung": "sekundaer" },
+    "degressiv": { "satz": "0.05", "norm": "§ 7 Abs. 5a EStG", "bedingung": "Neubau-Wohngebäude, Baubeginn bzw. Kaufvertrag (Jahr der Fertigstellung) 01.10.2023–30.09.2029", "pruefung": "sekundaer", "url": "https://www.haufe.de/immobilien/wirtschaft-politik/abschreibung-in-der-steuer-degressive-afa-beim-wohnungsbau_84342_602294.html" },
+    "sonderAfa7b": { "satz": "0.05", "jahre": 4, "norm": "§ 7b EStG", "bedingung": "Neue Mietwohnung, Effizienzhaus 40 mit QNG, Bauantrag 2023–09/2029, Bemessungsgrundlage max. 4.000 €/m² – Details vor Nutzung prüfen (Quellen widersprüchlich)", "pruefung": "sekundaer" },
+    "denkmal": { "satzJahre1bis8": "0.09", "satzJahre9bis12": "0.07", "norm": "§ 7i EStG", "hinweis": "Nur für begünstigte Modernisierungskosten mit Bescheinigung der Denkmalbehörde, nicht für den Kaufpreis.", "pruefung": "ungeprueft" },
+    "moebel": { "nutzungsdauerJahre": 10, "quelle": "AfA-Tabelle (Einbauküche/Möbel ca. 10 bzw. 13 Jahre) – Schätzwert", "pruefung": "ungeprueft" }
+  },
+  "anschaffungsnaheHerstellungskosten": {
+    "grenze": "0.15",
+    "jahre": 3,
+    "basis": "Gebäudeanteil der Anschaffungskosten, Aufwand ohne USt",
+    "norm": "§ 6 Abs. 1 Nr. 1a EStG",
+    "folge": "Überschreitung: Aufwand erhöht AfA-Bemessungsgrundlage statt Sofortabzug",
+    "quelle": "iww.de, haufe.de (Fachbeiträge)",
+    "pruefung": "sekundaer"
+  },
+  "privatesVeraeusserungsgeschaeft": {
+    "frist_jahre": 10,
+    "norm": "§ 23 Abs. 1 S. 1 Nr. 1 EStG",
+    "hinweis": "Gewinn bei Verkauf innerhalb von 10 Jahren steuerpflichtig; AfA mindert die Anschaffungskosten.",
+    "pruefung": "ungeprueft"
+  },
+  "gewerblicherGrundstueckshandel": {
+    "objekte": 3,
+    "zeitraum_jahre": 5,
+    "quelle": "BMF-Schreiben v. 26.03.2004 (Drei-Objekt-Grenze)",
+    "hinweis": "Verkauf von mehr als 3 Objekten innerhalb von 5 Jahren nach Erwerb kann Gewerblichkeit begründen.",
+    "pruefung": "ungeprueft"
+  },
+  "verbilligteVermietung": {
+    "vollerAbzugAb": "0.66",
+    "pruefungAb": "0.50",
+    "norm": "§ 21 Abs. 2 EStG i. d. F. JStG 2020",
+    "hinweis": "≥ 66 % der ortsüblichen Miete: voller Werbungskostenabzug; 50–66 %: Totalüberschussprognose; < 50 %: anteilige Kürzung.",
+    "quelle": "lfst.bayern.de Merkblatt verbilligte Vermietung; haufe.de",
+    "pruefung": "online-belegt"
+  },
+  "erhaltungsruecklage": {
+    "hinweis": "Zuführungen zur Erhaltungsrücklage sind Werbungskosten erst bei Verwendung durch die WEG, nicht bei Zahlung (BFH-Rechtsprechung).",
+    "pruefung": "ungeprueft"
+  },
+  "mietrecht": {
+    "kappungsgrenzeStandard": { "satz": "0.20", "jahre": 3, "norm": "§ 558 Abs. 3 BGB", "pruefung": "ungeprueft" },
+    "eigenbedarfSperrfristUmwandlung": { "jahre": 3, "maxLandesrecht": 10, "norm": "§ 577a BGB", "url": "https://www.gesetze-im-internet.de/bgb/__577a.html", "pruefung": "online-belegt" },
+    "mietpreisbremse": { "satz": "0.10", "norm": "§ 556d BGB", "bundesfrist": "2029-12-31", "quelle": "bundesregierung.de – Verlängerung Mietpreisbremse", "pruefung": "online-belegt" },
+    "orte": {
+      "Leipzig": { "land": "SN", "mietpreisbremseBis": "2027-06-30", "kappungsgrenze": "0.15", "kappungsgrenzeBis": "ca. 2027-06-30 (Enddatum nicht bestätigt)", "sperrfrist577a": "keine Landesverlängerung bekannt (Mieterbund-Übersicht)", "milieuschutz": "Soziale Erhaltungsgebiete (§ 172 BauGB) in Teilen der Stadt – je Adresse bei der Stadt prüfen", "quelle": "medienservice.sachsen.de (Mietpreisbegrenzungs-VO 2026), l-iz.de 06/2025 und 10/2026", "pruefung": "sekundaer" },
+      "Halle (Saale)": { "land": "ST", "mietpreisbremseBis": null, "kappungsgrenze": "0.20", "sperrfrist577a": "nicht geprüft", "milieuschutz": "nicht geprüft", "quelle": "Keine Landesverordnung in Sachsen-Anhalt gefunden", "pruefung": "ungeprueft" },
+      "Jena": { "land": "TH", "mietpreisbremseBis": "2027-12-31", "kappungsgrenze": "0.15", "kappungsgrenzeBis": "evtl. 2029-09-30 (nur eine Quelle)", "sperrfrist577a": "nicht geprüft", "milieuschutz": "nicht geprüft", "quelle": "anwaltonline.com (Kabinett 09.12.2025), haufe.de, landager.com", "pruefung": "sekundaer" },
+      "Erfurt": { "land": "TH", "mietpreisbremseBis": "2027-12-31", "kappungsgrenze": "0.15", "kappungsgrenzeBis": "evtl. 2029-09-30 (nur eine Quelle)", "sperrfrist577a": "nicht geprüft", "milieuschutz": "nicht geprüft", "quelle": "anwaltonline.com (Kabinett 09.12.2025), haufe.de, landager.com", "pruefung": "sekundaer" },
+      "Gera": { "land": "TH", "mietpreisbremseBis": null, "kappungsgrenze": "0.20", "pruefung": "ungeprueft", "quelle": "Thüringer VO nennt nur Erfurt und Jena" },
+      "Naumburg (Saale)": { "land": "ST", "mietpreisbremseBis": null, "kappungsgrenze": "0.20", "pruefung": "ungeprueft", "quelle": "Keine Landesverordnung in Sachsen-Anhalt gefunden" },
+      "Zeitz": { "land": "ST", "mietpreisbremseBis": null, "kappungsgrenze": "0.20", "pruefung": "ungeprueft", "quelle": "Keine Landesverordnung in Sachsen-Anhalt gefunden" },
+      "Weißenfels": { "land": "ST", "mietpreisbremseBis": null, "kappungsgrenze": "0.20", "pruefung": "ungeprueft", "quelle": "Keine Landesverordnung in Sachsen-Anhalt gefunden" }
+    }
+  },
+  "energie": {
+    "gesetz": "Gebäudemodernisierungsgesetz (GModG), ersetzt GEG; verkündet 28.07.2026, in Kraft 29.07.2026",
+    "nachruestpflichtNachKauf": "Oberste Geschossdecke/Dach dämmen (U ≤ 0,24 W/m²K), ungedämmte Heizungs-/Warmwasserleitungen in unbeheizten Räumen dämmen – binnen 2 Jahren nach Eigentümerwechsel; bei ETW i. d. R. Sache der WEG",
+    "kesselAustausch30Jahre": "entfallen (§§ 71–73 GEG a. F. mit GModG weggefallen)",
+    "neueHeizung": "65-%-EE-Pflicht entfallen; neue Öl-/Gasheizungen erlaubt, ab 2029 steigender Bio-Anteil (Bio-Treppe)",
+    "risiko": "Verfassungsbeschwerde gegen GModG anhängig; Regeln gelten bis zur Entscheidung",
+    "quelle": "bundesregierung.de (Neues Gebäudemodernisierungsgesetz), ihk.de Lippe-Detmold, hausundgrund.de W17, verbraucherzentrale.de, cms.law 10/2026",
+    "pruefung": "sekundaer"
+  }
+}

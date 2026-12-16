@@ -1,0 +1,42 @@
+{
+  "_hinweis": "Gewichte und Schwellen der Bewertung. In der App unter Profil änderbar; dies sind die Startwerte.",
+  "gewichte": {
+    "cashflowRendite": 35,
+    "standort": 20,
+    "zustandEnergie": 15,
+    "finanzierungsrisiko": 15,
+    "mietpotenzial": 10,
+    "datenqualitaet": 5
+  },
+  "gruen": {
+    "minScore": 65,
+    "stressReserveMonateMin": 12,
+    "stressDscrMin": "0.9"
+  },
+  "gelb": {
+    "maxPreisabschlag": "0.20"
+  },
+  "ko": {
+    "dscrUnter": "0.8",
+    "erbbaurechtRestlaufzeitUnterJahre": 60,
+    "sonderumlageUeberReserve": true,
+    "mietrueckstaende": true,
+    "hochwasserHoch": true,
+    "beleihungUeber": "1.15"
+  },
+  "pflichtfelder": [
+    "kaufpreis",
+    "wohnflaeche",
+    "bundesland",
+    "kaltmieteIst",
+    "hausgeldNichtUmlagefaehig",
+    "erhaltungsruecklageZufuehrung",
+    "baujahr",
+    "zins",
+    "tilgung",
+    "energieKlasse",
+    "erhaltungsruecklageHoehe",
+    "protokolleGeprueft",
+    "sonderumlagenGeplant"
+  ]
+}
