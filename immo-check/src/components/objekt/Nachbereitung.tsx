@@ -96,8 +96,8 @@ export function NachKaufTab({ id, a, ist }: { id?: string; a: Analyse; ist: IstP
       {zeilen.length > 0 ? (
         <>
           <div className="card"><h3 className="mb-1 font-semibold">Kumulierter Cashflow vor Steuern: Plan vs. Ist</h3>
-            <JahresLinien daten={zeilen.map((z) => ({ jahr: z.nr, plan: Math.round(z.kumPlan.toNumber()), ist: Math.round(z.kumIst.toNumber()) }))} nulllinie serien={[{ key: "plan", label: "Plan", farbe: "var(--s1)", gestrichelt: true }, { key: "ist", label: "Ist", farbe: "var(--s2)" }]} />
-            <p className="text-[11px] text-muted">x-Achse: Monat seit Beginn der Erfassung (J = laufende Nummer).</p>
+            <JahresLinien daten={zeilen.map((z) => ({ jahr: z.nr, plan: Math.round(z.kumPlan.toNumber()), ist: Math.round(z.kumIst.toNumber()) }))} nulllinie xLabel={(j) => zeilen[j - 1]?.monat ?? ""} tipLabel={(j) => `Monat ${zeilen[j - 1]?.monat ?? ""}`} serien={[{ key: "plan", label: "Plan", farbe: "var(--s1)", gestrichelt: true }, { key: "ist", label: "Ist", farbe: "var(--s2)" }]} />
+            
           </div>
           <div className="card overflow-x-auto">
             <table className="tbl text-xs"><thead><tr><th>Monat</th><th className="text-right">Miete Plan</th><th className="text-right">Miete Ist</th><th className="text-right">Kosten Plan</th><th className="text-right">Kosten Ist</th><th className="text-right">Rate</th><th className="text-right">CF Plan</th><th className="text-right">CF Ist</th><th className="text-right">Abw.</th><th>Notiz</th><th></th></tr></thead>

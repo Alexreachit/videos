@@ -31,7 +31,10 @@ export function parseDe(input: string | null | undefined): string | null {
   const hatKomma = s.includes(",");
   const punkte = (s.match(/\./g) || []).length;
   if (hatKomma) s = s.replace(/\./g, "").replace(",", ".");
-  else if (punkte > 1 || /^\-?\d{1,3}\.\d{3}$/.test(s)) s = s.replace(/\./g, "");
+  else if (punkte > 1 || /^-?[1-9]\d{0,2}\.\d{3}$/.test(s)) s = s.replace(/\./g, "");
   if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
   return s;
 }
+
+/** Prüft gespeicherte Dezimalwerte (Maschinenformat "1234.56"), ohne deutsche Tausenderlogik. */
+export const istDezimal = (s: string) => /^-?\d+(\.\d+)?$/.test(s);

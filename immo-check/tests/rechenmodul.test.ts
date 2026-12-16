@@ -22,6 +22,8 @@ describe("Formatierung (de-DE, ohne Float)", () => {
     expect(parseDe("150.000")).toBe("150000");
     expect(parseDe("4,5 %")).toBe("4.5");
     expect(parseDe("0.04")).toBe("0.04");
+    expect(parseDe("0.043")).toBe("0.043"); // kein Tausenderpunkt bei führender 0
+    expect(parseDe("1.500")).toBe("1500");
     expect(parseDe("abc")).toBeNull();
     expect(parseDe("")).toBeNull();
   });
