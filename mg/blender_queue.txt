@@ -1,1 +1,1 @@
-erd21/scene.py stills=45,127,525,818,895,958,991,1308 samples=20 pct=50 hrot=90
+erd21/scene.py stills=127,700 samples=20 pct=50 hrot=90

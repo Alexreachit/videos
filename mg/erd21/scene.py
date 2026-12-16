@@ -633,12 +633,12 @@ def sticks(pts, sc=(.5, .5, .5), z0=0.):   # Tag 18: viele kleine Sprengsaetze (
 def shovels(pts):   # Tag 19: Ladung = Diamant-Schaufeln (Blatt + Holzstiel), kreuz und quer gestapelt, zu EINEM Objekt verbunden
     objs = []
     for x, y, z in pts:
-        yaw = rnd.uniform(-.5, .5) + (math.pi / 2 if rnd.random() < .5 else 0.); tilt = rnd.uniform(-.12, .12); c, s_ = math.cos(yaw), math.sin(yaw)
-        b = prim("cube", (x + c * .42, y + s_ * .42, z + .03), (.15, .12, .02), rot=(tilt, 0, yaw), m=DIAM_C); objs.append(b)
-        h = prim("cylinder", (x - c * .12, y - s_ * .12, z + .04), (.018, .018, .45), rot=(0, math.pi / 2 + tilt, yaw), m=HANDLE_M, vertices=8); objs.append(h)
+        yaw = rnd.uniform(-.25, .25) + (math.pi if rnd.random() < .5 else 0.); tilt = rnd.uniform(-.1, .1); c, s_ = math.cos(yaw), math.sin(yaw)
+        b = prim("cube", (x + c * .3, y + s_ * .3, z + .03), (.13, .1, .018), rot=(tilt, 0, yaw), m=DIAM_C); objs.append(b)
+        h = prim("cylinder", (x - c * .12, y - s_ * .12, z + .04), (.016, .016, .3), rot=(0, math.pi / 2 + tilt, yaw), m=HANDLE_M, vertices=8); objs.append(h)
     return _join(objs)
-T(shovels([(-2.5 + ix * .42, -.75 + iy * .3, 1.1 + .05 * lay) for lay in range(2) for ix in range(7) for iy in range(6)]))
-TR(shovels([(-7.6 + ix * .42, -.75 + iy * .3, 1.11 + .05 * lay) for lay in range(2) for ix in range(8) for iy in range(6)]))
+T(shovels([(-2.05 + ix * .36 + rnd.uniform(-.05, .05), -.6 + iy * .24, 1.12 + .06 * lay) for lay in range(4) for ix in range(6) for iy in range(6)]))
+TR(shovels([(-7.15 + ix * .36 + rnd.uniform(-.05, .05), -.6 + iy * .24, 1.13 + .06 * lay) for lay in range(4) for ix in range(7) for iy in range(6)]))
 # ======================================================= Tag 13: KONSTIS LASTER (Kopie von Joels Laster ohne Anhaenger, blau, faehrt voraus)
 TPAINT2 = pbr("truck_blue", "#1f5fbf", .32, coat=.8); KSHIRT = pbr("konsti_shirt", "#2f3a2f", .8)
 TRUCK2 = empty("truck_konsti"); TRUCK2.parent = TRUCK; TRUCK2.location = (SH.KONSTI_DX, 0, 0)
