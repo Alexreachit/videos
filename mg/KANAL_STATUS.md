@@ -928,3 +928,15 @@
 - LANGVIDEO (fällig 16.12.): NICHT gebaut – laut NEUAUSRICHTUNG erst nach Auswertung des neuen Stils, und ys_rope hat noch keine auswertbaren Zahlen. Neu entscheiden, sobald ys_rope oder ys_pigs einige hundert Aufrufe hat.
 - NÄCHSTE TERMINE: Short fällig 19.12. (Ideen: Gänse vom Kapitol, Griechisches Feuer, Wikinger-Berserker). Gemini-Limit: höchstens ~12 Bilder je Video einplanen.
 - Auswertung nächster Lauf: ys_rope (kommt die Ausspielung noch?), ys_pigs (17.12. 19:00). Bleibt auch ys_pigs bei fast 0 Aufrufen, Ursache am Kanal/Upload suchen.
+
+## Lauf 2026-12-17 ~08:51 MEZ (Routine, Automatik)
+- Chrome erreichbar. 18 Abos (+7 in 28 T). 28 T: 12.706 Aufrufe, 41,0 h. 48 h: 13 Aufrufe. Traffic 28 T laut Übersicht: YouTube-Suche 46 %, Funktionen zur Auswahl von Inhalten 34 %, Videovorschläge 13 %.
+- Shorts: ys_rope J7eUjJnlT4g nach ~38 h weiter nur 2 Aufrufe (100 % Kanalseiten, 0 aus dem Shorts-Feed; typisch wären ~1.000). Geprüft: öffentlich, nicht für Kinder, keine Hinweise, keine Warnung in den Studio-Mitteilungen,
+  Short spielt auf youtube.com/shorts normal ab (dabei im eingeloggten Konto geöffnet -> kann 1 eigenen Aufruf erzeugt haben). Ursache weiter unbekannt. Neuer Stil damit NICHT bewertbar.
+  hatton 218 | Lufthansa 618 | yen 1.605 | toilet 1.505 | dry 1.550 | coin 1.550 | Ford 1.452. Länder nicht abgelesen.
+- Langform: yt_gold24 8 Aufrufe | diamonds23 8 | tunnels22 4 | ruined21 18 | found20 3 | treasure19 37. CTR heute nicht abgelesen.
+- ys_pigs qrLm9YYxeO4: heute 17.12. 19:00 "Geplant", keine Hinweise (Detailseite geprüft).
+- Takt: heute kein Short fällig (ys_pigs geplant). Nichts gebaut, hochgeladen oder geändert. Langvideo (fällig 16.12.) weiter zurückgestellt: neuer Stil hat noch keine auswertbaren Zahlen.
+- Vorbereitet: mg/research_greekfire.md (Griechisches Feuer, Rus vor Konstantinopel 941) für den Short 19.12.; offene Prüfpunkte stehen dort.
+- NÄCHSTE TERMINE: Short fällig 19.12. (im Lauf 18.12. bauen, Vorlage mg/ys_pigs, höchstens ~12 Gemini-Bilder). Langvideo: nach den ys_pigs-Zahlen entscheiden.
+- Auswertung nächster Lauf: ys_pigs (17.12. 19:00). Bleibt es ebenfalls bei fast 0 Aufrufen -> Upload-Einstellungen/Datei von ys_rope + ys_pigs mit ys_yen vergleichen.
