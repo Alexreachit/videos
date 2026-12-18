@@ -1,0 +1,22 @@
+Zeile 0: 0.05-3.72  Why a fleet of a thousand ships was terrified of fifteen old wrecks.
+Zeile 1: 3.82-8.31  In 941, Prince Igor and the Rus sail on Constantinople.
+Zeile 2: 8.41-11.67  A writer of the time says: more than a thousand ships.
+TTS Versuch 1 fehlgeschlagen: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+Zeile 3: 11.77-16.21  But the emperor's navy is far away. Only fifteen rotting old ships are left.
+Zeile 4: 16.31-19.87  So he has them patched up, and fitted with strange bronze tubes.
+Zeile 5: 19.97-23.04  Igor's ships surround them. He wants the Greeks alive.
+Zeile 6: 23.14-25.15  Then the tubes open fire!
+Zeile 7: 25.25-27.82  A fire that keeps burning on the water.
+Zeile 8: 27.92-31.31  The Rus jump overboard. They choose the sea over the flames.
+Zeile 9: 31.41-34.19  And the recipe for that fire is lost to this day.
+Zeile 10: 34.29-36.16  Would you have jumped?
+  Worker 548: 100/274 Frames, 17s
+  Worker 0: 100/274 Frames, 19s
+  Worker 274: 100/274 Frames, 20s
+  Worker 822: 100/274 Frames, 36s
+  Worker 0: 200/274 Frames, 40s
+  Worker 548: 200/274 Frames, 41s
+  Worker 274: 200/274 Frames, 41s
+  Worker 822: 200/274 Frames, 57s
+1096 Frames in 65s
+FERTIG output/ys_fire_final.mp4 36.56s
