@@ -1,0 +1,94 @@
+{
+ "title": "Short: Greek fire vs. the Rus fleet 941 (Gemini 2.5D layers)",
+ "_sources": "YouTube Short: Why a fleet of 1,000 ships feared 15 old wrecks (Rus attack on Constantinople, 941)\nStil: Gemini-2D-Illustrationen in Ebenen + Parallax/Puppet-Animation (Vorlage ys_pigs / ys_rope)\nSources (checked 2026-12-18):\nWikipedia \"Rus'-Byzantine War (941-944)\": May 941; Liudprand gives 1,000 ships (\"most credible\" per modern historians, 10,000 in other sources -> not used);\n  15 retired ships fitted out with throwers of Greek fire fore and aft; Greek fire hurled through tubes; \"The Rus', seeing the flames, jumped overboard,\n  preferring water to fire\" (Liudprand, from his step-father who was envoy in Constantinople).\nLiutprand of Cremona, Antapodosis V.15 (via azbyka.ru commentary): main fleet away fighting elsewhere; emperor had the half-ruined chelandia repaired\n  and fire-throwers put at bow, stern and sides; Igor wanted to take the Greeks alive.\nWorld History Encyclopedia \"Greek Fire\": bronze tubes with syphon pump; \"burned especially well on water\"; \"the formula has long been lost\";\n  941 Romanos I used it against the attacking Rus fleet.\nNot used: 10,000 ships, lightning from heaven, executions of prisoners, commander names besides Igor/Romanos.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.22,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why a fleet of a thousand ships was terrified of fifteen old wrecks.",
+   "spec": {
+    "shot": "hook",
+    "mood": "tense"
+   }
+  },
+  {
+   "text": "In 941, Prince Igor and the Rus sail on Constantinople.",
+   "spec": {
+    "shot": "igor"
+   }
+  },
+  {
+   "text": "A writer of the time says: more than a thousand ships.",
+   "spec": {
+    "shot": "fleet"
+   }
+  },
+  {
+   "text": "But the emperor's navy is far away. Only fifteen rotting old ships are left.",
+   "spec": {
+    "shot": "emperor"
+   }
+  },
+  {
+   "text": "So he has them patched up, and fitted with strange bronze tubes.",
+   "spec": {
+    "shot": "dock"
+   }
+  },
+  {
+   "text": "Igor's ships surround them. He wants the Greeks alive.",
+   "spec": {
+    "shot": "surround"
+   }
+  },
+  {
+   "text": "Then the tubes open fire!",
+   "spec": {
+    "shot": "fire",
+    "cut": true
+   }
+  },
+  {
+   "text": "A fire that keeps burning on the water.",
+   "spec": {
+    "shot": "burn"
+   }
+  },
+  {
+   "text": "The Rus jump overboard. They choose the sea over the flames.",
+   "spec": {
+    "shot": "jump"
+   }
+  },
+  {
+   "text": "And the recipe for that fire is lost to this day.",
+   "spec": {
+    "shot": "lost"
+   }
+  },
+  {
+   "text": "Would you have jumped?",
+   "spec": {
+    "shot": "end"
+   }
+  }
+ ]
+}
