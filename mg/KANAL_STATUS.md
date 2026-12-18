@@ -352,7 +352,7 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen; ab 13.12.: KEINE Benachrichtigungen mehr, s. ANLEITUNG)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 14.12.): … ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. | ys_rope J7eUjJnlT4g 15.12. (NEUER STIL) | ys_pigs qrLm9YYxeO4 17.12. (geplant) -> nächster fällig 19.12.
+- Short-Termine (Stand 14.12.): … ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. | ys_rope J7eUjJnlT4g 15.12. (NEUER STIL) | ys_pigs qrLm9YYxeO4 17.12. | ys_fire oaJ4GzwfrUg 19.12. (geplant) -> nächster fällig 21.12.
 - Langvideo-Termine (Stand 14.12.): yt_diamonds23 6U-YYFhNxck 10.12. | yt_gold24 bF9RNOgqM-c 13.12. -> nächstes fällig 16.12. (laut Neuausrichtung erst nach Auswertung des Test-Shorts ys_rope im neuen Stil). Langvideo in Arbeit: keins.
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
@@ -940,3 +940,23 @@
 - Vorbereitet: mg/research_greekfire.md (Griechisches Feuer, Rus vor Konstantinopel 941) für den Short 19.12.; offene Prüfpunkte stehen dort.
 - NÄCHSTE TERMINE: Short fällig 19.12. (im Lauf 18.12. bauen, Vorlage mg/ys_pigs, höchstens ~12 Gemini-Bilder). Langvideo: nach den ys_pigs-Zahlen entscheiden.
 - Auswertung nächster Lauf: ys_pigs (17.12. 19:00). Bleibt es ebenfalls bei fast 0 Aufrufen -> Upload-Einstellungen/Datei von ys_rope + ys_pigs mit ys_yen vergleichen.
+
+## Lauf 2026-12-18 ~08:51–10:00 MEZ (Routine, Automatik)
+- Chrome erreichbar. 18 Abos (+7 in 28 T). 28 T: 12.700 Aufrufe, 40,7 h. 48 h: nur 11 Aufrufe (ganzer Kanal).
+- Shorts: ys_pigs qrLm9YYxeO4 nach ~14 h: 1 Aufruf, 0 einzelne Zuschauer (typisch wären ~669) | ys_rope J7eUjJnlT4g 3 | hatton 218 | Lufthansa 618 | yen 1.605 | toilet 1.505 | dry 1.550 | coin 1.550.
+  -> Auch der 2. Short im neuen Stil bekommt praktisch keine Ausspielung im Shorts-Feed. Geprüft: Datei ys_pigs vs. ys_yen (1080x1920, 30 fps, H.264, AAC 44,1 kHz, ähnlich) – kein Unterschied;
+  Einstellungen ys_pigs: nicht für Kinder, KI-Kennzeichnung "Nein" (kein realistischer Inhalt), keine Hinweise/Einschränkungen in der Liste.
+  Hypothesen (offen): a) Kanal-weiter Einbruch seit ~14.12. (alle älteren Shorts stehen still, Kanal 48 h = 11 Aufrufe), b) Themenwechsel Geld -> Geschichte, Zielgruppe passt nicht, c) Gemini-Bilder (SynthID) werden anders behandelt.
+  Nächster Test, falls ys_fire auch bei ~0 bleibt: einen Short OHNE Gemini-Bilder im neuen Thema oder ein Geld-Thema im neuen Stil, um a/b/c zu trennen.
+- Langform: keine neuen Zahlen abgelesen (yt_gold24 zuletzt 8 Aufrufe). Langvideo (fällig 16.12.) weiter zurückgestellt: neuer Stil nicht bewertbar.
+- SHORT GEBAUT + GEPLANT: ys_fire "Why 1,000 Ships Were Terrified of 15 Old Wrecks 🔥" ID oaJ4GzwfrUg, öffentlich 19.12.2026 19:00 (GMT+1, Bestätigungsdialog), nicht für Kinder, 36,5 s, Ø -20,1 dB / max -2,9 dB.
+  Rus-Angriff auf Konstantinopel Mai 941: Hook "1,000 SHIPS vs. 15 WRECKS" -> Igor -> 1.000+ Schiffe (Zähler, "a writer of the time") -> Kaiser Romanos, Flotte weg, 15 morsche Schiffe -> geflickt + Bronzerohre
+  -> umzingelt ("He wants the Greeks alive") -> Feuerstrahl (cut) -> Feuer auf dem Wasser -> Rus springen über Bord -> Rezept verloren -> "Would you have jumped?" (Loop zum Hook).
+  Fakten: Wikipedia Rus'-Byzantine War 941–944 (Liudprand, 15 ausgemusterte Schiffe, Rohre, über Bord gesprungen), World History Encyclopedia Greek Fire (Bronzerohre, brennt auf Wasser, Formel verloren). NICHT: 10.000 Schiffe, Blitz-Legende, Hinrichtungen.
+  Bilder: 10 Gemini-Bilder im Chat "Archimedes Character Creation" (4 Hintergründe: Meer vor Konstantinopel, Thronsaal, Werft, Bosporus; Igor, Kaiser Romanos, Rus-Schiff, morsche Galeere, reparierte Galeere mit Löwen-Rohr, springender Krieger).
+  Gemini antwortete 1x "no image-generation calls remain in this turn" -> erneut senden ging. Atlas im 2. Tab nach Hochscrollen (infinite-scroller.chat-history scrollTop=0); drawImage direkt vom <img> (fetch auf blob: scheitert).
+  Technik NEU (mg/ys_fire/scene.html): ship() = Schiff mit Wasserlinie (Rumpf unten per Wellen-clip-path abgeschnitten, Schaum, Schaukeln, burn = Flammen + Rauch an Deck), flameT() Flammenzunge, jet() Feuerstrahl, seaFire() brennender Wasserteppich, splash(), stamp().
+  Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Feuerstrahl zu kurz/unter Untertiteln -> Schiff höher/rechts, Strahl ab "open"; Flammenreihen zu regelmäßig -> zufällig, Mitte frei; Springer größer)
+  -> Render v1 mg-batch Run 50257023841 -> Kontaktblätter 2 B/s komplett + 2 Einzelbilder voll angesehen: ok. Upload 2-Pass 1950k = 9,6 MB.
+- NÄCHSTE TERMINE: Short fällig 21.12. (im Lauf 20.12. bauen). Langvideo: erst wenn ein Short im neuen Stil auswertbare Zahlen hat.
+- Auswertung nächster Lauf: ys_pigs/ys_rope (kommt noch Ausspielung?), ys_fire ab 19.12. 19:00; Kanal-Gesamtaufrufe 48 h beobachten (Hypothese a).
