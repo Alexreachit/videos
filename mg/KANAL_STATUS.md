@@ -960,3 +960,11 @@
   -> Render v1 mg-batch Run 50257023841 -> Kontaktblätter 2 B/s komplett + 2 Einzelbilder voll angesehen: ok. Upload 2-Pass 1950k = 9,6 MB.
 - NÄCHSTE TERMINE: Short fällig 21.12. (im Lauf 20.12. bauen). Langvideo: erst wenn ein Short im neuen Stil auswertbare Zahlen hat.
 - Auswertung nächster Lauf: ys_pigs/ys_rope (kommt noch Ausspielung?), ys_fire ab 19.12. 19:00; Kanal-Gesamtaufrufe 48 h beobachten (Hypothese a).
+
+## Lauf 2026-12-19 ~08:51 MEZ (Routine, Automatik)
+- Chrome erreichbar. 18 Abos. 28 T: 12.669 Aufrufe. 48 h: nur 6 Aufrufe (ganzer Kanal; 18.12.: 11) -> Einbruch kanalweit hält an (Hypothese a wird wahrscheinlicher).
+- Shorts: ys_pigs qrLm9YYxeO4 2 Aufrufe nach ~38 h | ys_rope J7eUjJnlT4g 3 | hatton 218 | Lufthansa 618. ys_fire oaJ4GzwfrUg heute 19.12. 19:00 "Geplant" (Liste geprüft).
+- Langform: yt_gold24 10 | diamonds23 8 | tunnels22 4 | ruined21 18 | found20 3. CTR nicht abgelesen.
+- Takt: heute kein Short fällig (ys_fire geplant). Langvideo weiter zurückgestellt (neuer Stil nicht bewertbar). Nichts gebaut, hochgeladen oder geändert.
+- NÄCHSTE TERMINE: Short fällig 21.12. (im Lauf 20.12. bauen). Bleibt ys_fire nach ~14 h auch bei ~0: Trenn-Test laut 18.12. (Short ohne Gemini-Bilder ODER Geld-Thema im neuen Stil).
+- Auswertung nächster Lauf: ys_fire (19.12. 19:00), Kanal-48-h-Aufrufe.
