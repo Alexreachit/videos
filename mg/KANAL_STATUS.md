@@ -968,3 +968,23 @@
 - Takt: heute kein Short fällig (ys_fire geplant). Langvideo weiter zurückgestellt (neuer Stil nicht bewertbar). Nichts gebaut, hochgeladen oder geändert.
 - NÄCHSTE TERMINE: Short fällig 21.12. (im Lauf 20.12. bauen). Bleibt ys_fire nach ~14 h auch bei ~0: Trenn-Test laut 18.12. (Short ohne Gemini-Bilder ODER Geld-Thema im neuen Stil).
 - Auswertung nächster Lauf: ys_fire (19.12. 19:00), Kanal-48-h-Aufrufe.
+
+## Lauf 2026-12-20 ~08:51–10:30 MEZ (Routine, Automatik)
+- Chrome erreichbar. 18 Abos (+7 in 28 T). 28 T: 12.659 Aufrufe, 40,7 h. 48 h: 144 Aufrufe (19.12.: 6) -> Ausspielung läuft wieder an.
+- Shorts: ys_fire oaJ4GzwfrUg nach ~14 h: 135 Aufrufe (typisch 535), 41,5 % bis zum Ende angesehen / 58,5 % weggewischt (hatton 12,8 %, yen 46,1 %), Ø Wiedergabe 52 %, 2 Likes, 91 % Shorts-Feed.
+  -> ERSTER Short im neuen Stil (Gemini-Ebenen + "Why X feared Y"), der ausgespielt wird; Bindung deutlich besser als die letzten c3-Raub-Shorts. Hypothese c (Gemini-Bilder gesperrt) damit unwahrscheinlich.
+  ys_pigs 2 | ys_rope 3 | hatton 218 | Lufthansa 618 | yen 1.605 | toilet 1.505 | dry 1.553 | coin 1.550 | Ford 1.452.
+- Erkenntnis: Geschichts-Story mit großer Zahl im Hook ("1,000 SHIPS vs. 15 WRECKS") + Feuer/Action trägt; weiter so (Kontrast-Hook, Gemini-Ebenen, 36–40 s).
+- SHORT GEBAUT + GEPLANT: ys_geese "Why Ancient Rome Punished Its Dogs – and Honored Its Geese 🪿" ID 67FBzQmvdEM, öffentlich 21.12.2026 19:00 (Bestätigungsdialog), nicht für Kinder, 40,2 s, Ø -20,2 dB / max -2,9 dB.
+  Gallier am Kapitol ~390 v. Chr.: Hook "DOGS: PUNISHED / GEESE: HONORED" (schlafender Hund + schnatternde Gans mit Krone) -> Rom brennt -> letzte Römer auf dem Kapitol -> hungern, essen die Gänse der Juno nicht
+  -> Gallier klettern nachts -> Wachen + Hunde schlafen -> Gänse schnattern (cut) -> Manlius wacht auf -> Schild, erster Gallier fällt vom Felsen -> jährliche Prozession Gänse in Gold/Purpur -> Hunde bestraft -> "Team goose or team dog?" (Loop zum Hook).
+  Fakten: Livius 5.47 (Perseus), Wikipedia Supplicia canum, World History Encyclopedia Sack of Rome; im Video "Ancient writers say", Beschreibung "parts legend". Nicht: Hinrichtung des Wachpostens, Brennus/Lösegeld, Datum 3. Aug. (mg/research_geese.md)
+  Bilder: 11 Gemini-Bilder im Chat "Archimedes Character Creation" (4 Hintergründe: brennendes Rom, Kapitol nachts, Felswand, Festumzug; Gallier kletternd/fallend, Manlius, schlafende Wache, Gans, Hund, Gans auf Sänfte) – kein Limit erreicht.
+  Brennendes-Rom-Bild zeigte ein Kolosseum (anachronistisch) -> per Zoom/Versatz aus dem Bild geschoben.
+  Gemini-Eingabe per JS: Feld anklicken bzw. focus(), dann document.execCommand('insertText') (innerHTML wegen TrustedHTML gesperrt), Button aria-label "Nachricht senden". Atlas-Download diesmal direkt im selben Tab ok.
+  Technik NEU (mg/ys_geese/scene.html, Vorlage ys_fire): zzz() Schlaf-Z, embers() Glut, petals() Blüten, honkL() Schall-Bögen, night(); SFX 'honk' neu in produce.py (nicht angehört, nur Pegel).
+  Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Tiere unten abgeschnitten, zwei Römer überlappend + schlafende Wache in falscher Szene, Gallier in der Schild-Szene fast unsichtbar/Timing, Stempel über Untertiteln, Sänfte abgeschnitten -> korrigiert)
+  -> Render v1 mg-batch Run 50599840149 -> Kontaktblätter 2 B/s komplett + Einzelbilder (letzter Frame = Hook, 11,5 s) angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 1800k = 9,8 MB.
+- Langvideo: weiter zurückgestellt; ys_fire ist der erste auswertbare Short im neuen Stil -> im Lauf 21./22.12. bei stabil guten Zahlen (ys_fire/ys_geese) Langvideo im neuen Stil (16:9, Gemini-Ebenen) beginnen.
+- NÄCHSTE TERMINE: Short fällig 23.12. (im Lauf 22.12. bauen; Ideen: Wikinger-Berserker, Hannibals Alpenüberquerung, Mongolen + Kamikaze-Taifun 1281). Langvideo: Entscheidung 21./22.12.
+- Auswertung nächster Lauf: ys_fire (Endstand), ys_geese ab 21.12. 19:00, Kanal-48-h.
