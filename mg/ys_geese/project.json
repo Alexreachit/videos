@@ -1,0 +1,100 @@
+{
+ "title": "Short: The geese of the Capitol (Gemini 2.5D layers)",
+ "_sources": "YouTube Short: Why ancient Rome punished its dogs and honored its geese (Gauls attack the Capitol, ~390 BC)\nStil: Gemini-2D-Illustrationen in Ebenen + Parallax/Puppet-Animation (Vorlage ys_fire)\nSources (checked 2026-12-20), see mg/research_geese.md:\nLivy 5.47: night climb up the cliff, sentries and even the dogs not woken; sacred geese of Juno, spared despite the scarcity of food, cackle;\n  Marcus Manlius wakes, knocks the first Gaul down with the boss of his shield.\nWikipedia \"Supplicia canum\": annual procession: geese decked in gold and purple carried on a litter; dogs punished (hung on a fork/cross, Pliny/Servius) for not barking.\nWorld History Encyclopedia \"The Sack of Rome by the Gauls, 390 BCE\": Gauls burned the city, Romans held only the Capitol.\nNot used: execution of the sentry, ransom/Brennus, August 3 date, numbers.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.22,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why ancient Rome punished its dogs, and honored its geese.",
+   "spec": {
+    "shot": "hook",
+    "mood": "tense"
+   }
+  },
+  {
+   "text": "Around 390 BC, the Gauls burn Rome.",
+   "spec": {
+    "shot": "burn"
+   }
+  },
+  {
+   "text": "The last Romans hold one steep hill: the Capitol.",
+   "spec": {
+    "shot": "hill"
+   }
+  },
+  {
+   "text": "They are starving, but they never touch the sacred geese of Juno.",
+   "spec": {
+    "shot": "hungry"
+   }
+  },
+  {
+   "text": "One dark night, the Gauls climb the cliff in total silence.",
+   "spec": {
+    "shot": "climb"
+   }
+  },
+  {
+   "text": "The guards don't notice. Even the dogs stay asleep.",
+   "spec": {
+    "shot": "sleep"
+   }
+  },
+  {
+   "text": "But the geese wake up!",
+   "spec": {
+    "shot": "honk",
+    "cut": true
+   }
+  },
+  {
+   "text": "Their honking wakes a soldier named Marcus Manlius.",
+   "spec": {
+    "shot": "wake"
+   }
+  },
+  {
+   "text": "He slams his shield into the first Gaul, and knocks him off the cliff.",
+   "spec": {
+    "shot": "fall"
+   }
+  },
+  {
+   "text": "Ancient writers say: every year after, Rome carried geese in gold and purple.",
+   "spec": {
+    "shot": "parade"
+   }
+  },
+  {
+   "text": "And the dogs? They were punished.",
+   "spec": {
+    "shot": "dogs"
+   }
+  },
+  {
+   "text": "Team goose, or team dog?",
+   "spec": {
+    "shot": "end"
+   }
+  }
+ ]
+}

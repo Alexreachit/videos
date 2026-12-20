@@ -856,6 +856,14 @@ def synth(events, dur, music=True):
             ph = 2 * np.pi * np.cumsum(f) / SR; am = np.minimum(ta / .05, 1) * np.minimum((l - ta) / .2, 1) * (.75 + .25 * np.sin(2 * np.pi * 48 * ta))
             sig = np.tanh(sum(np.sin(h * ph) / h ** .7 for h in range(1, 8)) * .8) * am
             base_add(sig * .13 * e.get("g", 1.0), t, e.get("pan", .2))
+        elif k == "honk":  # Gaense-Schnattern: nasaler, rauer Ton mit Knick nach oben/unten (n = Anzahl)
+            for j in range(int(e.get("n", 1))):
+                l = .2 + .05 * (j % 2); ta = np.arange(int(l * SR)) / SR
+                f = (430 + 40 * (j % 3)) * (1 + .18 * np.sin(np.pi * ta / l)) + 25 * np.sin(2 * np.pi * 31 * ta)
+                ph = 2 * np.pi * np.cumsum(f) / SR; am = np.minimum(ta / .015, 1) * np.minimum((l - ta) / .05, 1)
+                sig = np.tanh(sum(np.sin(h * ph) / h ** .5 for h in (1, 2, 3, 4, 5, 6, 7)) * 1.6) * am
+                sig = sig + .3 * np.diff(sig, prepend=0) * 6
+                base_add(sig * .09 * e.get("g", 1.0), t + j * .24, e.get("pan", .2) * (1 if j % 2 else -1))
         elif k == "hammer":  # Holzklopfen (Steg wird gebaut)
             add(tone(320, .12, .55, .001, .05, (1, 2.3)), t); add(np.diff(lp(rng.normal(0, 1, int(.02*SR)), 3), prepend=0) * .8, t)
     return L, R, music_arr
