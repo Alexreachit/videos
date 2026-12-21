@@ -352,8 +352,10 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen; ab 13.12.: KEINE Benachrichtigungen mehr, s. ANLEITUNG)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 14.12.): … ys_lufthansa YhmBFDZfjs8 11.12. | ys_hatton l0BRrMlEHjY 13.12. | ys_rope J7eUjJnlT4g 15.12. (NEUER STIL) | ys_pigs qrLm9YYxeO4 17.12. | ys_fire oaJ4GzwfrUg 19.12. (geplant) -> nächster fällig 21.12.
-- Langvideo-Termine (Stand 14.12.): yt_diamonds23 6U-YYFhNxck 10.12. | yt_gold24 bF9RNOgqM-c 13.12. -> nächstes fällig 16.12. (laut Neuausrichtung erst nach Auswertung des Test-Shorts ys_rope im neuen Stil). Langvideo in Arbeit: keins.
+- Short-Termine (Stand 21.12.): … ys_rope J7eUjJnlT4g 15.12. | ys_pigs qrLm9YYxeO4 17.12. | ys_fire oaJ4GzwfrUg 19.12. | ys_geese 67FBzQmvdEM 21.12. -> nächster fällig 23.12. (ys_snakes, Recherche mg/research_snakes.md), danach 25.12. (Hatra, mg/research_hatra.md).
+- Langvideo-Termine: yt_diamonds23 10.12. | yt_gold24 bF9RNOgqM-c 13.12. -> überfällig seit 16.12. LANGVIDEO IN ARBEIT (Plan 21.12.): yt_weapons25 "6 Strange Weapons That Terrified Ancient Armies" (16:9, Gemini-Ebenen),
+  Fälle = Short-Geschichten mit vorhandenen Figuren-PNGs: Gänse (ys_geese), Schweine (ys_pigs), Archimedes-Klaue (ys_rope), Griechisches Feuer (ys_fire), Insekten-Töpfe Hatra, #1 Schlangen-Töpfe Hannibal (Hook ab Sek. 0).
+  Neu nötig: je Fall 1–2 Hintergründe 16:9 aus Gemini (~10) + Thumbnail. Fortschritt: Recherche 2 neue Fälle fertig; Rest offen. Bau nach ys_snakes (Assets wiederverwenden).
 - Ideen-Vorrat Shorts: Fyre Festival 2017 | Ronaldo/Coca-Cola-Flaschen 2021 (-$4 Mrd. Börsenwert) | Mt. Gox | Lustig-ähnliche Betrüger.
 - Animations-Test: ys_pizza = komplett Code-gezeichnete Objekte (Pizza, Bitcoin-Münze, Röhrenmonitor, Handy) im Sky-Stil, kein Gemini (PC-Downloads nicht erreichbar). Mit Blockbuster (ebenfalls Code-Objekte) vergleichen.
 - 2026-11-16 13:45: ys_pizza FERTIG (mg-batch Run 43867215996, 25,9 s, Ø -20,6 dB / max -3,5 dB, Loop geprüft, Kontaktblätter angesehen: Endkarte überlappte mit Hook-Titel -> korrigiert, neu gerendert).
@@ -988,3 +990,16 @@
 - Langvideo: weiter zurückgestellt; ys_fire ist der erste auswertbare Short im neuen Stil -> im Lauf 21./22.12. bei stabil guten Zahlen (ys_fire/ys_geese) Langvideo im neuen Stil (16:9, Gemini-Ebenen) beginnen.
 - NÄCHSTE TERMINE: Short fällig 23.12. (im Lauf 22.12. bauen; Ideen: Wikinger-Berserker, Hannibals Alpenüberquerung, Mongolen + Kamikaze-Taifun 1281). Langvideo: Entscheidung 21./22.12.
 - Auswertung nächster Lauf: ys_fire (Endstand), ys_geese ab 21.12. 19:00, Kanal-48-h.
+
+## Lauf 2026-12-21 ~23:15 MEZ (Routine, Automatik, geplant 07:51 UTC, erst 22:13 UTC gestartet)
+- Chrome erreichbar. 18 Abos (+7 in 28 T). 28 T: 12.450 Aufrufe, 40,2 h. 48 h: 69 Aufrufe (20.12.: 144).
+- Shorts: ys_geese 67FBzQmvdEM ~4 h nach Veröffentlichung: 0 Aufrufe, 0 Zuschauer (typisch 350) – wie ys_rope/ys_pigs am Anfang; nächster Lauf prüfen.
+  ys_fire oaJ4GzwfrUg nach ~2 Tagen: 162 Aufrufe (typisch 598), 0,4 h, 0 Abos, 91 % Shorts-Feed, 6 % Suche -> Welle nach ~14 h gestoppt. pigs 2 | rope 3 | hatton 218 | Lufthansa 618 | yen 1.605.
+- Langform: keine neuen Zahlen abgelesen (Kanal "Gerade angesehen": diamonds23 1, Prohibition-Short 4).
+- Erkenntnis: Neuer Stil bekommt Ausspielung nur unregelmäßig (fire ja, rope/pigs nein, geese bisher nein); Kanal-Einbruch seit ~14.12. hält an. Thema/Animation noch nicht sicher bewertbar.
+  Bindung fire (41,5 %) war gut -> Geschichten-Stil beibehalten; Kontrast-Hook "X vs. Y" weiter.
+- Takt: kein Short fällig (geese heute geplant/veröffentlicht). Nichts gebaut, hochgeladen oder geändert (späte Startzeit).
+- Vorbereitet: mg/research_snakes.md (Hannibals Schlangen-Töpfe, Nepos Hann. 10–11) für Short 23.12.; mg/research_hatra.md (Herodian 3.9, Insekten – KEINE Skorpione) für 25.12.
+  Langvideo-Plan yt_weapons25 im Automatik-Plan (setzt die Short-Geschichten zu einem Countdown zusammen, Figuren-PNGs wiederverwenden).
+- NÄCHSTE TERMINE: Short 23.12. (Lauf 22.12. bauen: ys_snakes, Vorlage mg/ys_geese, ~11 Gemini-Bilder). Langvideo yt_weapons25 ab 23.12. (16:9-Hintergründe in Gemini, max. ~12/Tag).
+- Auswertung nächster Lauf: ys_geese (bekommt es Ausspielung?), Kanal-48-h.
