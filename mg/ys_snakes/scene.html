@@ -85,7 +85,7 @@ function rays(x,y,t,col,p){if(p<=0)return'';let a='';for(let i=0;i<14;i++){const
 function flameT(x,y,h,t,i){if(h<3)return'';const hh=h*(.8+.25*Math.sin(t*13+i*1.7)+.1*Math.sin(t*23+i)),ww=h*.55*(1+.12*Math.sin(t*9+i*2.1)),sk=Math.sin(t*7+i)*8;
  return `<div style="position:absolute;left:${(x-ww/2).toFixed(0)}px;top:${(y-hh).toFixed(0)}px;width:${ww.toFixed(0)}px;height:${hh.toFixed(0)}px;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;transform:skewX(${sk.toFixed(1)}deg);transform-origin:50% 100%;background:radial-gradient(ellipse at 50% 85%,#fffbe0 0,#ffe066 18%,#ff9a1a 42%,#e8401a 62%,#e8401a00 74%);mix-blend-mode:screen"></div>`}
 function glow(col,op){return op>0?`<div style="position:absolute;inset:0;background:${col};mix-blend-mode:screen;opacity:${op.toFixed(3)}"></div>`:''}
-function stamp(x,y,txt,p,o={}){if(p<=0)return'';const s=lerp(2.2,1,ez(Math.min(1,p)));return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${o.rot||-12}deg) scale(${s.toFixed(3)});opacity:${Math.min(1,p*3).toFixed(2)};padding:10px 40px;border:12px solid #c0281e;border-radius:18px;color:#c0281e;font:700 ${o.size||150}px/1 P;letter-spacing:6px">${txt}</div>`}
+function stamp(x,y,txt,p,o={}){if(p<=0)return'';const s=lerp(2.2,1,ez(Math.min(1,p)));return `<div style="position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${o.rot||-12}deg) scale(${s.toFixed(3)});opacity:${Math.min(1,p*3).toFixed(2)};padding:10px 40px;border:12px solid #c0281e;border-radius:18px;color:#c0281e;font:700 ${o.size||150}px/1 P;letter-spacing:6px;white-space:nowrap">${txt}</div>`}
 // ---------- Kamera-Helfer
 const C3=(x,y,z,r=0)=>({x,y,z,r});
 function camLerp(a,b,q){return {x:lerp(a.x,b.x,q),y:lerp(a.y,b.y,q),z:Math.exp(lerp(Math.log(a.z),Math.log(b.z),q)),r:lerp(a.r||0,b.r||0,q)}}
@@ -159,7 +159,7 @@ const SH={
   return {w,u}},
  herald(t,k){const a=S(k),q=sg(t,a-.2,E(k)+.2),tk=WT(k,'king'),tl=WT(k,'letter');const cam=camLerp(C3(-60,20,1.08),C3(40,0,1.14),q);
   let w=layer(.35,cam,bg('bg_open'));
-  const bx=lerp(150,470,ei(cl(t,a-.1,E(k)+.3)));
+  const bx=lerp(260,520,ei(cl(t,a-.1,E(k)+.3)));
   let s=ship('ship_p',870,SEA_Y+40,560,t,{ph:2})+TX(880,SEA_Y-240,'👑',{size:90,rot:8,p:cl(t,tk-.1,tk+.15)});
   s+=ship('ship_b',bx,SEA_Y+540,460,t,{ph:4,flip:true,rk:3})+wake(bx-200,SEA_Y+540,t,.6,-1)+TX(bx+20,SEA_Y+340+Math.sin(t*3)*12,'📜',{size:110,p:cl(t,a,a+.3),rot:Math.sin(t*2)*8});
   w+=layer(1.0,cam,s);
@@ -201,7 +201,7 @@ const SH={
   return {w,u,cut:tb-.05}},
  flee(t,k){const a=S(k),q=sg(t,a-.2,E(k)+.2),tt=WT(k,'terrified'),tr=WT(k,'runs');const cam=camLerp(C3(40,0,1.12),C3(-40,20,1.0),q);
   let w=layer(.35,cam,bg('bg_open'));
-  let s='';[[0,SEA_Y-20,380],[.2,SEA_Y+130,470],[.1,SEA_Y+320,540],[.3,SEA_Y+520,620]].forEach(([d,y,sw],i)=>{const tm=Math.max(0,t-(tt-.2+d));const x=640-tm*tm*200-tm*110+i*110;s+=ship('ship_p',x,y,sw,t,{ph:i,rot:-2})+wake(x+sw*.4,y,t,sw/500,1)});
+  let s='';[[0,SEA_Y-20,380],[.2,SEA_Y+130,470],[.1,SEA_Y+320,540],[.3,SEA_Y+520,620]].forEach(([d,y,sw],i)=>{const tm=Math.max(0,t-(tt-.2+d));const x=700-tm*tm*70-tm*90+i*110;s+=ship('ship_p',x,y,sw,t,{ph:i,rot:-2})+wake(x+sw*.4,y,t,sw/500,1)});
   w+=layer(1.0,cam,s);
   const u=TX(540,240,'😱 TERRIFIED',{size:110,p:cl(t,tt-.1,tt+.15),col:'#fff',rot:-3})+pill(540,400,'🏃 THE WHOLE FLEET RUNS',{p:cl(t,tr-.15,tr+.15),size:52,bg:'#35e08a'});
   return {w,u}}
