@@ -6,17 +6,17 @@ Zeile 4: 16.39-19.29  Before the battle, he sends the enemy king a letter.
 Zeile 5: 19.39-22.89  It's just a joke, but now Hannibal knows which ship is the king's.
 Zeile 6: 22.99-26.33  All his ships attack that one ship, and the king flees.
 Zeile 7: 26.43-29.79  Then the pots start flying, and the enemy sailors laugh.
+Zeile 8: 29.89-33.08  Until the pots break, and the decks are full of snakes!
+Zeile 9: 33.18-35.94  Terrified, the whole fleet turns and runs.
 TTS Versuch 1 fehlgeschlagen: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
-Zeile 8: 29.89-32.99  Until the pots break, and the decks are full of snakes!
-Zeile 9: 33.09-35.89  Terrified, the whole fleet turns and runs.
-Zeile 10: 35.99-37.87  Would you have laughed too?
-  Worker 287: 100/287 Frames, 23s
-  Worker 574: 100/287 Frames, 23s
-  Worker 861: 100/287 Frames, 26s
-  Worker 0: 100/287 Frames, 29s
-  Worker 574: 200/287 Frames, 42s
-  Worker 287: 200/287 Frames, 45s
-  Worker 861: 200/287 Frames, 48s
-  Worker 0: 200/287 Frames, 53s
-1148 Frames in 70s
-FERTIG output/ys_snakes_final.mp4 38.27s
+Zeile 10: 36.04-37.91  Would you have laughed too?
+  Worker 288: 100/288 Frames, 27s
+  Worker 576: 100/288 Frames, 27s
+  Worker 864: 100/285 Frames, 30s
+  Worker 0: 100/288 Frames, 35s
+  Worker 576: 200/288 Frames, 50s
+  Worker 288: 200/288 Frames, 53s
+  Worker 864: 200/285 Frames, 57s
+  Worker 0: 200/288 Frames, 64s
+1149 Frames in 83s
+FERTIG output/ys_snakes_final.mp4 38.31s
