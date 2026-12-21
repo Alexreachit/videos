@@ -22,7 +22,7 @@ function WT(k,w){const l=TL.lines[k];const ws=l.words||[];for(const x of ws){if(
 const IMGS=['bg_open','bg_dock','bg_deck','bg_court','hannibal','king','sailor_laugh','sailor_scared','pot','snake','ship_b','ship_p'];
 const NAT={};
 // Puppet-Daten: neck = Halslinie (Anteil der Bildhoehe von oben), feet = Fussboden (Anteil), cx = Kopfmitte x (Anteil)
-const FIG={hannibal:{neck:.355,feet:.99,cx:.45,hx:.38,h0:.1,h1:.66},king:{neck:.33,feet:.97,cx:.45,hx:.38,h0:.18,h1:.6},sailor_laugh:{neck:.33,feet:.99,cx:.4,hx:.3,h0:0,h1:.6},sailor_scared:{neck:.37,feet:.97,cx:.55,hx:.6,h0:.38,h1:.85}};
+const FIG={hannibal:{neck:.355,feet:.99,cx:.45,hx:.38,h0:.1,h1:.78},king:{neck:.33,feet:.97,cx:.45,hx:.38,h0:.18,h1:.68},sailor_laugh:{neck:.33,feet:.99,cx:.4,hx:.3,h0:0,h1:.62},sailor_scared:{neck:.37,feet:.97,cx:.55,hx:.6,h0:.28,h1:.88}};
 const src=k=>`img/${k}.${k.startsWith('bg_')?'jpg':'png'}`;
 // ---------- Ebenen
 function layer(d,cam,inner,o={}){const z=1+(cam.z-1)*d;
