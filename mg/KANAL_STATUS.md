@@ -352,7 +352,7 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen; ab 13.12.: KEINE Benachrichtigungen mehr, s. ANLEITUNG)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 21.12.): … ys_rope J7eUjJnlT4g 15.12. | ys_pigs qrLm9YYxeO4 17.12. | ys_fire oaJ4GzwfrUg 19.12. | ys_geese 67FBzQmvdEM 21.12. -> nächster fällig 23.12. (ys_snakes, Recherche mg/research_snakes.md), danach 25.12. (Hatra, mg/research_hatra.md).
+- Short-Termine (Stand 21.12.): … ys_rope J7eUjJnlT4g 15.12. | ys_pigs qrLm9YYxeO4 17.12. | ys_fire oaJ4GzwfrUg 19.12. | ys_geese 67FBzQmvdEM 21.12. | ys_snakes KdmvLMinhS4 23.12. (geplant) -> nächster fällig 25.12. (Hatra, mg/research_hatra.md).
 - Langvideo-Termine: yt_diamonds23 10.12. | yt_gold24 bF9RNOgqM-c 13.12. -> überfällig seit 16.12. LANGVIDEO IN ARBEIT (Plan 21.12.): yt_weapons25 "6 Strange Weapons That Terrified Ancient Armies" (16:9, Gemini-Ebenen),
   Fälle = Short-Geschichten mit vorhandenen Figuren-PNGs: Gänse (ys_geese), Schweine (ys_pigs), Archimedes-Klaue (ys_rope), Griechisches Feuer (ys_fire), Insekten-Töpfe Hatra, #1 Schlangen-Töpfe Hannibal (Hook ab Sek. 0).
   Neu nötig: je Fall 1–2 Hintergründe 16:9 aus Gemini (~10) + Thumbnail. Fortschritt: Recherche 2 neue Fälle fertig; Rest offen. Bau nach ys_snakes (Assets wiederverwenden).
@@ -1003,3 +1003,15 @@
   Langvideo-Plan yt_weapons25 im Automatik-Plan (setzt die Short-Geschichten zu einem Countdown zusammen, Figuren-PNGs wiederverwenden).
 - NÄCHSTE TERMINE: Short 23.12. (Lauf 22.12. bauen: ys_snakes, Vorlage mg/ys_geese, ~11 Gemini-Bilder). Langvideo yt_weapons25 ab 23.12. (16:9-Hintergründe in Gemini, max. ~12/Tag).
 - Auswertung nächster Lauf: ys_geese (bekommt es Ausspielung?), Kanal-48-h.
+
+## 2026-12-22 ~00:30 MEZ: Alex live "zeit für ein neues video" -> Short gebaut + geplant
+- SHORT: ys_snakes "Why an Entire Navy Was Terrified of Clay Pots 🐍" ID KdmvLMinhS4, öffentlich 23.12.2026 19:00 (Bestätigungsdialog), nicht für Kinder, 38,3 s, Ø -20,6 dB / max -3,6 dB.
+  Hannibals Schlangen-Töpfe (Nepos Hann. 10–11): Hook "A WHOLE NAVY vs. CLAY POTS" (panischer Seemann + Schlangen an Deck) -> Hannibal ~2.200 J., "on the run" -> kleines Königreich vs. größere Flotte
+  -> Schlangen lebend in Tontöpfe (SEALED) -> Brief an den König -> "just a joke", Zielkreis auf Königsschiff -> alle gegen eins, König flieht -> Töpfe fliegen, Seeleute lachen
+  -> Töpfe zerbrechen (cut), Schlangen -> Flotte flieht -> "Would you have laughed too?" (Loop). Beschreibung: 3 Quellen (DCC Nepos 10, 11; attalus.org) + Hinweis "ancient writer ~150 years later".
+  Bilder: 8 neue Gemini-Bilder im Chat "Archimedes Character Creation" (bg_deck, bg_court, hannibal, king, sailor_laugh, sailor_scared, pot, snake); danach TAGESLIMIT erreicht (Bote im Boot + 2. Schiff fehlten)
+  -> wiederverwendet: bg_open + bg_dock (ys_fire), ship.png (ys_rope) als Pergamon-Schiff; Bithynien-Schiff = gleiches Bild mit blau umgefärbtem Segel (Python), Bote = kleines blaues Schiff + 📜.
+  Technik NEU (mg/ys_snakes/scene.html): ship() mit Wasserlinie/Schaum/Schaukeln, wake(), shards() Topfscherben, arc() Flugbahn, snake() Pop-up, target(); SFX 'hiss' + 'shatter' neu in produce.py (nur Pegel geprüft). Untertitel y 1440 (statt 1300, Köpfe frei).
+  Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Untertitel über Gesichtern, Schiffe zu klein/falsche Richtung, Text abgeschnitten, Stempel über Untertitel) -> v1 mg-batch Run 50916287519 -> Kontaktblätter 2 B/s angesehen:
+  Stempel "ON THE RUN" umgebrochen, Flotte zu schnell weg, Bote halb aus dem Bild -> v2 Run 50919342643 -> angesehen + Einzelbilder voll: Puppet-Naht an Köpfen (h0/h1 zu eng) -> v3 Run 50921979585 -> Kontaktblatt 1 B/s angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 1900k = 9,8 MB.
+- NÄCHSTE TERMINE: Short fällig 25.12. (Hatra-Insekten, mg/research_hatra.md; Gemini-Limit erst wieder frei). Langvideo yt_weapons25 weiter offen (16:9-Hintergründe in Gemini).
