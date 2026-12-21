@@ -864,6 +864,18 @@ def synth(events, dur, music=True):
                 sig = np.tanh(sum(np.sin(h * ph) / h ** .5 for h in (1, 2, 3, 4, 5, 6, 7)) * 1.6) * am
                 sig = sig + .3 * np.diff(sig, prepend=0) * 6
                 base_add(sig * .09 * e.get("g", 1.0), t + j * .24, e.get("pan", .2) * (1 if j % 2 else -1))
+        elif k == "hiss":  # Schlangen-Zischen: helles Rauschen (Hochpass), An- und Abschwellen, d = Laenge
+            l = max(e.get("d", .7), .25); m = int(l * SR); ta = np.arange(m) / SR; nz = rng.standard_normal(m)
+            sig = (nz - lp(nz, 3)) * np.minimum(ta / .06, 1) * np.minimum((l - ta) / .25, 1) * (.8 + .2 * np.sin(2 * np.pi * 9 * ta))
+            base_add(sig * .16 * e.get("g", 1.0), t, e.get("pan", .3))
+        elif k == "shatter":  # Tontopf zerbricht: dumpfer Schlag + Scherben-Klirren
+            add(tone(180, .15, .5, .001, .06, (1, 2.7)), t)
+            m = int(.35 * SR); ta = np.arange(m) / SR; nz = rng.standard_normal(m)
+            sig = (nz - lp(nz, 6)) * np.exp(-ta * 14) * .5
+            for j in range(7):
+                i0 = int((.01 + .035 * j + .01 * (j % 3)) * SR); f0 = 1800 + 700 * ((j * 3) % 5)
+                sig[i0:i0 + 1200] += np.sin(2 * np.pi * f0 * np.arange(1200) / SR) * np.exp(-np.arange(1200) / 250) * .25
+            base_add(sig * e.get("g", 1.0), t, e.get("pan", 0))
         elif k == "hammer":  # Holzklopfen (Steg wird gebaut)
             add(tone(320, .12, .55, .001, .05, (1, 2.3)), t); add(np.diff(lp(rng.normal(0, 1, int(.02*SR)), 3), prepend=0) * .8, t)
     return L, R, music_arr

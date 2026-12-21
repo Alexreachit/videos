@@ -1,0 +1,94 @@
+{
+ "title": "Short: Hannibal's snake pots (Gemini 2.5D layers)",
+ "_sources": "YouTube Short: Why an entire navy was terrified of clay pots (Hannibal's snake jars, Bithynia vs. Pergamon, ~2,200 years ago)\nStil: Gemini-2D-Illustrationen in Ebenen + Parallax/Puppet-Animation (Vorlage ys_geese)\nSources (checked 2026-12-21), see mg/research_snakes.md:\nCornelius Nepos, Hannibal 10: Hannibal at the court of King Prusias of Bithynia, at war with Eumenes II of Pergamon (Rome's ally, stronger);\n  outnumbered at sea, he had as many venomous snakes as possible collected alive and put into earthenware jars;\n  ordered all ships to attack only Eumenes' ship, promised a reward.\nNepos, Hannibal 11: before the battle a herald in a boat brings a letter to the king (everyone thinks of peace), points out the king's ship;\n  the letter contains only mockery; Eumenes' ship is attacked by all, the king flees to the shore;\n  jars are thrown at the other ships, at first the sailors laugh; then they see their ships full of snakes, terrified, they turn and flee.\n  Hannibal won by cleverness rather than force.\nNot used: catapults, exact year, ship numbers, snake species, Hannibal's eye.",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "scene": "scene.html",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+16%",
+ "lead": 0.05,
+ "gap": 0.1,
+ "tail": 0.4,
+ "crf": 20,
+ "music": {
+  "style": "cinematic",
+  "bpm": 100,
+  "gain": 0.22,
+  "duck_ratio": 2
+ },
+ "sfx_vary": true,
+ "sfx_gain": 0.5,
+ "lines": [
+  {
+   "text": "Why an entire navy was terrified of clay pots.",
+   "spec": {
+    "shot": "hook",
+    "mood": "tense"
+   }
+  },
+  {
+   "text": "About 2,200 years ago, Hannibal, Rome's most feared enemy, is on the run.",
+   "spec": {
+    "shot": "court"
+   }
+  },
+  {
+   "text": "Now he fights for a small kingdom, against a much bigger navy.",
+   "spec": {
+    "shot": "fleets"
+   }
+  },
+  {
+   "text": "So he has poisonous snakes caught alive, and sealed in clay pots.",
+   "spec": {
+    "shot": "pots"
+   }
+  },
+  {
+   "text": "Before the battle, he sends the enemy king a letter.",
+   "spec": {
+    "shot": "herald"
+   }
+  },
+  {
+   "text": "It's just a joke, but now Hannibal knows which ship is the king's.",
+   "spec": {
+    "shot": "mark"
+   }
+  },
+  {
+   "text": "All his ships attack that one ship, and the king flees.",
+   "spec": {
+    "shot": "attack"
+   }
+  },
+  {
+   "text": "Then the pots start flying, and the enemy sailors laugh.",
+   "spec": {
+    "shot": "laugh"
+   }
+  },
+  {
+   "text": "Until the pots break, and the decks are full of snakes!",
+   "spec": {
+    "shot": "snakes",
+    "cut": true
+   }
+  },
+  {
+   "text": "Terrified, the whole fleet turns and runs.",
+   "spec": {
+    "shot": "flee"
+   }
+  },
+  {
+   "text": "Would you have laughed too?",
+   "spec": {
+    "shot": "end"
+   }
+  }
+ ]
+}
