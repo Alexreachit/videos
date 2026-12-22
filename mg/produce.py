@@ -876,6 +876,14 @@ def synth(events, dur, music=True):
                 i0 = int((.01 + .035 * j + .01 * (j % 3)) * SR); f0 = 1800 + 700 * ((j * 3) % 5)
                 sig[i0:i0 + 1200] += np.sin(2 * np.pi * f0 * np.arange(1200) / SR) * np.exp(-np.arange(1200) / 250) * .25
             base_add(sig * e.get("g", 1.0), t, e.get("pan", 0))
+        elif k == "buzz":  # Insektenschwarm: mehrere leicht verstimmte Saegezahn-Summtoene mit Flattern, d = Laenge
+            l = max(e.get("d", 1.0), .3); m = int(l * SR); ta = np.arange(m) / SR; sig = np.zeros(m)
+            for j in range(5):
+                f = (190 + 37 * j) * (1 + .04 * np.sin(2 * np.pi * (5 + j) * ta + j))
+                ph = np.cumsum(f) / SR; saw = 2 * (ph % 1) - 1
+                sig += saw * (.6 + .4 * np.sin(2 * np.pi * (23 + 4 * j) * ta + j))
+            sig = lp(sig, 6) * np.minimum(ta / .15, 1) * np.minimum((l - ta) / .3, 1) / 5
+            base_add(sig * .22 * e.get("g", 1.0), t, e.get("pan", 0))
         elif k == "hammer":  # Holzklopfen (Steg wird gebaut)
             add(tone(320, .12, .55, .001, .05, (1, 2.3)), t); add(np.diff(lp(rng.normal(0, 1, int(.02*SR)), 3), prepend=0) * .8, t)
     return L, R, music_arr
