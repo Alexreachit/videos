@@ -146,7 +146,7 @@ const SH={
  end(t,k){return SH.hook(t,k)},
  city(t,k){const a=S(k),q=sg(t,a-.2,E(k)+.2),te=WT(k,'emperor'),tse=WT(k,'septimius'),th=WT(k,'hatra'),tm=WT(k,'mountain');const cam=camLerp(C3(0,40,1.0),C3(-20,-60,1.14),q);
   let w=layer(.35,cam,bg('bg_city'));
-  const inn=ez(cl(t,te-.3,te+.3));
+  const inn=ez(cl(t,a+.1,a+.8));
   w+=layer(1.05,cam,shadow(760,1930,520)+fig('severus',lerp(1300,780,inn),1950,1080,{t,ph:1}));
   const u=pill(540,215,'~1,800 YEARS AGO',{p:cl(t,a+.05,a+.3),size:58})+TX(540,360,'SEPTIMIUS SEVERUS',{size:84,p:cl(t,tse-.1,tse+.15),col:'#ffd166',rot:-2})+pill(540,480,'👑 ROMAN EMPEROR',{p:cl(t,te-.1,te+.2),size:44,bg:'#9b4dca',fg:'#fff'})
    +pill(330,1040,'🏜️ HATRA',{p:cl(t,th-.1,th+.2),size:60,bg:'#ff5d5d',fg:'#fff',rot:-4})+pill(330,1160,'⛰️ ON A MOUNTAIN',{p:cl(t,tm-.1,tm+.2),size:42});
@@ -175,10 +175,10 @@ const SH={
   w+=layer(1.05,cam,shadow(300,1900,440)+fig('sold',300,1910,720,{t,ph:1,tilt:-8})+shadow(820,1930,420)+fig('sold',830,1940,680,{t,ph:3,flip:true,tilt:6}));
   const u=TX(540,260,'🏺 CLAY POTS?',{size:104,p:cl(t,tp-.1,tp+.15),rot:-3});
   return {w,u}},
- swarm(t,k){const a=S(k),ti=WT(k,'inside'),tw=WT(k,'writer'),tp=WT(k,'poisonous'),tf=WT(k,'flying');const tb=a+.05;const q=cl(t,a-.1,E(k)+.3);let cam=camLerp(C3(0,0,1.02),C3(0,-30,1.15,-2),q);cam=shake(cam,t,tb,30,.4);cam=shake(cam,t,tp,26,.4);
+ swarm(t,k){const a=S(k),ti=WT(k,'inside'),tw=WT(k,'writer'),tp=WT(k,'poisonous'),tf=WT(k,'flying');const tb=a+.4;const q=cl(t,a-.1,E(k)+.3);let cam=camLerp(C3(0,0,1.02),C3(0,-30,1.15,-2),q);cam=shake(cam,t,tb,30,.4);cam=shake(cam,t,tp,26,.4);
   let w=layer(.35,cam,bg('bg_wall',{f:'brightness(.9)'}));
-  let s=shards(540,1750,t,tb,1.2);if(t<tb)s+=ob('pot',540,1640,220);
-  const sp=ez(cl(t,tb,tp+.4));s+=swarm(540,lerp(1700,1150,sp),lerp(80,560,sp),t,18,sp,{sz:lerp(60,110,sp)});
+  let s=shards(540,1750,t,tb,1.2);if(t<tb)s+=ob('pot',540,lerp(200,1640,Math.pow(cl(t,a-.1,tb),2)),220,{rot:(t-a)*300});
+  const sp=ez(cl(t,tb,tb+1.0));s+=swarm(540,lerp(1700,1150,sp),lerp(80,560,sp),t,18,sp,{sz:lerp(60,110,sp)});
   const big=ez(cl(t,tf-.3,tf+.3));if(big>0)s+=ob('bug',540+Math.sin(t*6)*40,lerp(1600,950,big),lerp(100,640,big),{rot:Math.sin(t*14)*6,sh:0});
   w+=layer(1.0,cam,s);
   const u=pill(540,230,'📜 AN ANCIENT WRITER SAYS',{p:cl(t,tw-.2,tw+.1),size:44})+TX(540,380,'POISONOUS',{size:130,p:cl(t,tp-.08,tp+.12),col:'#35e08a',rot:-5})+TX(540,530,'FLYING INSECTS!',{size:100,p:cl(t,tf-.08,tf+.12),col:'#ffd166',rot:3});
@@ -228,7 +228,7 @@ window.sfxEvents=()=>{const ev=[],add=(k,t,o={})=>ev.push(Object.assign({k,t:+t.
   if(sp.shot==='walls'){add('impact',WT(k,'high'));add('whoosh',WT(k,'archers'),{d:.4});add('pop',WT(k,'archers'))}
   if(sp.shot==='siege'){for(let i=0;i<5;i++)add('thud',a+.2+i*.45+1.1,{pan:-.2+i*.1});add('impact',WT(k,'machine'))}
   if(sp.shot==='drop'){add('whoosh',WT(k,'dropping'),{d:.5});add('pop',WT(k,'pots'))}
-  if(sp.shot==='swarm'){add('shatter',a+.05);add('buzz',a+.1,{d:2.2,g:1.2});add('pop',WT(k,'writer'));add('impact',WT(k,'poisonous'));add('impact',WT(k,'flying'))}
+  if(sp.shot==='swarm'){add('shatter',a+.4);add('buzz',a+.45,{d:2.2,g:1.2});add('pop',WT(k,'writer'));add('impact',WT(k,'poisonous'));add('impact',WT(k,'flying'))}
   if(sp.shot==='sting'){add('buzz',a,{d:2});add('pop',WT(k,'eyes'));add('thud',WT(k,'sting'));add('pop',WT(k,'bare'))}
   if(sp.shot==='heat'){add('pop',WT(k,'heat'));add('pop',WT(k,'sickness'));add('impact',WT(k,'enemy'))}
   if(sp.shot==='retreat'){add('pop',WT(k,'gives'));add('pop',WT(k,'afraid'));add('thud',WT(k,'whole'))}
