@@ -107,3 +107,41 @@ model Actual {
 
   @@unique([propertyId, monat])
 }
+
+/// Inserat aus einer Suchauftrags-Mail (automatischer Abruf). Geldwerte als Dezimal-String.
+model Inserat {
+  id          String   @id @default(cuid())
+  schluessel  String   @unique
+  portal      String
+  url         String
+  titel       String   @default("")
+  kaufpreis   String?
+  wohnflaeche String?
+  zimmer      String?
+  kaltmiete   String?
+  plz         String?
+  ort         String?
+  ausschnitt  String   @default("")
+  mailBetreff String   @default("")
+  mailDatum   DateTime?
+  status      String   @default("neu")
+  propertyId  String?
+  createdAt   DateTime @default(now())
+}
+
+/// Protokoll der Abrufe und Merker für bereits gelesene Mails.
+model AbrufLauf {
+  id        String   @id @default(cuid())
+  start     DateTime @default(now())
+  quelle    String
+  mails     Int      @default(0)
+  gefunden  Int      @default(0)
+  neu       Int      @default(0)
+  fehler    String   @default("")
+}
+
+model AbrufStand {
+  id          String @id
+  uidValidity String
+  letzteUid   Int
+}

@@ -31,6 +31,7 @@ Weitere Befehle:
 | `npm test` | alle Tests (Rechenmodul, Pflicht-Testfall, Demo-Objekte, Import-Parser) |
 | `npm run build && npm start` | Produktionsversion |
 | `npm run seed` | Demo-Objekte erneut laden (vorhandene Demos werden ersetzt) |
+| `npm run inserate` | Suchauftrags-Mails einmal abrufen (ohne laufende App) |
 | `npm run lint` | Code-Prüfung |
 
 Die Daten liegen in `prisma/immo.db`. Sicherung: Menü **Daten → Sicherung herunterladen** (JSON).
@@ -77,6 +78,40 @@ Fläche, Zimmer, Baujahr, Miete, Hausgeld, Provision, Energiekennwerte, Adresse 
 Nichts wird übernommen, bevor du die Werte bestätigst bzw. korrigierst. Übernommene Werte haben die Quelle „Exposé“.
 Gescannte PDFs (Bilder) werden nicht erkannt – dann Text abtippen oder in der Detailanalyse erfassen.
 Portale werden nicht automatisch ausgelesen (kein Scraping).
+
+### 5a. Inserate automatisch (Menü „Inserate“)
+Neue Inserate kommen **automatisch** in die App – über die Benachrichtigungs-Mails deiner Portal-Suchaufträge.
+Es werden keine Portalseiten ausgelesen (das verbieten die Portale), sondern nur Mails, die du ohnehin bekommst.
+
+**Einmalig einrichten (ca. 10 Minuten):**
+1. Eigenes, kostenloses Postfach nur für Suchaufträge anlegen (z. B. Gmail). Bei Gmail: Zwei-Faktor-Anmeldung
+   aktivieren und unter „App-Passwörter“ ein Passwort für „Immo-Check“ erzeugen.
+2. Bei ImmoScout24, Immowelt und Kleinanzeigen mit dieser Adresse Suchaufträge anlegen
+   (Eigentumswohnung kaufen, deine Orte + Umkreis, Preisgrenze, Benachrichtigung per E-Mail).
+3. In `.env` eintragen (Vorlage in `.env.example`) und die App neu starten:
+   ```
+   IMAP_HOST="imap.gmail.com"
+   IMAP_USER="deine-suchauftraege@gmail.com"
+   IMAP_PASS="app-passwort"
+   ```
+4. Auf der Seite „Inserate“ deine **Schätzwerte** eintragen: typische Kaltmiete €/m² je Ort (z. B. aus dem
+   Mietspiegel) und typisches nicht umlagefähiges Hausgeld €/m². Ohne diese Werte gibt es keine Rendite/Ampel –
+   die App erfindet keine Mieten.
+
+**Danach:** Solange die App läuft, ruft sie das Postfach alle 15 Minuten ab (`INSERATE_INTERVALL_MIN`).
+Jedes neue Inserat erscheint mit Preis, Fläche, €/m², geschätzter Miete, Bruttorendite, Cashflow bei 10 % Leerstand,
+Zielpreis und Vorab-Ampel; das Dashboard zeigt „X neue Inserate“. Mit **Prüfen** wird daraus ein vollständiges
+Objekt (Werte aus der Mail = „belegt“, Schätzungen = „geschätzt“, Rest = „fehlt“); ☆ merkt, ✕ verwirft.
+Gleiche Inserate werden nicht doppelt angelegt; Preisänderungen werden übernommen.
+Die App liest die Mails nur – sie löscht, verschiebt und markiert nichts. Beim ersten Abruf werden die
+Mails der letzten 30 Tage gelesen (`IMAP_TAGE_RUECKWIRKEND`).
+
+Ohne laufende App: `npm run inserate` ruft einmal ab (z. B. per Windows-Aufgabenplanung oder cron).
+Ohne Postfach: Suchauftrags-Mail als `.eml` speichern und unter „Inserate → Mail von Hand einlesen“ hochladen.
+
+**Grenzen:** Die Mails enthalten meist nur Preis, Fläche, Zimmer und Ort. Die Vorab-Ampel ist deshalb eine
+Vorauswahl – erst mit Exposé (Import) wird es eine echte Prüfung. Die Mail-Layouts der Portale ändern sich
+gelegentlich; erkennt die App eine Mail nicht, bitte diese Mail als `.eml` zum Nachbessern des Parsers verwenden.
 
 ### 6. Vergleich
 Bis zu 5 Objekte nebeneinander; der jeweils beste Wert je Zeile ist markiert.
@@ -139,3 +174,5 @@ tests/           Vitest-Tests
 - Steuer vereinfacht: persönlicher Grenzsteuersatz statt vollständiger Einkommensteuerberechnung, kein Soli/KiSt.
 - Wertentwicklung, Mietsteigerung und Kostensteigerung sind Annahmen (im Objekt änderbar).
 - Lage-Noten (Mikro/Makro, Hochwasser) gibst du selbst ein; es werden keine externen Daten abgerufen.
+- Inserate kommen nur über Suchauftrags-Mails; Portale werden nicht ausgelesen. Der Mail-Parser ist mit
+  nachgebauten Mails getestet – eine echte Mail jedes Portals sollte einmal geprüft werden.

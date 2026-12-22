@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "seed": "tsx scripts/seed.ts",
+    "inserate": "tsx --env-file=.env scripts/inserate.ts",
     "setup": "prisma migrate deploy && tsx scripts/seed.ts",
     "postinstall": "prisma generate"
   },
@@ -16,6 +17,8 @@
     "@prisma/client": "^6.19.3",
     "decimal.js": "^10.6.0",
     "exceljs": "^4.4.0",
+    "imapflow": "^2.15.1",
+    "mailparser": "^3.15.7",
     "next": "15.5.31",
     "pdfjs-dist": "^6.5.438",
     "prisma": "^6.19.3",
@@ -28,6 +31,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@types/mailparser": "^3.9.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

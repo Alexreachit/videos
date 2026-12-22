@@ -11,6 +11,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 const NAV = [
   ["/", "Dashboard"],
+  ["/inserate", "Inserate"],
   ["/schnellcheck", "Schnellcheck"],
   ["/vergleich", "Vergleich"],
   ["/import", "Import"],
