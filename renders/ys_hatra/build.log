@@ -1,25 +1,25 @@
 TTS Versuch 1 fehlgeschlagen: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
-Zeile 0: 0.05-2.81  Why a Roman emperor lost to a swarm of bugs.
-Zeile 1: 2.91-9.99  About 1,800 years ago, Emperor Septimius Severus attacks Hatra, a desert city on a mountain.
-Zeile 2: 10.09-13.07  Its walls are high and strong, and full of archers.
-Zeile 3: 13.17-16.02  The Romans throw every siege machine they have at it.
-Zeile 4: 16.12-18.55  Then the defenders start dropping clay pots.
-Zeile 5: 18.65-24.86  And inside, an ancient writer says, are swarms of little poisonous flying insects!
-Zeile 6: 24.96-29.04  They fly into the soldiers' eyes, and sting every bit of bare skin.
-Zeile 7: 29.14-34.28  On top of that, the heat is brutal, and sickness kills more Romans than the enemy.
-Zeile 8: 34.38-38.05  So the emperor gives up, afraid of losing his whole army.
-Zeile 9: 38.15-40.67  Beaten by bugs. Would you have kept climbing?
-  Worker 616: 100/308 Frames, 19s
-  Worker 308: 100/308 Frames, 21s
-  Worker 924: 100/308 Frames, 24s
-  Worker 0: 100/308 Frames, 25s
-  Worker 616: 200/308 Frames, 40s
-  Worker 308: 200/308 Frames, 42s
-  Worker 0: 200/308 Frames, 43s
-  Worker 924: 200/308 Frames, 46s
-  Worker 616: 300/308 Frames, 60s
-  Worker 308: 300/308 Frames, 62s
-  Worker 0: 300/308 Frames, 63s
-  Worker 924: 300/308 Frames, 66s
-1232 Frames in 68s
-FERTIG output/ys_hatra_final.mp4 41.07s
+Zeile 0: 0.05-2.69  Why a Roman emperor lost to a swarm of bugs.
+Zeile 1: 2.79-9.99  About 1,800 years ago, Emperor Septimius Severus attacks Hatra, a desert city on a mountain.
+Zeile 2: 10.09-12.95  Its walls are high and strong, and full of archers.
+Zeile 3: 13.05-15.97  The Romans throw every siege machine they have at it.
+Zeile 4: 16.07-18.57  Then the defenders start dropping clay pots.
+Zeile 5: 18.67-24.89  And inside, an ancient writer says, are swarms of little poisonous flying insects!
+Zeile 6: 24.99-28.80  They fly into the soldiers' eyes, and sting every bit of bare skin.
+Zeile 7: 28.90-34.04  On top of that, the heat is brutal, and sickness kills more Romans than the enemy.
+Zeile 8: 34.14-37.88  So the emperor gives up, afraid of losing his whole army.
+Zeile 9: 37.98-40.50  Beaten by bugs. Would you have kept climbing?
+  Worker 614: 100/307 Frames, 36s
+  Worker 307: 100/307 Frames, 36s
+  Worker 921: 100/306 Frames, 41s
+  Worker 0: 100/307 Frames, 42s
+  Worker 614: 200/307 Frames, 72s
+  Worker 307: 200/307 Frames, 72s
+  Worker 0: 200/307 Frames, 77s
+  Worker 921: 200/306 Frames, 82s
+  Worker 307: 300/307 Frames, 108s
+  Worker 614: 300/307 Frames, 109s
+  Worker 0: 300/307 Frames, 112s
+  Worker 921: 300/306 Frames, 116s
+1227 Frames in 119s
+FERTIG output/ys_hatra_final.mp4 40.9s
