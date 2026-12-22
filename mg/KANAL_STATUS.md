@@ -352,7 +352,7 @@
 
 ## AUTOMATIK-PLAN (Alex 2026-11-16 ~12:00: voll automatisch, keine Rückfragen; ab 13.12.: KEINE Benachrichtigungen mehr, s. ANLEITUNG)
 - Short alle 2 Tage, Langvideo alle 3 Tage; selbst auswählen, bauen, hochladen, öffentlich 19:00 planen.
-- Short-Termine (Stand 21.12.): … ys_rope J7eUjJnlT4g 15.12. | ys_pigs qrLm9YYxeO4 17.12. | ys_fire oaJ4GzwfrUg 19.12. | ys_geese 67FBzQmvdEM 21.12. | ys_snakes KdmvLMinhS4 23.12. (geplant) -> nächster fällig 25.12. (Hatra, mg/research_hatra.md).
+- Short-Termine (Stand 21.12.): … ys_rope J7eUjJnlT4g 15.12. | ys_pigs qrLm9YYxeO4 17.12. | ys_fire oaJ4GzwfrUg 19.12. | ys_geese 67FBzQmvdEM 21.12. | ys_snakes KdmvLMinhS4 23.12. (geplant) | ys_hatra 7jWS1oJ6VKI 25.12. (geplant) -> nächster fällig 27.12.
 - Langvideo-Termine: yt_diamonds23 10.12. | yt_gold24 bF9RNOgqM-c 13.12. -> überfällig seit 16.12. LANGVIDEO IN ARBEIT (Plan 21.12.): yt_weapons25 "6 Strange Weapons That Terrified Ancient Armies" (16:9, Gemini-Ebenen),
   Fälle = Short-Geschichten mit vorhandenen Figuren-PNGs: Gänse (ys_geese), Schweine (ys_pigs), Archimedes-Klaue (ys_rope), Griechisches Feuer (ys_fire), Insekten-Töpfe Hatra, #1 Schlangen-Töpfe Hannibal (Hook ab Sek. 0).
   Neu nötig: je Fall 1–2 Hintergründe 16:9 aus Gemini (~10) + Thumbnail. Fortschritt: Recherche 2 neue Fälle fertig; Rest offen. Bau nach ys_snakes (Assets wiederverwenden).
@@ -1015,3 +1015,21 @@
   Sichtprüfung: Fake-TTS-Standbilder 3 Runden (Untertitel über Gesichtern, Schiffe zu klein/falsche Richtung, Text abgeschnitten, Stempel über Untertitel) -> v1 mg-batch Run 50916287519 -> Kontaktblätter 2 B/s angesehen:
   Stempel "ON THE RUN" umgebrochen, Flotte zu schnell weg, Bote halb aus dem Bild -> v2 Run 50919342643 -> angesehen + Einzelbilder voll: Puppet-Naht an Köpfen (h0/h1 zu eng) -> v3 Run 50921979585 -> Kontaktblatt 1 B/s angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 1900k = 9,8 MB.
 - NÄCHSTE TERMINE: Short fällig 25.12. (Hatra-Insekten, mg/research_hatra.md; Gemini-Limit erst wieder frei). Langvideo yt_weapons25 weiter offen (16:9-Hintergründe in Gemini).
+
+## Lauf 2026-12-22 ~08:51–10:15 MEZ (Routine, Automatik)
+- Chrome erreichbar. 18 Abos. 28 T: 12.450 Aufrufe, 40,2 h, +7 Abos. 48 h: 35 Aufrufe (21.12.: 69).
+- Shorts: ys_geese 67FBzQmvdEM nach ~14 h: 0 Aufrufe, 0 Zuschauer (typisch 450) -> wie rope/pigs. fire 161 | pigs 3 | rope 3 | hatton 218 | Lufthansa 618 | yen 1.605.
+  ys_snakes KdmvLMinhS4 geplant 23.12. 19:00 (Liste geprüft).
+- Erkenntnis: Neuer Stil: 1 von 4 Shorts ausgespielt (fire), 3x praktisch 0 Impressionen. Kein klares Themen-/Animationsmuster erkennbar; fire hatte großen Zahlen-Kontrast im Hook ("1,000 SHIPS vs. 15 WRECKS").
+  Nächste Hooks deshalb mit konkretem Kontrast/Zahl; bleibt auch snakes/hatra bei 0 -> Trenn-Test (anderes Thema bzw. Geld-Story im neuen Stil) erwägen.
+- SHORT GEBAUT + GEPLANT: ys_hatra "Why a Roman Emperor Lost to a Swarm of Bugs 🐝" ID 7jWS1oJ6VKI, öffentlich 25.12.2026 19:00 (Bestätigungsdialog), nicht für Kinder, 40,9 s, Ø -20,0 dB / max -3,8 dB.
+  Hatra (Herodian 3.9, livius.org; Wikipedia Siege of Hatra): Hook "AN EMPEROR vs. BUGS" (Severus mit Schwarm) -> Stadt auf dem Berg -> hohe Mauern + Verteidiger -> Belagerungsmaschinen (Steine) -> Töpfe fallen
+  -> Topf zerbricht (cut), Schwarm + Riesen-Insekt "POISONOUS FLYING INSECTS" ("an ancient writer says") -> Stiche/Augen -> Hitze + Krankheit > Feinde -> Rückzug "RETREAT" -> "Would you have kept climbing?" (Loop). Keine Skorpione, keine Jahreszahl.
+  Bilder: 8 neue Gemini-Bilder (bg_city, bg_wall, bg_camp, severus, severus_sad, sold_sting, sold_sick, defender, bug), danach Tageslimit; wiederverwendet: pot (snakes), sold/sold_run (rope).
+  Gemini hing einmal ("wird erstellt" ohne Ende) -> Tab neu laden; 1. Atlas-Download leer (fetch auf blob scheitert) -> Atlas per drawImage(img) in neuem Tab: ok.
+  Technik NEU (mg/ys_hatra/scene.html, Vorlage ys_snakes): swarm() Insektenschwarm, arrows(), stone() Katapultsteine, bump() Stichbeulen, heat() Hitzeglühen; SFX 'buzz' neu in produce.py (nur Pegel geprüft).
+  Sichtprüfung: Fake-TTS-Standbilder 2 Runden (Verteidiger zu klein/Text über Figuren) -> v1 Run 51009311997 -> Kontaktblätter 2 B/s + Vollbilder: Severus kam zu spät ins Bild, Schwarm-Einstieg ~1,5 s leer
+  -> v2 Run 51012620138 -> Kontaktblatt 1 B/s + 4 B/s um den Topf-Bruch angesehen: ok; freeze/blackdetect ohne Befund. Upload 2-Pass 1800k = 9,96 MB.
+- Langvideo: weiter offen (yt_weapons25); Gemini-Limit heute für den Short verbraucht.
+- NÄCHSTE TERMINE: Short fällig 27.12. (im Lauf 26.12. bauen). Langvideo yt_weapons25: ab Lauf 23.12. 16:9-Hintergründe in Gemini erzeugen (Limit ~8–10/Tag).
+- Auswertung nächster Lauf: ys_geese (bleibt 0?), ys_snakes ab 23.12. 19:00, Kanal-48-h.
