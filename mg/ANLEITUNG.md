@@ -291,3 +291,8 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
   (je 1400 px Zelle nebeneinander) zeichnen und einmal herunterladen -> device_stage_files -> zerlegen.
 - JS-Aufrufe im Gemini-Tab max. ~40 s (sonst CDP-Timeout): senden und warten getrennt aufrufen. Senden-Button erst klicken, wenn er aktiv ist (sonst bleibt der Text stehen).
 - Render: mg-batch (DOM, kein WebGL) ~13 Min. für 36 s.
+
+## NEUAUSRICHTUNG 23.12.2026 (Alex live, ersetzt NEUAUSRICHTUNG vom 13.12.): 3D "Your Life As / Your Life If"
+- "Why X feared Y"-Shorts im Gemini-2D-Stil gestoppt. Neu: "Your Life As …" / "Your Life If …" als 3D-Videos aus Blender, gut animiert und designt. Look wählt Alex aus 5 Vorlagen (mg/yl_styles).
+- mg/yl_styles/scene.py: ein Skript, STY = film|clay|comic|mini|kino. Weiche Polster = sq() (Superellipsoid), Figuren = organic() (Kugelketten -> Voxel-Remesh -> Glättung), Posen pro Frame in pose() per numpy (keine Keyframes, läuft in Blender 4.2 und bpy 5.x).
+- Lokal testen: pip install bpy (Python 3.13), dann python scene.py -- <OUT> stills=0,80 pct=40 samples=14. Voller Render: mg/blender_chunks_queue.txt.

@@ -1033,3 +1033,9 @@
 - Langvideo: weiter offen (yt_weapons25); Gemini-Limit heute für den Short verbraucht.
 - NÄCHSTE TERMINE: Short fällig 27.12. (im Lauf 26.12. bauen). Langvideo yt_weapons25: ab Lauf 23.12. 16:9-Hintergründe in Gemini erzeugen (Limit ~8–10/Tag).
 - Auswertung nächster Lauf: ys_geese (bleibt 0?), ys_snakes ab 23.12. 19:00, Kanal-48-h.
+
+## 2026-12-23 Alex live: STOPP + Neuausrichtung 3D "Your Life As / Your Life If"
+- Alex: aktuelle Videos schlecht, stoppen; mehr Konzept, andere Themengebiete, wieder "Your Life As/If", jetzt als gut animierte und designte 3D-Videos.
+- Routine "YouTube-Kanal Roundhead Stories betreuen" pausiert (enabled=false). ys_snakes KdmvLMinhS4 und ys_hatra 7jWS1oJ6VKI auf PRIVAT gesetzt (Termine 23.12./25.12. entfallen, in der Liste geprüft).
+- 5 Look-Vorlagen gebaut (mg/yl_styles/scene.py, Blender/Cycles, je 3 s): film, clay, comic, mini, kino. Alex wählt den Look; erst danach neues Langvideo planen.
+- yt_weapons25 und weitere "Why X feared Y"-Shorts NICHT weiterbauen.
