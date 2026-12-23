@@ -296,3 +296,5 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
 - "Why X feared Y"-Shorts im Gemini-2D-Stil gestoppt. Neu: "Your Life As …" / "Your Life If …" als 3D-Videos aus Blender, gut animiert und designt. Look wählt Alex aus 5 Vorlagen (mg/yl_styles).
 - mg/yl_styles/scene.py: ein Skript, STY = film|clay|comic|mini|kino. Weiche Polster = sq() (Superellipsoid), Figuren = organic() (Kugelketten -> Voxel-Remesh -> Glättung), Posen pro Frame in pose() per numpy (keine Keyframes, läuft in Blender 4.2 und bpy 5.x).
 - Lokal testen: pip install bpy (Python 3.13), dann python scene.py -- <OUT> stills=0,80 pct=40 samples=14. Voller Render: mg/blender_chunks_queue.txt.
+- Falle: UV-/Netzänderungen pro Frame brauchen mesh.update() + update_tag(), sonst friert das Display bei use_persistent_data ein. Reparatur ohne Vollrender: Option patch=1 (nur Handybereich rendern), patch=box gibt die Kästen aus.
+- Renderzeit auf GitHub bei 1440x810 mit 28–90 Samples: 35 min (comic/mini) bis über 2 h (film/kino). Für lange Videos Samples/Volumen reduzieren.

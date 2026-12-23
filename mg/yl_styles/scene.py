@@ -410,7 +410,7 @@ def build(style):
     reg(w.hand,ph)
     img=bpy.data.images.load(os.path.join(HERE,"feed.png")); sm_=bpy.data.materials.new("scr"); sm_.use_nodes=True; nt=sm_.node_tree;N=nt.nodes;L=nt.links;[N.remove(n) for n in list(N)]
     ti=N.new("ShaderNodeTexImage");ti.image=img;ti.extension="REPEAT";e=N.new("ShaderNodeEmission");L.new(ti.outputs[0],e.inputs[0]);o_=N.new("ShaderNodeOutputMaterial");L.new(e.outputs[0],o_.inputs[0]);e.inputs[1].default_value={"film":1.7,"clay":1.0,"comic":1.0,"mini":1.4,"kino":2.6}[style]
-    a,b=.0365*ps,.0775*ps; me=pyd([(-a,-b,0),(a,-b,0),(a,b,0),(-a,b,0)],[(0,1,2,3)]); w.uv=me.uv_layers.new(name="UV"); o=add(me,sm_,"screen",smooth=False,line=0); o.matrix_basis=PM@Matrix.Translation((0,0,.0052*ps)); reg(w.hand,o)
+    a,b=.0365*ps,.0775*ps; me=pyd([(-a,-b,0),(a,-b,0),(a,b,0),(-a,b,0)],[(0,1,2,3)]); w.uv=me.uv_layers.new(name="UV"); o=add(me,sm_,"screen",smooth=False,line=0); w.scr=o; w.scrd=(a,b); o.matrix_basis=PM@Matrix.Translation((0,0,.0052*ps)); reg(w.hand,o)
     w.pli=None
     if style!="comic":
         d=bpy.data.lights.new("pl","AREA"); d.shape="RECTANGLE"; d.size=.07*ps; d.size_y=.14*ps; d.energy={"film":.28,"clay":.15,"mini":.2,"kino":1.5}[style]; o=bpy.data.objects.new("pl",d); col.objects.link(o); o.matrix_basis=PM@Matrix.Translation((0,0,.012*ps))@Matrix.Rotation(pi,4,"X"); reg(w.hand,o); w.pli=d
@@ -545,7 +545,7 @@ def pose(w,f):
         for j in range(m): an_=j/m*2*pi; vs.append(hm@w.pl(*(p+(a_*math.cos(an_)*.88+c_*math.sin(an_))*r)))
     w.thumb.data.vertices.foreach_set("co",np.array([tuple(v) for v in vs],"f").ravel()); w.thumb.data.update()
     # Feed
-    N_=6; v1=1-(P_%N_)/N_; v0=v1-1/N_; w.uv.data.foreach_set("uv",[0,v0,1,v0,1,v1,0,v1])
+    N_=6; v1=1-(P_%N_)/N_; v0=v1-1/N_; w.uv.data.foreach_set("uv",[0,v0,1,v0,1,v1,0,v1]); w.scr.data.update(); w.scr.data.update_tag()
     if w.pli:
         i=int(P_);k_=P_-i;A_,B_=COLS[i%5],COLS[(i+1)%5]; w.pli.color=[lerp(a,b,k_)*.6+.4 for a,b in zip(A_,B_)]
     if st=="kino":
@@ -591,4 +591,13 @@ fl=[int(x) for x in OPT["stills"].split(",")] if "stills" in OPT else list(range
 for f in fl:
     st=STY[f//NF]
     if cur is None or cur.style!=st: cur=build(st)
-    pose(cur,f%NF); cur.S.render.filepath=os.path.join(OUT,("still_%04d.png" if "stills" in OPT else "f_%04d.png")%f); bpy.ops.render.render(write_still=True); print("FRAMES",f,flush=True)
+    pose(cur,f%NF)
+    if "patch" in OPT:   # nur Handy-Bereich rendern (Rest schwarz); Kasten -> patch.json-Zeile
+        from bpy_extras.object_utils import world_to_camera_view as wv
+        bpy.context.view_layer.update(); S=cur.S; mw=cur.scr.matrix_basis; a,b=cur.scrd; q=[wv(S,cur.cam,mw@V(p)) for p in((-a,-b,0),(a,-b,0),(a,b,0),(-a,b,0))]
+        face=(mw.to_3x3()@V((0,0,1))).dot(cur.cam.location-mw.translation)>0; X=S.render.resolution_x; Y=S.render.resolution_y; pd=10
+        bx=[min(p.x for p in q)-pd/X,1-max(p.y for p in q)-pd/Y,max(p.x for p in q)+pd/X,1-min(p.y for p in q)+pd/Y]; print("PATCH",f,int(face),*["%.6f"%v for v in bx],flush=True)
+        if OPT["patch"]=="box": continue
+        if not face: bx=[0,0,.02,.02]
+        r=S.render; r.use_border=True; r.use_crop_to_border=False; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=max(0,bx[0]),min(1,bx[2]),max(0,1-bx[3]),min(1,1-bx[1])
+    cur.S.render.filepath=os.path.join(OUT,("still_%04d.png" if "stills" in OPT else "f_%04d.png")%f); bpy.ops.render.render(write_still=True); print("FRAMES",f,flush=True)
