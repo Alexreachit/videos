@@ -1,2 +1,2 @@
-# Nachrender Teil 17 (Kino, Frames 382-404)
-yl_styles/scene.py yl_k17 405 382 pct=75
+# Karton-Look (gedrungene 3D-Cartoonfigur)
+yl_styles/karton.py yl_karton 132 0 pct=100
