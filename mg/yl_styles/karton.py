@@ -431,7 +431,7 @@ def build(style):
         x=s_*.052*ps; lst.append((add(organic([(V((x,-.045*ps,-.020)),V((x*.97,-.012*ps,-.022)),.036,.036),(V((x*.8,-.02*ps,-.034)),V((x*.35,-.012*ps,-.034)),.024,.020)],.0065,4),skin,"hand"),Matrix.Identity(4)))
     def flex(n,m,mat,nm):
         vs=[(0,0,i*.01+j*1e-4) for i in range(n) for j in range(m)]; fs=[(i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j) for i in range(n-1) for j in range(m)]+[tuple(range(m))[::-1],tuple((n-1)*m+j for j in range(m))]; o=add(pyd(vs,fs),mat,nm); return (o,n,m)
-    w.thR=flex(20,14,skin,"thR"); w.thL=flex(20,14,skin,"thL"); w.arR=flex(30,20,hood,"arR"); w.arL=flex(30,20,hood,"arL"); w.cuR=flex(12,20,acc,"cuR"); w.cuL=flex(12,20,acc,"cuL")
+    w.thR=flex(36,20,skin,"thR"); w.thL=flex(36,20,skin,"thL"); w.arR=flex(30,20,hood,"arR"); w.arL=flex(30,20,hood,"arL"); w.cuR=flex(12,20,acc,"cuR"); w.cuL=flex(12,20,acc,"cuL")
     # ---- Herzen
     hv=[]; 
     for i in range(60): t=i/60*2*pi; hv.append((16*math.sin(t)**3/17,(13*math.cos(t)-5*math.cos(2*t)-2*math.cos(3*t)-math.cos(4*t)+2.5)/17))
@@ -503,7 +503,7 @@ REST={}
 def flexset(F,fn,rad,flat=1,up=V((0,0,1))):
     o,n,m=F; vs=[]
     for i in range(n):
-        s=i/(n-1); p=fn(s); d=(fn(min(1,s+.02))-fn(max(0,s-.02))).normalized(); a=(up-d*up.dot(d)); a=a.normalized() if a.length>1e-4 else d.orthogonal().normalized(); c=d.cross(a); r=rad(s)
+        s=1-(1-i/(n-1))**1.9; p=fn(s); d=(fn(min(1,s+.02))-fn(max(0,s-.02))).normalized(); a=(up-d*up.dot(d)); a=a.normalized() if a.length>1e-4 else d.orthogonal().normalized(); c=d.cross(a); r=rad(s)
         for j in range(m): an=j/m*2*pi; vs.append(p+(a*math.cos(an)*flat+c*math.sin(an))*r)
     setv(o,vs)
 def bez(a,b,c): return lambda s:a*((1-s)**2)+b*(2*s*(1-s))+c*(s*s)
