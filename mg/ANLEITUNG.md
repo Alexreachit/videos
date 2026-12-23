@@ -298,3 +298,6 @@ Rendern auf GitHub: Projektname in `mg/render_queue.txt` eintragen und pushen (W
 - Lokal testen: pip install bpy (Python 3.13), dann python scene.py -- <OUT> stills=0,80 pct=40 samples=14. Voller Render: mg/blender_chunks_queue.txt.
 - Falle: UV-/Netzänderungen pro Frame brauchen mesh.update() + update_tag(), sonst friert das Display bei use_persistent_data ein. Reparatur ohne Vollrender: Option patch=1 (nur Handybereich rendern), patch=box gibt die Kästen aus.
 - Renderzeit auf GitHub bei 1440x810 mit 28–90 Samples: 35 min (comic/mini) bis über 2 h (film/kino). Für lange Videos Samples/Volumen reduzieren.
+- 23.12. Alex zu den 5 Looks: "alle nicht ganz so geil", wünscht Figuren "bisschen wie South Park, aber in 3D". Umsetzung: mg/yl_styles/karton.py – EIGENE gedrungene Figur (großer Kopf, kurze Beine, Zacken-Haare, lila Hoodie), keine South-Park-Figuren nachbauen. Schauspiel statt nur Kamerafahrt: Langeweile -> Stutzen -> Lachanfall, Katze genervt.
+- Falle: matrix_basis verliert Scherung (flache Augen + gedrehte Lider) -> bake(): volle Matrix direkt in die Netzpunkte schreiben.
+- Der automatische join in blender-chunks scheitert (23.12., 2x); danach mg/blender_join3_queue.txt "<name> 14 <run> <run> a0-19" nutzen.
