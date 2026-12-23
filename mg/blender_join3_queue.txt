@@ -1,2 +1,2 @@
 # <name> <crf> <run_A> <run_B> [run_C] [run_D] <seg...>
-yl_styles 14 51217462772 51217462772 a0-19
+yl_karton 14 51314412379 51314412379 a0-19
